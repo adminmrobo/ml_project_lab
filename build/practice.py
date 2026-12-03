@@ -83,7 +83,7 @@ def build():
     desc = '배운 것을 가상 사업장(생선가게·부품 공장·어장)에서 직접 운영해 보는 연습장. K 고르기, 문턱값과 손실, 무리 수 고르기 미션을 자동 판정합니다.'
     h = head(title, desc, url, BASE + 'assets/img/og/cover_practice.png', jsonld(title, url, desc, ['KNN', '문턱값', 'K-평균']))
     h += '<body><div id="prog"></div><nav class="top"><a class="brand" href="../index.html"><span class="hex">B1</span>기계학습 프로젝트 연구소</a><div class="links">%s<a href="#wrap">마무리</a></div></nav>' % ''.join('<a href="#%s">%s</a>' % (k, t.split(' — ')[0]) for k, t, *_ in SCENES)
-    h += '<figure class="cover"><img class="cv" src="../assets/img/cover_practice.webp" alt="지하 실전 연습장 임시 표지" width="1600" height="900"><figcaption class="cover-chip">B1 · 마지막 장 · 실전 연습장</figcaption></figure>'
+    h += '<figure class="cover"><img class="cv" src="../assets/img/cover_practice.webp" alt="지하 실전 연습장 — 생선가게·부품 공장·어장에서 연구소 식구들이 미션을 푸는 표지" width="1600" height="900"><figcaption class="cover-chip">B1 · 마지막 장 · 실전 연습장</figcaption></figure>'
     h += '<main class="wrap"><header class="hero"><div class="kicker">마지막 장 · 실전 연습장</div><h1>지하 실전 연습장</h1><p class="question">손잡이를 직접 돌려, 배운 판단을 가상 사업장에서 운영해 봅니다.</p>'
     h += talk([('doc_front', '지하 연습장입니다. 장면마다 미션이 셋, 조작하면 자동으로 판정됩니다.'), ('x3_wow', '버튼부터 눌러 볼게요! 아, 이번엔 손잡이네요.'), ('fly_clip', '미션 ②는 늘 함정이야. 함정을 직접 밟아 봐야 기억에 남아.')])
     h += '<div class="first"><h3>처음 오신 분께 — 이 연습장을 3줄로</h3><ol><li><b>무엇을</b> · 생선가게·부품 공장·어장 세 장면에서 K, 문턱값, 무리 수를 직접 정합니다.</li><li><b>왜 중요한가</b> · 같은 데이터에서도 “무엇을 기준으로 고르나”에 따라 결론이 바뀝니다.</li><li><b>업무에서는</b> · 고른 값을 “처음 보는 데이터 기준”으로 설명할 수 있어야 보고서가 됩니다.</li></ol><p class="note">숫자는 강의 데이터로 브라우저에서 계산한 교육용 결과이며, 경영·투자 권고가 아닙니다. 기록은 저장하지 않습니다.</p></div></header>'

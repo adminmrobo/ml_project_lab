@@ -105,7 +105,7 @@ def px_bg(W, H, seed):
     return im, d, floor_y
 
 
-def make_cover(n, title, act, specs, path_webp, path_og):
+def _make_cover(n, title, act, specs, path_webp, path_og):
     W, H = 1600, 900
     im, d, fy = px_bg(W, H, n)
     f1 = ImageFont.truetype(FONT, 150); f2 = ImageFont.truetype(FONT, 52); f3 = ImageFont.truetype(FONT, 34)
@@ -139,7 +139,7 @@ def make_cover(n, title, act, specs, path_webp, path_og):
     im.resize((960, 540), Image.LANCZOS).save(path_og, 'PNG', optimize=True)
 
 
-def make_index_cover(path_webp, path_og):
+def _make_index_cover(path_webp, path_og):
     W, H = 1600, 900
     im, d, fy = px_bg(W, H, 0)
     bx, bw = 700, 440; fh = 40; top = fy - 15 * fh
@@ -169,6 +169,37 @@ def make_index_cover(path_webp, path_og):
     im.save(path_webp, 'WEBP', quality=82, method=6)
     im.resize((960, 540), Image.LANCZOS).save(path_og, 'PNG', optimize=True)
 
+
+
+def use_src(name, path_webp, path_og):
+    """assets/img/src/cover_<name>.(png|jpg|jpeg|webp) 가 있으면 그 그림을 표지로 쓴다."""
+    base = os.path.join(ROOT, 'assets', 'img', 'src', 'cover_' + name)
+    for ext in ('.png', '.jpg', '.jpeg', '.webp'):
+        if os.path.exists(base + ext):
+            im = Image.open(base + ext).convert('RGB')
+            w, h = im.size; tw = min(w, int(h * 16 / 9)); th = int(tw * 9 / 16)
+            im = im.crop(((w - tw) // 2, (h - th) // 2, (w - tw) // 2 + tw, (h - th) // 2 + th)).resize((1600, 900), Image.LANCZOS)
+            for q in (86, 80, 74, 68, 62, 56, 50):
+                im.save(path_webp, 'WEBP', quality=q, method=6)
+                if os.path.getsize(path_webp) <= 220 * 1024: break
+            im.resize((960, 540), Image.LANCZOS).save(path_og, 'PNG', optimize=True)
+            return True
+    return False
+
+
+def has_src(name):
+    base = os.path.join(ROOT, 'assets', 'img', 'src', 'cover_' + name)
+    return any(os.path.exists(base + e) for e in ('.png', '.jpg', '.jpeg', '.webp'))
+
+
+def make_cover(n, title, act, specs, path_webp, path_og):
+    if use_src('%02d' % n if n > 0 else 'practice', path_webp, path_og): return
+    _make_cover(n, title, act, specs, path_webp, path_og)
+
+
+def make_index_cover(path_webp, path_og):
+    if use_src('index', path_webp, path_og): return
+    _make_index_cover(path_webp, path_og)
 
 # ---------- 공용 조각 ----------
 def head(title, desc, url, og, extra=''):
@@ -214,7 +245,7 @@ def floor_page(F, prev, nxt):
         n, ''.join('<a href="#lv%d">%d단계</a>' % (i + 1, i + 1) for i in range(len(F['steps']))))
     h = head(title + ' · 기계학습 프로젝트 AI 소프트웨어 연구소', desc, url, og, jsonld(title, url, desc, [k[0] for k in F['kg']]))
     h += '<body><div id="prog"></div>' + nav
-    h += '<figure class="cover"><img class="cv" src="../assets/img/cover_%02d.webp" alt="%d층 %s — 연구소 식구들이 %s 중인 임시 표지" width="1600" height="900"><figcaption class="cover-chip">%dF · %s · %s</figcaption></figure>' % (n, n, esc(F['title']), esc(F['act']), n, F['week'], esc(F['act']))
+    h += '<figure class="cover"><img class="cv" src="../assets/img/cover_%02d.webp" alt="%d층 %s — 연구소 식구들이 %s 중인 %s" width="1600" height="900"><figcaption class="cover-chip">%dF · %s · %s</figcaption></figure>' % (n, n, esc(F['title']), esc(F['act']), '픽셀아트 표지' if has_src('%02d' % n) else '임시 표지', n, F['week'], esc(F['act']))
     h += '<main class="wrap"><header class="hero"><div class="kicker">%dF · %s (%s) · %s</div><h1>%s</h1><p class="question">%s</p>' % (n, F['week'], F['date'], esc(F['short']), esc(F['title']), esc(F['question']))
     h += '<section class="kpis" aria-label="이 층의 숫자 요약">' + ''.join('<div><b>%s</b><span>%s</span></div>' % (esc(a), esc(b)) for a, b in F['kpis']) + '</section>'
     h += talk(F['intro']) + '</header>'
