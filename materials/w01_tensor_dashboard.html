@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="안상선">
+<meta name="description" content="텐서 미분과 기계학습 최적화를 움직이는 그림으로 이해하는 인터랙티브 대시보드. 만든 사람: 안상선 (www.ahnboat.xyz)">
+<title>텐서 미분과 기계학습 최적화 · 안상선</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101B2E;
+  --ink-2:#2C3E5C;
+  --ink-3:#5E718F;
+  --paper:#E8EDF4;
+  --panel:#FBFCFE;
+  --line:#D3DCE8;
+  --teal:#0E8B85;
+  --teal-soft:#DFF0EE;
+  --amber:#C4790E;
+  --amber-soft:#FBEBD2;
+  --violet:#6152B8;
+  --violet-soft:#E7E3F7;
+  --rose:#B4405E;
+  --grid:rgba(16,27,46,.09);
+  --shadow:0 1px 0 rgba(16,27,46,.06), 0 12px 28px -22px rgba(16,27,46,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:400; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.math{font-family:'IBM Plex Serif','Times New Roman','Nanum Myeongjo',Georgia,serif; font-style:italic; letter-spacing:.01em}
+.math .op{font-style:normal}
+code,.mono{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:.86em}
+
+/* ---------- credit bar ---------- */
+.credit{
+  position:sticky; top:0; z-index:30;
+  background:var(--ink); color:#B6C6DC;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:8px 20px; font-size:12.5px; line-height:1.5;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.credit .who{color:#F0F5FB; font-weight:500}
+.credit a{color:#7EDDD6; text-decoration:none; border-bottom:1px solid rgba(126,221,214,.35)}
+.credit a:hover{border-bottom-color:#7EDDD6}
+.credit .when{color:#7B8DA8; font-variant-numeric:tabular-nums}
+.credit .free{
+  margin-left:auto; color:#FFD9A0; display:flex; align-items:center; gap:7px;
+}
+.credit .free b{font-weight:600; color:#FFC46B}
+@media (max-width:640px){
+  .credit{font-size:11.5px; padding:7px 14px; gap:9px}
+  .credit .free{margin-left:0; width:100%}
+}
+
+/* ---------- layout ---------- */
+.shell{display:grid; grid-template-columns:214px minmax(0,1fr); gap:0; max-width:1400px; margin:0 auto}
+nav.rail{
+  position:sticky; top:37px; align-self:start; height:calc(100vh - 37px);
+  padding:28px 20px 24px; border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#F3F6FA,#E8EDF4);
+  display:flex; flex-direction:column; gap:22px;
+}
+.rail .brand{font-size:13px; line-height:1.4; font-weight:600; color:var(--ink)}
+.rail .brand span{display:block; font-weight:300; color:var(--ink-3); font-size:12px; margin-top:2px}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.rail a{
+  display:grid; grid-template-columns:20px 1fr; gap:9px; align-items:baseline;
+  text-decoration:none; color:var(--ink-2); font-size:13.5px; padding:7px 8px;
+  border-radius:6px; border-left:2px solid transparent;
+}
+.rail a b{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-weight:500; font-size:11px; color:var(--ink-3)}
+.rail a:hover{background:rgba(255,255,255,.7)}
+.rail a.on{background:#fff; border-left-color:var(--teal); color:var(--ink); font-weight:500; box-shadow:var(--shadow)}
+.rail a.on b{color:var(--teal)}
+.rail .foot{margin-top:auto; font-size:11.5px; color:var(--ink-3); line-height:1.5}
+.motion-btn{
+  margin-top:10px; font:inherit; font-size:12px; color:var(--ink-2); background:#fff;
+  border:1px solid var(--line); border-radius:6px; padding:6px 9px; cursor:pointer; width:100%; text-align:left;
+}
+.motion-btn:hover{border-color:var(--ink-3)}
+main{min-width:0; padding:0 0 90px}
+
+/* ---------- hero ---------- */
+header.hero{position:relative; padding:76px 44px 60px; border-bottom:1px solid var(--line); overflow:hidden}
+header.hero canvas{position:absolute; inset:0; width:100%; height:100%}
+header.hero .txt{position:relative}
+h1{
+  font-size:clamp(34px,4.6vw,58px); line-height:1.04; margin:0 0 14px;
+  font-weight:600; letter-spacing:-.025em; max-width:15ch;
+}
+.hero p{max-width:56ch; font-size:16.5px; color:var(--ink-2); margin:0 0 26px}
+.hero .keys{display:flex; flex-wrap:wrap; gap:8px}
+.hero .keys span{
+  background:rgba(251,252,254,.86); border:1px solid var(--line); border-radius:999px;
+  padding:5px 12px; font-size:12.5px; color:var(--ink-2); backdrop-filter:blur(2px);
+}
+
+/* ---------- sections ---------- */
+section{padding:60px 44px 10px; scroll-margin-top:48px}
+.sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:8px}
+.sec-head h2{font-size:26px; margin:0; font-weight:600; letter-spacing:-.015em}
+.sec-head .n{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:13px; color:var(--teal); font-weight:500}
+.lede{max-width:66ch; color:var(--ink-2); font-size:15.5px; margin:16px 0 30px}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow)}
+
+/* ---------- rank explorer ---------- */
+.rank-wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:0}
+.rank-stage{padding:26px 26px 20px; border-right:1px solid var(--line)}
+.rank-info{padding:26px}
+.rank-tabs{display:flex; gap:4px; flex-wrap:wrap; margin-bottom:20px}
+.rank-tabs button{
+  font:inherit; font-size:13px; padding:7px 13px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; color:var(--ink-2);
+}
+.rank-tabs button:hover{border-color:var(--ink-3)}
+.rank-tabs button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+#rankCanvas{width:100%; height:274px; display:block}
+.rank-info h3{margin:0 0 4px; font-size:20px; font-weight:600}
+.rank-info .sub{color:var(--ink-3); font-size:13px; margin:0 0 16px}
+.shape{
+  background:var(--ink); color:#DCE6F2; border-radius:7px; padding:11px 14px;
+  font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:12.5px; line-height:1.7; overflow-x:auto;
+}
+.shape .c{color:#6FD6CF}
+.rank-info dl{margin:18px 0 0; display:grid; grid-template-columns:auto 1fr; gap:9px 16px; font-size:14px}
+.rank-info dt{color:var(--ink-3); white-space:nowrap}
+.rank-info dd{margin:0}
+
+/* ---------- optimizer ---------- */
+.opt-grid{display:grid; grid-template-columns:minmax(0,1fr) 268px; gap:0}
+.opt-stage{padding:20px; border-right:1px solid var(--line)}
+.opt-side{padding:22px 20px; display:flex; flex-direction:column; gap:18px}
+#opt2d{width:100%; display:block; border-radius:6px; cursor:crosshair}
+.ctl label{display:block; font-size:12.5px; color:var(--ink-3); margin-bottom:6px}
+.ctl label b{color:var(--ink); font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-weight:500; font-size:12.5px}
+input[type=range]{width:100%; accent-color:var(--teal)}
+.seg{display:flex; gap:4px}
+.seg button{
+  flex:1; font:inherit; font-size:12.5px; padding:7px 4px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; border-radius:6px; color:var(--ink-2);
+}
+.seg button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+.legend{display:flex; flex-direction:column; gap:7px; font-size:13px}
+.legend div{display:flex; align-items:center; gap:8px}
+.legend i{width:18px; height:3px; border-radius:2px; display:inline-block}
+.legend small{color:var(--ink-3); font-size:11.5px; margin-left:auto; font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace}
+.hint{font-size:12.5px; color:var(--ink-3); line-height:1.55; border-top:1px solid var(--line); padding-top:14px}
+.btn{
+  font:inherit; font-size:13px; padding:8px 12px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+}
+.btn:hover{border-color:var(--ink-3)}
+
+.opt1d{display:grid; grid-template-columns:minmax(0,1fr) 268px; gap:0; margin-top:22px}
+#opt1d{width:100%; display:block}
+
+.note{
+  margin-top:22px; background:var(--amber-soft); border:1px solid #EBD2A8; border-radius:9px;
+  padding:16px 18px; font-size:14.5px; color:#6B4406; max-width:none;
+}
+.note b{font-weight:600}
+
+/* ---------- derivative cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:18px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+.card header{display:flex; align-items:center; gap:10px; padding:15px 18px 0}
+.card .badge{
+  width:24px; height:24px; border-radius:50%; display:grid; place-items:center; flex:none;
+  font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:12px; font-weight:500; color:#fff;
+}
+.card h3{margin:0; font-size:16.5px; font-weight:600; letter-spacing:-.01em}
+.card .formula{padding:14px 18px 4px; font-size:22px}
+.card .gist{padding:0 18px 14px; font-size:13.5px; color:var(--ink-2); border-bottom:1px solid var(--line)}
+.card canvas{width:100%; height:190px; display:block; background:#fff}
+.card .ml{padding:15px 18px 18px; background:#F5F8FC; border-top:1px solid var(--line); flex:1}
+.card .ml h4{margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--teal)}
+.card .ml p{margin:0; font-size:13.5px; color:var(--ink-2)}
+.card .ml code{background:#fff; border:1px solid var(--line); border-radius:4px; padding:1px 5px}
+.readout{
+  position:relative; margin:0; padding:7px 18px; font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace;
+  font-size:11.5px; color:var(--ink-3); background:#fff; border-top:1px solid var(--line);
+  display:flex; justify-content:space-between; gap:10px;
+}
+.readout b{color:var(--ink); font-weight:500}
+
+.closer{
+  margin:44px 44px 0; padding:26px 28px; border-radius:10px; background:var(--ink); color:#DCE6F2;
+}
+.closer h3{margin:0 0 10px; font-size:19px; color:#fff; font-weight:600}
+.closer p{margin:0 0 14px; font-size:14.5px; max-width:74ch; color:#B6C6DC}
+.closer table{width:100%; border-collapse:collapse; font-size:13.5px}
+.closer th,.closer td{text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid rgba(255,255,255,.12); vertical-align:top}
+.closer th{color:#7EDDD6; font-weight:500; white-space:nowrap; width:1%}
+.closer td{color:#C9D7E8}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  nav.rail{position:static; height:auto; flex-direction:row; align-items:center; flex-wrap:wrap; gap:12px; border-right:0; border-bottom:1px solid var(--line); padding:14px 18px}
+  .rail ol{flex-direction:row; flex-wrap:wrap}
+  .rail .foot,.rail .brand span{display:none}
+  .motion-btn{width:auto; margin:0}
+  header.hero{padding:48px 20px 40px}
+  section{padding:44px 20px 10px}
+  .rank-wrap,.opt-grid,.opt1d{grid-template-columns:1fr}
+  .rank-stage,.opt-stage{border-right:0; border-bottom:1px solid var(--line)}
+  .closer{margin:34px 20px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="credit">
+  <span class="who">안상선</span>
+  <a href="https://www.ahnboat.xyz" target="_blank" rel="noopener">www.ahnboat.xyz</a>
+  <span class="when">2026.09.05</span>
+  <span class="free"><b>무단 배포 환영</b> — 배워서 남 줍시다</span>
+</div>
+
+<div class="shell">
+<nav class="rail">
+  <div class="brand">텐서 미분과<br>기계학습 최적화<span>만져보며 이해하는 대시보드</span></div>
+  <ol>
+    <li><a href="#s1" class="on"><b>01</b><span>스칼라 · 벡터 · 텐서</span></a></li>
+    <li><a href="#s2"><b>02</b><span>차원으로 보는 최적화</span></a></li>
+    <li><a href="#s3"><b>03</b><span>6가지 텐서 미분</span></a></li>
+  </ol>
+  <button class="motion-btn" id="motionToggle" aria-pressed="false">움직임 멈추기</button>
+  <div class="foot">모든 그래프는 실제 계산 결과입니다.<br>슬라이더와 캔버스를 직접 눌러보세요.</div>
+</nav>
+
+<main>
+<header class="hero">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="txt">
+    <h1>텐서가 변하는 방식, 그리고 학습이 나아가는 방향</h1>
+    <p>기계학습의 학습이란 결국 “수많은 숫자 덩어리가 어느 쪽으로 얼마나 변해야 하는가”를 계속 계산하는 일입니다. 그 계산의 언어가 텐서 미분입니다. 여기서는 수식을 외우지 않고, 움직이는 그림으로 감을 잡습니다.</p>
+    <div class="keys">
+      <span>왜 편미분만으론 부족한가</span>
+      <span>손실 지형은 몇 차원인가</span>
+      <span>Adam은 무엇을 보정하나</span>
+      <span>흐름을 따라 미분한다는 것</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SECTION 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="n">01</span><h2>스칼라, 벡터, 텐서</h2></div>
+  <p class="lede">셋은 서로 다른 종류가 아니라 <b>같은 것의 계급(rank)</b>입니다. 숫자를 늘어놓을 때 필요한 <b>축의 개수</b>가 몇 개냐, 그것뿐입니다. 축이 0개면 스칼라, 1개면 벡터, 2개 이상이면 우리가 흔히 텐서라 부릅니다. 아래 계급을 눌러 실제 기계학습에서 그 모양이 어디에 쓰이는지 보세요.</p>
+
+  <div class="panel rank-wrap">
+    <div class="rank-stage">
+      <div class="rank-tabs" id="rankTabs">
+        <button data-r="0" aria-pressed="true">0계 · 스칼라</button>
+        <button data-r="1" aria-pressed="false">1계 · 벡터</button>
+        <button data-r="2" aria-pressed="false">2계 · 행렬</button>
+        <button data-r="3" aria-pressed="false">3계</button>
+        <button data-r="4" aria-pressed="false">4계</button>
+      </div>
+      <canvas id="rankCanvas"></canvas>
+    </div>
+    <div class="rank-info">
+      <h3 id="rankTitle"></h3>
+      <p class="sub" id="rankSub"></p>
+      <div class="shape" id="rankShape"></div>
+      <dl>
+        <dt>축의 개수</dt><dd id="rankAxes"></dd>
+        <dt>대표 사례</dt><dd id="rankUse"></dd>
+        <dt>왜 필요한가</dt><dd id="rankWhy"></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>흔한 오해 하나.</b> 딥러닝 프레임워크에서 말하는 “텐서”는 사실 <span class="mono">다차원 배열</span>에 가깝습니다.
+    수학에서 말하는 텐서는 여기에 조건이 하나 더 붙습니다 — <b>좌표계를 바꿔도 의미가 보존되도록 변환되는 것</b>.
+    이 차이가 바로 3번 섹션에서 편미분과 공변미분을 가르는 지점입니다.
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="n">02</span><h2>차원으로 보는 최적화</h2></div>
+  <p class="lede">학습 알고리즘이 하는 일은 단순합니다. 손실이라는 <b>지형</b> 위에서 가장 낮은 곳을 찾아 내려가는 것. 1차원에서는 학습률만 정하면 되고, 2차원부터는 <b>방향</b>이 문제가 되며, 수백만 차원에서는 우리의 직관이 무너집니다. 순서대로 봅시다.</p>
+
+  <div class="panel opt1d">
+    <div class="opt-stage">
+      <canvas id="opt1d" height="260"></canvas>
+    </div>
+    <div class="opt-side">
+      <div class="ctl">
+        <label>학습률 <b id="lr1Val">0.60</b></label>
+        <input type="range" id="lr1" min="0.02" max="2.30" step="0.02" value="0.60">
+      </div>
+      <div class="seg" id="land1">
+        <button data-l="0" aria-pressed="true">매끈한 그릇</button>
+        <button data-l="1" aria-pressed="false">울퉁불퉁</button>
+      </div>
+      <button class="btn" id="reset1">공 다시 놓기</button>
+      <div class="hint" id="hint1">학습률을 2.0 넘게 올려보세요. 같은 지형인데도 공이 튕겨 나가며 발산합니다. “너무 큰 걸음”이 무엇인지 한 번에 보입니다.</div>
+    </div>
+  </div>
+
+  <div class="panel opt-grid" style="margin-top:22px">
+    <div class="opt-stage">
+      <canvas id="opt2d" height="420"></canvas>
+    </div>
+    <div class="opt-side">
+      <div class="seg" id="land2">
+        <button data-l="0" aria-pressed="true">좁고 긴 골짜기</button>
+        <button data-l="1" aria-pressed="false">안장점</button>
+      </div>
+      <div class="ctl">
+        <label>학습률 <b id="lr2Val">0.060</b></label>
+        <input type="range" id="lr2" min="0.005" max="0.30" step="0.005" value="0.06">
+      </div>
+      <div class="legend">
+        <div><i style="background:#B4405E"></i>기본 경사하강 <small id="stSGD">–</small></div>
+        <div><i style="background:#C4790E"></i>모멘텀 0.9 <small id="stMOM">–</small></div>
+        <div><i style="background:#0E8B85"></i>Adam <small id="stADAM">–</small></div>
+      </div>
+      <button class="btn" id="reset2">처음부터 다시</button>
+      <div class="hint">그래프를 클릭하면 그 지점에서 세 알고리즘이 동시에 출발합니다. 옆의 숫자는 지금까지의 손실값입니다.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>여기서 차원이 등장합니다.</b> 골짜기 지형에서 기본 경사하강법이 좌우로 진동하는 이유는,
+    한 축은 가파르고 다른 축은 완만하기 때문입니다. 학습률은 하나인데 축마다 필요한 걸음 크기가 다르죠.
+    Adam은 <b>축마다 다른 보폭</b>을 자동으로 잡아 이 문제를 완화합니다.
+    실제 신경망에서는 이런 축이 1개나 2개가 아니라 수억 개입니다.
+  </div>
+
+  <div class="note" style="background:var(--violet-soft); border-color:#CFC7EC; color:#3B307A">
+    <b>고차원에서 무너지는 직관.</b> 우리는 “최솟값에 갇힌다”고 걱정하지만, 차원이 높아지면 어떤 점이 진짜 극소점이 되려면
+    <b>모든 축</b>에서 위로 휘어야 합니다. 축이 100만 개면 그럴 확률은 사실상 0이죠.
+    그래서 고차원 손실 지형은 함정투성이가 아니라 <b>안장점 천지</b>이고, 학습이 멈춘 것처럼 보이는 구간 대부분은
+    갇힌 게 아니라 <b>완만한 고원을 지나는 중</b>입니다.
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="n">03</span><h2>6가지 텐서 미분, 그리고 기계학습에서의 자리</h2></div>
+  <p class="lede">원본 도표의 여섯 가지를 하나씩 움직여 봅니다. 각 카드는 <b>수식 → 한 줄 직관 → 움직이는 그림 → 기계학습 사례</b> 순으로 읽으면 됩니다. 캔버스를 클릭하면 재생과 정지를 전환합니다.</p>
+
+  <div class="cards">
+
+    <article class="card" data-acc="#C4790E">
+      <header><span class="badge" style="background:#C4790E">1</span><h3>편미분</h3></header>
+      <div class="formula math">∂<sub>k</sub> T<sup>ij</sup></div>
+      <p class="gist">성분 하나만 붙잡고 “이 방향으로 조금 밀면 값이 얼마나 변하나”를 잽니다. 가장 소박하고 가장 많이 쓰입니다. 다만 <b>휜 좌표계에서는 결과가 텐서가 아닙니다</b>.</p>
+      <canvas class="mini" id="cv1"></canvas>
+      <p class="readout"><span id="ro1">–</span><b id="ro1b">–</b></p>
+      <div class="ml">
+        <h4>기계학습에서</h4>
+        <p>역전파가 계산하는 <code>∂L/∂w</code>가 정확히 이것입니다. 가중치 하나를 아주 조금 흔들었을 때 손실이 어떻게 변하는지를 모든 가중치에 대해 한꺼번에 구합니다. <code>loss.backward()</code> 한 줄의 실체.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#0E8B85">
+      <header><span class="badge" style="background:#0E8B85">2</span><h3>공변미분</h3></header>
+      <div class="formula math">∇<sub>k</sub>V<sup>i</sup> = ∂<sub>k</sub>V<sup>i</sup> + Γ<sup>i</sup><sub>kj</sub>V<sup>j</sup></div>
+      <p class="gist">휜 좌표계에서는 눈금 자체가 자리마다 돌아갑니다. 그래서 성분 변화만 보면 “벡터가 변했다”고 착각하죠. 접속항 Γ가 <b>눈금이 돈 만큼을 빼줍니다</b>.</p>
+      <canvas class="mini" id="cv2"></canvas>
+      <p class="readout"><span id="ro2">–</span><b id="ro2b">–</b></p>
+      <div class="ml">
+        <h4>기계학습에서</h4>
+        <p>자연 그래디언트와 리만 최적화. 파라미터 공간이 평평하지 않을 때(예: 확률분포 공간) 보통 그래디언트는 좌표 선택에 따라 방향이 흔들립니다. 피셔 정보 행렬로 보정한 방향이 여기서의 ∇에 해당합니다. K-FAC, 정책 최적화의 TRPO가 같은 발상입니다.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#0E8B85">
+      <header><span class="badge" style="background:#0E8B85">3</span><h3>방향미분</h3></header>
+      <div class="formula math">∇<sub>u</sub>T = u<sup>k</sup>∇<sub>k</sub>T</div>
+      <p class="gist">전 방향을 다 볼 필요 없이 <b>내가 고른 방향 u 한 줄</b>만 잘라서 봅니다. 지형에 칼을 대 단면을 보는 것과 같습니다.</p>
+      <canvas class="mini" id="cv3"></canvas>
+      <p class="readout"><span id="ro3">–</span><b id="ro3b">–</b></p>
+      <div class="ml">
+        <h4>기계학습에서</h4>
+        <p>전방 모드 자동미분의 JVP가 바로 방향미분입니다. 야코비 전체를 만들지 않고 한 방향의 반응만 싸게 얻죠. 손실 지형이 얼마나 뾰족한지 재는 sharpness 측정, SAM 옵티마이저, 헤시안-벡터 곱도 모두 이 계산 위에 있습니다.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#6152B8">
+      <header><span class="badge" style="background:#6152B8">4</span><h3>리 미분</h3></header>
+      <div class="formula math">ℒ<sub>X</sub>V = [X, V]</div>
+      <p class="gist">고정된 축이 아니라 <b>흐름을 타고 떠내려가면서</b> 재는 변화량입니다. X를 따라가고 V를 따라간 결과와, 순서를 바꾼 결과의 <b>차이</b>가 곧 값이 됩니다.</p>
+      <canvas class="mini" id="cv4"></canvas>
+      <p class="readout"><span id="ro4">–</span><b id="ro4b">–</b></p>
+      <div class="ml">
+        <h4>기계학습에서</h4>
+        <p>Neural ODE와 연속 정규화 흐름은 데이터를 벡터장을 따라 흘려보냅니다. 등변 신경망(equivariant network)에서 “회전시킨 뒤 처리 = 처리한 뒤 회전”이라는 조건은, 리 미분이 0이라는 말과 같습니다. 대칭을 모델에 심는 언어입니다.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#1F4E9C">
+      <header><span class="badge" style="background:#1F4E9C">5</span><h3>외미분</h3></header>
+      <div class="formula math">d : Ω<sup>p</sup> → Ω<sup>p+1</sup> <span style="color:var(--ink-3)">,</span> d<sup>2</sup> = 0</div>
+      <p class="gist">작은 고리를 따라 한 바퀴 돌 때 쌓이는 양을 재고, 그것을 <b>넓이당 값</b>으로 바꿉니다. 두 번 적용하면 반드시 0이라는 성질이 핵심입니다.</p>
+      <canvas class="mini" id="cv5"></canvas>
+      <p class="readout"><span id="ro5">–</span><b id="ro5b">–</b></p>
+      <div class="ml">
+        <h4>기계학습에서</h4>
+        <p><span class="math">d<sup>2</sup>=0</span>은 “기울기장은 회전이 없다”는 뜻입니다. 학습된 벡터장이 어떤 함수의 그래디언트인지 검사할 때 쓰이고, 해밀토니안 신경망처럼 에너지 보존을 구조로 강제하는 모델이 이 성질에 기대어 설계됩니다.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#1F4E9C">
+      <header><span class="badge" style="background:#1F4E9C">6</span><h3>발산</h3></header>
+      <div class="formula math">(<span class="op">div</span> T)<sup>j</sup> = ∇<sub>i</sub>T<sup>ij</sup></div>
+      <p class="gist">한 지점에서 <b>얼마나 새어 나가고 얼마나 모여드는지</b>를 하나의 숫자로 요약합니다. 미분 지표 하나를 접어 없애는 연산입니다.</p>
+      <canvas class="mini" id="cv6"></canvas>
+      <p class="readout"><span id="ro6">–</span><b id="ro6b">–</b></p>
+      <div class="ml">
+        <h4>기계학습에서</h4>
+        <p>정규화 흐름에서 확률밀도가 얼마나 부풀거나 쪼그라드는지가 발산으로 결정됩니다. FFJORD는 로그 야코비 행렬식 대신 발산의 대각합을 추정해 계산량을 확 줄입니다. 확산 모델의 스코어 기반 학습도 같은 연속 방정식 위에 있습니다.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="closer">
+  <h3>한 문장으로</h3>
+  <p>공변미분은 좌표계를 바꿔도 의미가 살아남게 해줍니다. 나머지 다섯은 모두 “무엇을 기준으로 변화를 재느냐”를 바꾼 변주입니다.</p>
+  <table>
+    <tr><th>기준이 축</th><td>편미분 — 성분 하나씩, 가장 싸고 가장 흔함</td></tr>
+    <tr><th>기준이 휜 공간</th><td>공변미분 — 눈금이 돈 만큼을 빼서 진짜 변화만 남김</td></tr>
+    <tr><th>기준이 한 방향</th><td>방향미분 — 지형을 한 줄로 잘라 보는 단면</td></tr>
+    <tr><th>기준이 흐름</th><td>리 미분 — 떠내려가며 재는 변화, 대칭의 언어</td></tr>
+    <tr><th>기준이 고리</th><td>외미분 — 한 바퀴 돌며 쌓인 양, 두 번 하면 0</td></tr>
+    <tr><th>기준이 부피</th><td>발산 — 새어 나가는 정도, 밀도 변화의 회계</td></tr>
+  </table>
+  <p style="margin:20px 0 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.12); font-size:13px; color:#7B8DA8">
+    만든 사람 <span style="color:#DCE6F2">안상선</span> ·
+    <a href="https://www.ahnboat.xyz" target="_blank" rel="noopener" style="color:#7EDDD6; text-decoration:none">www.ahnboat.xyz</a> ·
+    2026.09.05 · <span style="color:#FFC46B">마음껏 가져다 쓰고, 마음껏 나눠 주세요.</span>
+  </p>
+</div>
+</main>
+</div>
+
+<script>
+"use strict";
+const C = {ink:'#101B2E', ink2:'#2C3E5C', ink3:'#5E718F', line:'#D3DCE8',
+           teal:'#0E8B85', amber:'#C4790E', violet:'#6152B8', rose:'#B4405E', blue:'#1F4E9C'};
+let MOTION = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fit(cv, hCss){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const w = cv.clientWidth || cv.parentElement.clientWidth;
+  const h = hCss || cv.clientHeight || 200;
+  const W = Math.round(w*dpr), H = Math.round(h*dpr);
+  const g = cv.getContext('2d');
+  if(cv.width!==W || cv.height!==H){
+    cv.width=W; cv.height=H; cv.style.height=h+'px';
+  }
+  g.setTransform(dpr,0,0,dpr,0,0);
+  return {g, w, h};
+}
+function arrow(g,x1,y1,x2,y2,col,lw,head){
+  lw = lw||2; head = head||7;
+  const a = Math.atan2(y2-y1,x2-x1);
+  g.strokeStyle=col; g.fillStyle=col; g.lineWidth=lw; g.lineCap='round';
+  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-Math.cos(a)*head*.6, y2-Math.sin(a)*head*.6); g.stroke();
+  g.beginPath(); g.moveTo(x2,y2);
+  g.lineTo(x2-Math.cos(a-.4)*head, y2-Math.sin(a-.4)*head);
+  g.lineTo(x2-Math.cos(a+.4)*head, y2-Math.sin(a+.4)*head);
+  g.closePath(); g.fill();
+}
+function label(g,t,x,y,col,size,align){
+  g.fillStyle=col||C.ink3; g.font=(size||11)+"px 'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  g.textAlign=align||'left'; g.textBaseline='middle'; g.fillText(t,x,y);
+}
+
+/* ============ HERO ============ */
+(function(){
+  const cv = document.getElementById('heroCv'); let g,w,h,t=0;
+  function size(){ const r = fit(cv, cv.parentElement.clientHeight); g=r.g; w=r.w; h=r.h; }
+  const warp = (x,y)=>[x + 16*Math.sin(y/90 + t*.25), y + 12*Math.sin(x/110 - t*.2)];
+  function draw(){
+    size(); g.clearRect(0,0,w,h);
+    g.strokeStyle='rgba(16,27,46,.075)'; g.lineWidth=1;
+    for(let x=-40; x<w+60; x+=46){ g.beginPath();
+      for(let y=-40; y<h+60; y+=10){ const p=warp(x,y); y===-40?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]); } g.stroke(); }
+    for(let y=-40; y<h+60; y+=46){ g.beginPath();
+      for(let x=-40; x<w+60; x+=10){ const p=warp(x,y); x===-40?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]); } g.stroke(); }
+    // travelling vector, parallel transported along a curve
+    const N=5;
+    for(let i=0;i<N;i++){
+      const s=(t*.09 + i/N)%1, cx=w*(.08+.86*s), cy=h*(.62+.2*Math.sin(s*3.4));
+      const p=warp(cx,cy); const ang = -0.9 + s*2.4;
+      const L=30+10*Math.sin(s*6);
+      g.globalAlpha=.16+.24*Math.sin(Math.PI*s);
+      arrow(g,p[0],p[1],p[0]+Math.cos(ang)*L,p[1]+Math.sin(ang)*L,C.teal,2.2,7);
+      g.globalAlpha=1;
+    }
+    t += MOTION?0.02:0;
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',size); draw();
+})();
+
+/* ============ 1. RANK EXPLORER ============ */
+(function(){
+  const DATA = [
+    {t:'스칼라', s:'축이 없는 하나의 숫자', axes:'0개',
+     shape:'loss = torch.tensor(<span class="c">2.3147</span>)\ntorch.Size([])',
+     use:'손실값, 학습률, 정확도, 온도 파라미터',
+     why:'모델 전체의 성능을 단 하나의 숫자로 압축해야 “어느 쪽이 더 나은가”를 비교할 수 있습니다.'},
+    {t:'벡터', s:'한 방향으로 늘어선 숫자들', axes:'1개',
+     shape:'emb = model.encode("고양이")\ntorch.Size([<span class="c">768</span>])',
+     use:'단어·문장 임베딩, 그래디언트, 특성 벡터',
+     why:'의미를 방향과 거리로 다룰 수 있습니다. 비슷한 뜻이면 가까운 방향에 놓입니다.'},
+    {t:'행렬 (2계 텐서)', s:'행과 열, 두 축', axes:'2개',
+     shape:'W = layer.weight\ntorch.Size([<span class="c">3072</span>, <span class="c">768</span>])',
+     use:'선형층 가중치, 어텐션 점수, 공분산',
+     why:'“768차원 입력을 3072차원으로 옮기는 규칙” 전체가 이 한 덩어리에 담깁니다.'},
+    {t:'3계 텐서', s:'배치 × 길이 × 특성', axes:'3개',
+     shape:'x = tokenizer(batch)\ntorch.Size([<span class="c">32</span>, <span class="c">128</span>, <span class="c">768</span>])',
+     use:'문장 배치의 은닉 상태, 시계열 묶음',
+     why:'문장 32개를 각각 128토큰씩, 토큰마다 768개 숫자로. 한 번에 계산하려면 축이 셋 필요합니다.'},
+    {t:'4계 텐서', s:'배치 × 채널 × 높이 × 너비', axes:'4개',
+     shape:'imgs = next(loader)\ntorch.Size([<span class="c">32</span>, <span class="c">3</span>, <span class="c">224</span>, <span class="c">224</span>])',
+     use:'이미지 배치, 합성곱 필터, 멀티헤드 어텐션',
+     why:'이미지 한 장이 이미 3축(색·세로·가로)입니다. 여러 장을 묶으면 자연스럽게 4축이 됩니다.'}
+  ];
+  let cur=0, ph=0;
+  const cv=document.getElementById('rankCanvas');
+  const tabs=document.getElementById('rankTabs');
+  function info(){
+    const d=DATA[cur];
+    rankTitle.textContent=d.t; rankSub.textContent=d.s;
+    rankShape.innerHTML=d.shape.replace(/\n/g,'<br>');
+    rankAxes.textContent=d.axes; rankUse.textContent=d.use; rankWhy.textContent=d.why;
+  }
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    cur=+b.dataset.r; ph=0;
+    [...tabs.children].forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    info();
+  });
+  function cell(g,x,y,s,v,alpha){
+    const t=Math.max(0,Math.min(1,v));
+    g.fillStyle=`rgba(14,139,133,${(.12+.7*t)*(alpha===undefined?1:alpha)})`;
+    g.fillRect(x,y,s,s);
+    g.strokeStyle='rgba(16,27,46,.16)'; g.lineWidth=.7; g.strokeRect(x+.5,y+.5,s-1,s-1);
+  }
+  function draw(){
+    const r=fit(cv,274), g=r.g, w=r.w, h=r.h;
+    g.clearRect(0,0,w,h);
+    const cx=w/2, cy=h/2;
+    const P=(i,j)=>Math.sin(i*.7+j*.5+ph*.6)*.5+.5;
+    if(cur===0){
+      const s=64; cell(g,cx-s/2,cy-s/2-8,s,P(0,0));
+      label(g,'하나의 값',cx,cy+46,C.ink3,12,'center');
+    } else if(cur===1){
+      const n=12,s=22, x0=cx-n*s/2;
+      for(let i=0;i<n;i++) cell(g,x0+i*s,cy-s/2-10,s,P(i,0));
+      arrow(g,x0,cy+34,x0+n*s,cy+34,C.ink3,1.5,6);
+      label(g,'768개 성분이 한 줄로',cx,cy+52,C.ink3,12,'center');
+    } else if(cur===2){
+      const n=12,m=8,s=22, x0=cx-n*s/2, y0=cy-m*s/2-8;
+      for(let i=0;i<n;i++) for(let j=0;j<m;j++) cell(g,x0+i*s,y0+j*s,s,P(i,j));
+      label(g,'행 × 열',cx,y0+m*s+22,C.ink3,12,'center');
+    } else {
+      const layers = cur===3?4:6, n=9,m=6,s=17, dx=13, dy=-11;
+      const x0=cx-n*s/2-layers*dx/2, y0=cy-m*s/2-layers*dy/2-6;
+      for(let k=layers-1;k>=0;k--){
+        const a = .35+.65*(k===0?1:(1-k/layers)*.7);
+        for(let i=0;i<n;i++) for(let j=0;j<m;j++)
+          cell(g,x0+k*dx+i*s, y0+k*dy+j*s, s, P(i+k,j-k), a);
+      }
+      label(g, cur===3?'같은 모양이 배치만큼 쌓임':'채널이 쌓이고 그게 다시 배치로 쌓임',
+            cx, h-16, C.ink3, 12,'center');
+    }
+    if(MOTION) ph+=.03;
+    requestAnimationFrame(draw);
+  }
+  info(); window.addEventListener('resize',()=>{}); draw();
+})();
+
+/* ============ 2A. 1-D OPTIMIZER ============ */
+(function(){
+  const cv=document.getElementById('opt1d');
+  let lr=0.6, land=0, x=2.6, hist=[], tick=0, diverged=false;
+  const f  = v => land===0 ? .5*v*v : .5*v*v + .9*Math.sin(3*v);
+  const df = v => land===0 ? v      : v + 2.7*Math.cos(3*v);
+  function reset(){ x = land===0? 2.6 : 2.9; hist=[x]; diverged=false; }
+  lr1.addEventListener('input',()=>{ lr=+lr1.value; lr1Val.textContent=lr.toFixed(2); reset();
+    hint1.textContent = lr>2 ? '지금 학습률이 2를 넘었습니다. 매 걸음이 목표를 지나쳐 진폭이 커지고, 결국 발산합니다.'
+      : lr<0.1 ? '너무 작은 걸음. 수렴은 하지만 한없이 느립니다. 실제 학습에서 “왜 손실이 안 떨어지지”의 흔한 원인.'
+      : '적당한 학습률입니다. 매끄럽게 바닥으로 내려갑니다.'; });
+  land1.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return;
+    land=+b.dataset.l; [...land1.children].forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false')); reset(); });
+  reset1.addEventListener('click',reset);
+  reset();
+  function draw(){
+    const r=fit(cv,260), g=r.g, w=r.w, h=r.h;
+    g.clearRect(0,0,w,h);
+    const pad=34, X=v=>pad+(v+3.4)/6.8*(w-pad*2), Y=v=>h-pad-(v/9)*(h-pad*1.6);
+    g.strokeStyle='rgba(16,27,46,.07)';
+    for(let i=-3;i<=3;i++){ g.beginPath(); g.moveTo(X(i),12); g.lineTo(X(i),h-pad); g.stroke(); }
+    g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(pad,Y(0)); g.lineTo(w-pad,Y(0)); g.stroke();
+    g.beginPath(); g.strokeStyle=C.ink2; g.lineWidth=2;
+    for(let i=0;i<=260;i++){ const v=-3.4+6.8*i/260, px=X(v), py=Y(f(v)); i?g.lineTo(px,py):g.moveTo(px,py); }
+    g.stroke();
+    for(let i=1;i<hist.length;i++){
+      const a=i/hist.length;
+      g.globalAlpha=.15+.55*a; g.strokeStyle=C.rose; g.lineWidth=1.4;
+      g.beginPath(); g.moveTo(X(hist[i-1]),Y(f(hist[i-1]))); g.lineTo(X(hist[i]),Y(f(hist[i]))); g.stroke();
+      g.globalAlpha=1;
+      g.fillStyle=C.rose; g.globalAlpha=.25+.5*a;
+      g.beginPath(); g.arc(X(hist[i]),Y(f(hist[i])),2.4,0,7); g.fill(); g.globalAlpha=1;
+    }
+    if(!diverged){
+      const px=X(x), py=Y(f(x));
+      const gr=df(x), L=Math.max(-46,Math.min(46,-gr*22));
+      arrow(g,px,py,px+L,py,C.amber,2,6);
+      g.fillStyle='#fff'; g.strokeStyle=C.rose; g.lineWidth=2.4;
+      g.beginPath(); g.arc(px,py,7,0,7); g.fill(); g.stroke();
+      label(g,'−∇L 방향',px+L+(L>0?7:-7),py-14,C.amber,11,L>0?'left':'right');
+    } else {
+      label(g,'발산했습니다. 값이 무한대로 튕겨 나갔습니다.',w/2,h/2-20,C.rose,14,'center');
+    }
+    label(g,'파라미터 w',w-pad,h-14,C.ink3,11.5,'right');
+    label(g,'손실 L',pad,18,C.ink3,11.5,'left');
+    if(MOTION && !diverged){
+      tick++;
+      if(tick%7===0){ x = x - lr*df(x); hist.push(x); if(hist.length>60) hist.shift();
+        if(Math.abs(x)>3.35){ diverged=true; } }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============ 2B. 2-D OPTIMIZER ============ */
+(function(){
+  const cv=document.getElementById('opt2d');
+  let land=0, lr=0.06, start={x:-2.3,y:1.5}, runners=[], img=null, imgKey='';
+  const F = {
+    0:{ f:(x,y)=>0.06*x*x + 1.6*y*y, g:(x,y)=>[0.12*x, 3.2*y], sx:-2.5, sy:1.35, R:3 },
+    1:{ f:(x,y)=>0.35*x*x - 0.30*y*y + 0.05*y*y*y*y,
+        g:(x,y)=>[0.70*x, -0.60*y + 0.20*y*y*y], sx:-0.15, sy:0.06, R:3 }
+  };
+  const OPTS=[
+    {name:'sgd', col:C.rose, el:()=>stSGD},
+    {name:'mom', col:C.amber, el:()=>stMOM},
+    {name:'adam',col:C.teal, el:()=>stADAM}
+  ];
+  function reset(){
+    const s=F[land];
+    runners = OPTS.map(o=>({...o, x:start.x, y:start.y, vx:0, vy:0, mx:0,my:0, sx2:0,sy2:0, t:0, path:[[start.x,start.y]]}));
+  }
+  function setLand(l){ land=l; const s=F[l]; start={x:s.sx,y:s.sy}; img=null; reset(); }
+  land2.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return;
+    [...land2.children].forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false')); setLand(+b.dataset.l); });
+  lr2.addEventListener('input',()=>{ lr=+lr2.value; lr2Val.textContent=lr.toFixed(3); reset(); });
+  reset2.addEventListener('click',reset);
+  cv.addEventListener('click',ev=>{
+    const r=cv.getBoundingClientRect(), R=F[land].R;
+    start={ x:(ev.clientX-r.left)/r.width*2*R-R, y:R-(ev.clientY-r.top)/r.height*2*R };
+    reset();
+  });
+  setLand(0);
+
+  function contours(g,w,h){
+    const key=land+'|'+w+'|'+h;
+    if(img && imgKey===key){ g.drawImage(img,0,0,w,h); return; }
+    const R=F[land].R, f=F[land].f;
+    const off=document.createElement('canvas'); off.width=w; off.height=h;
+    const og=off.getContext('2d');
+    const d=og.createImageData(w,h);
+    for(let py=0;py<h;py++) for(let px=0;px<w;px++){
+      const x=px/w*2*R-R, y=R-py/h*2*R, v=f(x,y);
+      const band = Math.abs(Math.sin(Math.sign(v)*Math.pow(Math.abs(v),.55)*5.2));
+      const dep = Math.min(1, Math.pow(Math.abs(v),.5)/2.6);
+      const shade = 1-.30*dep;
+      let rr=232*shade+18, gg=238*shade+16, bb=246*shade+9;
+      const edge = 1-Math.pow(band,.34);
+      rr-=edge*58; gg-=edge*46; bb-=edge*24;
+      if(v<0){ rr-=10; bb+=6; }
+      const i=(py*w+px)*4; d.data[i]=rr; d.data[i+1]=gg; d.data[i+2]=bb; d.data[i+3]=255;
+    }
+    og.putImageData(d,0,0);
+    img=off; imgKey=key; g.drawImage(off,0,0,w,h);
+  }
+  function step(r){
+    const gg=F[land].g(r.x,r.y); let dx=gg[0], dy=gg[1];
+    const cap=v=>Math.max(-40,Math.min(40,v));
+    dx=cap(dx); dy=cap(dy);
+    if(r.name==='sgd'){ r.x-=lr*dx; r.y-=lr*dy; }
+    else if(r.name==='mom'){ r.vx=.9*r.vx-lr*dx; r.vy=.9*r.vy-lr*dy; r.x+=r.vx; r.y+=r.vy; }
+    else{
+      r.t++; const b1=.9,b2=.999,eps=1e-8, a=lr*3;
+      r.mx=b1*r.mx+(1-b1)*dx; r.my=b1*r.my+(1-b1)*dy;
+      r.sx2=b2*r.sx2+(1-b2)*dx*dx; r.sy2=b2*r.sy2+(1-b2)*dy*dy;
+      const mhx=r.mx/(1-Math.pow(b1,r.t)), mhy=r.my/(1-Math.pow(b1,r.t));
+      const vhx=r.sx2/(1-Math.pow(b2,r.t)), vhy=r.sy2/(1-Math.pow(b2,r.t));
+      r.x-=a*mhx/(Math.sqrt(vhx)+eps); r.y-=a*mhy/(Math.sqrt(vhy)+eps);
+    }
+    const R=F[land].R*1.35;
+    r.x=Math.max(-R,Math.min(R,r.x)); r.y=Math.max(-R,Math.min(R,r.y));
+    r.path.push([r.x,r.y]); if(r.path.length>420) r.path.shift();
+  }
+  let tick=0;
+  function draw(){
+    const r0=fit(cv,420), g=r0.g, w=r0.w, h=r0.h;
+    contours(g,Math.round(w),Math.round(h));
+    const R=F[land].R, PX=x=>(x+R)/(2*R)*w, PY=y=>(R-y)/(2*R)*h;
+    if(land===1){ g.fillStyle='rgba(97,82,184,.9)'; g.beginPath(); g.arc(PX(0),PY(0),4,0,7); g.fill();
+      label(g,'안장점',PX(0)+9,PY(0)-11,'#4B3E93',11.5); }
+    else { g.fillStyle='rgba(14,139,133,.9)'; g.beginPath(); g.arc(PX(0),PY(0),4,0,7); g.fill();
+      label(g,'최솟값',PX(0)+9,PY(0)-11,C.teal,11.5); }
+    runners.forEach(r=>{
+      g.strokeStyle=r.col; g.lineWidth=1.9; g.lineJoin='round'; g.beginPath();
+      r.path.forEach((p,i)=> i?g.lineTo(PX(p[0]),PY(p[1])):g.moveTo(PX(p[0]),PY(p[1])));
+      g.stroke();
+      g.fillStyle='#fff'; g.strokeStyle=r.col; g.lineWidth=2.4;
+      g.beginPath(); g.arc(PX(r.x),PY(r.y),5,0,7); g.fill(); g.stroke();
+      r.el().textContent = 'L = '+F[land].f(r.x,r.y).toFixed(4);
+    });
+    g.fillStyle='rgba(16,27,46,.55)'; g.beginPath(); g.arc(PX(start.x),PY(start.y),3.5,0,7); g.fill();
+    label(g,'출발',PX(start.x)+8,PY(start.y)+12,'rgba(16,27,46,.6)',11);
+    if(MOTION){ tick++; if(tick%2===0) runners.forEach(step); }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============ 3. SIX MINI VISUALS ============ */
+const minis=[];
+function mini(id, roId, roBId, drawFn){
+  const cv=document.getElementById(id);
+  const o={cv, t:0, run:true, ro:document.getElementById(roId), rob:document.getElementById(roBId), drawFn, vis:true};
+  cv.style.cursor='pointer';
+  cv.addEventListener('click',()=>{ o.run=!o.run; });
+  new IntersectionObserver(es=>{ es.forEach(e=> o.vis=e.isIntersecting); },{threshold:.15}).observe(cv);
+  minis.push(o); return o;
+}
+function loopMinis(){
+  minis.forEach(o=>{
+    const r=fit(o.cv,190); r.g.clearRect(0,0,r.w,r.h);
+    o.drawFn(r.g,r.w,r.h,o.t,o);
+    if(o.run && o.vis && MOTION) o.t+=0.016;
+  });
+  requestAnimationFrame(loopMinis);
+}
+
+/* --- 1. partial derivative: weight grid, one cell wiggled --- */
+mini('cv1','ro1','ro1b',(g,w,h,t,o)=>{
+  const n=5,m=4,s=Math.min(26,(w-150)/n), x0=26, y0=h/2-m*s/2;
+  const k=Math.floor(t*.6)%(n*m), ki=k%n, kj=Math.floor(k/n);
+  const wig=Math.sin(t*7)*.5;
+  let sens=0;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const base=Math.sin(i*1.3+j*.9)*.5+.5;
+    const hot=(i===ki&&j===kj);
+    const v=hot? base+wig*.5 : base;
+    g.fillStyle=`rgba(196,121,14,${.10+.62*Math.max(0,Math.min(1,v))})`;
+    g.fillRect(x0+i*s,y0+j*s,s-2,s-2);
+    if(hot){ g.strokeStyle=C.ink; g.lineWidth=2; g.strokeRect(x0+i*s-1.5,y0+j*s-1.5,s+1,s+1); sens=Math.cos(i*1.3+j*.9); }
+  }
+  label(g,'가중치 행렬 W',x0,y0-16,C.ink3,11.5);
+  const bx=x0+n*s+38, by=h/2;
+  label(g,'손실 L',bx,by-52,C.ink3,11.5);
+  g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(bx,by+34); g.lineTo(bx+92,by+34); g.stroke();
+  const dL=wig*sens;
+  g.fillStyle=C.rose; const bh=Math.abs(dL)*54;
+  g.fillRect(bx+30, by+34-(dL>0?bh:0), 30, bh);
+  arrow(g,x0+ki*s+s/2, y0+kj*s+s+6, bx+40, by+34-(dL>0?bh:0)-8, 'rgba(16,27,46,.28)',1.4,5);
+  label(g,'ΔL',bx+45,by+34+16,C.ink3,11,'center');
+  o.ro.textContent='∂L / ∂w['+kj+']['+ki+']';
+  o.rob.textContent=(dL>=0?'+':'')+dL.toFixed(3);
+});
+
+/* --- 2. covariant derivative: transport on polar grid --- */
+mini('cv2','ro2','ro2b',(g,w,h,t,o)=>{
+  const cx=w*.42, cy=h*.56, R=Math.min(h*.40, w*.24);
+  g.strokeStyle='rgba(16,27,46,.10)'; g.lineWidth=1;
+  for(let k=1;k<=4;k++){ g.beginPath(); g.arc(cx,cy,R*k/3.4,0,7); g.stroke(); }
+  for(let a=0;a<12;a++){ const A=a*Math.PI/6; g.beginPath(); g.moveTo(cx,cy);
+    g.lineTo(cx+Math.cos(A)*R*1.18, cy+Math.sin(A)*R*1.18); g.stroke(); }
+  const th=(t*.55)%(Math.PI*2);
+  const px=cx+Math.cos(th)*R, py=cy+Math.sin(th)*R;
+  const L=34;
+  // true parallel transport: fixed direction in flat embedding
+  arrow(g,px,py,px+L,py-4,C.teal,2.4,8);
+  // naive: components carried along, rotates with the basis
+  arrow(g,px,py,px+Math.cos(th)*L, py+Math.sin(th)*L, C.amber,2.2,8);
+  g.setLineDash([3,3]); g.strokeStyle='rgba(16,27,46,.22)'; g.lineWidth=1;
+  g.beginPath(); g.arc(cx,cy,R,0,th); g.stroke(); g.setLineDash([]);
+  g.fillStyle=C.ink; g.beginPath(); g.arc(px,py,3.2,0,7); g.fill();
+  const bx=w-14;
+  label(g,'∇ 보정한 벡터 (변하지 않음)',bx,20,C.teal,11.5,'right');
+  label(g,'∂ 성분만 옮긴 벡터 (헛돎)',bx,38,C.amber,11.5,'right');
+  const err=Math.abs(th*180/Math.PI);
+  o.ro.textContent='기저가 돌아간 각도';
+  o.rob.textContent=err.toFixed(0)+'°  ← Γ가 빼주는 양';
+});
+
+/* --- 3. directional derivative: contour + slice profile --- */
+mini('cv3','ro3','ro3b',(g,w,h,t,o)=>{
+  const S=Math.min(h-24, w*.44), cx=S/2+14, cy=h/2, R=2.2;
+  const f=(x,y)=>0.5*x*x+1.9*y*y+0.5*x*y;
+  for(let k=1;k<=5;k++){
+    g.strokeStyle=`rgba(16,27,46,${.06+k*.03})`; g.lineWidth=1; g.beginPath();
+    for(let a=0;a<=64;a++){ const A=a/64*Math.PI*2;
+      let r=.05, lv=k*.55;
+      for(let it=0; it<44; it++){ const v=f(Math.cos(A)*r,Math.sin(A)*r); if(v<lv) r+=.05; else break; }
+      const px=cx+Math.cos(A)*r/R*(S/2), py=cy-Math.sin(A)*r/R*(S/2);
+      a?g.lineTo(px,py):g.moveTo(px,py);
+    } g.closePath(); g.stroke();
+  }
+  const th=t*.5, ux=Math.cos(th), uy=Math.sin(th);
+  arrow(g,cx,cy,cx+ux*S*.44, cy-uy*S*.44, C.teal,2.4,8);
+  label(g,'방향 u',cx+ux*S*.5, cy-uy*S*.5, C.teal,11.5, ux>0?'left':'right');
+  // slice profile
+  const px0=S+40, pw=w-px0-16, py0=h-30;
+  g.strokeStyle=C.line; g.beginPath(); g.moveTo(px0,py0); g.lineTo(px0+pw,py0); g.stroke();
+  g.strokeStyle=C.ink2; g.lineWidth=2; g.beginPath();
+  for(let i=0;i<=60;i++){ const s=-1.6+3.2*i/60, v=f(ux*s,uy*s);
+    const X=px0+(s+1.6)/3.2*pw, Y=py0-v*11;
+    i?g.lineTo(X,Y):g.moveTo(X,Y); }
+  g.stroke();
+  label(g,'u 방향으로 자른 단면',px0,20,C.ink3,11.5);
+  const curv=f(ux,uy)*2;
+  o.ro.textContent='이 방향의 휨 정도';
+  o.rob.textContent=curv.toFixed(2)+(curv>3.2?'  (뾰족)':'  (완만)');
+});
+
+/* --- 4. Lie derivative: commutator square doesn't close --- */
+mini('cv4','ro4','ro4b',(g,w,h,t,o)=>{
+  const X=(x,y)=>[0.9, 0.55*x];      // vector field X
+  const Y=(x,y)=>[-0.35*y+0.15, 0.85]; // vector field Y
+  const cx=w*.42, cy=h*.62, S=Math.min(w*.26,h*.34);
+  const P=(x,y)=>[cx+x*S, cy-y*S];
+  g.strokeStyle='rgba(97,82,184,.20)'; g.lineWidth=1;
+  for(let i=-1;i<=3;i++) for(let j=-1;j<=2;j++){
+    const x=i*.55, y=j*.55, v=X(x,y), p=P(x,y);
+    arrow(g,p[0],p[1],p[0]+v[0]*20,p[1]-v[1]*20,'rgba(97,82,184,.30)',1.2,4);
+  }
+  const e=Math.min(1,(t*.5)%2.4)*0.9;
+  function flow(fld,p,dt){ let [x,y]=p; const n=14; for(let i=0;i<n;i++){ const v=fld(x,y); x+=v[0]*dt/n; y+=v[1]*dt/n; } return [x,y]; }
+  const O=[0,0];
+  const a1=flow(X,O,e), a2=flow(Y,a1,e);
+  const b1=flow(Y,O,e), b2=flow(X,b1,e);
+  function path(p,q,col,dash){
+    const A=P(p[0],p[1]), B=P(q[0],q[1]);
+    g.setLineDash(dash?[4,3]:[]); arrow(g,A[0],A[1],B[0],B[1],col,2.2,7); g.setLineDash([]);
+  }
+  path(O,a1,C.violet,false); path(a1,a2,C.violet,false);
+  path(O,b1,C.teal,true); path(b1,b2,C.teal,true);
+  const A=P(a2[0],a2[1]), B=P(b2[0],b2[1]);
+  g.strokeStyle=C.rose; g.lineWidth=2.6; g.beginPath(); g.moveTo(A[0],A[1]); g.lineTo(B[0],B[1]); g.stroke();
+  g.fillStyle=C.ink; g.beginPath(); g.arc(P(0,0)[0],P(0,0)[1],3,0,7); g.fill();
+  label(g,'X 먼저 → Y',w-14,20,C.violet,11.5,'right');
+  label(g,'Y 먼저 → X',w-14,38,C.teal,11.5,'right');
+  label(g,'벌어진 틈 = [X,V]',w-14,56,C.rose,11.5,'right');
+  const gap=Math.hypot(a2[0]-b2[0],a2[1]-b2[1]);
+  o.ro.textContent='순서를 바꿨을 때의 어긋남';
+  o.rob.textContent=gap.toFixed(3);
+});
+
+/* --- 5. exterior derivative: loop circulation -> 2-form --- */
+mini('cv5','ro5','ro5b',(g,w,h,t,o)=>{
+  const rot=Math.sin(t*.45);   // curl strength; passes through 0
+  const V=(x,y)=>[ -rot*y + .35, rot*x + .12 ];
+  const cx=w*.40, cy=h/2, S=Math.min(w*.28,h*.36);
+  for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++){
+    const x=i*.5,y=j*.5,v=V(x,y), px=cx+x*S, py=cy-y*S;
+    arrow(g,px,py,px+v[0]*22,py-v[1]*22,'rgba(31,78,156,.32)',1.2,4);
+  }
+  const r=S*.52;
+  g.strokeStyle=C.blue; g.lineWidth=2.2; g.setLineDash([5,4]);
+  g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke(); g.setLineDash([]);
+  const a=(t*1.6)%(Math.PI*2)*(rot>=0?1:-1);
+  const hx=cx+Math.cos(a)*r, hy=cy-Math.sin(a)*r;
+  const tang=[-Math.sin(a)*(rot>=0?1:-1), -Math.cos(a)*(rot>=0?1:-1)];
+  arrow(g,hx,hy,hx+tang[0]*20,hy+tang[1]*20,C.blue,2.4,8);
+  label(g,'작은 고리 한 바퀴',cx,cy+r+20,C.ink3,11.5,'center');
+  const gx=w-92, gy=h/2;
+  g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(gx-6,gy); g.lineTo(gx+66,gy); g.stroke();
+  g.fillStyle=rot>=0?C.blue:C.amber;
+  g.fillRect(gx+22, gy-(rot>0?Math.abs(rot)*44:0), 22, Math.abs(rot)*44);
+  label(g,'dω (회전량)',gx+30,22,C.ink3,11,'center');
+  label(g, Math.abs(rot)<.05?'회전 없음 → 기울기장':'', gx+30, h-16, C.teal,11,'center');
+  o.ro.textContent='한 바퀴 돌며 쌓인 양 ÷ 넓이';
+  o.rob.textContent=(rot*2).toFixed(3);
+});
+
+/* --- 6. divergence: particle cloud expanding / contracting --- */
+const div6 = mini('cv6','ro6','ro6b',(g,w,h,t,o)=>{
+  if(!o.pts){ o.pts=[]; for(let i=0;i<170;i++){ const a=Math.random()*7, r=Math.sqrt(Math.random())*.55;
+    o.pts.push([Math.cos(a)*r, Math.sin(a)*r]); } }
+  const d=Math.sin(t*.5)*0.9;
+  const cx=w/2, cy=h/2, S=Math.min(w*.30,h*.42);
+  const V=(x,y)=>[ d*x*0.6 + 0.12*Math.sin(y*2), d*y*0.6 ];
+  for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++){
+    const x=i*.62,y=j*.62,v=V(x,y), px=cx+x*S, py=cy-y*S;
+    arrow(g,px,py,px+v[0]*30,py-v[1]*30, d>0?'rgba(31,78,156,.30)':'rgba(180,64,94,.28)',1.2,4);
+  }
+  g.strokeStyle='rgba(16,27,46,.28)'; g.setLineDash([4,4]); g.lineWidth=1.4;
+  g.beginPath(); g.arc(cx,cy,S*.55,0,7); g.stroke(); g.setLineDash([]);
+  label(g,'Ω',cx+S*.55+12,cy-S*.4,C.ink3,12);
+  if(o.run && o.vis && MOTION){
+    o.pts.forEach(p=>{ const v=V(p[0],p[1]); p[0]+=v[0]*.02; p[1]+=v[1]*.02;
+      const r=Math.hypot(p[0],p[1]); if(r>1.25||r<0.02){ const a=Math.random()*7, rr=Math.sqrt(Math.random())*.5;
+        p[0]=Math.cos(a)*rr; p[1]=Math.sin(a)*rr; } });
+  }
+  g.fillStyle=d>0?'rgba(31,78,156,.62)':'rgba(180,64,94,.6)';
+  o.pts.forEach(p=>{ g.beginPath(); g.arc(cx+p[0]*S, cy-p[1]*S, 1.7,0,7); g.fill(); });
+  label(g, d>0?'퍼짐 — 밀도가 낮아짐':'모임 — 밀도가 높아짐', w-14, 20, d>0?C.blue:C.rose,11.5,'right');
+  o.ro.textContent='div V  (부피 변화율)';
+  o.rob.textContent=(d*1.2>=0?'+':'')+(d*1.2).toFixed(3);
+});
+
+loopMinis();
+
+/* ============ nav + motion ============ */
+const links=[...document.querySelectorAll('.rail a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ const i=secs.indexOf(e.target);
+    links.forEach((l,k)=>l.classList.toggle('on',k===i)); } });
+},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+
+const mt=document.getElementById('motionToggle');
+mt.addEventListener('click',()=>{ MOTION=!MOTION;
+  mt.textContent = MOTION?'움직임 멈추기':'움직임 다시 켜기';
+  mt.setAttribute('aria-pressed', MOTION?'false':'true'); });
+if(!MOTION){ mt.textContent='움직임 다시 켜기'; mt.setAttribute('aria-pressed','true'); }
+</script>
+</body>
+</html>

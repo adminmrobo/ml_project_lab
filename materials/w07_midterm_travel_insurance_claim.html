@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여행자 보험금 청구(Claim) 예측 · 과제 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F3;
+  --paper-2:#E3E9EB;
+  --paper-3:#D8E0E3;
+  --ink:#131C24;
+  --ink-2:#41525C;
+  --ink-3:#6C7C85;
+  --petrol:#1D3B45;
+  --petrol-2:#2C5563;
+  --rule:#B6C4CA;
+  --rule-soft:#CBD6DA;
+  --carbon:#C21E56;
+  --carbon-soft:rgba(194,30,86,.09);
+
+  --disp:'Gowun Batang', 'Nanum Myeongjo', serif;
+  --body:'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono:'IBM Plex Mono', 'D2Coding', monospace;
+
+  --pad:clamp(20px,4.5vw,64px);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.75;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  background-image:
+    linear-gradient(rgba(29,59,69,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,59,69,.035) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-0.02em;line-height:1.28;margin:0;}
+p{margin:0 0 1em;}
+a{color:var(--petrol-2);text-underline-offset:3px;}
+code,kbd,samp{font-family:var(--mono);font-size:.92em;}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+section{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--rule);}
+section:first-of-type{border-top:none;}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--petrol);
+  color:#E9F0F2;
+  position:relative;
+  overflow:hidden;
+  border-bottom:3px solid var(--carbon);
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(34px,6vw,66px);padding-bottom:clamp(34px,6vw,62px);}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:clamp(28px,4vw,56px);align-items:start;}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:#8FB3BE;margin:0 0 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.eyebrow::after{content:"";height:1px;background:#4A7382;flex:1;min-width:24px;}
+.hero h1{
+  font-size:clamp(29px,4.6vw,51px);
+  color:#fff;margin:0 0 18px;line-height:1.24;
+}
+.hero h1 .l2{display:block;}
+.hero h1 em{font-style:normal;color:#F2A8C2;}
+.hero .lede{
+  font-size:clamp(15px,1.6vw,18px);color:#BFD3D9;max-width:56ch;font-weight:300;margin-bottom:28px;
+}
+.facts{list-style:none;margin:0;padding:0;font-size:14.5px;}
+.facts li{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px dotted #4A7382;}
+.facts li:last-child{border-bottom:none;}
+.facts .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8FB3BE;flex:0 0 108px;padding-top:3px;}
+.facts .v{color:#EAF2F4;font-weight:500;}
+.facts .v strong{color:#fff;}
+.facts .v .note{display:block;font-weight:300;font-size:13px;color:#9EBBC4;font-family:var(--body);}
+
+/* stamp */
+.stamp{
+  margin-top:26px;display:inline-block;
+  border:2.5px solid #F2A8C2;color:#F2A8C2;
+  padding:9px 16px 10px;border-radius:3px;
+  font-family:var(--mono);letter-spacing:.06em;
+  transform:rotate(-1.6deg);
+  box-shadow:inset 0 0 0 1px rgba(242,168,194,.35);
+  line-height:1.35;
+}
+.stamp .st-top{font-size:10.5px;letter-spacing:.26em;display:block;text-transform:uppercase;}
+.stamp .st-date{font-size:19px;font-weight:600;display:block;}
+
+/* imbalance panel */
+.imb{
+  background:rgba(255,255,255,.055);
+  border:1px solid #4A7382;
+  padding:20px 20px 18px;
+  border-radius:2px;
+}
+.imb .imb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB3BE;margin:0 0 14px;}
+.dots{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin-bottom:16px;}
+.dot{aspect-ratio:1;border-radius:1px;background:#5B8593;}
+.dot.claim{background:#F2A8C2;}
+.imb .imb-num{font-family:var(--mono);font-size:clamp(30px,4.4vw,42px);font-weight:600;color:#fff;line-height:1;margin:0;}
+.imb .imb-sub{font-size:13px;color:#BFD3D9;font-weight:300;margin:8px 0 0;}
+.imb .imb-sub b{font-family:var(--mono);font-weight:500;color:#fff;}
+
+/* ---------- ticker ---------- */
+.ticker{
+  background:var(--carbon);color:#fff;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker .wrap{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;text-align:center;}
+.ticker span{opacity:.95;}
+.ticker span::before{content:"✕";margin-right:8px;opacity:.6;font-size:10px;}
+
+/* ---------- section head ---------- */
+.sec-head{margin-bottom:34px;}
+.sec-no{
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--carbon);
+  text-transform:uppercase;display:block;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(23px,3.1vw,34px);}
+.sec-head .desc{color:var(--ink-2);max-width:68ch;margin-top:12px;font-size:15.5px;}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto;margin:0 0 8px;border:1px solid var(--rule);background:#fff;}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px;}
+caption{
+  caption-side:top;text-align:left;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  padding:11px 14px 9px;background:var(--paper-2);border-bottom:1px solid var(--rule);
+}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top;}
+thead th{background:var(--paper-2);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:nth-child(even){background:rgba(29,59,69,.022);}
+td.num,th.num{font-family:var(--mono);text-align:right;}
+.mono{font-family:var(--mono);font-size:.94em;}
+.tbl-note{font-size:13.5px;color:var(--ink-3);margin:10px 0 0;}
+
+/* ---------- clauses ---------- */
+.clause{
+  display:grid;grid-template-columns:74px 1fr;gap:clamp(16px,3vw,34px);
+  padding:clamp(24px,3.4vw,38px) 0;border-top:1px solid var(--rule);
+}
+.clause:first-of-type{border-top:none;padding-top:0;}
+.clause .spine{
+  font-family:var(--mono);text-align:center;
+  border-right:1px solid var(--rule);padding-right:clamp(8px,1.5vw,16px);
+}
+.clause .spine .no{font-size:26px;font-weight:600;color:var(--carbon);display:block;line-height:1;}
+.clause .spine .lab{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);display:block;margin-top:7px;}
+.clause h3{font-size:clamp(19px,2.3vw,25px);margin-bottom:14px;}
+.clause .body{max-width:74ch;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  border:1px solid var(--petrol-2);color:var(--petrol);
+  padding:3px 9px;border-radius:99px;background:rgba(29,59,69,.05);
+}
+.chip.ban{border-color:var(--carbon);color:var(--carbon);background:var(--carbon-soft);}
+.field{list-style:none;margin:0;padding:0;}
+.field li{position:relative;padding:9px 0 9px 27px;border-bottom:1px dotted var(--rule);font-size:15px;}
+.field li:last-child{border-bottom:none;}
+.field li::before{content:"□";position:absolute;left:1px;top:8px;font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--carbon);}
+
+/* callout */
+.callout{
+  border-left:3px solid var(--carbon);background:var(--carbon-soft);
+  padding:16px 20px;margin:22px 0 0;font-size:14.5px;color:#5C1029;
+}
+.callout .ct{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--carbon);}
+.callout ul{margin:0;padding-left:18px;}
+.callout li{margin:4px 0;}
+
+/* ---------- code ---------- */
+.code-block{margin:0 0 18px;border:1px solid var(--rule);background:#101A21;border-radius:2px;overflow:hidden;}
+.code-block .cb-head{
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  padding:9px 14px;background:#16242C;border-bottom:1px solid #2B3D47;
+}
+.code-block .cb-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#7FA3AE;}
+.code-block pre{
+  margin:0;padding:16px 16px 18px;overflow-x:auto;
+  font-family:var(--mono);font-size:13px;line-height:1.72;color:#DCE7EA;
+  background:#101A21;
+}
+.code-block pre .c{color:#6F8B95;}
+.code-block pre .s{color:#F2A8C2;}
+.code-block pre .k{color:#9BD1C4;font-weight:500;}
+.copy{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  background:transparent;color:#7FA3AE;border:1px solid #35505C;
+  padding:4px 10px;border-radius:2px;cursor:pointer;transition:.15s;
+}
+.copy:hover{color:#fff;border-color:#8FB3BE;background:#22343D;}
+.copy:focus-visible{outline:2px solid #F2A8C2;outline-offset:2px;}
+.copy.done{color:#9BD1C4;border-color:#9BD1C4;}
+
+/* prompt block variant */
+.prompt-block pre{max-height:none;white-space:pre-wrap;word-break:break-word;}
+
+/* ---------- checklist ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 34px;}
+.check{
+  display:flex;gap:12px;align-items:flex-start;padding:11px 0;
+  border-bottom:1px dotted var(--rule);cursor:pointer;font-size:15px;user-select:none;
+}
+.check input{appearance:none;flex:0 0 17px;width:17px;height:17px;margin-top:5px;
+  border:1.5px solid var(--petrol-2);background:#fff;cursor:pointer;position:relative;}
+.check input:checked{background:var(--carbon);border-color:var(--carbon);}
+.check input:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:12px;line-height:14px;text-align:center;font-family:var(--mono);}
+.check input:focus-visible{outline:2px solid var(--carbon);outline-offset:2px;}
+.check span{transition:.15s;}
+.check input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--rule);}
+
+/* ---------- submit panel ---------- */
+.submit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.submit > div{background:#fff;padding:22px 20px;}
+.submit .st-lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:9px;}
+.submit .st-val{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.35;}
+.submit .st-sub{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.6;}
+.submit .hot .st-val{color:var(--carbon);}
+
+/* placeholder */
+.ph{
+  font-family:var(--mono);font-size:.88em;background:rgba(194,30,86,.08);
+  border:1px dashed var(--carbon);color:#8C1740;padding:1px 7px;border-radius:2px;
+  white-space:nowrap;
+}
+
+/* entrance — hero only, so body content is never JS-gated */
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.hero-grid > *{animation:rise .7s cubic-bezier(.2,.7,.3,1) both;}
+.hero-grid > *:nth-child(2){animation-delay:.12s;}
+.ticker .wrap{animation:rise .7s cubic-bezier(.2,.7,.3,1) .24s both;}
+
+footer{background:var(--petrol);color:#9EBBC4;padding:38px 0;font-size:13.5px;border-top:3px solid var(--carbon);}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+footer .mono{color:#DCE7EA;}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;}
+  .clause{grid-template-columns:52px 1fr;gap:16px;}
+  .clause .spine .no{font-size:20px;}
+  .facts .k{flex:0 0 84px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-grid > *,.ticker .wrap{animation:none;}
+  .dot{opacity:1;transform:none;}
+}
+@media print{
+  body{background:#fff;background-image:none;font-size:11.5pt;}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .hero::after{display:none;}
+  .hero h1,.hero .lede,.facts .v,.imb .imb-num{color:#000;}
+  .eyebrow,.facts .k,.imb .imb-cap{color:#555;}
+  .ticker{background:#eee;color:#000;}
+  .stamp{border-color:#000;color:#000;}
+  .dot{opacity:1;transform:none;background:#bbb;}
+  .dot.claim{background:#000;}
+  .hero-grid > *,.ticker .wrap{animation:none;}
+  section{break-inside:avoid;padding:22px 0;}
+  .clause{break-inside:avoid;}
+  footer{background:#fff;color:#000;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Machine Learning Project · 과제 안내</p>
+        <h1>여행자 보험금 <span class="l2"><em>청구(Claim)</em> 예측</span></h1>
+        <p class="lede">
+          63,326건 가운데 청구는 927건. 미청구 67건마다 청구 1건이라는 극단적 불균형 데이터에서
+          분류 모델을 세우고, 그 모델을 독립적인 HTML로 내보낼 수 있는지까지 검토합니다.
+        </p>
+
+        <ul class="facts">
+          <li><span class="k">교과</span><span class="v"><span class="ph">교과명 입력</span> <span class="note">담당교수 · 분반도 함께 표기</span></span></li>
+          <li><span class="k">제출처</span><span class="v"><strong>사이버캠퍼스</strong> — 과제 제출 배너<span class="note">배너 개설: 2026.10.18(일) 예정</span></span></li>
+          <li><span class="k">마감</span><span class="v"><strong>2026.10.31(토) 23:59</strong> 까지<span class="note">마감 이후 제출은 반영되지 않습니다</span></span></li>
+          <li><span class="k">배점</span><span class="v"><span class="ph">배점 입력</span> <span class="note">문항별 배점표는 공지 확인</span></span></li>
+          <li><span class="k">핵심 제약</span><span class="v">데이터 증강 금지 · 5-Fold 교차검증 필수<span class="note">불균형은 클래스 가중치와 임계값 조정으로만 다룹니다</span></span></li>
+        </ul>
+
+        <div class="stamp">
+          <span class="st-top">Deadline</span>
+          <span class="st-date">2026.10.31 23:59</span>
+        </div>
+      </div>
+
+      <aside class="imb" aria-label="클래스 불균형 시각화">
+        <p class="imb-cap">Class imbalance</p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <p class="imb-num">1.46%</p>
+        <p class="imb-sub">전체 <b>63,326</b>건 중 청구 <b>927</b>건.<br>아래 격자 <b>점 68개</b>는 그 비율을 그대로 옮긴 것입니다 — 색이 있는 점 하나가 청구 고객입니다.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="wrap">
+    <span>SMOTE · 오버샘플링 금지</span>
+    <span>StratifiedKFold(n_splits=5)</span>
+    <span>임계값은 학습 데이터로만</span>
+    <span>Accuracy 단독 보고 금지</span>
+    <span>마감 2026.10.31</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 00 데이터 개요 -->
+  <section id="data">
+    <div class="sec-head rv">
+      <span class="sec-no">00 — Data</span>
+      <h2>데이터 개요</h2>
+      <p class="desc">아래 수치는 참고값입니다. <strong>과제 착수 전 반드시 본인 코드의 출력으로 다시 확인</strong>하고, 보고서에는 직접 확인한 값을 쓰십시오.</p>
+    </div>
+
+    <div class="tbl-scroll rv">
+      <table>
+        <caption>Dataset summary</caption>
+        <tbody>
+          <tr><th scope="row">데이터</th><td>여행자 보험 판매·청구 데이터 (Travel Insurance)</td></tr>
+          <tr><th scope="row">로드 URL</th><td class="mono" style="word-break:break-all;">https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv</td></tr>
+          <tr><th scope="row">크기</th><td><span class="mono">63,326</span>행 × <span class="mono">11</span>열</td></tr>
+          <tr><th scope="row">종속변수</th><td><span class="mono">Claim</span> — <span class="mono">Yes</span>(보험금 청구) / <span class="mono">No</span>(미청구)</td></tr>
+          <tr><th scope="row">클래스 분포</th><td>미청구 <span class="mono">62,399</span>건(98.54%) / 청구 <span class="mono">927</span>건(<strong style="color:var(--carbon)">1.46%</strong>) → 약 <strong>1 : 67</strong></td></tr>
+          <tr><th scope="row">결측</th><td><span class="mono">Gender</span> <strong>71.23%</strong>(45,107건) — 나머지 10개 열은 결측 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-scroll rv">
+      <table>
+        <caption>Column dictionary</caption>
+        <thead><tr><th scope="col">컬럼</th><th scope="col">설명</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Agency</td><td>str, 보험 판매점</td></tr>
+          <tr><td class="mono">Agency Type</td><td>str, 판매점 형태</td></tr>
+          <tr><td class="mono">Distribution Channel</td><td>str, 판매 채널</td></tr>
+          <tr><td class="mono">Product Name</td><td>str, 판매 상품 종류</td></tr>
+          <tr><td class="mono">Duration</td><td>str, 보험기간</td></tr>
+          <tr><td class="mono">Destination</td><td>str, 여행국가</td></tr>
+          <tr><td class="mono">Net Sales</td><td>int, 순마진</td></tr>
+          <tr><td class="mono">Commision (in value)</td><td>float, 수수료</td></tr>
+          <tr><td class="mono">Gender</td><td>str, 성별</td></tr>
+          <tr><td class="mono">Age</td><td>int, 나이</td></tr>
+          <tr><td class="mono">Claim</td><td>보험금 청구 <strong>— 종속변수</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 01~05 문제 -->
+  <section id="tasks">
+    <div class="sec-head rv">
+      <span class="sec-no">01 — 05 · Requirements</span>
+      <h2>과제 문제 (5문항)</h2>
+      <p class="desc">각 문항은 <strong>코드 결과물</strong>과 <strong>서술 답안</strong>을 함께 요구합니다. 서술 답안은 표와 수치로 근거를 제시하십시오.</p>
+    </div>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">01</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>데이터 증강 없이 5-Fold Validation 기준 정확도 산출</h3>
+        <div class="chips">
+          <span class="chip ban">증강 금지</span>
+          <span class="chip">StratifiedKFold = 5</span>
+          <span class="chip">모델 2개 이상</span>
+        </div>
+        <ul class="field">
+          <li>데이터 증강(SMOTE, ADASYN, 오버샘플링, 합성 데이터 생성 등)을 <strong>일절 사용하지 않고</strong> 원본 데이터만 사용합니다.</li>
+          <li>성능은 <strong>5-Fold 교차검증</strong> 기준으로 산출합니다. 홀드아웃 1회 결과만 제출하면 감점.</li>
+          <li>최소 2개 이상의 분류 모델에 대해 <strong>Fold별 점수 5개 + 평균 ± 표준편차</strong>를 표로 제출합니다.</li>
+          <li>Accuracy <strong>외에</strong> Precision, Recall, F1, ROC-AUC를 함께 산출합니다.</li>
+          <li>이 데이터에서 <strong>Accuracy만 보고하면 왜 위험한지</strong> 수치 근거와 함께 서술합니다.</li>
+          <li>불균형을 “증강 없이” 다루기 위해 어떤 장치를 썼는지 명시하고 근거를 밝힙니다.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">02</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>실제 보험금을 청구한 사람들에 대해서만 예측할 때의 정확도</h3>
+        <div class="chips">
+          <span class="chip">조건부 정확도</span>
+          <span class="chip">두 그룹 비교</span>
+        </div>
+        <ul class="field">
+          <li>실제 <span class="mono">Claim = Yes</span> 인 고객 <strong>만</strong>을 대상으로 모델의 예측 정확도를 산출합니다.</li>
+          <li>같은 방식으로 <span class="mono">Claim = No</span> 인 고객 <strong>만</strong>을 대상으로 한 정확도도 산출하여 <strong>두 값을 나란히 비교</strong>합니다.</li>
+          <li>두 값이 각각 <strong>어떤 조건부 확률인지 정의</strong>를 명확히 쓰고, 문항 1의 전체 정확도와 어떤 관계에 있는지 서술합니다.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">03</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>문항 2의 문제점 기술 및 개선 방안 제시</h3>
+        <div class="chips">
+          <span class="chip">문제점 3가지 이상</span>
+          <span class="chip">1:1 대응</span>
+        </div>
+        <ul class="field">
+          <li>문항 2의 결과를 그대로 “모델 성능”으로 보고할 때의 <strong>문제점을 최소 3가지</strong> 기술합니다.</li>
+          <li>각 문제점에 <strong>1:1로 대응하는 개선 방안</strong>을 제시합니다.</li>
+          <li>각 개선 방안은 (a) 무엇을 바꾸는지, (b) 왜 그것이 문제를 해결하는지, (c) 개선 후 <strong>어떤 지표로 확인</strong>할지를 포함해야 합니다.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">04</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>독립적인 HTML로 배포할 때, 문항 2의 모델을 그대로 적용할 수 있는가</h3>
+        <div class="chips">
+          <span class="chip">결론 먼저</span>
+          <span class="chip">대안 2개 이상</span>
+        </div>
+        <ul class="field">
+          <li>학습된 모델을 외부 서버 없이 <strong>단일 HTML 파일</strong>에서 동작시키려 할 때, 문항 2의 모델을 <strong>그대로</strong> 배포 환경에 적용할 수 있는지 <strong>결론부터</strong> 밝히고 근거를 제시합니다.</li>
+          <li>학습 시점의 데이터 분포와 배포 시점의 입력 분포가 어떻게 다른지, 그것이 예측에 어떤 영향을 주는지 서술합니다.</li>
+          <li>브라우저에서 추론을 수행하기 위해 무엇을 함께 내보내야 하는지(모델 가중치, 전처리 규칙, 인코딩 사전, 임계값 등) 정리합니다.</li>
+          <li>해결 방안을 <strong>대안 2개 이상</strong> 제시하고, 각 대안의 장단점과 권장안을 밝힙니다.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">05</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>유사 사례를 찾고, 그 이유 및 해결 전략 기술</h3>
+        <div class="chips">
+          <span class="chip">사례 2건 이상</span>
+          <span class="chip">출처 표기 필수</span>
+        </div>
+        <ul class="field">
+          <li>실제 산업·학계에서 <strong>클래스 불균형 + 희소 이벤트 탐지</strong> 구조를 갖는 사례를 2건 이상 찾습니다 (사기 탐지, 이상 거래, 의료 진단, 설비 고장, 이탈 예측 등).</li>
+          <li>각 사례마다 (a) 요약과 <strong>출처</strong>, (b) 이 데이터와 구조적으로 같은 점, (c) 왜 그런 문제가 생기는지, (d) 실무에서 쓰는 해결 전략을 기술합니다.</li>
+          <li>마지막에 본 과제 데이터에 적용할 수 있는 <strong>해결 전략 우선순위 3개 이내</strong>로 정리합니다.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 제공 코드 -->
+  <section id="skeleton">
+    <div class="sec-head rv">
+      <span class="sec-no">06 — Provided</span>
+      <h2>제공 코드 (전처리 직전까지)</h2>
+      <p class="desc">
+        정답 코드를 걷어내고 <strong>데이터 불러오기까지</strong>만 제공합니다.
+        <span class="mono"># 2. 데이터 전처리</span> 주석 아래는 직접 작성하십시오.
+      </p>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">1. 데이터 불러오기</span><button class="copy" type="button" data-copy="cb1">Copy</button></div>
+<pre id="cb1"><span class="c"># =========================================================</span>
+<span class="c"># 1. 데이터 불러오기</span>
+<span class="c"># =========================================================</span>
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">import</span> warnings
+warnings.filterwarnings(<span class="s">'ignore'</span>)</pre>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">load · rename</span><button class="copy" type="button" data-copy="cb2">Copy</button></div>
+<pre id="cb2">travel_insurance = pd.read_csv(<span class="s">"https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv"</span>)
+
+travel_insurance.head()
+
+travel_insurance.rename(columns={
+    <span class="s">'Agency Type'</span>:<span class="s">'Agency_Type'</span>,
+    <span class="s">'Distribution Channel'</span>:<span class="s">'Distribution_Channel'</span>,
+    <span class="s">'Product Name'</span>:<span class="s">'Product_Name'</span>,
+    <span class="s">'Net Sales'</span>:<span class="s">'Net_Sales'</span>,
+    <span class="s">'Commision (in value)'</span>:<span class="s">'Commision_in_value'</span>
+}, inplace=<span class="k">True</span>)</pre>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">2. 데이터 전처리 — 여기서부터 직접 작성</span><button class="copy" type="button" data-copy="cb3">Copy</button></div>
+<pre id="cb3"><span class="c"># =========================================================</span>
+<span class="c"># 2. 데이터 전처리  ← ★ 여기서부터 직접 작성 ★</span>
+<span class="c"># =========================================================</span>
+<span class="c"># (작성 가이드)</span>
+<span class="c">#  - 데이터 크기 / 자료형 / 결측 현황을 먼저 확인</span>
+<span class="c">#  - 결측치 처리 "방법"과 "근거"를 스스로 결정 (삭제 / 대체 / 별도 범주 유지)</span>
+<span class="c">#  - 이상치 탐지 기준(IQR 등)과 실제 조치 기준을 구분해서 판단</span>
+<span class="c">#  - 모든 조치 전/후를 표와 그림으로 비교</span></pre>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">제거된 정답 구간</span>
+      원본 노트북에서 다음은 정답에 해당하므로 제거했습니다 — 전처리 결정과 조치값, EDA 코드, 인코딩·스케일링·클래스 가중치 산출, 모델 5종 학습 코드와 특성 시각화, 성능 비교표, 최종 모델·임계값 탐색, 누적 이득 곡선, 결론. 전부 직접 작성해야 합니다.
+    </div>
+
+    <div class="tbl-scroll rv" style="margin-top:28px;">
+      <table>
+        <caption>Notebook outline — 완성해야 할 목차</caption>
+        <thead><tr><th scope="col">섹션</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+        <tbody>
+          <tr><td>1. 데이터 불러오기</td><td>로드 · 컬럼명 정리</td><td class="mono">제공</td></tr>
+          <tr><td>2. 데이터 전처리</td><td>결측치, 이상치 탐지</td><td class="mono">직접 작성</td></tr>
+          <tr><td>3. 탐색적 자료분석(EDA)</td><td>범주형 빈도, 종속변수 분포, 연속형 분포, 상관관계</td><td class="mono">직접 작성</td></tr>
+          <tr><td>4. 결측값 · 이상치 수정</td><td>처리 방법 결정과 실제 수정, 전/후 비교, 결과 요약</td><td class="mono">직접 작성</td></tr>
+          <tr><td>5. 모델링 데이터 준비</td><td>범주형 인코딩, 학습/테스트 분리, 스케일링, 불균형 대응</td><td class="mono">직접 작성</td></tr>
+          <tr><td>6. 모델별 학습 및 특성 시각화</td><td>모델별 결정경계 · 계수 · 중요도 등 특성 확인</td><td class="mono">직접 작성</td></tr>
+          <tr><td>7. 모델 성능 비교</td><td>지표 표, 혼동행렬, ROC / PR 곡선 비교</td><td class="mono">직접 작성</td></tr>
+          <tr><td>8. 최종 모델 및 배포 검토</td><td>최종 모델 선정, 임계값 결정, HTML 이식 검토</td><td class="mono">직접 작성</td></tr>
+          <tr><td>결론</td><td>문항 1~5에 대한 답 정리</td><td class="mono">직접 작성</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 프롬프트 -->
+  <section id="prompt">
+    <div class="sec-head rv">
+      <span class="sec-no">07 — Prompt</span>
+      <h2>코드 완성용 프롬프트</h2>
+      <p class="desc">
+        그대로 복사해 AI에 붙여 넣으면 노트북을 완성할 수 있습니다. <strong>괄호 안 값을 본인 환경에 맞게 수정</strong>해 사용하십시오.
+      </p>
+    </div>
+
+    <div class="code-block prompt-block rv">
+      <div class="cb-head"><span class="cb-title">notebook completion prompt</span><button class="copy" type="button" data-copy="pr1">Copy</button></div>
+<pre id="pr1">너는 파이썬 머신러닝 실습을 돕는 강사다. 아래 "제공 코드"에서 끊긴 노트북을
+`2. 데이터 전처리` 부터 `결론` 까지 이어서 완성해라.
+
+[역할과 목표]
+- 나는 "여행자 보험금 청구(Claim) 예측" 분류 과제를 수행 중이다.
+- 최종 산출물은 주피터 노트북 셀 단위 코드이며, 각 셀에는 한국어 주석을 달아라.
+- 나는 정답을 그대로 받는 것이 아니라, 내가 이해하고 다시 실행할 수 있는 코드를 원한다.
+  따라서 각 단계마다 (1) 왜 이 처리를 하는지, (2) 어떤 기준으로 값을 정했는지 주석으로 설명해라.
+
+[실행 환경]
+- Python 3, pandas, numpy, scikit-learn, matplotlib, seaborn 사용
+- pandas 2.x 기준으로 작성 (문자열 컬럼이 있는 DataFrame에서 .corr() 사용 시 numeric_only=True 필요)
+- matplotlib/seaborn 한글 폰트 깨짐 방지를 위한 설정 코드를 맨 앞에 포함
+- 난수 고정: random_state=42 로 통일
+
+[데이터]
+- 로드: pd.read_csv("https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv")
+- 컬럼명 변환: 'Agency Type'->Agency_Type, 'Distribution Channel'->Distribution_Channel,
+  'Product Name'->Product_Name, 'Net Sales'->Net_Sales, 'Commision (in value)'->Commision_in_value
+- 종속변수: Claim (Yes/No), 독립변수: 나머지 10개 열
+- 특징: 청구(Yes) 비율이 1~2% 수준인 극단적 불균형 데이터, Gender 결측이 약 70% 수준
+- 데이터의 실제 수치(행 수, 청구 비율, 결측 비율, 이상치 건수)는 절대 추측해서 쓰지 말고
+  반드시 실행 코드의 출력값으로 확인한 뒤 그 값을 사용해라.
+
+[반드시 지킬 제약]
+1. 데이터 증강 금지: SMOTE, ADASYN, RandomOverSampler, 임의 합성 데이터 생성, 단순 복제 오버샘플링 모두 사용하지 마라.
+   불균형은 "클래스 가중치(class_weight='balanced')" 와 "임계값(threshold) 조정"으로만 다뤄라.
+2. 5-Fold 교차검증: StratifiedKFold(n_splits=5, shuffle=True, random_state=42)를 사용하고,
+   Fold별 점수 5개와 평균±표준편차를 반드시 출력해라.
+3. 데이터 누수 금지: 스케일러·인코더 등은 학습 데이터에만 fit 하고 검증/테스트에는 transform만 적용해라.
+4. 임계값은 학습 데이터의 교차검증 확률로만 결정해라. 테스트 데이터를 임계값 선택에 사용하면 안 된다.
+5. 결측치를 이유 없이 삭제하지 마라. 삭제/대체/별도범주 유지 중 무엇을 선택했는지와 근거를 표로 남겨라.
+6. 이상치는 IQR 같은 기계적 기준으로 일괄 삭제하지 말고, "업무적으로 불가능한 값"과
+   "실제로 있을 수 있는 극단값"을 구분해서 처리하고 그 기준을 명시해라.
+7. 정확도(Accuracy)만으로 성능을 보고하지 마라. Recall, Precision, F1, ROC-AUC를 함께 제시해라.
+
+[작성할 노트북 구성]
+2. 데이터 전처리
+   - 2-1 결측치 현황 확인 (건수/비율 표, 시각화)
+   - 2-2 이상치 탐지 (IQR 기준 개수 확인 + 업무 기준 규칙별 개수 확인)
+   - 처리 방법을 결정하기 전, 결측 여부 자체가 종속변수와 관련이 있는지 교차표로 확인
+3. 탐색적 자료분석(EDA)
+   - 범주형 변수별 빈도분석, 종속변수(Claim) 분포, 연속형 변수 분포, 수치형 변수 상관관계 히트맵
+4. 결측값 · 이상치 수정
+   - 4-1 결측 현황 재확인, 4-2 처리 방법 결정(근거 포함), 4-3 탐지 기준 정리,
+   - 4-4 실제 수정 코드(수정 전 데이터를 따로 보관), 4-5 전/후 요약 통계·박스플롯 비교,
+   - 마지막에 "무엇을 얼마나 바꿨는지" 표로 요약 (삭제한 행이 몇 건인지 명시)
+5. 모델링 데이터 준비
+   - 범주형 변수 인코딩(카디널리티가 큰 변수는 상위 N개 + 기타(OTHER)로 묶는 방식을 검토)
+   - 학습/테스트 분리(stratify=y), 학습 데이터 기준 스케일링
+   - 클래스 가중치를 직접 계산해서 값과 의미(오분류 벌점)를 출력
+6. 모델별 학습 및 특성 시각화
+   - 서로 다른 계열의 분류 모델을 최소 5개 학습 (거리 기반 1개 이상, 선형/확률 1개 이상, 트리 계열 1개 이상 포함)
+   - 모델별로 "그 모델만의 특성"을 보여주는 시각화를 각 2개 이상 포함
+     (예: 하이퍼파라미터에 따른 결정경계 변화, 계수/오즈비, 변수 중요도, 과적합 곡선 등)
+   - 모든 모델의 혼동행렬을 출력
+7. 모델 성능 비교
+   - 5개 이상 모델의 Accuracy/Precision/Recall/F1/ROC-AUC 비교 표와 막대그래프
+   - 혼동행렬 나란히 비교, ROC 곡선과 Precision-Recall 곡선 비교
+   - "실제 청구 고객을 몇 명 맞추고 몇 명 놓쳤는지"를 모델별로 집계
+8. 최종 모델 및 배포 검토
+   - 최종 모델을 하나 선정하고 선정 이유를 근거(지표)와 함께 서술
+   - 학습 데이터 5-Fold 교차검증 확률로 Recall 목표치를 만족하는 임계값을 선택하고,
+     기본 임계값 0.5와 조정 임계값의 결과를 혼동행렬로 비교
+   - 누적 이득(Cumulative Gains) 곡선과 "확률 상위 N명만 심사하면 청구자를 몇 명 잡는가" 표 작성
+   - 아래 5개 문제에 대한 답을 코드/표/서술로 정리
+
+[5개 문제 — 노트북에서 반드시 답할 것]
+문제1) 데이터 증강 없이 5-Fold 교차검증 기준 정확도 산출 (모델별 Fold 점수 + 평균±표준편차),
+       Accuracy만 보면 왜 위험한지 수치 근거 제시
+문제2) 실제 청구자(Claim=Yes)만 대상으로 했을 때의 정확도와, 미청구자(Claim=No)만 대상으로 했을 때의
+       정확도를 각각 산출해 비교하고, 각 값이 어떤 조건부 확률인지 정의
+문제3) 문제2 결과를 성능으로 보고할 때의 문제점 3가지 이상 + 각각에 대응하는 개선 방안
+       (무엇을 바꾸는지 / 왜 해결되는지 / 어떤 지표로 확인할지 포함)
+문제4) 이 모델을 외부 서버 없는 단일 HTML로 이식할 때, 문제2에서 구한 모델을 그대로 적용 가능한지
+       결론과 근거, 학습-배포 시점의 데이터 분포 차이, 브라우저 추론을 위해 함께 내보내야 할 요소
+       (가중치, 전처리 규칙, 인코딩 사전, 임계값 등), 그리고 해결 대안 2개 이상과 권장안
+문제5) 클래스 불균형 + 희소 이벤트 탐지 구조를 갖는 유사 사례 2건 이상(사기 탐지, 의료 진단,
+       설비 고장 예측 등)을 찾아 사례 요약·출처·본 데이터와 같은 점·발생 이유·해결 전략을 정리하고,
+       본 과제에 적용할 해결 전략 우선순위 3개 이내로 정리
+
+[출력 형식]
+- 셀 단위로 코드 블록을 나눠서 제시하고, 각 코드 블록 바로 아래에 "이 셀이 하는 일"을 1~2줄로 설명
+- 표는 pandas DataFrame으로 출력해서 내가 값을 직접 확인할 수 있게 해라
+- 시각화는 제목·축 레이블·범례를 반드시 포함
+- 마지막에 결론 섹션을 만들고, 문제1~5의 답을 각각 소제목으로 정리
+- 숫자를 예시로 채워 넣지 마라. 실행하지 않은 결과값을 지어내면 안 되고,
+  내가 실행해서 나온 값을 채울 수 있도록 빈 표 형태로 제공해라.
+- 불확실한 부분(예: 어떤 임계값이 최적인지)은 코드로 탐색하도록 작성하고, 값을 단정하지 마라.</pre>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">활용 팁</span>
+      <ul>
+        <li><strong>한 번에 다 받지 마십시오.</strong> “우선 2~4번 섹션만 작성해줘” → 직접 실행 → “5~6번 작성해줘” 순으로 나눠 받으면 오류를 조기에 잡을 수 있습니다.</li>
+        <li><strong>실행 결과를 되돌려 주십시오.</strong> AI가 지어낸 수치가 섞이는 것을 막으려면, 각 단계의 표 출력을 붙여 주고 “이 결과를 근거로 다음 단계를 작성해줘”라고 요청하십시오.</li>
+        <li><strong>문항 4·5는 코드가 아니라 서술 답안입니다.</strong> 초안은 반드시 본인 언어로 다시 쓰고, 인용한 사례에는 출처 링크를 남기십시오.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section id="check">
+    <div class="sec-head rv">
+      <span class="sec-no">08 — Self check</span>
+      <h2>제출 전 체크리스트</h2>
+      <p class="desc">제출 직전에 항목을 눌러 하나씩 확인하십시오. 체크 상태는 저장되지 않습니다.</p>
+    </div>
+    <div class="check-grid rv" id="checklist">
+      <label class="check"><input type="checkbox"><span>데이터 사실(행 수, 청구 비율, 결측 비율)을 <strong>본인 코드 출력</strong>으로 확인했다</span></label>
+      <label class="check"><input type="checkbox"><span>5-Fold 교차검증 <strong>Fold별 점수 5개 + 평균 ± 표준편차</strong>를 제출했다</span></label>
+      <label class="check"><input type="checkbox"><span>데이터 증강을 사용하지 <strong>않았다</strong> (SMOTE · 오버샘플링 계열 코드 없음)</span></label>
+      <label class="check"><input type="checkbox"><span>청구자만 / 미청구자만 대상 정확도를 각각 산출하고 정의를 명시했다</span></label>
+      <label class="check"><input type="checkbox"><span>문항 3에서 문제점과 개선 방안이 <strong>1:1 대응</strong>으로 정리되었다</span></label>
+      <label class="check"><input type="checkbox"><span>문항 4에서 “그대로 적용 가능한가”에 대한 <strong>결론</strong>을 먼저 밝혔다</span></label>
+      <label class="check"><input type="checkbox"><span>문항 5의 사례에 <strong>출처</strong>를 표기했다</span></label>
+      <label class="check"><input type="checkbox"><span>임계값 · 전처리 규칙이 <strong>테스트 데이터를 보지 않고</strong> 결정되었다(누수 없음)</span></label>
+      <label class="check"><input type="checkbox"><span>보고서의 모든 수치가 노트북 실행 결과와 일치한다</span></label>
+      <label class="check"><input type="checkbox"><span>노트북을 처음부터 끝까지 <strong>재실행</strong>해 오류 없이 완료되는 것을 확인했다</span></label>
+    </div>
+  </section>
+
+  <!-- 제출 안내 -->
+  <section id="submit">
+    <div class="sec-head rv">
+      <span class="sec-no">09 — Submission</span>
+      <h2>제출 안내</h2>
+      <p class="desc">제출은 사이버캠퍼스 과제 제출 배너를 통해서만 접수합니다. 배너는 <strong>2026.10.18(일)</strong> 개설 예정입니다.</p>
+    </div>
+
+    <div class="submit rv">
+      <div>
+        <span class="st-lab">배너 개설</span>
+        <span class="st-val">2026.10.18 (일)</span>
+        <p class="st-sub">사이버캠퍼스 → 과제 제출 배너 개설 예정<br>개설 전에는 제출할 수 없습니다.</p>
+      </div>
+      <div class="hot">
+        <span class="st-lab">제출 마감</span>
+        <span class="st-val">2026.10.31 (토) 23:59</span>
+        <p class="st-sub">마감 이후 제출분은 반영되지 않습니다.<br>마감 직전 접속 폭주에 대비해 미리 제출하십시오.</p>
+      </div>
+      <div>
+        <span class="st-lab">제출처</span>
+        <span class="st-val">사이버캠퍼스</span>
+        <p class="st-sub">과제 제출 배너를 통한 온라인 제출만 인정합니다.<br>이메일 · 메신저 제출은 접수하지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="tbl-scroll rv" style="margin-top:28px;">
+      <table>
+        <caption>제출물 · 표기 규칙</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인</th></tr></thead>
+        <tbody>
+          <tr><td>제출 파일</td><td><span class="ph">제출물 목록 입력</span> — 노트북 파일(.ipynb) 포함 여부, 보고서 파일 포함 여부</td><td class="mono">확인 필요</td></tr>
+          <tr><td>파일명 규칙</td><td><span class="ph">파일명 규칙 입력</span></td><td class="mono">확인 필요</td></tr>
+          <tr><td>문항별 배점</td><td><span class="ph">배점표 입력</span></td><td class="mono">확인 필요</td></tr>
+          <tr><td>분량 제한</td><td><span class="ph">분량 · 페이지 제한 입력</span></td><td class="mono">확인 필요</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">표의 <span class="ph">분홍 표시</span>는 교수자가 확정해 채워 넣어야 하는 항목입니다.</p>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">유의 사항</span>
+      <ul>
+        <li>배너 개설(10.18) 이후 마감(10.31)까지 2주간 제출 가능합니다. 개설 첫날에 몰리지 않도록 미리 제출하십시오.</li>
+        <li>제출 후에는 반드시 <strong>제출 완료 표시</strong>와 첨부 파일이 정상 등록되었는지 확인하십시오.</li>
+        <li>노트북은 제출 전 <strong>전체 셀을 처음부터 재실행</strong>해 오류가 없는 상태로 저장하십시오. 실행 결과가 남아 있지 않은 노트북은 감점될 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>여행자 보험금 청구(Claim) 예측 · 기계학습 프로젝트 과제 안내</span>
+    <span class="mono">제출 마감 2026.10.31 23:59 · 사이버캠퍼스</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- imbalance grid: 67 non-claims + 1 claim ----
+  var grid = document.getElementById('dots');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (grid) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 68; i++) {
+      var d = document.createElement('span');
+      d.className = 'dot' + (i === 61 ? ' claim' : '');
+      frag.appendChild(d);
+    }
+    grid.appendChild(frag);
+    var dots = grid.querySelectorAll('.dot');
+    if (reduce) {
+      dots.forEach(function(el){ el.style.opacity = 1; el.style.transform = 'none'; });
+    } else {
+      dots.forEach(function(el){ el.style.opacity = '0'; el.style.transform = 'scale(.5)'; });
+      dots.forEach(function(el, idx){
+        setTimeout(function(){
+          el.style.transition = 'opacity .45s ease, transform .45s cubic-bezier(.2,.7,.3,1)';
+          el.style.opacity = 1;
+          el.style.transform = 'none';
+        }, 260 + idx * 16);
+      });
+    }
+  }
+
+  // ---- copy buttons ----
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = document.getElementById(btn.getAttribute('data-copy'));
+      if (!pre) return;
+      var text = pre.innerText;
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) { /* 클립보드 접근이 막힌 환경 */ }
+    document.body.removeChild(ta);
+  }
+
+  // ---- checklist ----
+  document.querySelectorAll('#checklist .check').forEach(function(lbl){
+    var box = lbl.querySelector('input');
+    box.addEventListener('change', function(){
+      lbl.style.opacity = box.checked ? '.62' : '1';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

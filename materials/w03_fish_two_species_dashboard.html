@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Fish 2종 분류 대시보드</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; margin: 0; background: #f5f7fa; color: #222; }
+  header { background: #123; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 22px; }
+  .container { max-width: 1400px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  button, select, input[type=file] { padding: 8px 10px; border-radius: 8px; border: 1px solid #bbb; background: #fff; }
+  button { background: #028090; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+  button:hover { background: #016875; }
+  .status { margin-top: 10px; color: #444; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; font-size: 13px; }
+  th { background: #eef3f5; }
+  .muted { color: #666; font-size: 13px; }
+  .chart { min-height: 420px; }
+  .chart-small { min-height: 360px; }
+  .report { line-height: 1.6; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e8f4f6; border: 1px solid #b8dbe0; font-size: 12px; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fish Market 2종 분류 대시보드 — KNN · SVM (No Python)</h1>
+  <div class="muted" style="color:#cfe">CSV 업로드 → 데이터 준비 → 모델 평가 → 시각화/보고서 출력</div>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>1. 데이터 업로드 및 종 선택</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+      <input type="file" id="csvFile" accept=".csv,text/csv">
+      <select id="speciesA"></select>
+      <select id="speciesB"></select>
+      <button id="runBtn">분석 실행</button>
+    </div>
+    <div id="status" class="status">CSV 파일을 업로드하세요.</div>
+    <div class="muted">기본 권장 조합: Perch vs Roach. Whitefish는 샘플 수가 적어 결과가 흔들릴 수 있습니다.</div>
+  </div>
+
+  <div id="summary" class="card" style="display:none;"></div>
+
+  <div class="card">
+    <h2>2. 선택한 2종 산점도</h2>
+    <div id="rawScatter" class="chart"></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>3. KNN 최적화</h2>
+      <div id="knnChart" class="chart-small"></div>
+    </div>
+    <div class="card">
+      <h2>4. SVM 커널 비교</h2>
+      <div id="svmChart" class="chart-small"></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>5. 최적 KNN 혼동행렬</h2>
+      <div id="confusionKNN" class="chart-small"></div>
+      <div id="knnReportTable"></div>
+    </div>
+    <div class="card">
+      <h2>6. 최적 SVM 혼동행렬</h2>
+      <div id="confusionSVM" class="chart-small"></div>
+      <div id="svmReportTable"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>7. 모델 비교</h2>
+    <div id="compareTable"></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>8. 2D SVM 결정경계 — 원특성 (길이, 무게)</h2>
+      <div id="boundaryRaw" class="chart"></div>
+    </div>
+    <div class="card">
+      <h2>9. 2D SVM 결정경계 — 모양 특성 (높이 비율, 너비 비율)</h2>
+      <div id="boundaryShape" class="chart"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>10. 3D SVM 결정면 — 모양 특성 + 길이</h2>
+    <div id="boundary3D" class="chart" style="min-height:560px;"></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>11. 3D SVM 혼동행렬</h2>
+      <div id="confusion3D" class="chart-small"></div>
+    </div>
+    <div class="card">
+      <h2>12. 특성/차원별 성능 비교</h2>
+      <div id="summaryTable"></div>
+    </div>
+  </div>
+
+  <div class="card report">
+    <h2>13. 최종 보고서</h2>
+    <div id="report">분석 실행 후 여기에 보고서가 표시됩니다.</div>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+const COLOR_OF = {
+  Bream: "#028090",
+  Parkki: "#9C6644",
+  Perch: "#2F4B7C",
+  Pike: "#D98E22",
+  Roach: "#8E8E8E",
+  Smelt: "#7B5EA7",
+  Whitefish: "#C0392B"
+};
+
+let rawRows = [];
+
+function $(id) { return document.getElementById(id); }
+function tick() { return new Promise(r => setTimeout(r, 10)); }
+function setStatus(t) { $("status").textContent = t; }
+
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const svmRng = mulberry32(1234);
+
+function shuffle(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function argmax(a) {
+  if (!a.length) return 0;
+  let best = 0;
+  for (let i = 1; i < a.length; i++) if (a[i] > a[best]) best = i;
+  return best;
+}
+
+function safeNum(v) {
+  const x = Number(v);
+  return Number.isFinite(x) ? x : NaN;
+}
+
+function fmt(x) {
+  return Number.isFinite(x) ? Number(x).toFixed(3) : "-";
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  if (!lines.length) return [];
+  const headers = lines[0].split(",").map(s => s.trim().replace(/^"|"$/g, ""));
+  return lines.slice(1).map(line => {
+    const vals = line.split(",");
+    const obj = {};
+    headers.forEach((h, i) => {
+      obj[h] = (vals[i] ?? "").trim().replace(/^"|"$/g, "");
+    });
+    return obj;
+  });
+}
+
+function prepareData(rows, selected) {
+  const out = [];
+  const numCols = ["weight_g", "length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"];
+
+  rows.forEach(r => {
+    if (!selected.includes(r.species)) return;
+
+    const rec = { species: r.species };
+    numCols.forEach(k => rec[k] = safeNum(r[k]));
+
+    if (rec.weight_g <= 0 || rec.length2_cm <= 0) return;
+    if (!numCols.every(k => Number.isFinite(rec[k]))) return;
+
+    rec.height_ratio = rec.height_cm / rec.length2_cm * 100;
+    rec.width_ratio = rec.width_cm / rec.length2_cm * 100;
+
+    if (Number.isFinite(rec.height_ratio) && Number.isFinite(rec.width_ratio)) out.push(rec);
+  });
+
+  const speciesNames = [...new Set(out.map(r => r.species))].sort();
+  return { data: out, speciesNames };
+}
+
+function stratifiedSplit(labels, testSize, seed) {
+  const rng = mulberry32(seed);
+  const by = {};
+  labels.forEach((lab, i) => (by[lab] = by[lab] || []).push(i));
+
+  const train = [];
+  const test = [];
+
+  Object.values(by).forEach(idx => {
+    shuffle(idx, rng);
+    let nTest = Math.round(idx.length * testSize);
+    if (idx.length > 1) nTest = Math.max(1, Math.min(idx.length - 1, nTest));
+    else nTest = 0;
+
+    test.push(...idx.slice(0, nTest));
+    train.push(...idx.slice(nTest));
+  });
+
+  return { trainIdx: shuffle(train, rng), testIdx: shuffle(test, rng) };
+}
+
+function stratifiedKFold(labels, nSplits, seed) {
+  const rng = mulberry32(seed);
+  const by = {};
+  labels.forEach((lab, i) => (by[lab] = by[lab] || []).push(i));
+
+  const folds = Array.from({ length: nSplits }, () => []);
+  Object.values(by).forEach(idx => {
+    shuffle(idx, rng);
+    idx.forEach((v, i) => folds[i % nSplits].push(v));
+  });
+
+  return folds.map((_, i) => ({
+    trainIdx: folds.flatMap((f, j) => (j === i ? [] : f)),
+    testIdx: folds[i]
+  }));
+}
+
+function makeFolds(y, seed = 0) {
+  const counts = {};
+  y.forEach(v => counts[v] = (counts[v] || 0) + 1);
+  const minCount = Math.min(...Object.values(counts), 5);
+  const k = Math.max(2, Math.min(5, minCount));
+  return stratifiedKFold(y, k, seed);
+}
+
+function fitScaler(X) {
+  const d = X[0]?.length || 0;
+  const means = Array(d).fill(0);
+  const stds = Array(d).fill(1);
+
+  for (let j = 0; j < d; j++) {
+    const col = X.map(r => r[j]);
+    const m = col.length ? col.reduce((a, b) => a + b, 0) / col.length : 0;
+    const s = Math.sqrt(col.length ? col.reduce((a, b) => a + (b - m) * (b - m), 0) / col.length : 1);
+    means[j] = m;
+    stds[j] = s || 1;
+  }
+
+  return {
+    means,
+    stds,
+    transform: Z => Z.map(row => row.map((v, j) => (v - means[j]) / stds[j]))
+  };
+}
+
+function accuracy(preds, truth) {
+  if (!truth.length) return 0;
+  return preds.filter((p, i) => p === truth[i]).length / truth.length;
+}
+
+function knnPredict(Xtr, ytr, k) {
+  return function(x) {
+    const dists = [];
+    for (let i = 0; i < Xtr.length; i++) {
+      let s = 0;
+      for (let j = 0; j < x.length; j++) {
+        const d = x[j] - Xtr[i][j];
+        s += d * d;
+      }
+      dists.push([s, ytr[i]]);
+    }
+    dists.sort((a, b) => a[0] - b[0]);
+
+    const votes = {};
+    for (let i = 0; i < Math.min(k, dists.length); i++) {
+      votes[dists[i][1]] = (votes[dists[i][1]] || 0) + 1;
+    }
+
+    let best = Object.keys(votes)[0];
+    let bestCount = -1;
+    for (const [lab, c] of Object.entries(votes)) {
+      if (c > bestCount || (c === bestCount && String(lab) < String(best))) {
+        best = lab;
+        bestCount = c;
+      }
+    }
+    return best;
+  };
+}
+
+function cvKNN(X, y, kList, folds) {
+  return kList.map(k => {
+    let correct = 0, total = 0;
+
+    folds.forEach(f => {
+      if (!f.trainIdx.length || !f.testIdx.length) return;
+
+      const scaler = fitScaler(f.trainIdx.map(i => X[i]));
+      const Xtr = scaler.transform(f.trainIdx.map(i => X[i]));
+      const Xte = scaler.transform(f.testIdx.map(i => X[i]));
+      const ytr = f.trainIdx.map(i => y[i]);
+
+      const pred = knnPredict(Xtr, ytr, k);
+
+      f.testIdx.forEach((idx, j) => {
+        if (pred(Xte[j]) === y[idx]) correct++;
+        total++;
+      });
+    });
+
+    return total ? correct / total : 0;
+  });
+}
+
+function dot(a, b) {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += a[i] * b[i];
+  return s;
+}
+
+function kernelFn(type, dim) {
+  const gamma = 1 / (dim || 1);
+
+  if (type === "linear") return dot;
+
+  if (type === "poly") {
+    return (a, b) => Math.pow(gamma * dot(a, b) + 1, 3);
+  }
+
+  if (type === "sigmoid") {
+    return (a, b) => Math.tanh(gamma * dot(a, b) + 0.1);
+  }
+
+  return (a, b) => {
+    let s = 0;
+    for (let i = 0; i < a.length; i++) {
+      const d = a[i] - b[i];
+      s += d * d;
+    }
+    return Math.exp(-gamma * s);
+  };
+}
+
+function trainSVM(X, y, opts = {}) {
+  const n = X.length;
+  if (!n) return null;
+
+  const dim = X[0].length;
+  const C = opts.C || 1;
+  const tol = opts.tol || 0.05;
+  const maxPasses = opts.maxPasses || 3;
+  const K = kernelFn(opts.kernel || "rbf", dim);
+
+  if (new Set(y).size === 1) {
+    const lab = y[0];
+    return { predict: () => lab, decision: () => lab };
+  }
+
+  const KM = Array.from({ length: n }, () => new Float64Array(n));
+  for (let i = 0; i < n; i++) {
+    for (let j = i; j < n; j++) {
+      const v = K(X[i], X[j]);
+      KM[i][j] = KM[j][i] = v;
+    }
+  }
+
+  const alpha = new Float64Array(n);
+  let b = 0;
+
+  const f = i => {
+    let s = b;
+    for (let j = 0; j < n; j++) {
+      if (alpha[j]) s += alpha[j] * y[j] * KM[i][j];
+    }
+    return s;
+  };
+
+  let passes = 0;
+  let iter = 0;
+
+  while (passes < maxPasses && iter < 60) {
+    iter++;
+    let changed = 0;
+
+    for (let i = 0; i < n; i++) {
+      const Ei = f(i) - y[i];
+      const ri = y[i] * Ei;
+
+      if ((ri < -tol && alpha[i] < C) || (ri > tol && alpha[i] > 0)) {
+        let j = (i + 1 + Math.floor(svmRng() * Math.max(1, n - 1))) % n;
+        if (j === i) j = (i + 1) % n;
+
+        const Ej = f(j) - y[j];
+        const aiOld = alpha[i];
+        const ajOld = alpha[j];
+
+        let L, H;
+        if (y[i] !== y[j]) {
+          L = Math.max(0, alpha[j] - alpha[i]);
+          H = Math.min(C, C + alpha[j] - alpha[i]);
+        } else {
+          L = Math.max(0, alpha[i] + alpha[j] - C);
+          H = Math.min(C, alpha[i] + alpha[j]);
+        }
+
+        if (L === H) continue;
+
+        const eta = 2 * KM[i][j] - KM[i][i] - KM[j][j];
+        if (eta >= 0) continue;
+
+        alpha[j] -= y[j] * (Ei - Ej) / eta;
+        alpha[j] = Math.min(H, Math.max(L, alpha[j]));
+
+        if (Math.abs(alpha[j] - ajOld) < 1e-5) continue;
+
+        alpha[i] += y[i] * y[j] * (ajOld - alpha[j]);
+
+        const b1 = b - Ei - y[i] * (alpha[i] - aiOld) * KM[i][i] - y[j] * (alpha[j] - ajOld) * KM[i][j];
+        const b2 = b - Ej - y[i] * (alpha[i] - aiOld) * KM[i][j] - y[j] * (alpha[j] - ajOld) * KM[j][j];
+
+        if (alpha[i] > 0 && alpha[i] < C) b = b1;
+        else if (alpha[j] > 0 && alpha[j] < C) b = b2;
+        else b = (b1 + b2) / 2;
+
+        changed++;
+      }
+    }
+
+    if (changed === 0) passes++;
+    else passes = 0;
+  }
+
+  const sv = [];
+  for (let i = 0; i < n; i++) {
+    if (alpha[i] > 1e-6) sv.push(i);
+  }
+
+  const decision = x => {
+    let s = b;
+    for (const i of sv) s += alpha[i] * y[i] * K(X[i], x);
+    return s;
+  };
+
+  return {
+    decision,
+    predict: x => decision(x) >= 0 ? 1 : -1,
+    support: sv
+  };
+}
+
+function trainSVMClassifier(Xtr, ytr, speciesNames, kernel) {
+  const unique = [...new Set(ytr)].sort();
+
+  if (!unique.length) return null;
+
+  if (unique.length === 1) {
+    const lab = unique[0];
+    return {
+      predictScaled: () => lab,
+      decisionScaled: () => 0,
+      constant: true
+    };
+  }
+
+  const pos = (speciesNames[1] && ytr.includes(speciesNames[1])) ? speciesNames[1] : unique[unique.length - 1];
+  const neg = unique.find(v => v !== pos) || speciesNames[0];
+
+  const ynum = ytr.map(v => v === pos ? 1 : -1);
+  const svm = trainSVM(Xtr, ynum, { kernel, C: 1, maxPasses: 3, tol: 0.05 });
+
+  return {
+    predictScaled: x => svm.predict(x) === 1 ? pos : neg,
+    decisionScaled: x => svm.decision(x),
+    constant: false
+  };
+}
+
+function makeSVMModel(Xtrain, ytrain, speciesNames, kernel) {
+  const scaler = fitScaler(Xtrain);
+  const model = trainSVMClassifier(scaler.transform(Xtrain), ytrain, speciesNames, kernel);
+
+  return {
+    scaler,
+    predictRaw: rawRow => model.predictScaled(scaler.transform([rawRow])[0]),
+    decisionRaw: rawRow => model.decisionScaled(scaler.transform([rawRow])[0])
+  };
+}
+
+function cvSVM(X, y, kernel, folds, speciesNames) {
+  let correct = 0, total = 0;
+
+  folds.forEach(f => {
+    if (!f.trainIdx.length || !f.testIdx.length) return;
+
+    const Xtr = f.trainIdx.map(i => X[i]);
+    const ytr = f.trainIdx.map(i => y[i]);
+
+    const scaler = fitScaler(Xtr);
+    const model = trainSVMClassifier(scaler.transform(Xtr), ytr, speciesNames, kernel);
+
+    const Xte = scaler.transform(f.testIdx.map(i => X[i]));
+
+    f.testIdx.forEach((idx, j) => {
+      if (model.predictScaled(Xte[j]) === y[idx]) correct++;
+      total++;
+    });
+  });
+
+  return total ? correct / total : 0;
+}
+
+function confusionMatrix(yTrue, yPred, labels) {
+  return labels.map(t => labels.map(p => {
+    let c = 0;
+    yTrue.forEach((v, i) => {
+      if (v === t && yPred[i] === p) c++;
+    });
+    return c;
+  }));
+}
+
+function classificationReport(yTrue, yPred, labels) {
+  return labels.map(l => {
+    let tp = 0, fp = 0, fn = 0;
+
+    yTrue.forEach((v, i) => {
+      if (v === l && yPred[i] === l) tp++;
+      if (v !== l && yPred[i] === l) fp++;
+      if (v === l && yPred[i] !== l) fn++;
+    });
+
+    const precision = tp + fp ? tp / (tp + fp) : 0;
+    const recall = tp + fn ? tp / (tp + fn) : 0;
+    const f1 = precision + recall ? 2 * precision * recall / (precision + recall) : 0;
+    const support = yTrue.filter(v => v === l).length;
+
+    return { label: l, precision, recall, f1, support };
+  });
+}
+
+function makeTable(headers, rows) {
+  return `
+    <table>
+      <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table>
+  `;
+}
+
+function ensurePlotly() {
+  if (typeof Plotly === "undefined") {
+    setStatus("Plotly CDN을 불러올 수 없습니다. 인터넷 연결을 확인하세요.");
+    return false;
+  }
+  return true;
+}
+
+function plotRawScatter(data, speciesNames) {
+  const traces = speciesNames.map(sp => ({
+    x: data.filter(r => r.species === sp).map(r => r.length2_cm),
+    y: data.filter(r => r.species === sp).map(r => r.weight_g),
+    mode: "markers",
+    name: sp,
+    marker: { color: COLOR_OF[sp] || "#333", size: 8, line: { color: "white", width: 1 } }
+  }));
+
+  Plotly.newPlot("rawScatter", traces, {
+    title: "선택한 2종: 길이 vs 무게",
+    xaxis: { title: "length2_cm" },
+    yaxis: { title: "weight_g" },
+    legend: { orientation: "h" },
+    margin: { t: 50, b: 45, l: 55, r: 20 }
+  }, { responsive: true });
+}
+
+function plotKNN(kList, trainAcc, cvAcc, bestK) {
+  const maxCV = Math.max(...cvAcc);
+
+  Plotly.newPlot("knnChart", [
+    { x: kList, y: trainAcc, name: "Train accuracy", mode: "lines+markers", line: { dash: "dash", color: "gray" } },
+    { x: kList, y: cvAcc, name: "CV accuracy", mode: "lines+markers", line: { color: "#028090", width: 3 } },
+    { x: [bestK], y: [maxCV], mode: "markers", name: "Best K", marker: { color: "black", size: 12, symbol: "x" } }
+  ], {
+    title: `KNN: Best K = ${bestK}, CV = ${fmt(maxCV)}`,
+    xaxis: { title: "K" },
+    yaxis: { title: "Accuracy", range: [0, 1.05] },
+    legend: { orientation: "h" },
+    margin: { t: 60, b: 45, l: 55, r: 20 }
+  }, { responsive: true });
+}
+
+function plotSVMKernel(kernels, cvAcc, bestKernel) {
+  Plotly.newPlot("svmChart", [
+    {
+      x: kernels,
+      y: cvAcc,
+      type: "bar",
+      marker: { color: kernels.map(k => k === bestKernel ? "#028090" : "#bbb") },
+      text: cvAcc.map(fmt),
+      textposition: "outside"
+    }
+  ], {
+    title: `SVM: Best kernel = ${bestKernel}, CV = ${fmt(Math.max(...cvAcc))}`,
+    yaxis: { title: "CV accuracy", range: [0, 1.1] },
+    margin: { t: 60, b: 45, l: 55, r: 20 }
+  }, { responsive: true });
+}
+
+function plotConfusion(divId, cm, labels, title, colorscale = "Blues") {
+  Plotly.newPlot(divId, [
+    {
+      type: "heatmap",
+      z: cm,
+      x: labels.map(v => "pred_" + v),
+      y: labels.map(v => "true_" + v),
+      colorscale,
+      zmin: 0,
+      showscale: true
+    }
+  ], {
+    title,
+    margin: { t: 60, b: 50, l: 90, r: 20 }
+  }, { responsive: true });
+}
+
+function reportTableHTML(reportRows) {
+  return makeTable(
+    ["Species", "Precision", "Recall", "F1", "Support"],
+    reportRows.map(r => [r.label, fmt(r.precision), fmt(r.recall), fmt(r.f1), r.support])
+  );
+}
+
+function plotDecision2D(divId, model, data, trIdx, teIdx, featKeys, speciesNames, title) {
+  const xs = data.map(r => r[featKeys[0]]);
+  const ys = data.map(r => r[featKeys[1]]);
+
+  const pad = 0.06;
+  let xmin = Math.min(...xs), xmax = Math.max(...xs);
+  let ymin = Math.min(...ys), ymax = Math.max(...ys);
+
+  const dx = (xmax - xmin) || 1;
+  const dy = (ymax - ymin) || 1;
+
+  xmin -= dx * pad; xmax += dx * pad;
+  ymin -= dy * pad; ymax += dy * pad;
+
+  const nx = 70, ny = 70;
+  const xg = Array.from({ length: nx }, (_, i) => xmin + i * (xmax - xmin) / (nx - 1));
+  const yg = Array.from({ length: ny }, (_, i) => ymin + i * (ymax - ymin) / (ny - 1));
+
+  const zClass = [];
+
+  for (let yi = 0; yi < ny; yi++) {
+    const row = [];
+    for (let xi = 0; xi < nx; xi++) {
+      const pred = model.predictRaw([xg[xi], yg[yi]]);
+      row.push(Math.max(0, speciesNames.indexOf(pred)));
+    }
+    zClass.push(row);
+  }
+
+  const traces = [];
+
+  traces.push({
+    type: "heatmap",
+    x: xg,
+    y: yg,
+    z: zClass,
+    showscale: false,
+    opacity: 0.28,
+    zmin: 0,
+    zmax: 1,
+    colorscale: [
+      [0, COLOR_OF[speciesNames[0]] || "#028090"],
+      [1, COLOR_OF[speciesNames[1]] || "#C0392B"]
+    ],
+    hoverinfo: "skip"
+  });
+
+  traces.push({
+    type: "contour",
+    x: xg,
+    y: yg,
+    z: zClass,
+    autocontour: false,
+    contours: { start: 0.5, end: 0.5, size: 1, coloring: "none" },
+    line: { color: "black", width: 2 },
+    showscale: false,
+    hoverinfo: "skip"
+  });
+
+  speciesNames.forEach(sp => {
+    const idx = trIdx.filter(i => data[i].species === sp);
+    traces.push({
+      x: idx.map(i => data[i][featKeys[0]]),
+      y: idx.map(i => data[i][featKeys[1]]),
+      mode: "markers",
+      name: sp + " train",
+      legendgroup: sp,
+      marker: { color: COLOR_OF[sp] || "#333", size: 7, line: { color: "white", width: 1 } }
+    });
+  });
+
+  speciesNames.forEach(sp => {
+    const idx = teIdx.filter(i => data[i].species === sp);
+    traces.push({
+      x: idx.map(i => data[i][featKeys[0]]),
+      y: idx.map(i => data[i][featKeys[1]]),
+      mode: "markers",
+      name: sp + " test",
+      legendgroup: sp,
+      marker: { color: COLOR_OF[sp] || "#333", size: 11, symbol: "triangle-up", line: { color: "black", width: 1.5 } }
+    });
+  });
+
+  Plotly.newPlot(divId, traces, {
+    title,
+    xaxis: { title: featKeys[0] },
+    yaxis: { title: featKeys[1] },
+    legend: { orientation: "h" },
+    margin: { t: 60, b: 50, l: 60, r: 20 }
+  }, { responsive: true });
+}
+
+function plotDecision3D(divId, model, data, trIdx, teIdx, speciesNames, title) {
+  const featKeys = ["height_ratio", "width_ratio", "length2_cm"];
+
+  const xs = data.map(r => r[featKeys[0]]);
+  const ys = data.map(r => r[featKeys[1]]);
+  const zs = data.map(r => r[featKeys[2]]);
+
+  const pad = 0.06;
+  let xmin = Math.min(...xs), xmax = Math.max(...xs);
+  let ymin = Math.min(...ys), ymax = Math.max(...ys);
+  let zmin = Math.min(...zs), zmax = Math.max(...zs);
+
+  const dx = (xmax - xmin) || 1;
+  const dy = (ymax - ymin) || 1;
+  const dz = (zmax - zmin) || 1;
+
+  xmin -= dx * pad; xmax += dx * pad;
+  ymin -= dy * pad; ymax += dy * pad;
+  zmin -= dz * pad; zmax += dz * pad;
+
+  const res = 18;
+  const gx = Array.from({ length: res }, (_, i) => xmin + i * (xmax - xmin) / (res - 1));
+  const gy = Array.from({ length: res }, (_, i) => ymin + i * (ymax - ymin) / (res - 1));
+  const gz = Array.from({ length: res }, (_, i) => zmin + i * (zmax - zmin) / (res - 1));
+
+  const x = [], y = [], z = [], value = [];
+
+  for (let i = 0; i < res; i++) {
+    for (let j = 0; j < res; j++) {
+      for (let k = 0; k < res; k++) {
+        const p = [gx[i], gy[j], gz[k]];
+        const pred = model.predictRaw(p);
+        x.push(gx[i]);
+        y.push(gy[j]);
+        z.push(gz[k]);
+        value.push(Math.max(0, speciesNames.indexOf(pred)));
+      }
+    }
+  }
+
+  const traces = [];
+
+  if (new Set(value).size > 1) {
+    traces.push({
+      type: "isosurface",
+      x, y, z, value,
+      isomin: 0,
+      isomax: 1,
+      surface: { count: 1, fill: 0.3, pattern: "odd" },
+      colorscale: [[0, "#02C39A"], [1, "#02C39A"]],
+      showscale: false,
+      caps: { x: { show: false }, y: { show: false }, z: { show: false } },
+      opacity: 0.35,
+      name: "decision surface"
+    });
+  }
+
+  speciesNames.forEach(sp => {
+    const idx = trIdx.filter(i => data[i].species === sp);
+    traces.push({
+      type: "scatter3d",
+      x: idx.map(i => data[i][featKeys[0]]),
+      y: idx.map(i => data[i][featKeys[1]]),
+      z: idx.map(i => data[i][featKeys[2]]),
+      mode: "markers",
+      name: sp + " train",
+      legendgroup: sp,
+      marker: { color: COLOR_OF[sp] || "#333", size: 4, line: { color: "white", width: 0.5 } }
+    });
+  });
+
+  speciesNames.forEach(sp => {
+    const idx = teIdx.filter(i => data[i].species === sp);
+    traces.push({
+      type: "scatter3d",
+      x: idx.map(i => data[i][featKeys[0]]),
+      y: idx.map(i => data[i][featKeys[1]]),
+      z: idx.map(i => data[i][featKeys[2]]),
+      mode: "markers",
+      name: sp + " test",
+      legendgroup: sp,
+      marker: { color: COLOR_OF[sp] || "#333", size: 7, symbol: "diamond", line: { color: "black", width: 1.2 } }
+    });
+  });
+
+  Plotly.newPlot(divId, traces, {
+    title,
+    scene: {
+      xaxis: { title: "height_ratio" },
+      yaxis: { title: "width_ratio" },
+      zaxis: { title: "length2_cm" }
+    },
+    margin: { t: 60, b: 10, l: 10, r: 10 }
+  }, { responsive: true });
+}
+
+function populateSpecies() {
+  const species = [...new Set(rawRows.map(r => r.species).filter(Boolean))].sort();
+  const opts = species.map(s => `<option value="${s}">${s}</option>`).join("");
+
+  $("speciesA").innerHTML = opts;
+  $("speciesB").innerHTML = opts;
+
+  if (species.includes("Perch")) $("speciesA").value = "Perch";
+  if (species.includes("Roach")) $("speciesB").value = "Roach";
+  else if (species.length > 1) $("speciesB").value = species[1];
+}
+
+async function handleFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  setStatus("CSV 읽는 중...");
+  const text = await file.text();
+  rawRows = parseCSV(text);
+
+  populateSpecies();
+  setStatus(`CSV 로드 완료: ${rawRows.length}행. 종을 선택하고 [분석 실행]을 누르세요.`);
+}
+
+async function runAnalysis() {
+  if (!ensurePlotly()) return;
+
+  const a = $("speciesA").value;
+  const b = $("speciesB").value;
+
+  if (!rawRows.length) {
+    alert("CSV를 먼저 업로드하세요.");
+    return;
+  }
+
+  if (!a || !b || a === b) {
+    alert("서로 다른 두 종을 선택하세요.");
+    return;
+  }
+
+  setStatus("데이터 준비 중...");
+  await tick();
+
+  const prep = prepareData(rawRows, [a, b]);
+  const data = prep.data;
+  const speciesNames = prep.speciesNames;
+
+  if (data.length < 8 || speciesNames.length < 2) {
+    setStatus("선택한 종의 유효 데이터가 부족합니다. 다른 종 조합을 선택하세요.");
+    return;
+  }
+
+  const y = data.map(r => r.species);
+  const split = stratifiedSplit(y, 0.25, 42);
+  const trIdx = split.trainIdx;
+  const teIdx = split.testIdx;
+
+  const yTrain = trIdx.map(i => y[i]);
+  const yTest = teIdx.map(i => y[i]);
+
+  const folds = makeFolds(yTrain, 0);
+
+  const counts = {};
+  y.forEach(v => counts[v] = (counts[v] || 0) + 1);
+
+  $("summary").style.display = "block";
+  $("summary").innerHTML = `
+    <h2>데이터 요약</h2>
+    <span class="badge">선택 조합: ${speciesNames.join(" vs ")}</span>
+    <span class="badge">전체 ${data.length}마리</span>
+    <span class="badge">훈련 ${trIdx.length}마리</span>
+    <span class="badge">테스트 ${teIdx.length}마리</span>
+    <div style="margin-top:8px;">
+      ${speciesNames.map(s => `<span class="badge">${s}: ${counts[s] || 0}마리</span>`).join("")}
+    </div>
+    <div class="muted">훈련/테스트 분할: 75/25, 층화 분할, random_state=42</div>
+  `;
+
+  const FEATURES6 = ["weight_g", "length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"];
+
+  const X6 = data.map(r => FEATURES6.map(k => r[k]));
+  const X2raw = data.map(r => [r.length2_cm, r.weight_g]);
+  const X2shape = data.map(r => [r.height_ratio, r.width_ratio]);
+  const X3 = data.map(r => [r.height_ratio, r.width_ratio, r.length2_cm]);
+
+  plotRawScatter(data, speciesNames);
+
+  setStatus("KNN 최적화 중...");
+  await tick();
+
+  const kList = Array.from({ length: 13 }, (_, i) => 2 * i + 1);
+  const knnCV = cvKNN(X6, yTrain, kList, folds);
+
+  const scalerK = fitScaler(trIdx.map(i => X6[i]));
+  const XtrKS = scalerK.transform(trIdx.map(i => X6[i]));
+  const XteKS = scalerK.transform(teIdx.map(i => X6[i]));
+
+  const knnTrainAcc = kList.map(k => {
+    const p = knnPredict(XtrKS, yTrain, k);
+    return accuracy(XtrKS.map(p), yTrain);
+  });
+
+  const bestK = kList[argmax(knnCV)];
+  const maxKnnCV = Math.max(...knnCV);
+
+  const knnModel = knnPredict(XtrKS, yTrain, bestK);
+  const knnTrainPred = XtrKS.map(r => knnModel(r));
+  const knnTestPred = XteKS.map(r => knnModel(r));
+
+  const knnTrainAccBest = accuracy(knnTrainPred, yTrain);
+  const knnTestAcc = accuracy(knnTestPred, yTest);
+
+  plotKNN(kList, knnTrainAcc, knnCV, bestK);
+
+  const cmKNN = confusionMatrix(yTest, knnTestPred, speciesNames);
+  plotConfusion("confusionKNN", cmKNN, speciesNames, `KNN (K=${bestK}) test acc = ${fmt(knnTestAcc)}`, "Blues");
+  $("knnReportTable").innerHTML = reportTableHTML(classificationReport(yTest, knnTestPred, speciesNames));
+
+  setStatus("SVM 커널 최적화 중...");
+  await tick();
+
+  const kernels = ["linear", "poly", "rbf", "sigmoid"];
+  const svmCV = kernels.map(k => cvSVM(X6, yTrain, k, folds, speciesNames));
+  const bestKernel = kernels[argmax(svmCV)];
+  const maxSvmCV = Math.max(...svmCV);
+
+  const svmModel = makeSVMModel(trIdx.map(i => X6[i]), yTrain, speciesNames, bestKernel);
+
+  const svmTrainPred = trIdx.map(i => svmModel.predictRaw(X6[i]));
+  const svmTestPred = teIdx.map(i => svmModel.predictRaw(X6[i]));
+
+  const svmTrainAcc = accuracy(svmTrainPred, yTrain);
+  const svmTestAcc = accuracy(svmTestPred, yTest);
+
+  plotSVMKernel(kernels, svmCV, bestKernel);
+
+  const cmSVM = confusionMatrix(yTest, svmTestPred, speciesNames);
+  plotConfusion("confusionSVM", cmSVM, speciesNames, `SVM (${bestKernel}) test acc = ${fmt(svmTestAcc)}`, "Greens");
+  $("svmReportTable").innerHTML = reportTableHTML(classificationReport(yTest, svmTestPred, speciesNames));
+
+  const knnCorrect = knnTestPred.filter((p, i) => p === yTest[i]).length;
+  const svmCorrect = svmTestPred.filter((p, i) => p === yTest[i]).length;
+
+  $("compareTable").innerHTML = makeTable(
+    ["Model", "CV accuracy", "Train accuracy", "Test accuracy", "Test correct", "Test total"],
+    [
+      [`KNN (K=${bestK})`, fmt(maxKnnCV), fmt(knnTrainAccBest), fmt(knnTestAcc), knnCorrect, yTest.length],
+      [`SVM (${bestKernel})`, fmt(maxSvmCV), fmt(svmTrainAcc), fmt(svmTestAcc), svmCorrect, yTest.length]
+    ]
+  );
+
+  setStatus("2D/3D SVM 결정경계 계산 중...");
+  await tick();
+
+  const model2raw = makeSVMModel(trIdx.map(i => X2raw[i]), yTrain, speciesNames, bestKernel);
+  const acc2raw = accuracy(teIdx.map(i => model2raw.predictRaw(X2raw[i])), yTest);
+  const cv2raw = cvSVM(X2raw, yTrain, bestKernel, folds, speciesNames);
+
+  plotDecision2D(
+    "boundaryRaw",
+    model2raw,
+    data,
+    trIdx,
+    teIdx,
+    ["length2_cm", "weight_g"],
+    speciesNames,
+    `2D SVM (${bestKernel}) raw features, test acc = ${fmt(acc2raw)}`
+  );
+
+  await tick();
+
+  const model2shape = makeSVMModel(trIdx.map(i => X2shape[i]), yTrain, speciesNames, bestKernel);
+  const acc2shape = accuracy(teIdx.map(i => model2shape.predictRaw(X2shape[i])), yTest);
+  const cv2shape = cvSVM(X2shape, yTrain, bestKernel, folds, speciesNames);
+
+  plotDecision2D(
+    "boundaryShape",
+    model2shape,
+    data,
+    trIdx,
+    teIdx,
+    ["height_ratio", "width_ratio"],
+    speciesNames,
+    `2D SVM (${bestKernel}) shape features, test acc = ${fmt(acc2shape)}`
+  );
+
+  await tick();
+
+  const model3 = makeSVMModel(trIdx.map(i => X3[i]), yTrain, speciesNames, bestKernel);
+  const svm3TestPred = teIdx.map(i => model3.predictRaw(X3[i]));
+  const acc3 = accuracy(svm3TestPred, yTest);
+  const cv3 = cvSVM(X3, yTrain, bestKernel, folds, speciesNames);
+
+  plotDecision3D(
+    "boundary3D",
+    model3,
+    data,
+    trIdx,
+    teIdx,
+    speciesNames,
+    `3D SVM (${bestKernel}) decision surface, test acc = ${fmt(acc3)}`
+  );
+
+  const cm3D = confusionMatrix(yTest, svm3TestPred, speciesNames);
+  plotConfusion("confusion3D", cm3D, speciesNames, `3D SVM test acc = ${fmt(acc3)}`, "Greens");
+
+  const summaryRows = [
+    ["2D raw (length, weight)", fmt(cv2raw), fmt(acc2raw)],
+    ["2D shape (height/width ratio)", fmt(cv2shape), fmt(acc2shape)],
+    ["3D (shape + length)", fmt(cv3), fmt(acc3)],
+    [`6 raw features (SVM ${bestKernel})`, fmt(maxSvmCV), fmt(svmTestAcc)]
+  ];
+
+  $("summaryTable").innerHTML = makeTable(["Setting", "CV accuracy", "Test accuracy"], summaryRows);
+
+  const betterModel = svmTestAcc >= knnTestAcc ? "SVM" : "KNN";
+  const shapeEffect = acc2shape > acc2raw
+    ? "모양 특성(높이 비율, 너비 비율)만 사용한 2D 모델이 크기만 사용한 2D 모델보다 테스트 정확도가 높습니다. 특성 공학에 효과가 있을 가능성이 있습니다."
+    : "모양 특성만 사용한 2D 모델이 크기만 사용한 2D 모델보다 낮거나 비슷합니다. 이 조합에서는 크기 정보가 더 유용할 수 있습니다.";
+
+  const dimEffect = acc3 > Math.max(acc2raw, acc2shape)
+    ? "3차원(모양 2개 + 길이) 모델이 2차원 모델보다 더 좋은 테스트 성능을 보였습니다. 축을 추가한 것이 효과적입니다."
+    : "3차원 모델이 2차원 모델보다 뚜렷하게 좋아지지 않았습니다. 차원 증가가 항상 성능 향상으로 이어지지는 않습니다.";
+
+  const smallTestWarning = yTest.length < 12
+    ? "테스트 샘플 수가 적어 한두 마리 차이로 정확도가 크게 흔들릴 수 있습니다. 교차검증 정확도를 함께 봐야 합니다."
+    : "테스트 샘플 수가 아주 적지는 않지만, 여전히 교차검증 값과 함께 해석하는 것이 안전합니다.";
+
+  $("report").innerHTML = `
+    <p><strong>선택한 종:</strong> ${speciesNames.join(" vs ")}</p>
+    <p><strong>데이터 분할:</strong> 전체 ${data.length}마리 중 훈련 ${trIdx.length}마리, 테스트 ${teIdx.length}마리</p>
+    <p><strong>KNN 결과:</strong> 최적 K = ${bestK}, CV accuracy = ${fmt(maxKnnCV)}, test accuracy = ${fmt(knnTestAcc)}</p>
+    <p><strong>SVM 결과:</strong> 최적 커널 = ${bestKernel}, CV accuracy = ${fmt(maxSvmCV)}, test accuracy = ${fmt(svmTestAcc)}</p>
+    <p><strong>모델 비교:</strong> 테스트 정확도 기준으로는 <strong>${betterModel}</strong>이 더 좋습니다. 다만 훈련 정확도와 교차검증 정확도 차이를 함께 확인해야 합니다.</p>
+    <p><strong>특성 공학 해석:</strong> ${shapeEffect}</p>
+    <p><strong>차원 효과:</strong> ${dimEffect}</p>
+    <p><strong>주의:</strong> ${smallTestWarning}</p>
+    <p class="muted">
+      이 대시보드는 브라우저 전용 JavaScript 구현입니다.
+      SVM은 단순 SMO 방식으로 계산하므로 scikit-learn의 SVC와 완전히 동일한 결과가 나오지는 않을 수 있습니다.
+      하지만 종 분류 경향, 혼동행렬, 특성 공학 효과 비교에는 사용할 수 있습니다.
+    </p>
+  `;
+
+  setStatus("분석 완료.");
+}
+
+$("csvFile").addEventListener("change", handleFile);
+$("runBtn").addEventListener("click", runAnalysis);
+</script>
+
+</body>
+</html>

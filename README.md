@@ -1,0 +1,62 @@
+# 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설
+
+국민대학교 소프트웨어융합대학원 인공지능전공 「기계학습프로젝트」(7176301-01, 2026학년도 2학기) 강의를 **15층짜리 AI 소프트웨어 연구소**로 옮긴 해설 사이트입니다. 한 주에 한 층씩 올라가며, 층마다 연구소 식구들이 토의·토론·시험·개발을 하면서 개념을 풉니다.
+
+- **보기** https://adminmrobo.github.io/ml_project_lab/
+- **진행 방식** 검증팀(초파리 연구원 · 인턴 시아 · X1 · X2)과 개발팀(주판봇 · 인턴 모아 · 조수 하루 · X3)이 층마다 작업판(개발 · 시험·검증 · 토의 · 토론 · 문서)을 나눠 맡고, 마지막에 팀 대항전을 벌입니다. 심판은 박사입니다.
+- **저자** 안상선 ((주)M-Robo 대표) · [소개](https://adminmrobo.github.io/who_am_i/who_am_i.html) · [www.ahnboat.xyz](https://www.ahnboat.xyz)
+- **라이선스** CC BY-NC 4.0 (캐릭터 그림 제외)
+
+## 15층
+
+| 층 | 주차 | 페이지 | 활동 |
+|---|---|---|---|
+| 1F | 1 | [연구소 첫날 — AI 소프트웨어는 무엇으로 움직이나](floors/f01_ai_model_overview.html) | 신입 연수 · 토의 |
+| 2F | 2 | [첫 제품 개발 — 생선 판별기와 무게 예측기](floors/f02_supervised_classification_regression.html) | 개발 스프린트 · 시험 |
+| 3F | 3 | [품질 보증실 — 성적표를 의심하는 법](floors/f03_model_evaluation.html) | 품질 감사 · 토론 |
+| 4F | 4 | [실험실 — 축을 바꾸고 시험지를 돌려 쓰기](floors/f04_features_cross_validation.html) | 쪽지시험 · 실험 |
+| 5F | 5 | [설명 회의실 — 확률을 내는 직선과 질문의 나무](floors/f05_logistic_decision_tree.html) | 코드 리뷰 · 토론 |
+| 6F | 6 | [튜닝 공방 — 손잡이 · 투표 · 몇 바퀴](floors/f06_hyperparameter_ensemble_epoch.html) | 해커톤 · 개발 |
+| 7F | 7 | [**중간 점검실** — 여행자 보험금 청구 예측 과제](floors/f07_midterm_insurance_claim.html) | 시험 · 과제 상담 |
+| 8F | 8 | [배포 회의실 — 드문 청구를 잡고, 브라우저로 내보내기](floors/f08_anomaly_case_assignment_help.html) | 과제 상담 · 배포 회의 |
+| 9F | 9 | [보안팀 — 가짜 사이트를 잡아라](floors/f09_phishing_site_detection.html) | 보안 감사 · 토론 |
+| 10F | 10 | [탐사팀 — 이름표 없이 무리 찾기](floors/f10_unsupervised_kmeans_pca.html) | 토의 · 탐사 실험 |
+| 11F | 11 | [로봇 훈련장 — 정답 대신 꿀 한 방울](floors/f11_reinforcement_learning.html) | 개발 · 실험 |
+| 12F | 12 | [연구 발표회 — 수상한 것을 찾는 세 가지 눈](floors/f12_review_phishing_unsupervised.html) | 연구 발표 · 토의 |
+| 13F | 13 | [총정리 세미나 — 이름표를 덮어도 물고기는 무리를 짓는다](floors/f13_supervised_unsupervised_perceptron.html) | 세미나 · 쪽지시험 |
+| 14F | 14 | 딥러닝 모델 — LSTM (공사 중) | — |
+| 15F | 15 | **기말 점검실** — 앱 개발 과제 (공사 중) | — |
+| B1 | — | [**지하 실전 연습장**](practice/index.html) — 생선가게 · 부품 공장 · 어장 | 미션 자동 판정 |
+
+실제 강의는 강의계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 7층 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리). 층마다 첫머리 「강의계획서와의 관계」에 적어 두었습니다.
+
+## 구성
+
+```
+index.html                  건물 안내도 (강좌 안내 · 15층 · 연구소 식구 · 공부하는 법 · 실습 도구)
+floors/fNN_*.html           층 페이지 (CSS·JS·캐릭터 그림이 한 파일에 들어 있음)
+practice/index.html         지하 실전 연습장 (세 장면, 미션 자동 판정)
+materials/                  강의 HTML 자료 (텐서 대시보드, 품질검사 실습, Fish 2종 대시보드, 중간 과제 안내, 13주차 강의안)
+data/                       실습 데이터 CSV (Fish Market, 공장 부품)
+notebooks/                  실습 노트북
+assets/img/                 임시 표지(캐릭터 팩 합성)와 공유 미리보기
+docs/                       표지 그림 지시문 (16비트 픽셀아트)
+```
+
+## 참고
+
+- 페이지 속 실험은 브라우저에서 계산하는 교육용 모형입니다. 강의 노트북(Colab) 결과와 소수점이 조금 다를 수 있습니다.
+- 강의안 PDF와 이캠퍼스 영상은 수강생 전용이라 올리지 않았습니다.
+- Fish Market 데이터: Kaggle 공개 데이터(CC0). Website Phishing 데이터: Abdelhamid (2014).
+
+## 다시 만들기
+
+`build/` 폴더의 스크립트로 모든 페이지를 다시 만듭니다(Python 3, Pillow, 시스템에 Noto Sans CJK 글꼴 필요).
+
+```
+cd build
+python3 practice.py   # 층 페이지 13개 + 건물 안내도 + 실전 연습장 + 임시 표지
+python3 docs_gen.py   # 표지 그림 지시문
+```
+
+층 내용은 `build/content.py` 한 파일에 모여 있습니다.

@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>품질검사 분류 실습 · 2차원에서 실패한 분류를 3차원에서 해내기</title>
+<style>:root{
+  --steel:#1c2530; --panel:#243140; --panel2:#2b3a4b; --rule:#3a4a5c;
+  --text:#e6edf3; --muted:#8ea0b3; --run:#3cc6b0; --warn:#f2c230; --stop:#e5533d; --info:#63b3ed;
+  --font: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--steel);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.5}
+body{padding:20px clamp(12px,3vw,32px) 40px;max-width:1280px;margin:0 auto}
+h1{font-size:1.6rem;font-weight:700;margin:2px 0 0;letter-spacing:-.01em}
+h2{font-size:1rem;font-weight:650;margin:0 0 10px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:6px}
+.caseno{color:var(--run);font-weight:650;font-size:.92rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{border:1px solid var(--rule);border-radius:20px;padding:2px 11px;font-size:.8rem;color:var(--muted)}
+.sub{color:var(--muted);margin:4px 0 16px;max-width:78ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.steps>div{padding:12px 16px;background:var(--panel)}
+.steps>div+div{border-left:1px solid var(--rule)}
+.steps .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--panel2);border:1px solid var(--rule);font-size:.78rem;font-weight:700;margin-right:7px}
+.steps small{color:var(--muted);font-size:.8rem}
+.steps b{display:block;margin-top:4px;font-size:1rem}
+.steps p{margin:3px 0 0;color:var(--muted);font-size:.86rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.steps>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.linewrap{overflow-x:auto;border-radius:6px}
+canvas{display:block;width:100%}
+canvas.wide{min-width:820px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:12px 0 2px;border-top:1px solid var(--rule);margin-top:12px}
+.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.glabel{color:var(--muted);font-size:.85rem;margin-right:2px}
+button,select{font:inherit;font-size:.9rem;color:var(--text);background:var(--panel2);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+button.on{background:var(--run);color:#0f2a26;border-color:var(--run);font-weight:650}
+button.primary{background:var(--text);color:var(--steel);border-color:var(--text);font-weight:650;min-width:92px}
+input[type=range]{accent-color:var(--run);width:120px}
+.val{font-variant-numeric:tabular-nums;min-width:3.4em;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{background:var(--panel);padding:10px 14px}
+.kpi b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;font-weight:650}
+.kpi span{color:var(--muted);font-size:.82rem}
+.kpi.good b{color:var(--run)} .kpi.bad b{color:var(--stop)} .kpi.warn b{color:var(--warn)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:.8rem}
+tr.cur td:first-child{box-shadow:inset 3px 0 var(--run)}
+td.best{color:var(--run);font-weight:650} td.worst{color:var(--stop)}
+.insight{margin-top:12px;font-size:.9rem;display:grid;gap:8px}
+.insight p{margin:0;padding:8px 10px;background:var(--panel2);border-radius:6px;max-width:78ch}
+.insight p.w{border-left:3px solid var(--warn)}
+.insight p.g{border-left:3px solid var(--run)}
+.insight p.r{border-left:3px solid var(--stop)}
+.note{color:var(--muted);font-size:.8rem;margin:8px 0 0}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.dot{width:9px;height:9px;border-radius:50%}
+.bars{display:grid;gap:6px}
+.hb{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;font-size:.86rem}
+.hb .t{height:14px;background:var(--steel);border-radius:3px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--run)}
+.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:.85rem;font-variant-numeric:tabular-nums}
+.cm div{background:var(--panel2);padding:7px 10px}
+.cm .h{background:var(--panel);color:var(--muted);font-size:.78rem}
+.cm .tp{color:var(--run);font-weight:650} .cm .fn{color:var(--stop);font-weight:650} .cm .fp{color:var(--warn);font-weight:650}
+.log{display:grid;gap:4px;font-size:.84rem;font-variant-numeric:tabular-nums;max-height:190px;overflow:hidden}
+.log div{padding:4px 8px;background:var(--panel2);border-radius:5px;border-left:3px solid var(--rule)}
+.log div.hi{border-left-color:var(--stop)} .log div.lo{border-left-color:var(--run)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;margin-top:10px}
+.flow span.s{padding:4px 10px;border:1px solid var(--rule);border-radius:16px;color:var(--muted);transition:background .2s,color .2s}
+.flow span.s.on{background:var(--run);color:#0f2a26;border-color:var(--run);font-weight:650}
+.flow span.a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#scene{height:400px}
+.cm.c3{grid-template-columns:auto 1fr 1fr 1fr}
+.cmwrap{margin-top:12px}
+.cmwrap h3{font-size:.82rem;font-weight:500;color:var(--muted);margin:0 0 6px}
+.cm .me{color:var(--stop)}
+.tiny{font-size:.78rem;color:var(--muted)}
+td.mark{color:var(--stop);font-weight:650}
+.pill{display:inline-block;padding:1px 8px;border-radius:12px;font-size:.78rem;border:1px solid var(--rule)}
+.pill.ok{color:var(--run);border-color:var(--run)}
+.pill.ng{color:var(--warn);border-color:var(--warn)}
+.pill.er{color:var(--stop);border-color:var(--stop)}
+#thr2row{display:none}
+.tw{overflow-x:auto}
+.tw table{min-width:600px}
+#newt{min-width:760px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <div class="caseno">기계학습 프로젝트 2주차 · 지도학습 분류</div>
+    <h1>정밀 부품 품질검사 · 측정값 4개로 정상과 불량을 가릅니다</h1>
+  </div>
+  <div class="tags"><span class="tag">분류</span><span class="tag">지도학습</span><span class="tag">KNN · SVC</span><span class="tag">특성공학</span></div>
+</div>
+<p class="sub">검사원이 보던 화면(두께·지름 2개)과, 규격 이탈도를 새 축으로 세운 화면(3차원)을 같은 부품·같은 훈련/시험 분할로 동시에 돌려 비교합니다. 모델은 이 페이지 안에서 실제로 학습하고, 학습에 쓰지 않은 시험 부품으로 채점합니다.</p>
+
+<section class="steps">
+  <div><small><span class="n">1</span>문제 상황</small><b>4개 중 2개만 보이는 화면</b><p>두께와 지름은 멀쩡하고 높이·무게가 벗어난 불량품이 정상 무리 한가운데에 찍힙니다. 눈으로도, 모델로도 잡히지 않습니다.</p></div>
+  <div><small><span class="n">2</span>적용 방식</small><b>측정값 4개 → 규격 이탈도 1개</b><p>각 측정값을 허용 편차의 배수(z값)로 바꾸고, 네 방향의 이탈을 거리 하나로 합쳐 세 번째 축으로 세웁니다.</p></div>
+  <div><small><span class="n">3</span>달라진 점</small><b>놓친 불량이 사라집니다</b><p>직선 경계 하나로 나뉘고, 현장 규칙이 "이탈도가 문턱을 넘으면 불량" 한 문장이 됩니다.</p></div>
+</section>
+
+<section class="kpis" id="kpis" aria-live="polite"></section>
+
+<section class="panel">
+  <h2 id="sceneTitle">같은 부품을 보는 세 가지 방식</h2>
+  <div class="linewrap"><canvas id="scene" class="wide" aria-label="부품 측정값을 2차원·3차원·다차원으로 보여 주는 그림"></canvas></div>
+  <div class="legend" id="legend"></div>
+  <div class="flow" id="flow">
+    <span class="s" data-st="0">측정값 4개</span><span class="a">→</span>
+    <span class="s" data-st="1">z값으로 환산</span><span class="a">→</span>
+    <span class="s" data-st="2">이탈도 하나로 합침</span><span class="a">→</span>
+    <span class="s" data-st="3">문턱값과 비교</span><span class="a">→</span>
+    <span class="s" data-st="4">판정</span>
+  </div>
+  <div class="ctrl">
+    <div class="group"><span class="glabel">보는 방식</span><span id="views" class="group"></span></div>
+    <div class="group"><span class="glabel">분류 대상</span><span id="dsets" class="group"></span></div>
+  </div>
+  <div class="ctrl">
+    <div class="group"><span class="glabel">판정 문턱값 (이탈도)</span><input type="range" id="thr" min="0.3" max="4" step="0.02" value="1.54" aria-label="정상과 불량을 가르는 이탈도 문턱값"><span class="val" id="thrv">1.54</span><button id="autocut">자동 문턱값</button></div>
+    <div class="group" id="thr2row"><span class="glabel">불량 / 판정오류 문턱</span><input type="range" id="thr2" min="3" max="8" step="0.05" value="4.15" aria-label="불량과 판정오류를 가르는 이탈도 문턱값"><span class="val" id="thr2v">4.15</span></div>
+  </div>
+  <div class="ctrl">
+    <div class="group"><button class="primary" id="play">❚❚ 정지</button><button id="reset">처음부터</button></div>
+    <div class="group"><span class="glabel">보는 각도</span><input type="range" id="elev" min="6" max="90" step="1" value="22" aria-label="3차원 보는 각도"><span class="val" id="elevv">22°</span></div>
+    <div class="group"><span class="glabel">속도</span><input type="range" id="speed" min="1" max="12" step="1" value="4"><span class="val" id="speedv">4×</span></div>
+  </div>
+  <p class="note" id="sceneNote"></p>
+</section>
+
+<div class="cols">
+  <section class="panel">
+    <h2>모델이 배운 것</h2>
+    <div class="ctrl" style="border-top:0;margin-top:0;padding-top:0">
+      <div class="group"><span class="glabel">모델</span><span id="models" class="group"></span></div>
+    </div>
+    <p class="tiny" id="modelNote"></p>
+    <div class="bars" id="imp"></div>
+    <div class="cmwrap"><h3 id="cmA"></h3><div id="cm2"></div></div>
+    <div class="cmwrap"><h3 id="cmB"></h3><div id="cm3"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>규격 이탈도 축에서 본 모습</h2>
+    <canvas id="strip" aria-label="부품별 규격 이탈도 분포와 판정 문턱값"></canvas>
+    <p class="tiny">문턱값을 움직이면 아래 곡선 위의 세로선이 따라 움직입니다. 놓친 불량은 고객에게 나가고, 과잉 폐기는 멀쩡한 부품을 버립니다.</p>
+    <canvas id="cost" aria-label="문턱값에 따른 놓친 불량과 과잉 폐기 건수"></canvas>
+    <div class="insight" id="insight2"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>입력을 바꿨을 때 — 같은 부품, 같은 분할, 같은 모델 설정</h2>
+  <div class="tw"><table id="cmp"></table></div>
+  <p class="note">시험 세트(전체의 30%)로 채점한 정확도입니다. 훈련과 시험 분할은 네 입력에서 모두 동일하므로, 표에서 달라지는 것은 <b>입력 특성</b>뿐입니다.</p>
+  <canvas id="trend" aria-label="입력별 정확도 비교 막대"></canvas>
+  <div class="insight" id="insight"></div>
+</section>
+
+<section class="panel">
+  <h2>정답이 없는 신규 부품 8개 판정</h2>
+  <div class="tw"><table id="newt"></table></div>
+  <p class="note">규칙 판정은 이탈도와 문턱값만으로, 모델 판정은 학습된 SVC 직선 경계로 내린 결과입니다. 문턱값 슬라이더를 움직이면 규칙 판정이 바뀝니다.</p>
+</section>
+
+<script>const DATA={"D2":{"X":[[5.028,19.99,12.02,45.0],[5.026,19.88,11.99,45.2],[5.026,20.16,11.93,43.8],[4.937,19.59,11.88,44.8],[5.035,19.99,11.9,45.3],[5.004,19.97,12.01,44.9],[4.993,20.04,12.0,45.1],[4.998,20.01,12.03,45.1],[4.901,20.04,12.07,45.6],[5.373,20.08,12.75,45.7],[5.064,19.5,11.97,45.2],[5.135,19.5,12.63,43.9],[5.013,18.68,11.37,43.7],[4.976,19.91,11.96,45.3],[4.86,19.59,12.0,42.2],[5.008,19.93,11.96,45.0],[4.849,19.14,12.06,43.1],[5.014,20.99,11.13,47.2],[5.012,20.19,12.1,45.4],[5.37,20.93,11.81,43.3],[5.078,19.46,12.07,45.0],[5.025,20.31,12.05,44.9],[5.054,20.2,11.87,46.0],[5.067,19.58,11.58,48.8],[5.025,19.85,11.9,45.2],[5.148,19.77,12.06,44.8],[5.065,20.23,11.62,42.4],[4.992,19.97,11.98,45.2],[5.212,20.58,11.8,41.7],[4.627,19.36,12.11,45.3],[5.002,19.97,12.0,45.3],[4.935,18.77,12.71,45.3],[5.087,19.87,12.19,45.9],[4.959,20.01,12.21,46.0],[5.01,19.85,11.91,44.0],[5.053,20.47,11.23,44.0],[4.989,20.0,12.04,44.6],[5.106,19.93,12.25,45.7],[4.996,19.87,11.97,45.3],[4.656,20.17,11.51,45.3],[5.27,18.74,12.46,45.6],[5.072,19.97,11.99,43.8],[4.782,20.92,11.84,45.1],[4.913,19.6,12.55,47.3],[5.239,19.84,12.66,44.7],[4.85,20.08,11.38,47.7],[5.191,20.67,12.53,44.1],[4.981,19.94,12.01,45.1],[4.938,20.0,12.09,45.0],[5.289,19.78,11.36,46.7],[4.927,18.66,12.02,45.9],[4.955,19.86,12.13,45.0],[5.057,20.01,11.16,47.7],[5.005,20.15,12.04,43.7],[5.101,19.74,12.06,44.0],[4.91,19.29,12.04,48.0],[5.009,19.95,11.64,45.3],[4.92,20.0,12.0,46.1],[4.968,19.39,12.63,47.1],[4.968,19.83,11.2,43.3],[4.672,20.05,11.23,44.0],[5.012,20.08,11.95,45.0],[4.775,20.94,11.78,43.9],[5.06,19.13,12.81,45.5],[4.933,20.01,11.78,44.4],[5.005,20.08,12.04,45.0],[5.042,20.22,12.24,45.1],[5.017,20.0,12.67,41.1],[4.985,19.94,12.93,48.2],[5.163,20.27,12.61,46.3],[4.993,20.12,12.0,45.1],[5.029,20.31,11.88,44.4],[4.772,19.96,12.2,41.5],[4.975,19.83,12.08,45.0],[4.926,20.0,12.04,44.6],[4.95,19.62,12.05,46.2],[5.01,19.99,12.14,46.0],[5.005,20.04,11.9,45.2],[4.719,19.36,12.61,46.1],[5.0,20.16,12.05,44.4],[5.015,20.09,11.78,45.0],[4.775,19.55,11.92,46.6],[4.961,20.11,11.99,44.7],[4.674,19.82,11.36,43.6],[4.963,19.9,11.87,46.0],[4.964,20.15,11.87,44.7],[4.989,20.37,11.86,45.2],[4.985,20.08,12.02,45.0],[5.001,20.09,11.95,45.3],[5.045,19.88,12.0,45.1]],"y":[0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,1,1,0,1,0,0,0,1,0,0,1,0,1,1,0,1,0,0,0,1,0,0,0,1,1,0,1,1,1,1,1,0,0,1,1,0,1,0,0,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0],"id":["P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060","P061","P062","P063","P064","P065","P066","P067","P068","P069","P070","P071","P072","P073","P074","P075","P076","P077","P078","P079","P080","P081","P082","P083","P084","P085","P086","P087","P088","P089","P090"],"tr":[0,1,2,3,4,5,6,8,9,10,14,15,16,17,18,20,22,24,25,26,28,29,30,33,35,37,38,41,42,44,45,47,49,50,51,52,53,54,55,56,57,58,59,60,61,65,66,67,68,69,72,73,77,78,79,80,81,82,83,84,85,86,88],"te":[7,11,12,13,19,21,23,27,31,32,34,36,39,40,43,46,48,62,63,64,70,71,74,75,76,87,89]},"D3":{"X":[[4.947,22.95,12.83,46.8],[4.629,20.56,12.32,45.6],[4.543,20.65,11.99,44.5],[4.627,22.98,9.92,45.3],[4.952,20.24,12.26,45.3],[5.035,18.58,12.79,44.8],[4.881,18.43,12.56,44.7],[4.922,20.15,11.95,45.8],[4.994,20.26,12.08,45.0],[4.553,17.24,12.71,48.2],[4.83,20.65,12.36,34.5],[5.033,19.37,10.5,52.6],[5.201,20.37,12.81,48.0],[4.988,20.01,11.98,44.9],[4.967,19.99,12.13,44.0],[5.104,18.78,12.12,42.8],[4.717,19.72,12.94,34.6],[5.047,19.55,12.17,44.3],[4.925,19.9,11.75,44.9],[5.16,22.82,13.93,44.6],[4.804,21.95,13.79,51.9],[4.25,21.57,12.68,46.5],[5.182,19.79,11.51,42.8],[5.804,17.96,11.49,47.2],[5.2,19.09,9.5,46.9],[4.404,22.99,12.64,45.1],[4.58,20.16,11.58,46.8],[5.596,22.21,13.59,43.5],[5.826,22.03,12.83,44.0],[4.188,21.02,10.85,42.6],[4.985,20.0,12.0,45.1],[4.927,19.9,11.85,44.4],[4.945,20.02,11.78,44.0],[5.006,20.06,12.01,44.8],[4.972,19.96,12.03,45.6],[5.011,19.93,11.99,45.1],[5.088,20.28,11.97,48.9],[4.707,19.25,12.47,55.8],[4.998,20.03,11.99,45.1],[4.985,19.62,11.96,45.4],[4.926,20.14,11.95,45.0],[5.01,19.69,12.02,45.3],[5.213,20.4,12.24,42.8],[4.264,19.75,11.82,43.5],[4.83,20.64,10.75,38.4],[5.01,19.96,11.88,44.5],[5.014,19.68,12.11,45.2],[4.439,21.48,11.26,48.9],[5.07,20.19,11.72,44.6],[5.03,20.32,12.14,41.6],[4.909,19.99,11.83,45.2],[5.019,20.01,11.94,45.3],[4.891,19.32,11.11,44.1],[4.507,17.84,10.72,45.6],[5.002,20.06,11.92,44.8],[4.83,19.42,11.08,47.4],[5.225,20.14,11.96,42.5],[5.016,19.92,11.93,44.9],[4.636,19.46,11.86,44.5],[5.004,20.03,11.97,45.1],[5.086,19.7,12.07,45.0],[4.82,21.04,12.03,42.6],[4.953,20.19,11.86,44.1],[4.994,20.17,12.38,44.8],[5.733,19.39,12.96,50.5],[4.785,19.36,12.48,43.5],[4.807,20.25,12.72,43.7],[4.999,19.98,12.01,44.9],[4.985,19.3,12.41,47.6],[4.988,20.02,11.99,45.0],[4.716,20.63,12.39,45.5],[5.413,19.72,10.13,52.3],[5.378,18.28,11.89,50.0],[4.992,20.1,11.73,44.5],[5.281,20.63,11.46,44.0],[4.987,20.06,12.64,43.2],[6.154,19.82,12.07,46.3],[4.978,19.84,11.74,45.2],[4.759,19.3,10.79,51.6],[4.021,19.17,11.18,48.6],[5.054,19.95,12.19,45.6],[5.003,19.97,11.94,44.9],[5.186,20.83,12.07,43.0],[5.061,19.86,11.82,43.9],[4.879,21.29,12.55,42.5],[5.004,20.02,11.98,45.0],[5.001,18.64,11.36,47.2],[4.787,17.51,11.67,41.4],[4.932,20.31,12.27,45.1],[5.079,20.14,12.0,44.7],[5.005,19.86,11.81,45.3],[5.031,19.91,12.15,45.2],[5.095,19.49,11.2,44.7],[5.865,19.61,12.76,41.9],[5.021,19.53,11.81,45.2],[5.03,20.41,12.03,47.9],[4.805,19.27,12.77,44.5],[4.876,19.51,12.58,43.7],[5.616,16.27,10.99,44.1],[4.98,19.69,12.02,45.1],[4.899,20.27,11.84,44.6],[4.802,23.36,11.8,37.7],[4.875,20.76,11.28,46.6],[5.348,19.5,9.89,47.4],[4.964,20.33,12.68,47.4],[4.978,19.81,11.96,43.8],[5.016,20.05,11.97,45.0],[5.357,19.2,12.11,45.0],[5.112,19.03,11.43,46.4],[4.695,20.81,12.25,47.0],[4.63,21.43,12.49,53.2],[4.893,19.92,11.85,44.8],[5.062,21.19,11.82,46.0],[5.03,20.24,12.03,45.6],[4.398,21.05,13.32,48.2],[5.823,19.29,12.28,43.3],[5.064,20.27,12.17,44.4],[4.914,19.87,12.12,45.6],[4.765,20.99,11.66,43.6],[4.947,19.45,11.64,41.0],[4.541,18.02,13.86,42.8],[5.068,20.79,11.33,46.0],[5.273,19.29,9.66,51.3],[4.844,20.1,12.36,47.5],[5.332,21.22,14.15,38.7],[4.305,22.88,13.14,47.9],[5.033,20.1,12.16,45.0],[5.143,20.39,11.37,41.9],[5.815,18.03,12.82,49.3],[5.096,17.39,10.23,39.4],[4.994,19.9,11.88,45.1],[4.978,19.71,11.83,45.0],[4.939,19.87,11.95,44.3],[5.481,20.54,13.83,52.6],[4.962,19.83,12.03,45.4],[4.968,20.73,11.95,47.6],[5.006,19.98,12.03,45.4],[5.023,20.12,12.37,44.6],[5.254,18.65,11.8,47.0],[4.98,19.94,12.07,44.8],[5.059,21.21,11.88,43.5],[4.857,20.17,11.99,41.3],[5.159,18.84,11.62,46.9],[4.8,19.49,11.27,46.9],[5.154,18.69,10.18,40.3],[4.975,19.77,11.87,45.2],[5.089,19.97,12.16,44.3],[4.879,18.7,11.7,44.6],[4.992,20.21,11.84,44.9],[4.76,19.96,11.86,47.9]],"y":[2,1,1,2,0,1,1,0,0,2,2,2,1,0,0,1,2,0,0,2,2,2,1,2,2,2,1,2,2,2,0,0,0,0,0,0,1,2,0,0,0,0,1,2,2,0,0,2,0,1,0,0,1,2,0,1,1,0,1,0,0,1,0,0,2,1,1,0,1,0,1,2,2,0,1,1,2,0,2,2,0,0,1,0,1,0,1,2,0,0,0,0,1,2,0,1,1,1,2,0,0,2,1,2,1,0,0,1,1,1,2,0,1,0,2,2,0,0,1,1,2,1,2,1,2,2,0,1,2,2,0,0,0,2,0,1,0,0,1,0,1,1,1,1,2,0,0,1,0,1],"id":["Q001","Q002","Q003","Q004","Q005","Q006","Q007","Q008","Q009","Q010","Q011","Q012","Q013","Q014","Q015","Q016","Q017","Q018","Q019","Q020","Q021","Q022","Q023","Q024","Q025","Q026","Q027","Q028","Q029","Q030","Q031","Q032","Q033","Q034","Q035","Q036","Q037","Q038","Q039","Q040","Q041","Q042","Q043","Q044","Q045","Q046","Q047","Q048","Q049","Q050","Q051","Q052","Q053","Q054","Q055","Q056","Q057","Q058","Q059","Q060","Q061","Q062","Q063","Q064","Q065","Q066","Q067","Q068","Q069","Q070","Q071","Q072","Q073","Q074","Q075","Q076","Q077","Q078","Q079","Q080","Q081","Q082","Q083","Q084","Q085","Q086","Q087","Q088","Q089","Q090","Q091","Q092","Q093","Q094","Q095","Q096","Q097","Q098","Q099","Q100","Q101","Q102","Q103","Q104","Q105","Q106","Q107","Q108","Q109","Q110","Q111","Q112","Q113","Q114","Q115","Q116","Q117","Q118","Q119","Q120","Q121","Q122","Q123","Q124","Q125","Q126","Q127","Q128","Q129","Q130","Q131","Q132","Q133","Q134","Q135","Q136","Q137","Q138","Q139","Q140","Q141","Q142","Q143","Q144","Q145","Q146","Q147","Q148","Q149","Q150"],"tr":[0,1,3,4,5,7,9,10,12,13,14,16,17,18,23,24,27,28,29,31,32,34,35,36,38,40,41,42,43,44,45,47,48,49,52,53,55,58,59,60,61,62,63,64,68,69,70,71,73,74,75,76,77,78,79,80,81,82,83,84,86,87,88,89,92,94,95,96,98,99,101,102,104,105,106,107,108,109,110,111,113,117,119,120,121,122,123,124,125,129,130,132,133,134,136,137,138,139,140,142,143,145,146,147,149],"te":[2,6,8,11,15,19,20,21,22,25,26,30,33,37,39,46,50,51,54,56,57,65,66,67,72,85,90,91,93,97,100,103,112,114,115,116,118,126,127,128,131,135,141,144,148]},"NEW":{"X":[[4.963,19.75,11.97,45.2],[5.101,20.04,11.87,44.3],[5.042,20.37,12.04,44.3],[4.654,19.93,11.38,43.7],[4.795,18.8,12.62,44.7],[4.905,20.26,12.36,42.4],[4.154,20.05,11.93,43.0],[4.476,19.21,10.55,38.2]],"id":["N001","N002","N003","N004","N005","N006","N007","N008"]}};</script>
+<script>const $ = id => document.getElementById(id);
+const FF = 'system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+const font = (s,w=400) => `${w} ${s}px ${FF}`;
+const COL = {steel:'#1c2530',panel:'#243140',panel2:'#2b3a4b',rule:'#3a4a5c',text:'#e6edf3',muted:'#8ea0b3',run:'#3cc6b0',warn:'#f2c230',stop:'#e5533d',info:'#63b3ed'};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());}
+function hnoise(a,b,c){return gauss(rng(((a*73856093)^(b*19349663)^(c*83492791))>>>0));}
+const sum=a=>a.reduce((x,y)=>x+y,0), mean=a=>a.length?sum(a)/a.length:0;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), sigmoid=z=>1/(1+Math.exp(-z));
+const dot=(w,x)=>{let s=0;for(let i=0;i<w.length;i++)s+=w[i]*x[i];return s;};
+const fmt=(v,d=0)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function fit(c,h){
+  const dpr=window.devicePixelRatio||1, w=c.clientWidth||c.parentElement.clientWidth;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.height=h+'px';}
+  c.getContext('2d').setTransform(dpr,0,0,dpr,0,0); return w;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+function floorGrid(ctx,W,H){ctx.strokeStyle='rgba(142,160,179,.07)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}}
+function solve(A,b){const n=b.length;A=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[p][i]))p=k;[A[i],A[p]]=[A[p],A[i]];
+    const d=A[i][i]||1e-12;for(let k=i+1;k<n;k++){const f=A[k][i]/d;for(let j=i;j<=n;j++)A[k][j]-=f*A[i][j];}}
+  const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/(A[i][i]||1e-12);}return x;}
+function ridge(X,y,lam=1e-3){const d=X[0].length,A=Array.from({length:d},()=>Array(d).fill(0)),b=Array(d).fill(0);
+  for(let n=0;n<X.length;n++){const x=X[n];for(let i=0;i<d;i++){b[i]+=x[i]*y[n];for(let j=i;j<d;j++)A[i][j]+=x[i]*x[j];}}
+  for(let i=0;i<d;i++){for(let j=0;j<i;j++)A[i][j]=A[j][i];if(i>0)A[i][i]+=lam*X.length;}return solve(A,b);}
+function niceTicks(a,b,n){const span=b-a||1,s0=span/n,m=10**Math.floor(Math.log10(s0)),st=[1,2,2.5,5,10].map(k=>k*m).find(s=>s>=s0);
+  const o=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(8));return o;}
+const fmtN=v=>Math.abs(v)>=10000?(v/10000).toFixed(v%10000?1:0)+'만':(+v.toFixed(2)).toLocaleString('ko-KR');
+function chart(c,h,o){
+  const W=fit(c,h),ctx=c.getContext('2d');ctx.clearRect(0,0,W,h);
+  const L=o.left??46,R=o.right??12,T=o.top??10,B=o.bottom??24,pw=W-L-R,ph=h-T-B;
+  const X=x=>L+(x-o.xmin)/((o.xmax-o.xmin)||1)*pw, Y=y=>T+(1-(y-o.ymin)/((o.ymax-o.ymin)||1))*ph;
+  ctx.save();ctx.beginPath();ctx.rect(L,T,pw,ph);ctx.clip();
+  (o.bands||[]).forEach(b=>{const y1=Y(Math.min(b.y1,o.ymax)),y0=Y(Math.max(b.y0,o.ymin));ctx.fillStyle=b.color;ctx.fillRect(L,y1,pw,y0-y1);
+    if(b.label){ctx.fillStyle=b.tcolor||COL.muted;ctx.font=font(11);ctx.textAlign='right';ctx.fillText(b.label,L+pw-6,y1+14);}});
+  (o.vbands||[]).forEach(b=>{ctx.fillStyle=b.color;ctx.fillRect(X(b.x0),T,Math.max(1,X(b.x1)-X(b.x0)),ph);});
+  ctx.restore();
+  ctx.font=font(11);ctx.lineWidth=1;
+  (o.yticks||niceTicks(o.ymin,o.ymax,4)).forEach(v=>{const y=Y(v);ctx.strokeStyle='rgba(142,160,179,.12)';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();
+    ctx.fillStyle=COL.muted;ctx.textAlign='right';ctx.fillText((o.yfmt||fmtN)(v),L-6,y+4);});
+  (o.xticks||niceTicks(o.xmin,o.xmax,6)).forEach(v=>{ctx.fillStyle=COL.muted;ctx.textAlign='center';ctx.fillText((o.xfmt||fmtN)(v),X(v),T+ph+16);});
+  if(o.ylabel){ctx.save();ctx.translate(11,T+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillStyle=COL.muted;ctx.fillText(o.ylabel,0,0);ctx.restore();}
+  ctx.save();ctx.beginPath();ctx.rect(L,T-2,pw,ph+4);ctx.clip();
+  (o.series||[]).forEach(s=>{
+    if(s.type==='dots'){ctx.fillStyle=s.color;s.pts.forEach(p=>{ctx.globalAlpha=s.alpha??.8;ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),p[2]||s.r||2.5,0,7);ctx.fill();});ctx.globalAlpha=1;return;}
+    if(s.type==='bars'){ctx.fillStyle=s.color;const bw=s.bw||(pw/(o.xmax-o.xmin))*.7;s.pts.forEach(p=>{const y=Y(p[1]),y0=Y(Math.max(o.ymin,0));ctx.fillRect(X(p[0])-bw/2,Math.min(y,y0),bw,Math.abs(y0-y));});return;}
+    if(!s.pts.length)return;
+    ctx.beginPath();s.pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);if(i===0)ctx.moveTo(x,y);else if(s.step){ctx.lineTo(x,Y(s.pts[i-1][1]));ctx.lineTo(x,y);}else ctx.lineTo(x,y);});
+    if(s.fill){ctx.save();ctx.lineTo(X(s.pts[s.pts.length-1][0]),Y(o.ymin));ctx.lineTo(X(s.pts[0][0]),Y(o.ymin));ctx.closePath();ctx.fillStyle=s.fill;ctx.fill();ctx.restore();
+      ctx.beginPath();s.pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);if(i===0)ctx.moveTo(x,y);else if(s.step){ctx.lineTo(x,Y(s.pts[i-1][1]));ctx.lineTo(x,y);}else ctx.lineTo(x,y);});}
+    ctx.strokeStyle=s.color;ctx.lineWidth=s.width||2;ctx.setLineDash(s.dash||[]);ctx.stroke();ctx.setLineDash([]);});
+  ctx.restore();
+  (o.hlines||[]).forEach(l=>{const y=Y(l.y);ctx.strokeStyle=l.color;ctx.lineWidth=l.width||1.5;ctx.setLineDash(l.dash||[5,4]);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.setLineDash([]);
+    if(l.label){ctx.fillStyle=l.color;ctx.font=font(11,600);ctx.textAlign='left';ctx.fillText(l.label,L+6,y-5);}});
+  (o.vlines||[]).forEach(l=>{const x=X(l.x);ctx.strokeStyle=l.color;ctx.lineWidth=l.width||1.5;ctx.setLineDash(l.dash||[4,3]);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+ph);ctx.stroke();ctx.setLineDash([]);
+    if(l.label){ctx.fillStyle=l.color;ctx.font=font(11,600);ctx.textAlign=l.align||'left';ctx.fillText(l.label,x+(l.align==='right'?-5:5),T+12);}});
+  return {X,Y,L,T,pw,ph,W,ctx};
+}
+function kpis(el,arr){el.innerHTML=arr.map(([v,l,c])=>`<div class="kpi ${c||''}"><b>${v}</b><span>${l}</span></div>`).join('');}
+function loop(fn){let last=performance.now();function f(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;fn(dt,ts);requestAnimationFrame(f);}requestAnimationFrame(f);}
+
+/* ── 표준화 ───────────────────────────────────────────── */
+function fitScaler(X){
+  const d=X[0].length, mu=Array(d).fill(0), sd=Array(d).fill(0);
+  for(const r of X) for(let j=0;j<d;j++) mu[j]+=r[j];
+  for(let j=0;j<d;j++) mu[j]/=X.length;
+  for(const r of X) for(let j=0;j<d;j++) sd[j]+=(r[j]-mu[j])**2;
+  for(let j=0;j<d;j++){ sd[j]=Math.sqrt(sd[j]/X.length); if(sd[j]<1e-12) sd[j]=1; }
+  return {mu,sd};
+}
+const applyScaler=(S,X)=>X.map(r=>r.map((v,j)=>(v-S.mu[j])/S.sd[j]));
+
+/* ── KNN (다수결, 동점이면 낮은 번호) ─────────────────── */
+function knnFit(Xs,y,k){ return {Xs,y,k}; }
+function knnPredict(m,Zs,nCls){
+  return Zs.map(z=>{
+    const d=m.Xs.map((r,i)=>{let s=0;for(let j=0;j<r.length;j++)s+=(r[j]-z[j])**2;return [s,i];});
+    d.sort((a,b)=>a[0]-b[0]);
+    const c=Array(nCls).fill(0);
+    for(let i=0;i<m.k;i++) c[m.y[d[i][1]]]++;
+    let best=0; for(let i=1;i<nCls;i++) if(c[i]>c[best]) best=i;
+    return best;
+  });
+}
+
+/* ── SVM (이진, 단순화 SMO) ───────────────────────────── */
+function svmFit(Xs,yPM,opt){
+  const n=Xs.length, C=opt.C??1, rbf=opt.kernel==='rbf', g=opt.gamma??1;
+  const K=Array.from({length:n},()=>new Float64Array(n));
+  for(let i=0;i<n;i++) for(let j=i;j<n;j++){
+    let s=0;
+    if(rbf){ for(let t=0;t<Xs[i].length;t++) s+=(Xs[i][t]-Xs[j][t])**2; s=Math.exp(-g*s); }
+    else   { for(let t=0;t<Xs[i].length;t++) s+=Xs[i][t]*Xs[j][t]; }
+    K[i][j]=s; K[j][i]=s;
+  }
+  const a=new Float64Array(n); let b=0, passes=0;
+  const tol=1e-3, maxPasses=12;
+  let seed=7; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff;};
+  const f=i=>{ let s=b; for(let j=0;j<n;j++) if(a[j]) s+=a[j]*yPM[j]*K[j][i]; return s; };
+  let iter=0;
+  while(passes<maxPasses && iter<4000){
+    iter++; let changed=0;
+    for(let i=0;i<n;i++){
+      const Ei=f(i)-yPM[i];
+      if((yPM[i]*Ei<-tol && a[i]<C) || (yPM[i]*Ei>tol && a[i]>0)){
+        let j=i; while(j===i) j=Math.floor(rnd()*n);
+        const Ej=f(j)-yPM[j], ai=a[i], aj=a[j];
+        let L,H;
+        if(yPM[i]!==yPM[j]){ L=Math.max(0,aj-ai); H=Math.min(C,C+aj-ai); }
+        else{ L=Math.max(0,ai+aj-C); H=Math.min(C,ai+aj); }
+        if(H-L<1e-12) continue;
+        const eta=2*K[i][j]-K[i][i]-K[j][j];
+        if(eta>=-1e-12) continue;
+        let ajN=aj-yPM[j]*(Ei-Ej)/eta;
+        ajN=Math.min(H,Math.max(L,ajN));
+        if(Math.abs(ajN-aj)<1e-6) continue;
+        const aiN=ai+yPM[i]*yPM[j]*(aj-ajN);
+        const b1=b-Ei-yPM[i]*(aiN-ai)*K[i][i]-yPM[j]*(ajN-aj)*K[i][j];
+        const b2=b-Ej-yPM[i]*(aiN-ai)*K[i][j]-yPM[j]*(ajN-aj)*K[j][j];
+        a[i]=aiN; a[j]=ajN;
+        b=(aiN>0&&aiN<C)?b1:(ajN>0&&ajN<C)?b2:(b1+b2)/2;
+        changed++;
+      }
+    }
+    passes = changed===0 ? passes+1 : 0;
+  }
+  const sv=[]; for(let i=0;i<n;i++) if(a[i]>1e-6) sv.push(i);
+  return {Xs,yPM,a,b,rbf,g,sv,nSV:sv.length};
+}
+function svmScore(m,z){
+  let s=m.b;
+  for(const i of m.sv){
+    let k=0;
+    if(m.rbf){ for(let t=0;t<z.length;t++) k+=(m.Xs[i][t]-z[t])**2; k=Math.exp(-m.g*k); }
+    else     { for(let t=0;t<z.length;t++) k+=m.Xs[i][t]*z[t]; }
+    s+=m.a[i]*m.yPM[i]*k;
+  }
+  return s;
+}
+
+/* ── 다중 분류(일대일 투표) ───────────────────────────── */
+function svcFit(Xs,y,nCls,opt){
+  const pairs=[];
+  for(let A=0;A<nCls;A++) for(let B=A+1;B<nCls;B++){
+    const idx=[]; for(let i=0;i<y.length;i++) if(y[i]===A||y[i]===B) idx.push(i);
+    pairs.push({A,B,m:svmFit(idx.map(i=>Xs[i]), idx.map(i=>y[i]===A?1:-1), opt)});
+  }
+  return {pairs,nCls};
+}
+function svcPredict(M,Zs){
+  return Zs.map(z=>{
+    const v=Array(M.nCls).fill(0);
+    for(const p of M.pairs) (svmScore(p.m,z)>0? v[p.A]++ : v[p.B]++);
+    let best=0; for(let i=1;i<M.nCls;i++) if(v[i]>v[best]) best=i;
+    return best;
+  });
+}
+const gammaScale=Xs=>{
+  const d=Xs[0].length; let m=0,v=0,n=Xs.length*d;
+  for(const r of Xs) for(const x of r) m+=x;  m/=n;
+  for(const r of Xs) for(const x of r) v+=(x-m)**2; v/=n;
+  return 1/(d*(v||1));
+};
+
+</script>
+<script>/* ══ 1) 공정 상수와 범주 정의 ══════════════════════════ */
+const TARGET=[5.00,20.00,12.00,45.0], TOL=[0.15,0.60,0.40,1.50];
+const MEAS=['두께','지름','높이','무게'], UNIT=['mm','mm','mm','g'];
+const CLS={
+  D2:{n:2,name:['정상 OK','불량 NG'],short:['정상','불량'],col:[COL.run,COL.warn],title:'2범주 · 정상 / 불량',file:'parts_2class.csv'},
+  D3:{n:3,name:['정상 OK','불량 NG','판정오류 ERR'],short:['정상','불량','판정오류'],col:[COL.run,COL.warn,COL.stop],title:'3범주 · 정상 / 불량 / 판정오류',file:'parts_3class.csv'}
+};
+const COST_MISS=10, COST_OVER=1;                 /* 놓친 불량 10점 · 과잉 폐기 1점 */
+const SETS=[
+  {k:'f1',label:'① 이탈도 1개',  dim:1},
+  {k:'f2',label:'② 두께·지름 2개',dim:2},
+  {k:'f3',label:'③ +이탈도 3개', dim:3},
+  {k:'f4',label:'④ 원자료 4개',  dim:4}
+];
+const MODELS=[{k:'knn',label:'KNN (K=5)'},{k:'lin',label:'SVC 직선'},{k:'rbf',label:'SVC 곡선'}];
+
+/* ══ 2) 특성 만들기와 모델 학습 ════════════════════════ */
+const devOf=r=>Math.sqrt(r.reduce((s,v,j)=>s+((v-TARGET[j])/TOL[j])**2,0));
+const zOf=r=>r.map((v,j)=>(v-TARGET[j])/TOL[j]);
+
+function prepare(key){
+  const raw=DATA[key], y=raw.y, nC=CLS[key].n;
+  const dev=raw.X.map(devOf), z=raw.X.map(zOf);
+  const feats={f1:raw.X.map((r,i)=>[dev[i]]),f2:raw.X.map(r=>[r[0],r[1]]),
+               f3:raw.X.map((r,i)=>[r[0],r[1],dev[i]]),f4:raw.X};
+  const out={X:raw.X,id:raw.id,y,dev,z,tr:raw.tr,te:raw.te,nC,sets:{},
+             devMax:Math.max(...dev),cut:0,cut2:0};
+  for(const S of SETS){
+    const F=feats[S.k];
+    const Xtr=out.tr.map(i=>F[i]), ytr=out.tr.map(i=>y[i]);
+    const sc=fitScaler(Xtr), A=applyScaler(sc,Xtr), ALL=applyScaler(sc,F);
+    const g=gammaScale(A);
+    const fit={knn:knnFit(A,ytr,5),
+               lin:svcFit(A,ytr,nC,{kernel:'linear',C:1}),
+               rbf:svcFit(A,ytr,nC,{kernel:'rbf',C:1,gamma:g})};
+    const pred={knn:knnPredict(fit.knn,ALL,nC),lin:svcPredict(fit.lin,ALL),rbf:svcPredict(fit.rbf,ALL)};
+    const acc={}, cm={}, nSV={};
+    for(const M of MODELS){
+      acc[M.k]=out.te.filter(i=>pred[M.k][i]===y[i]).length/out.te.length;
+      const t=Array.from({length:nC},()=>Array(nC).fill(0));
+      out.te.forEach(i=>t[y[i]][pred[M.k][i]]++);
+      cm[M.k]=t;
+    }
+    nSV.lin=fit.lin.pairs.reduce((s,p)=>s+p.m.nSV,0);
+    nSV.rbf=fit.rbf.pairs.reduce((s,p)=>s+p.m.nSV,0);
+    out.sets[S.k]={F,sc,fit,pred,acc,cm,nSV,grid:{}};
+  }
+  /* 범주 사이의 빈 구간 한가운데를 자동 문턱값으로 잡습니다 */
+  const mx=c=>Math.max(...dev.filter((d,i)=>y[i]===c)), mn=c=>Math.min(...dev.filter((d,i)=>y[i]===c));
+  out.cut=out.cut0=+((mx(0)+mn(1))/2).toFixed(2);
+  out.cut2=out.cut20= nC>2 ? +((mx(1)+mn(2))/2).toFixed(2) : 0;
+  out.range=Array.from({length:nC},(_,c)=>[mn(c),mx(c)]);
+  const pad=(a,f)=>{const lo=Math.min(...a),hi=Math.max(...a),m=(hi-lo)*f;return [lo-m,hi+m];};
+  out.xs=pad(raw.X.map(r=>r[0]),0.08); out.ys=pad(raw.X.map(r=>r[1]),0.08);
+  const q80=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length*0.8)];};
+  out.xr=q80(raw.X.map(r=>Math.abs(r[0]-5.00)))*1.25;
+  out.yr=q80(raw.X.map(r=>Math.abs(r[1]-20.0)))*1.25;
+  /* 신규 부품 */
+  out.newRows=DATA.NEW.X.map((r,i)=>({id:DATA.NEW.id[i],x:r,dev:devOf(r)}));
+  const s2=out.sets.f2, s3=out.sets.f3;
+  out.newRows.forEach(o=>{
+    const a=applyScaler(s2.sc,[[o.x[0],o.x[1]]]), b=applyScaler(s3.sc,[[o.x[0],o.x[1],o.dev]]);
+    o.m2=svcPredict(s2.fit.lin,a)[0]; o.m3=svcPredict(s3.fit.lin,b)[0];
+    o.k2=knnPredict(s2.fit.knn,a,nC)[0];
+  });
+  return out;
+}
+
+/* ══ 3) 화면 상태 ══════════════════════════════════════ */
+let dsKey='D2', view='3d', mdl='lin', running=true, speed=4, elev=22;
+let azim=-0.95, cursor=0, acc=0, S=null;
+const ST={};
+
+/* ══ 4) 3차원 투영 ═════════════════════════════════════ */
+function projector(W,H){
+  const e=elev*Math.PI/180, ce=Math.cos(e), se=Math.sin(e), ca=Math.cos(azim), sa=Math.sin(azim);
+  const sxy=Math.min(W*0.115,H*0.37), sz=H*0.60, cx=W/2;
+  const f=clamp((se-0.5)/0.5,0,1), cy=(H-58)*(1-f)+H*0.52*f;
+  return p=>{
+    const rx=(-sa*p[0]+ca*p[1])*sxy;
+    const uy=(-se*ca*p[0]-se*sa*p[1])*sxy+ce*p[2]*sz;
+    return [cx+rx, cy-uy, ce*ca*p[0]+ce*sa*p[1]+se*p[2]];
+  };
+}
+const nx=v=>clamp((v-5.00)/S.xr,-1.8,1.8);
+const ny=v=>clamp((v-20.0)/S.yr,-1.8,1.8);
+const nz=v=>v/S.devMax;
+
+/* ══ 5) 장면 그리기 ════════════════════════════════════ */
+function drawScene(){
+  const c=$('scene'), H=400, W=fit(c,H), ctx=c.getContext('2d');
+  ctx.clearRect(0,0,W,H); floorGrid(ctx,W,H);
+  if(view==='2d') draw2D(ctx,W,H);
+  else if(view==='3d') draw3D(ctx,W,H);
+  else drawMD(ctx,W,H);
+}
+
+/* 5-a) 현장 모니터 화면 ─ 두께·지름 평면 + 결정 영역 */
+function draw2D(ctx,W,H){
+  const L=56,R=20,T=30,B=34, pw=W-L-R, ph=H-T-B;
+  const xs=S.xs, ys=S.ys;
+  const PX=v=>L+(v-xs[0])/(xs[1]-xs[0])*pw, PY=v=>T+(1-(v-ys[0])/(ys[1]-ys[0]))*ph;
+  const st=S.sets.f2, g=gridOf(st,mdl,xs,ys);
+  ctx.save(); ctx.globalAlpha=.18; ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(g.cv,L,T,pw,ph); ctx.restore();
+  ctx.strokeStyle=COL.rule; ctx.lineWidth=1; ctx.strokeRect(L,T,pw,ph);
+  ctx.font=font(11); ctx.fillStyle=COL.muted;
+  niceTicks(xs[0],xs[1],5).forEach(v=>{if(v<xs[0]||v>xs[1])return;ctx.textAlign='center';ctx.fillText(v.toFixed(1),PX(v),T+ph+16);});
+  niceTicks(ys[0],ys[1],5).forEach(v=>{if(v<ys[0]||v>ys[1])return;ctx.textAlign='right';ctx.fillText(v.toFixed(1),L-6,PY(v)+4);});
+  ctx.textAlign='center'; ctx.fillText('두께 (mm)',L+pw/2,T+ph+30);
+  ctx.save();ctx.translate(13,T+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('지름 (mm)',0,0);ctx.restore();
+  /* 목표 규격 */
+  ctx.strokeStyle=COL.text; ctx.lineWidth=1.6; ctx.beginPath();
+  ctx.moveTo(PX(5)-9,PY(20));ctx.lineTo(PX(5)+9,PY(20));ctx.moveTo(PX(5),PY(20)-9);ctx.lineTo(PX(5),PY(20)+9);ctx.stroke();
+  /* 부품 */
+  const pred=S.sets.f2.pred[mdl], isTe=new Set(S.te);
+  S.X.forEach((r,i)=>{
+    const x=PX(clamp(r[0],xs[0],xs[1])), y=PY(clamp(r[1],ys[0],ys[1])), te=isTe.has(i);
+    ctx.fillStyle=CLS[dsKey].col[S.y[i]]; ctx.globalAlpha=te?1:.34;
+    if(S.y[i]===0){ctx.beginPath();ctx.arc(x,y,te?4.6:3.4,0,7);ctx.fill();}
+    else if(S.y[i]===1){ctx.fillRect(x-(te?4:3),y-(te?4:3),te?8:6,te?8:6);}
+    else{ctx.beginPath();ctx.moveTo(x,y-(te?5:4));ctx.lineTo(x+(te?4.6:3.6),y+(te?3.4:2.6));ctx.lineTo(x-(te?4.6:3.6),y+(te?3.4:2.6));ctx.closePath();ctx.fill();}
+    ctx.globalAlpha=1;
+    if(te&&pred[i]!==S.y[i]){
+      ctx.strokeStyle=COL.stop;ctx.lineWidth=2.2;ctx.beginPath();
+      ctx.moveTo(x-7,y-7);ctx.lineTo(x+7,y+7);ctx.moveTo(x+7,y-7);ctx.lineTo(x-7,y+7);ctx.stroke();
+    }
+    if(i===cursor){ctx.strokeStyle=COL.info;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.stroke();}
+  });
+  const wrong=S.te.filter(i=>pred[i]!==S.y[i]).length;
+  banner(ctx,W,H,wrong? '시험 부품 '+S.te.length+'개 중 '+wrong+'개를 틀렸습니다 — 빨간 X'
+                      : '시험 부품 '+S.te.length+'개를 모두 맞혔습니다');
+}
+/* 결정 영역은 모델이 바뀔 때 한 번만 계산해 두고 다시 씁니다 */
+function gridOf(st,m,xs,ys){
+  const key=m+'|'+dsKey;
+  if(st.grid[key]) return st.grid[key];
+  const w=132,h=99,pts=[];
+  for(let j=0;j<h;j++) for(let i=0;i<w;i++)
+    pts.push([xs[0]+(i+.5)/w*(xs[1]-xs[0]), ys[0]+(1-(j+.5)/h)*(ys[1]-ys[0])]);
+  const Z=applyScaler(st.sc,pts);
+  const lab = m==='knn' ? knnPredict(st.fit.knn,Z,S.nC) : svcPredict(st.fit[m],Z);
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+  const ic=cv.getContext('2d'), im=ic.createImageData(w,h);
+  const rgb=CLS[dsKey].col.map(c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
+  for(let p=0;p<lab.length;p++){const c=rgb[lab[p]];
+    im.data[p*4]=c[0];im.data[p*4+1]=c[1];im.data[p*4+2]=c[2];im.data[p*4+3]=255;}
+  ic.putImageData(im,0,0);
+  return st.grid[key]={cv};
+}
+
+/* 5-b) 이탈도 축을 세운 3차원 */
+function draw3D(ctx,W,H){
+  const P=projector(W,H), cut=S.cut, cut2=S.cut2;
+  const floor=[[-1.05,-1.05,0],[1.05,-1.05,0],[1.05,1.05,0],[-1.05,1.05,0]].map(P);
+  ctx.strokeStyle='rgba(142,160,179,.22)'; ctx.lineWidth=1;
+  ctx.beginPath(); floor.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke();
+  ctx.strokeStyle='rgba(142,160,179,.10)';
+  for(let t=1;t<6;t++){
+    const f=-1.05+t*2.10/6;
+    let a=P([f,-1.05,0]),b=P([f,1.05,0]); ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    a=P([-1.05,f,0]);b=P([1.05,f,0]); ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  }
+  /* 이탈도 눈금 기둥 */
+  const base=[-1.05,-1.05];
+  const top=P([base[0],base[1],nz(S.devMax)]), bot=P([base[0],base[1],0]);
+  ctx.strokeStyle=COL.rule;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bot[0],bot[1]);ctx.lineTo(top[0],top[1]);ctx.stroke();
+  ctx.font=font(11);ctx.fillStyle=COL.muted;ctx.textAlign='right';
+  niceTicks(0,S.devMax,4).forEach(v=>{const p=P([base[0],base[1],nz(v)]);ctx.fillText(v.toFixed(0),p[0]-6,p[1]+4);});
+  const lab=P([base[0],base[1],nz(S.devMax)+0.18]);
+  ctx.fillStyle=COL.info;ctx.font=font(11,650);ctx.fillText('이탈도',lab[0]+2,lab[1]);
+  /* 점 — 평면 아래 → 평면 → 평면 위 순서로 그립니다 */
+  const pts=S.X.map((r,i)=>({i,p:[nx(r[0]),ny(r[1]),nz(S.dev[i])],d:S.dev[i]}));
+  const teSet=new Set(S.te), pred=S.sets.f3.pred[mdl];
+  const dot=o=>{
+    const q=P(o.p), c=CLS[dsKey].col[S.y[o.i]], te=teSet.has(o.i);
+    ctx.globalAlpha=te?1:.38; ctx.fillStyle=c;
+    ctx.beginPath();ctx.arc(q[0],q[1],te?4.4:3.2,0,7);ctx.fill();ctx.globalAlpha=1;
+    if(te&&pred[o.i]!==S.y[o.i]){ctx.strokeStyle=COL.stop;ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(q[0]-6,q[1]-6);ctx.lineTo(q[0]+6,q[1]+6);ctx.moveTo(q[0]+6,q[1]-6);ctx.lineTo(q[0]-6,q[1]+6);ctx.stroke();}
+    if(o.i===cursor){
+      const f=P([o.p[0],o.p[1],0]);
+      ctx.strokeStyle=COL.info;ctx.lineWidth=1.6;ctx.setLineDash([4,3]);
+      ctx.beginPath();ctx.moveTo(f[0],f[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();ctx.arc(q[0],q[1],9,0,7);ctx.stroke();
+    }
+  };
+  const plane=(h,col,txt)=>{
+    const q=[[-1.05,-1.05,nz(h)],[1.05,-1.05,nz(h)],[1.05,1.05,nz(h)],[-1.05,1.05,nz(h)]].map(P);
+    ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+    ctx.fillStyle=col+'2e';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.stroke();
+    const e=q.reduce((a,b)=>b[0]>a[0]?b:a);
+    ctx.fillStyle=col;ctx.font=font(11,650);ctx.textAlign='left';
+    ctx.fillText(txt+' '+h.toFixed(2),Math.min(e[0]+7,W-92),e[1]+4);
+  };
+  const layer=(lo,hi)=>pts.filter(o=>o.d>=lo&&o.d<hi).sort((a,b)=>P(a.p)[2]-P(b.p)[2]).forEach(dot);
+  layer(-1,cut); plane(cut,COL.warn,'정상 / 불량 문턱');
+  if(S.nC>2){ layer(cut,cut2); plane(cut2,COL.stop,'판정오류 문턱'); layer(cut2,1e9); }
+  else layer(cut,1e9);
+  banner(ctx,W,H,elev>78?'지금이 현장 모니터 화면과 같은 각도입니다 — 두 무리가 다시 겹쳐 보입니다'
+                       :'보는 각도를 90°로 올리면 현장 모니터 화면과 똑같아집니다');
+}
+
+/* 5-c) 다차원 ─ 평행좌표 */
+function drawMD(ctx,W,H){
+  const L=60,R=112,T=42,B=40, pw=W-L-R, ph=H-T-B, gap=pw*0.10;
+  const zw=pw-gap-90, ax=k=>L+k*(zw/3), dx=L+zw+gap+40;
+  const ZY=v=>T+(1-(clamp(v,-6.5,6.5)+6.5)/13)*ph;
+  const DY=v=>T+(1-clamp(v,0,S.devMax)/S.devMax)*ph;
+  ctx.strokeStyle=COL.rule;ctx.lineWidth=1;ctx.font=font(11);
+  for(let k=0;k<4;k++){
+    ctx.beginPath();ctx.moveTo(ax(k),T);ctx.lineTo(ax(k),T+ph);ctx.stroke();
+    ctx.fillStyle=COL.muted;ctx.textAlign='center';ctx.fillText(MEAS[k],ax(k),T+ph+18);
+  }
+  ctx.beginPath();ctx.moveTo(dx,T);ctx.lineTo(dx,T+ph);ctx.stroke();
+  ctx.fillStyle=COL.info;ctx.textAlign='center';ctx.font=font(11,650);
+  ctx.fillText('규격 이탈도',dx,T+ph+18);
+  ctx.font=font(11);ctx.fillStyle=COL.muted;ctx.textAlign='right';
+  [-6,-3,0,3,6].forEach(v=>ctx.fillText(v>0?'+'+v:''+v,L-8,ZY(v)+4));
+  ctx.textAlign='left';
+  niceTicks(0,S.devMax,4).forEach(v=>ctx.fillText(v.toFixed(0),dx+8,DY(v)+4));
+  ctx.textAlign='center';ctx.fillStyle=COL.muted;
+  ctx.fillText('허용 편차의 배수 (z값) — 0이 목표 규격',L+zw/2,T-12);
+  /* 규격 중심선 */
+  ctx.strokeStyle='rgba(230,237,243,.45)';ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(L-6,ZY(0));ctx.lineTo(L+zw+8,ZY(0));ctx.stroke();ctx.setLineDash([]);
+  /* 문턱선 */
+  ctx.strokeStyle=COL.warn;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(dx-46,DY(S.cut));ctx.lineTo(dx+40,DY(S.cut));ctx.stroke();
+  if(S.nC>2){ctx.strokeStyle=COL.stop;ctx.beginPath();ctx.moveTo(dx-46,DY(S.cut2));ctx.lineTo(dx+40,DY(S.cut2));ctx.stroke();}
+  ctx.setLineDash([]);
+  ctx.font=font(11,650);ctx.textAlign='right';
+  ctx.fillStyle=COL.warn;ctx.fillText('문턱 '+S.cut.toFixed(2),dx-50,DY(S.cut)+4);
+  if(S.nC>2){ctx.fillStyle=COL.stop;ctx.fillText('문턱 '+S.cut2.toFixed(2),dx-50,DY(S.cut2)+4);}
+  /* 부품 90(150)개 */
+  S.z.forEach((zr,i)=>{
+    ctx.strokeStyle=CLS[dsKey].col[S.y[i]];ctx.globalAlpha=i===cursor?1:.22;ctx.lineWidth=i===cursor?2.4:1;
+    ctx.beginPath();zr.forEach((v,k)=>k?ctx.lineTo(ax(k),ZY(v)):ctx.moveTo(ax(k),ZY(v)));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(ax(3),ZY(zr[3]));ctx.lineTo(dx,DY(S.dev[i]));ctx.stroke();
+    ctx.globalAlpha=1;
+  });
+  const zr=S.z[cursor];
+  ctx.fillStyle=CLS[dsKey].col[S.y[cursor]];
+  zr.forEach((v,k)=>{ctx.beginPath();ctx.arc(ax(k),ZY(v),3.6,0,7);ctx.fill();});
+  ctx.beginPath();ctx.arc(dx,DY(S.dev[cursor]),5,0,7);ctx.fill();
+  /* 현재 부품 설명 상자 */
+  const bx=W-R+6, by=T+6;
+  ctx.fillStyle=COL.panel2;rr(ctx,bx,by,R-14,104,6);ctx.fill();
+  ctx.strokeStyle=COL.rule;ctx.stroke();
+  ctx.fillStyle=COL.text;ctx.font=font(12,650);ctx.textAlign='left';
+  ctx.fillText(S.id[cursor],bx+9,by+18);
+  ctx.font=font(11);ctx.fillStyle=COL.muted;
+  zr.forEach((v,k)=>ctx.fillText(MEAS[k]+' '+(v>0?'+':'')+v.toFixed(1),bx+9,by+34+k*14));
+  ctx.fillStyle=COL.info;ctx.font=font(11,650);
+  ctx.fillText('이탈도 '+S.dev[cursor].toFixed(2),bx+9,by+94);
+  banner(ctx,W,H,'벗어나는 축은 부품마다 다릅니다 — 그래서 축 하나만 보면 잡히지 않습니다');
+}
+
+function banner(ctx,W,H,txt){
+  ctx.font=font(11.5,650);ctx.textAlign='left';ctx.fillStyle=COL.info;
+  ctx.fillText(txt,10,15);
+  ctx.font=font(11);ctx.textAlign='right';ctx.fillStyle=COL.muted;
+  ctx.fillText(({'2d':'현장 모니터 화면','3d':'이탈도 축을 세운 화면','md':'원자료 4개를 한눈에'})[view]+' · '+CLS[dsKey].title,W-6,H-6);
+}
+
+/* ══ 6) 패널 ═══════════════════════════════════════════ */
+function cmHTML(t,el){
+  const s=CLS[dsKey].short, n=S.nC;
+  let h='<div class="cm '+(n>2?'c3':'')+'"><div class="h"></div>'+s.map(x=>'<div class="h">'+x+'으로 판정</div>').join('');
+  for(let r=0;r<n;r++){
+    h+='<div class="h">실제 '+s[r]+'</div>';
+    for(let c=0;c<n;c++){
+      const cls = r===c?'tp' : (c<r?'me':'fp');
+      h+='<div class="'+cls+'">'+t[r][c]+'</div>';
+    }
+  }
+  $(el).innerHTML=h+'</div>';
+}
+function ruleCount(cut,cut2){
+  let miss=0,over=0;
+  S.te.forEach(i=>{
+    const d=S.dev[i];
+    if(S.y[i]>0 && d<=cut) miss++;
+    if(S.y[i]===0 && d>cut) over++;
+  });
+  return {miss,over,cost:miss*COST_MISS+over*COST_OVER};
+}
+function renderPanels(){
+  const s2=S.sets.f2, s3=S.sets.f3;
+  const miss=st=>{let m=0;S.te.forEach(i=>{if(S.y[i]>0&&st.pred[mdl][i]===0)m++;});return m;};
+  const m2=miss(s2), m3=miss(s3), rc=ruleCount(S.cut,S.cut2);
+  const save=(m2*COST_MISS+S.te.filter(i=>S.y[i]===0&&s2.pred[mdl][i]>0).length)
+            -(m3*COST_MISS+S.te.filter(i=>S.y[i]===0&&s3.pred[mdl][i]>0).length);
+  kpis($('kpis'),[
+    [S.X.length+'개','부품 (훈련 '+S.tr.length+' · 시험 '+S.te.length+')'],
+    [s2.acc[mdl].toFixed(3),'두께·지름 2차원 정확도','bad'],
+    [s3.acc[mdl].toFixed(3),'+이탈도 3차원 정확도','good'],
+    [m2+'건','2차원이 놓친 불량','bad'],
+    [m3+'건','3차원이 놓친 불량','good'],
+    [Math.abs(save)+'점','손실 점수 '+(save>=0?'절감':'증가'),save>=0?'good':'bad']
+  ]);
+  $('imp').innerHTML=SETS.map(S2=>{
+    const a=S.sets[S2.k].acc[mdl];
+    return '<div class="hb"><span>'+S2.label+'</span><span class="t"><i style="width:'+(a*100).toFixed(1)+'%;background:'+
+      (a>=.99?COL.run:a>=.9?COL.info:COL.warn)+'"></i></span><span>'+a.toFixed(3)+'</span></div>';
+  }).join('');
+  $('modelNote').textContent = mdl==='knn'
+    ? '가까운 부품 5개의 다수결로 판정합니다. 경계가 울퉁불퉁해 현장에 설명하기 어렵습니다.'
+    : mdl==='lin'
+    ? '마진이 가장 넓은 직선(평면) 하나로 가릅니다. 서포트 벡터 — 2차원 '+s2.nSV.lin+'개 → 3차원 '+s3.nSV.lin+'개.'
+    : '곡선 경계(RBF)를 그립니다. 2차원에서도 제법 맞히지만 경계를 말로 옮길 수 없습니다.';
+  $('cmA').textContent='② 두께·지름 2개 — 정확도 '+s2.acc[mdl].toFixed(3);
+  $('cmB').textContent='③ +이탈도 3개 — 정확도 '+s3.acc[mdl].toFixed(3);
+  cmHTML(s2.cm[mdl],'cm2'); cmHTML(s3.cm[mdl],'cm3');
+  drawStrip(); drawCost(rc); drawTrend(); renderTables(m2,m3,rc);
+}
+
+function drawStrip(){
+  const c=$('strip'), n=S.nC;
+  const series=Array.from({length:n},(_,k)=>({type:'dots',color:CLS[dsKey].col[k],r:3.2,alpha:.85,
+    pts:S.dev.map((d,i)=>[d,i]).filter((_,i)=>S.y[i]===k).map(([d,i])=>[d,k+1+(hnoise(i,k,3)*0.13)])}));
+  const v=[{x:S.cut,color:COL.warn,label:'문턱 '+S.cut.toFixed(2)}];
+  if(n>2) v.push({x:S.cut2,color:COL.stop,label:S.cut2.toFixed(2),align:'left'});
+  const G=chart(c,150,{xmin:0,xmax:Math.ceil(S.devMax)+0.4,ymin:0.4,ymax:n+0.7,series,vlines:v,
+    yticks:[],xfmt:x=>x.toFixed(0),left:66,bottom:42,
+    bands:Array.from({length:n},(_,k)=>({y0:k+0.62,y1:k+1.38,color:'rgba(142,160,179,.05)'}))});
+  const ctx=c.getContext('2d');
+  ctx.font=font(11);ctx.textAlign='right';
+  for(let k=0;k<n;k++){ctx.fillStyle=CLS[dsKey].col[k];ctx.fillText(CLS[dsKey].short[k],G.L-8,G.Y(k+1)+4);}
+  ctx.textAlign='center';ctx.fillStyle=COL.muted;
+  ctx.fillText('규격 이탈도 (허용 편차의 배수)',G.L+G.pw/2,146);
+}
+function drawCost(rc){
+  const xs=[], A=[], B=[];
+  for(let t=0.3;t<=Math.ceil(S.devMax);t+=0.05){
+    const r=ruleCount(+t.toFixed(2),S.cut2); xs.push(+t.toFixed(2)); A.push(r.miss); B.push(r.over);
+  }
+  const mx=Math.max(4,...A,...B);
+  chart($('cost'),150,{xmin:0.3,xmax:Math.ceil(S.devMax),ymin:0,ymax:mx*1.15,
+    series:[{pts:xs.map((x,i)=>[x,A[i]]),color:COL.stop,width:2,step:true},
+            {pts:xs.map((x,i)=>[x,B[i]]),color:COL.warn,width:2,step:true}],
+    vlines:[{x:S.cut,color:COL.info,label:'현재 문턱',align:S.cut>S.devMax*0.6?'right':'left'}],
+    yfmt:v=>v.toFixed(0),xfmt:v=>v.toFixed(1),ylabel:'시험 부품 건수',left:52,bottom:26});
+  $('insight2').innerHTML=
+    '<p class="'+(rc.cost===0?'g':rc.miss>0?'r':'w')+'">문턱값 '+S.cut.toFixed(2)+' → 놓친 불량 '+rc.miss+'건, 과잉 폐기 '+rc.over+
+    '건, 손실 점수 <b>'+rc.cost+'</b>점입니다. (놓친 불량 1건 = 10점, 과잉 폐기 1건 = 1점)</p>'+
+    '<p class="w">'+(rc.miss>0
+      ? '문턱값을 '+S.range[1][0].toFixed(2)+' 아래로 내리면 놓친 불량이 사라집니다. 대신 과잉 폐기가 늡니다. 불량을 놓치면 안 되는 공정이라면 내리는 쪽이 맞습니다.'
+      : rc.over>0
+      ? '멀쩡한 부품을 '+rc.over+'개 버리고 있습니다. 문턱값을 '+S.range[0][1].toFixed(2)+' 위로 올리면 과잉 폐기가 사라집니다.'
+      : '정상 무리의 최대 이탈도('+S.range[0][1].toFixed(2)+')와 불량 무리의 최소 이탈도('+S.range[1][0].toFixed(2)+') 사이가 비어 있어서, 이 구간 안에서는 문턱값을 어디에 두어도 결과가 같습니다.')+'</p>';
+}
+function drawTrend(){
+  const c=$('trend'), W=c.clientWidth||700, bw=Math.max(6,(W-70)/17*0.8);
+  const series=MODELS.map((M,k)=>({type:'bars',bw:bw,color:[COL.muted,COL.run,COL.info][k],
+    pts:SETS.map((s,i)=>[i*4+k,S.sets[s.k].acc[M.k]])}));
+  chart(c,170,{xmin:-1.2,xmax:15.2,ymin:0.3,ymax:1.06,series,
+    xticks:[1,5,9,13],xfmt:v=>SETS[(v-1)/4].label,yfmt:v=>v.toFixed(1),
+    hlines:[{y:1,color:'rgba(60,198,176,.4)',dash:[3,3]}],left:44,bottom:26});
+}
+function renderTables(m2,m3,rc){
+  const ml=MODELS.find(m=>m.k===mdl).label;
+  const head='<tr><th>입력 특성</th>'+MODELS.map(m=>'<th>'+m.label+'</th>').join('')+
+    '<th>놓친 불량 ('+ml+')</th><th>서포트 벡터 (SVC 직선)</th></tr>';
+  const rows=SETS.map(s=>{
+    const st=S.sets[s.k], best=Math.max(...MODELS.map(m=>st.acc[m.k]));
+    let mm=0; S.te.forEach(i=>{if(S.y[i]>0&&st.pred[mdl][i]===0)mm++;});
+    return '<tr class="'+(s.k==='f3'?'cur':'')+'"><td>'+s.label+'</td>'+
+      MODELS.map(m=>{const a=st.acc[m.k];
+        return '<td class="'+(a>=0.999?'best':a<0.72?'worst':'')+'">'+a.toFixed(3)+'</td>';}).join('')+
+      '<td class="'+(mm===0?'best':'worst')+'">'+mm+'건</td><td>'+st.nSV.lin+'개</td></tr>';
+  }).join('');
+  $('cmp').innerHTML=head+rows;
+
+  const s2=S.sets.f2, s3=S.sets.f3;
+  $('insight').innerHTML=
+    '<p class="g">두께·지름 2개(②)에서 이탈도를 더한 3개(③)로 바꾸자 '+MODELS.find(m=>m.k===mdl).label+
+    '의 정확도가 '+s2.acc[mdl].toFixed(3)+' → '+s3.acc[mdl].toFixed(3)+', 놓친 불량이 '+m2+'건 → '+m3+
+    '건이 되었습니다. 모델 설정은 한 글자도 바꾸지 않았습니다.</p>'+
+    '<p class="w">원자료 4개(④)를 그냥 넣는 것과는 다릅니다. 곡선 SVC는 '+S.sets.f4.acc.rbf.toFixed(3)+
+    '까지 올라가지만 KNN은 '+S.sets.f4.acc.knn.toFixed(3)+'에 머물고, 그렇게 그린 경계는 현장에 설명할 수 없습니다. '+
+    '이탈도 1개(①)만 쓰면 세 모델 모두 '+S.sets.f1.acc.lin.toFixed(3)+'입니다.</p>'+
+    '<p class="'+(rc.miss?'r':'g')+'">현장 규칙으로 옮기면 — 이탈도 ≤ '+S.cut.toFixed(2)+' 정상'+
+    (S.nC>2?(', '+S.cut.toFixed(2)+' 초과 ~ '+S.cut2.toFixed(2)+' 이하 불량, '+S.cut2.toFixed(2)+' 초과 판정오류(재측정)'):', 초과하면 불량')+'.</p>';
+
+  const nh='<tr><th>부품</th>'+MEAS.map((m,k)=>'<th>'+m+' ('+UNIT[k]+')</th>').join('')+
+    '<th>이탈도</th><th>규칙 판정</th><th>3차원 SVC</th><th>2차원 SVC</th><th>2차원 KNN</th></tr>';
+  const P=['ok','ng','er'];
+  const pill=k=>'<span class="pill '+P[k]+'">'+CLS[dsKey].short[k]+'</span>';
+  const ruleCls=d=> d<=S.cut?0 : (S.nC>2 && d>S.cut2)?2:1;
+  $('newt').innerHTML=nh+S.newRows.map(o=>{
+    const r=ruleCls(o.dev), dis=(o.m2!==o.m3);
+    return '<tr><td>'+o.id+'</td>'+o.x.map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+
+      '<td>'+o.dev.toFixed(2)+'</td><td>'+pill(r)+'</td><td>'+pill(o.m3)+'</td>'+
+      '<td class="'+(dis?'mark':'')+'">'+pill(o.m2)+'</td><td>'+pill(o.k2)+'</td></tr>';
+  }).join('');
+}
+
+/* ══ 7) 컨트롤 ═════════════════════════════════════════ */
+function seg(el,items,cur,fn){
+  $(el).innerHTML=items.map(o=>'<button data-k="'+o.k+'" aria-pressed="'+(o.k===cur)+'" class="'+(o.k===cur?'on':'')+'">'+o.label+'</button>').join('');
+  [...$(el).children].forEach(b=>b.onclick=()=>fn(b.dataset.k));
+}
+const VIEWS=[{k:'2d',label:'2차원 (두께·지름)'},{k:'3d',label:'3차원 (+이탈도)'},{k:'md',label:'다차원 (원자료 4개)'}];
+const DSETS=[{k:'D2',label:'2범주 (정상·불량)'},{k:'D3',label:'3범주 (+판정오류)'}];
+function syncScene(){
+  seg('views',VIEWS,view,k=>{view=k;syncScene();});
+  seg('dsets',DSETS,dsKey,k=>{dsKey=k;S=ST[k]||(ST[k]=prepare(k));cursor=0;
+    $('thr').value=S.cut;$('thr2').value=S.cut2;$('thr2row').style.display=S.nC>2?'flex':'none';
+    syncScene();renderPanels();});
+  seg('models',MODELS,mdl,k=>{mdl=k;syncScene();renderPanels();});
+  const c=CLS[dsKey];
+  $('legend').innerHTML=c.col.map((x,k)=>'<span><i class="dot" style="background:'+x+'"></i>'+c.name[k]+'</span>').join('')
+    +'<span><i class="dot" style="background:'+COL.info+'"></i>지금 따라가는 부품</span>'
+    +'<span><i style="background:'+COL.stop+'"></i>틀린 판정 (시험 부품)</span>'
+    +'<span><i style="background:'+COL.warn+'"></i>판정 문턱면</span>'
+    +'<span class="tiny">옅은 점 = 훈련용, 진한 점 = 시험용</span>';
+  $('sceneTitle').textContent=({'2d':'현장 모니터 화면 — 측정값 4개 중 2개만 보입니다',
+    '3d':'이탈도를 세 번째 축으로 세운 화면','md':'원자료 4개를 한 화면에 — 평행좌표'})[view];
+  $('sceneNote').textContent=({
+    '2d':'배경색은 선택한 모델이 이 평면을 어떻게 나눴는지 보여 줍니다. 빨간 X는 시험 부품 중 틀리게 판정한 것입니다.',
+    '3d':'바닥면은 위의 2차원 화면과 같습니다. 세로축만 새로 만든 이탈도입니다. 같은 부품, 같은 측정값입니다.',
+    'md':'선 하나가 부품 하나입니다. 가운데 가로 점선이 목표 규격(z=0)이고, 오른쪽 축이 네 이탈을 거리 하나로 합친 값입니다.'})[view];
+  [...$('flow').querySelectorAll('.s')].forEach(s=>{
+    const st=+s.dataset.st, on=(view==='2d'&&st===0)||(view==='md'&&(st===1||st===2))||(view==='3d'&&st>=3);
+    s.classList.toggle('on',on);
+  });
+}
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'❚❚ 정지':'▶ 가동';$('play').setAttribute('aria-pressed',running);};
+$('reset').onclick=()=>{cursor=0;azim=-0.95;};
+$('thr').oninput=e=>{S.cut=+e.target.value;$('thrv').textContent=S.cut.toFixed(2);renderPanels();};
+$('thr2').oninput=e=>{S.cut2=+e.target.value;$('thr2v').textContent=S.cut2.toFixed(2);renderPanels();};
+$('autocut').onclick=()=>{S.cut=S.cut0;S.cut2=S.cut20;
+  $('thr').value=S.cut;$('thrv').textContent=S.cut.toFixed(2);
+  $('thr2').value=S.cut2;$('thr2v').textContent=S.cut2.toFixed(2);renderPanels();};
+$('elev').oninput=e=>{elev=+e.target.value;$('elevv').textContent=elev+'°';if(view!=='3d'){view='3d';syncScene();}};
+$('speed').oninput=e=>{speed=+e.target.value;$('speedv').textContent=speed+'×';};
+
+/* ══ 8) 시작과 루프 ════════════════════════════════════ */
+ST.D2=prepare('D2'); S=ST.D2;
+$('thr').value=S.cut; $('thrv').textContent=S.cut.toFixed(2);
+$('thr2').value=S.cut2; $('thr2v').textContent=S.cut2.toFixed(2);
+syncScene(); renderPanels();
+setTimeout(()=>{ ST.D3=ST.D3||prepare('D3'); },400);
+let kt=0;
+loop((dt,ts)=>{
+  if(running){
+    acc+=dt*speed*0.9;
+    while(acc>=1){cursor=(cursor+1)%S.X.length;acc--;}
+    if(!reduceMotion) azim+=dt*0.10;
+  }
+  drawScene();
+  if(ts-kt>150){kt=ts;renderPanels();}
+});
+</script>
+</body>
+</html>
