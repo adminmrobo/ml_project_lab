@@ -60,7 +60,7 @@ def collect_specs(text):
 
 def sprite_js(specs):
     d = {}
-    for s in specs:
+    for s in sorted(specs):
         k = spkey(s)
         if k in SPR: d[k] = SPR[k]
     return 'window.SPRITE=' + json.dumps(d, separators=(',', ':')) + ';'
