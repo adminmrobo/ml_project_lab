@@ -183,3 +183,10 @@ footer{margin-top:90px;border-top:1px solid var(--rule);padding:26px 0 60px;colo
 @media print{nav.top,#prog,.ctrl{display:none}}
 .twin>*,.daily>*,.pair>*,.duel>*,.board>*,.crew>*,.readout>*{min-width:0}
 nav.top .links{min-width:0}
+.theory{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:12px 0}
+.theory>.tcard{min-width:0;border:1px solid var(--rule);border-left:4px solid var(--c-doc);border-radius:12px;padding:14px 16px;background:#fff}
+.theory h4{color:var(--c-doc)}
+.lvhead .hex{font-size:13px}
+ol.refs{font-size:14px;line-height:1.6;padding-left:22px}
+ol.refs li{margin:4px 0}
+#models code,#real code{white-space:normal;word-break:break-word}

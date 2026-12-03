@@ -2,6 +2,7 @@
 import json, os, re, csv, html, base64, io, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import FLOORS, WIP
+from theory import T as THEORY, REFS, bib
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -234,6 +235,12 @@ def jsonld(title, url, desc, about):
     return '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@type': 'LearningResource', 'name': title, 'url': url, 'description': desc, 'inLanguage': 'ko', 'author': {'@type': 'Person', 'name': '안상선', 'url': 'https://www.ahnboat.xyz'}, 'license': 'https://creativecommons.org/licenses/by-nc/4.0/', 'about': about, 'isPartOf': {'@type': 'Course', 'name': '기계학습프로젝트', 'provider': '국민대학교 소프트웨어융합대학원'}}, ensure_ascii=False)
 
 
+
+def refs_html(n):
+    TH = THEORY.get(n)
+    if not TH: return ''
+    return '<h3 id="refs">참고 문헌</h3><ol class="refs">%s</ol><p class="note">강의안 PDF·노트북의 수치는 각 표에 “강의안 보고값” 또는 “다시 돌린 값”으로 구분했습니다.</p>' % ''.join('<li>%s</li>' % esc(bib(k)) for k in TH['refs'])
+
 # ---------- 층 페이지 ----------
 def floor_page(F, prev, nxt):
     n = F['n']; fname = F['slug'] + '.html'; url = BASE + 'floors/' + fname
@@ -241,7 +248,7 @@ def floor_page(F, prev, nxt):
     desc = '%s %s: %s' % (F['week'], F['short'], F['three'][0])
     og = BASE + 'assets/img/og/cover_%02d.png' % n
     widgets = [s['widget'][0] for s in F['steps'] if s.get('widget')]
-    nav = '<nav class="top"><a class="brand" href="../index.html"><span class="hex">%dF</span>기계학습 프로젝트 연구소</a><div class="links"><a href="#first">처음 오신 분</a><a href="#crew">작업판</a>%s<a href="#ai">AI 판단</a><a href="#duel">대결</a><a href="#summary">정리</a><a href="#more">자료</a></div></nav>' % (
+    nav = '<nav class="top"><a class="brand" href="../index.html"><span class="hex">%dF</span>기계학습 프로젝트 연구소</a><div class="links"><a href="#first">처음 오신 분</a><a href="#crew">작업판</a>%s<a href="#theory">이론 근거</a><a href="#real">실제 모델</a><a href="#ai">AI 판단</a><a href="#duel">대결</a><a href="#summary">정리</a><a href="#more">자료</a></div></nav>' % (
         n, ''.join('<a href="#lv%d">%d단계</a>' % (i + 1, i + 1) for i in range(len(F['steps']))))
     h = head(title + ' · 기계학습 프로젝트 AI 소프트웨어 연구소', desc, url, og, jsonld(title, url, desc, [k[0] for k in F['kg']]))
     h += '<body><div id="prog"></div>' + nav
@@ -290,6 +297,19 @@ def floor_page(F, prev, nxt):
             h += '<details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>%s</details>' % ''.join('<pre>%s</pre><p class="note">%s</p>' % (esc(c), esc(m_)) for c, m_ in s['code'])
         q, opts, a, why_ = s['quiz']
         h += '<div class="quiz" data-a="%d"><p class="qt">확인 퀴즈 · %s</p><div class="opts">%s</div><p class="res note" aria-live="polite"></p><p class="why2">%s</p></div></section>' % (a, esc(q), ''.join('<button class="bt">%s</button>' % esc(o) for o in opts), esc(why_))
+    # 이론 근거 · 실제 모델 카드 · 실제로 돌려 본 결과
+    TH = THEORY.get(n)
+    if TH:
+        h += '<section class="level" id="theory"><div class="lvhead"><span class="hex">근거</span><h2>이론 노트 — 근거로 다시 보기</h2></div><p>위 단계에서 말로 푼 내용을 이론의 언어로 한 번 더 적습니다. 식은 읽는 법을 말로 먼저 적었고, 괄호의 번호는 아래 참고 문헌입니다.</p><div class="theory">'
+        refnum = {k: i + 1 for i, k in enumerate(TH['refs'])}
+        for tt, say_, eq, note, rk in TH['notes']:
+            h += '<div class="tcard"><h4>%s</h4><p>%s</p>%s<p class="note">%s %s</p></div>' % (esc(tt), esc(say_), ('<div class="eq">%s</div>' % esc(eq)) if eq and eq != '—' else '', esc(note), ' '.join('[%d]' % refnum[k] for k in rk if k in refnum))
+        h += '</div></section>'
+        h += '<section class="level" id="models"><h2>실제 모델 카드 — 강의 노트북에서 쓰는 이름</h2><p>현업과 강의 노트북에서 실제로 부르는 모델 이름과 기본 설정입니다. 설정값은 scikit-learn 1.9 기본값입니다.</p><div class="tbl"><table><tr><th>모델</th><th>scikit-learn 이름</th><th>핵심 설정(기본값)</th><th>배우는 것</th><th>강점</th><th>약점</th></tr>%s</table></div></section>' % ''.join('<tr><td><b>%s</b></td><td><code>%s</code></td><td><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td></tr>' % tuple(esc(x) for x in r) for r in TH['models'])
+        h += '<section class="level" id="real"><h2>실제 모델로 돌려 본 결과</h2><div class="say">%s<div class="bub"><span class="who w-x2">X2</span><p>실험판은 이해용 단순 모형이에요. 여기 숫자는 강의 데이터를 scikit-learn 실제 모델에 넣어 다시 센 값입니다. 다시 만드는 코드는 저장소의 build/real_models.py에 있어요.</p></div></div>' % img('x2_think')
+        for cap, hd, rows, note in TH['real']:
+            h += '<h3>%s</h3><div class="tbl"><table><tr>%s</tr>%s</table></div><p class="note">%s</p>' % (esc(cap), ''.join('<th>%s</th>' % esc(x) for x in hd), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % esc(c) for c in r) for r in rows), esc(note))
+        h += '</section>'
     # AI 판단 코너
     at, ao, aa = F['ai']
     h += '<section class="level" id="ai"><div class="aicheck"><h4>AI 판단 코너 · %s</h4><p>아래는 AI(또는 프로그램)가 낸 결과라고 해 봅시다. 이상한 점을 먼저 찾아본 뒤 답을 열어 보세요.</p><div class="out">%s</div><details><summary>박사의 확인</summary><div class="say">%s<div class="bub"><span class="who w-doc">박사</span><p>%s</p></div></div></details></div></section>' % (esc(at), esc(ao), img('doc_think'), esc(aa))
@@ -300,7 +320,7 @@ def floor_page(F, prev, nxt):
     # 정리
     h += '<section class="level" id="summary"><h2>이 층의 정리</h2><ul>%s</ul></section>' % ''.join('<li>%s</li>' % esc(x) for x in F['summary'])
     h += '<section class="level outro" id="outro"><h2>퇴근길</h2>%s</section>' % talk(F['outro'])
-    h += '<section class="level" id="more"><h2>강의 자료와 함께 볼 것</h2><div class="tbl"><table><tr><th>자료</th><th>설명</th></tr>%s</table></div><p class="note">Colab 링크는 열람용 공유 링크입니다. 실행하려면 “드라이브에 사본 저장” 후 쓰세요.</p></section>' % ''.join('<tr><td><a href="%s"%s>%s</a></td><td>%s</td></tr>' % (u, '' if u.startswith('../') else ' target="_blank" rel="noopener"', esc(t), esc(d)) for t, u, d in F['links'])
+    h += '<section class="level" id="more"><h2>강의 자료와 함께 볼 것</h2><div class="tbl"><table><tr><th>자료</th><th>설명</th></tr>%s</table></div><p class="note">Colab 링크는 열람용 공유 링크입니다. 실행하려면 “드라이브에 사본 저장” 후 쓰세요.</p>%s</section>' % (refs_html(n), ''.join('<tr><td><a href="%s"%s>%s</a></td><td>%s</td></tr>' % (u, '' if u.startswith('../') else ' target="_blank" rel="noopener"', esc(t), esc(d)) for t, u, d in F['links']))
     h += '<div class="navfl">%s<a href="../index.html">건물 안내도</a>%s</div></main>' % (
         ('<a href="%s">← %s</a>' % prev) if prev else '<span></span>', ('<a href="%s">%s →</a>' % nxt) if nxt else '<span></span>')
     # 지식 색인
@@ -310,7 +330,7 @@ def floor_page(F, prev, nxt):
         nid = 'lab:concept/' + re.sub(r'\s+', '-', lab)
         ids[lab] = nid; nodes.append({'id': nid, 'label': lab, 'type': typ, 'def': df})
     edges = [{'s': nodes[0]['id'], 'p': '다룸', 'o': ids[k[0]]} for k in F['kg']] + [{'s': ids[a], 'p': p, 'o': ids[b]} for a, p, b in F['kge'] if a in ids and b in ids]
-    G = {'version': '1.0', 'page': 'mlproj_f%02d' % n, 'domain': ['ml'], 'nodes': nodes, 'edges': edges, 'cite': {'title': title, 'url': url}}
+    G = {'version': '1.0', 'page': 'mlproj_f%02d' % n, 'domain': ['ml'], 'nodes': nodes, 'edges': edges, 'cite': {'title': title, 'url': url}, 'refs': [dict(key=k, author=REFS[k][0], year=REFS[k][1], title=REFS[k][2], venue=REFS[k][3]) for k in (THEORY.get(n) or {}).get('refs', [])]}
     h += kg_block(G)
     h += footer()
     specs = collect_specs(h)
@@ -363,7 +383,7 @@ def index_page():
     h += '</div></section>'
     # 공부하는 법
     h += '<section class="level" id="how"><h2>공부하는 법 — 한 층에서 다섯 걸음</h2><div class="board">'
-    for i, (t, d) in enumerate([('장면 떠올리기', '“처음 오신 분께 3줄”과 작업판으로 오늘 연구소에서 무슨 일이 있는지 봅니다.'), ('실험판 만지기', '손잡이를 움직여 숫자가 어떻게 바뀌는지 먼저 봅니다.'), ('조수와 수식 읽기', '“조수가 대신 물어봅니다” 상자로 기호를 하나씩, 작은 숫자로 한 번 계산합니다.'), ('AI 결과 의심하기', 'AI 판단 코너에서 그럴듯한 결과의 빈틈을 찾습니다.'), ('코드는 마지막에', '접힌 코드 상자와 Colab 링크로 강의 노트북을 직접 실행합니다.')]):
+    for i, (t, d) in enumerate([('장면 떠올리기', '“처음 오신 분께 3줄”과 작업판으로 오늘 연구소에서 무슨 일이 있는지 봅니다.'), ('실험판 만지기', '손잡이를 움직여 숫자가 어떻게 바뀌는지 먼저 봅니다.'), ('조수와 수식 읽기', '“조수가 대신 물어봅니다” 상자로 기호를 하나씩, 작은 숫자로 한 번 계산합니다.'), ('AI 결과 의심하기', 'AI 판단 코너에서 그럴듯한 결과의 빈틈을 찾습니다.'), ('근거와 코드는 마지막에', '이론 노트·실제 모델 결과·참고 문헌으로 근거를 확인하고, 접힌 코드와 Colab으로 직접 실행합니다.')]):
         h += '<div class="card"><span class="kind k-talk">%d걸음</span><b>%s</b><p>%s</p></div>' % (i + 1, t, d)
     h += '</div></section>'
     # 도구
