@@ -39,7 +39,7 @@ practice/index.html         지하 실전 연습장 (세 장면, 미션 자동 �
 materials/                  강의 HTML 자료 (텐서 대시보드, 품질검사 실습, Fish 2종 대시보드, 중간 과제 안내, 13주차 강의안)
 data/                       실습 데이터 CSV (Fish Market, 공장 부품)
 notebooks/                  실습 노트북
-assets/img/                 임시 표지(캐릭터 팩 합성)와 공유 미리보기
+assets/img/                 표지(16비트 픽셀아트, 원본은 assets/img/src)와 공유 미리보기
 docs/                       표지 그림 지시문 (16비트 픽셀아트)
 ```
 
