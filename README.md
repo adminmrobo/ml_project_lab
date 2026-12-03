@@ -47,7 +47,8 @@ docs/                       표지 그림 지시문 (16비트 픽셀아트)
 
 - 페이지 속 실험은 브라우저에서 계산하는 교육용 모형입니다. 강의 노트북(Colab) 결과와 소수점이 조금 다를 수 있습니다.
 - 강의안 PDF와 이캠퍼스 영상은 수강생 전용이라 올리지 않았습니다.
-- Fish Market 데이터: Kaggle 공개 데이터(CC0). Website Phishing 데이터: Abdelhamid (2014).
+- Fish Market 데이터: Kaggle 공개 데이터. Website Phishing 데이터: Abdelhamid, N. (2014), UCI Machine Learning Repository, https://doi.org/10.24432/C5B301 (data/website_phishing_uci379.csv).
+- 페르소나 검사 보고서: docs/PERSONA_REVIEW.md
 
 ## 다시 만들기
 
@@ -57,6 +58,8 @@ docs/                       표지 그림 지시문 (16비트 픽셀아트)
 cd build
 python3 practice.py   # 층 페이지 13개 + 건물 안내도 + 실전 연습장 + 임시 표지
 python3 docs_gen.py   # 표지 그림 지시문
+python3 real_models.py    # 층별 실제 모델 결과 (scikit-learn, random_state=42)
+python3 real_models_2.py  # 피싱 재현 · 신뢰구간과 보정 t검정 · PSI (imbalanced-learn 필요)
 ```
 
 층 내용은 `build/content.py` 한 파일에 모여 있습니다.
