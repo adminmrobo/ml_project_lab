@@ -3,7 +3,7 @@ import json, os, re, csv, html, base64, io, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import FLOORS, WIP
 from theory import T as THEORY, REFS, bib
-from extra import DASH, AHN, NEW_REFS, T_ADD, T12_NOTE, F14, F15
+from extra import DASH, AHN, NEW_REFS, T_ADD, T12_NOTE, F14, F15, COVER_ALT
 from datasets import DATASETS, FLOOR_DATA, RAW, FIN, FIN_SITE, FIN_CH, FIN_FILE, FLOOR_FIN
 from labcode import LAB
 REFS.update(NEW_REFS)
@@ -358,7 +358,7 @@ def floor_page(F, prev, nxt):
         n, ''.join('<a href="#lv%d">%d단계</a>' % (i + 1, i + 1) for i in range(len(F['steps']))))
     h = head(title + ' · 기계학습 프로젝트 AI 소프트웨어 연구소', desc, url, og, jsonld(title, url, desc, [k[0] for k in F['kg']]))
     h += '<body><div id="prog"></div>' + nav
-    h += '<figure class="cover"><img class="cv" src="../assets/img/cover_%02d.webp" alt="%d층 %s — 연구소 식구들이 %s 중인 %s" width="1600" height="900"><figcaption class="cover-chip">%dF · %s · %s</figcaption></figure>' % (n, n, esc(F['title']), esc(F['act']), '픽셀아트 표지' if has_src('%02d' % n) else '임시 표지', n, F['week'], esc(F['act']))
+    h += '<figure class="cover"><img class="cv" src="../assets/img/cover_%02d.webp" alt="%s" width="1600" height="900"><figcaption class="cover-chip">%dF · %s · %s</figcaption></figure>' % (n, esc(COVER_ALT.get(n) or '%d층 %s — 연구소 식구들이 %s 중인 %s' % (n, F['title'], F['act'], '픽셀아트 표지' if has_src('%02d' % n) else '임시 표지')), n, F['week'], esc(F['act']))
     h += '<main class="wrap"><header class="hero"><div class="kicker">%dF · %s (%s) · %s</div><h1>%s</h1><p class="question">%s</p>' % (n, F['week'], F['date'], esc(F['short']), esc(F['title']), esc(F['question']))
     h += '<section class="kpis" aria-label="이 층의 숫자 요약">' + ''.join('<div><b>%s</b><span>%s</span></div>' % (esc(a), esc(b)) for a, b in F['kpis']) + '</section>'
     h += talk(F['intro']) + '</header>'
