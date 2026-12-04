@@ -190,3 +190,28 @@ nav.top .links{min-width:0}
 ol.refs{font-size:14px;line-height:1.6;padding-left:22px}
 ol.refs li{margin:4px 0}
 #models code,#real code{white-space:normal;word-break:break-word}
+/* 실험 컨셉 보강 */
+nav.top .links a.hot{background:var(--amber);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700}
+.datasec{background:linear-gradient(180deg,var(--amber-soft),#fff 220px);border:2px solid var(--amber);border-radius:16px;padding:18px 18px 8px;margin:20px 0}
+.datasec h3{margin:12px 0 8px}
+.dstabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dstabs .bt[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:700}
+.dsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dsgrid>*{min-width:0}
+.dsgrid th{white-space:nowrap;width:5.5em}
+.dsnote{background:#fff;border-left:4px solid var(--amber);padding:6px 10px;border-radius:6px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{background:#fff;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;font-size:13.5px}
+.codebox{margin:12px 0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.outlabel{font-size:13px;color:var(--gfp);font-weight:700;margin:6px 0 0}
+pre.runout{background:#16212b;color:#e7f5ec;border-color:#16212b;font-size:13px}
+.aibox{border:1px dashed var(--stain);background:var(--stain-soft);border-radius:12px;padding:12px 14px;margin:12px 0}
+.aibox .prompt{background:#fff;border-radius:8px;padding:10px 12px;border:1px solid var(--rule)}
+.expitem summary{color:var(--text)}
+a.card.deep{text-decoration:none;color:inherit;display:block}
+a.card.deep:hover{border-color:var(--accent)}
+@media (max-width:860px){.dsgrid{grid-template-columns:1fr}.datasec{padding:12px 10px 4px}}
+.datasec.level{padding-top:18px;margin-top:28px}
+.finlink{background:var(--info-soft);border-radius:8px;padding:8px 10px;font-size:14.5px}
+a.card.fin{border-color:var(--info)}

@@ -3,6 +3,14 @@ import json, os, re, csv, html, base64, io, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import FLOORS, WIP
 from theory import T as THEORY, REFS, bib
+from extra import DASH, AHN, NEW_REFS, T_ADD, T12_NOTE, F14, F15
+from datasets import DATASETS, FLOOR_DATA, RAW, FIN, FIN_SITE, FIN_CH, FIN_FILE, FLOOR_FIN
+from labcode import LAB
+REFS.update(NEW_REFS)
+if 14 not in THEORY:
+    THEORY.update(T_ADD); THEORY[12]['notes'].append(T12_NOTE); THEORY[12]['refs'].append('gelman')
+if not any(f['n'] == 14 for f in FLOORS):
+    FLOORS.extend([F14, F15]); WIP[:] = []
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -12,6 +20,14 @@ SKILL = '<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">'
 CSS = open(B + '/lab.css', encoding='utf-8').read()
 CORE = open(B + '/core.js', encoding='utf-8').read()
 WJS = open(B + '/widgets.js', encoding='utf-8').read()
+WJS2 = open(B + '/widgets2.js', encoding='utf-8').read()
+OUTS = json.load(open(B + '/code_outputs.json', encoding='utf-8'))
+UIJS = ('(function(){function c(b){var t=document.getElementById(b.getAttribute("data-copy"));if(!t)return;var s=t.textContent;'
+        'function ok(){var o=b.textContent;b.textContent="복사했어요";setTimeout(function(){b.textContent=o},1400)}'
+        'try{navigator.clipboard.writeText(s).then(ok,function(){})}catch(e){}}'
+        'document.querySelectorAll("button[data-copy]").forEach(function(b){b.addEventListener("click",function(){c(b)})});'
+        'document.querySelectorAll(".dstabs").forEach(function(w){var bs=w.querySelectorAll("button[data-ds]");bs.forEach(function(b){b.addEventListener("click",function(){'
+        'bs.forEach(function(x){x.setAttribute("aria-selected",String(x===b))});w.parentNode.querySelectorAll(".dspanel").forEach(function(p){p.hidden=p.getAttribute("data-ds")!==b.getAttribute("data-ds")})})})})})();')
 SPR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sprites_all.json')))
 NAMES = {'doc': '박사', 'asst': '조수 하루', 'fly': '초파리 연구원', 'robo': '주판봇', 'sia': '인턴 시아', 'moa': '인턴 모아', 'x1': 'X1', 'x2': 'X2', 'x3': 'X3'}
 MOOD = {'doc': {'front': 'e08', 'point': 'e07', 'think': 'e09', 'ok': 'e10', 'verdict': 'e18'},
@@ -71,7 +87,8 @@ def sprite_js(specs):
 SPC = ['Bream', 'Roach', 'Whitefish', 'Parkki', 'Perch', 'Pike', 'Smelt']
 FISH = [[SPC.index(r['species']), float(r['weight_g']), float(r['length2_cm']), float(r['height_cm'])] for r in csv.DictReader(open(ROOT + '/data/fish_market_full.csv', encoding='utf-8'))]
 PARTS = [[float(r['thickness_mm']), float(r['diameter_mm']), float(r['height_mm']), float(r['weight_g']), 1 if r['label'] == 'NG' else 0] for r in csv.DictReader(open(ROOT + '/data/parts_2class.csv', encoding='utf-8'))]
-WNEED = {'knn': 'FISH', 'kmeans': 'FISH', 'perc': 'FISH', 'thr': 'PARTS', 'cv': 'PARTS', 'sig': 'PARTS', 'gini': 'PARTS'}
+AIR = [float(r['Passengers']) for r in csv.DictReader(open(ROOT + '/data/airline_passengers.csv', encoding='utf-8'))]
+WNEED = {'knn': 'FISH', 'kmeans': 'FISH', 'perc': 'FISH', 'thr': 'PARTS', 'cv': 'PARTS', 'sig': 'PARTS', 'gini': 'PARTS', 'polyfit': 'FISH', 'pcarot': 'FISH', 'roc': 'PARTS', 'tree2d': 'PARTS', 'seqwin': 'AIR'}
 
 
 def data_js(widgets):
@@ -80,6 +97,7 @@ def data_js(widgets):
         k = WNEED.get(w)
         if k == 'FISH': d['FISH'] = FISH
         if k == 'PARTS': d['PARTS'] = PARTS
+        if k == 'AIR': d['AIR'] = AIR
     return 'window.DATA=' + json.dumps(d, separators=(',', ':')) + ';'
 
 
@@ -221,11 +239,11 @@ def footer(extra=''):
 
 
 def scripts(widgets, specs):
-    return '<script>%s\n%s\n%s\n%s\n%s</script></body></html>' % (sprite_js(specs), data_js(widgets), CORE, WJS, '')
+    return '<script>%s\n%s\n%s\n%s\n%s\n%s</script></body></html>' % (sprite_js(specs), data_js(widgets), CORE, WJS, WJS2, UIJS)
 
 
 def kg_block(G):
-    return ('<section class="kgx kgx-sec level" id="kg"><div class="wrap"><h2>지식 색인</h2><p>이 페이지에서 다룬 개념과 관계입니다. 시리즈 전체 색인과 같은 이름을 씁니다.</p><div id="kg-mount"></div></div></section>'
+    return ('<section class="kgx kgx-sec level" id="kg"><div class="wrap"><h2>지식 그래프 · 지식 색인</h2><p>이 페이지에서 다룬 개념·모델·데이터와 그 관계입니다. 노드를 누르면 연결된 것만 남고 정의가 나옵니다. 아래 표는 같은 내용을 글로 적은 색인입니다.</p><div class="panel"><p class="ptitle">지식 그래프 — 눌러서 연결 보기</p><div data-w="kgviz"></div></div><details><summary>지식 색인 표로 보기</summary><div id="kg-mount"></div></details></div></section>'
             '<section class="kgx kgx-sec level" id="export"><div class="wrap"><h2>온톨로지 · 서지 꾸러미</h2><div id="export-mount"></div>'
             '<div class="say" style="margin-top:10px">%s<div class="bub"><span class="who w-asst">조수 하루</span><p>꾸러미는 내려받기만 해요. 연구 노트나 서지 관리 프로그램에 바로 넣을 수 있어요.</p></div></div></div></section>'
             '<script type="application/json" id="kg-raw">%s</script>' % (img('asst_smile'), json.dumps(G, ensure_ascii=False)))
@@ -241,14 +259,102 @@ def refs_html(n):
     if not TH: return ''
     return '<h3 id="refs">참고 문헌</h3><ol class="refs">%s</ol><p class="note">강의안 PDF·노트북의 수치는 각 표에 “강의안 보고값” 또는 “다시 돌린 값”으로 구분했습니다.</p>' % ''.join('<li>%s</li>' % esc(bib(k)) for k in TH['refs'])
 
+
+# ---------- 실험 컨셉: 데이터 코너 · 대시보드 · 실험 노트 · 보강 ----------
+def show_code(code):
+    return code.replace('"RAW', '"' + RAW).replace('"FIN', '"' + FIN)
+
+
+_cid = [0]
+
+
+def code_box(code, out_key, label='모범 코드'):
+    _cid[0] += 1
+    cid = 'code%d' % _cid[0]
+    h = '<div class="codebox"><div class="codehead"><b>%s</b><button class="bt" data-copy="%s">코드 복사</button></div><pre id="%s">%s</pre>' % (esc(label), cid, cid, esc(show_code(code)))
+    o = OUTS.get(out_key)
+    if o and o['ok']:
+        h += '<p class="outlabel">실행 결과 · 이 저장소에서 실제로 돌린 출력</p><pre class="runout">%s</pre>' % esc(o['out'])
+    return h + '</div>'
+
+
+def data_corner(n, rel='../', heading=True, keys=None):
+    keys = keys or FLOOR_DATA.get(n, [])
+    if not keys: return ''
+    h = '<section class="level datasec" id="data"><div class="lvhead"><span class="hex">DATA</span><h2>여기서 다룬 데이터</h2></div>' if heading else '<div class="datasec">'
+    h += '<p>이 층에서 쓴 데이터를 바로 열어 보세요. 데이터마다 개요 · 실습할 수 있는 모델 · 모범 코드와 실제 실행 결과 · 생성 AI에게 시키는 법과 확인할 점을 모았습니다. 코드는 복사해 Colab 새 노트에 붙이면 GitHub에서 데이터를 바로 읽어 그대로 돌아갑니다.</p>'
+    h += '<div class="dstabs" role="tablist">' + ''.join('<button class="bt" role="tab" data-ds="%s" aria-selected="%s">%s</button>' % (k, 'true' if i == 0 else 'false', esc(DATASETS[k]['name'].split(' (')[0])) for i, k in enumerate(keys)) + '</div>'
+    for i, k in enumerate(keys):
+        d = DATASETS[k]
+        link = ('<a href="%sdata/%s" download>%s 내려받기</a>' % (rel, d['file'], d['file'])) if d.get('file') else (('<a href="%s" target="_blank" rel="noopener">원본 주소 열기</a>' % d['url']) if d.get('url') else '이 페이지 실험판과 코드가 만드는 환경')
+        h += '<div class="dspanel" data-ds="%s"%s><h3>%s</h3>' % (k, '' if i == 0 else ' hidden', esc(d['name']))
+        h += '<div class="dsgrid"><div class="tbl"><table><tr><th>크기</th><td>%s</td></tr><tr><th>맞힐 것</th><td>%s</td></tr><tr><th>열</th><td>%s</td></tr><tr><th>출처</th><td>%s</td></tr><tr><th>파일</th><td>%s</td></tr></table></div>' % (esc(d['rows']), esc(d['target']), esc(d['cols']), esc(d['source']), link)
+        h += '<div><p class="dsnote"><b>주의할 점</b> · %s</p><p><b>이 데이터로 실습할 수 있는 모델</b></p><div class="chips2">%s</div>' % (esc(d['note']), ''.join('<span>%s</span>' % esc(m) for m in d['models']))
+        if d.get('result'):
+            h += '<p style="margin-top:12px"><b>분석 결과 (다시 돌린 값)</b></p><div class="tbl"><table>%s</table></div>' % ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in d['result'])
+        if d.get('fin'):
+            h += '<p class="finlink"><b>핀테크 데이터 연구실에서 이 데이터를 다루는 곳</b> · %s</p>' % ' · '.join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (FIN_SITE, FIN_FILE[c], ('실습편 #01' if c == 'h1' else '%s회차 %s' % (int(c), FIN_CH[c].split(' — ')[0]))) for c in d['fin'])
+        h += '</div></div>'
+        if d.get('code'):
+            h += code_box(d['code'], 'data:%s:code' % k, '모범 코드')
+        if d.get('prompt'):
+            _cid[0] += 1
+            pid = 'prompt%d' % _cid[0]
+            h += '<div class="aibox"><div class="codehead"><b>생성 AI에게 이렇게 시켜 보세요</b><button class="bt" data-copy="%s">프롬프트 복사</button></div><p class="prompt" id="%s">%s</p>' % (pid, pid, esc(d['prompt']))
+            if d.get('ai_code'):
+                h += code_box(d['ai_code'], 'data:%s:ai_code' % k, '생성 AI가 낼 법한 코드 (이 저장소에서 검증함)')
+            if d.get('ai_check'):
+                h += '<p><b>AI 코드에서 사람이 확인할 점</b></p><ul>%s</ul>' % ''.join('<li>%s</li>' % esc(c) for c in d['ai_check'])
+            h += '</div>'
+        h += '</div>'
+    return h + ('</section>' if heading else '</div>')
+
+
+def dash_sec(n):
+    D = DASH.get(n)
+    if not D: return ''
+    h = '<section class="level" id="dash"><div class="lvhead"><span class="hex">LAB</span><h2>실험실 대시보드</h2></div><p>위 단계의 실험판에 더해, 손잡이를 움직여 결과가 어떻게 바뀌는지 보는 대시보드입니다. 숫자는 모두 브라우저에서 바로 계산합니다.</p>'
+    for wn, t, d, line in D:
+        h += '<div class="panel"><p class="ptitle">%s</p><p class="note" style="margin-top:0">%s</p>%s<div data-w="%s"></div></div>' % (esc(t), esc(d), talk([line]), wn)
+    return h + '</section>'
+
+
+def lab_sec(n):
+    items = LAB.get(n)
+    if not items: return ''
+    h = '<section class="level" id="exp"><div class="lvhead"><span class="hex">PY</span><h2>파이썬 실험 노트</h2></div><div class="say">%s<div class="bub"><span class="who w-x2">X2</span><p>여기 코드는 전부 이 저장소에서 실제로 돌렸고, 아래 회색 상자가 그 출력이에요(scikit-learn 1.9.1, PyTorch 2.15). Colab에 붙이면 같은 결과가 나와야 합니다. 다르면 판(버전)부터 확인해 보세요.</p></div></div>' % img('x2_think')
+    for i, (t, note, code) in enumerate(items):
+        h += '<details%s class="expitem"><summary>%s</summary><p class="note">%s</p>%s</details>' % (' open' if i == 0 else '', esc(t), esc(note), code_box(code, 'lab:%d:%d' % (n, i), '실험 코드'))
+    return h + '</section>'
+
+
+def fin_cards(n):
+    return ''.join('<a class="card deep fin" href="%s%s" target="_blank" rel="noopener"><span class="kind k-test">핀테크 데이터 연구실</span><b>%s</b><p>%s</p></a>' % (
+        FIN_SITE, FIN_FILE[c], ('실습편 #01' if c == 'h1' else '%s회차' % int(c)), esc(FIN_CH[c])) for c in FLOOR_FIN.get(n, []))
+
+
+def deep_sec(n):
+    A = AHN.get(n)
+    if not A: return ''
+    fc = fin_cards(n)
+    pre = ('<h3>자매 연구실 — 핀테크 데이터 연구실</h3><p>같은 데이터(여행자 보험·피싱 등)와 같은 모델을 핀테크 업무 장면으로 다룬 강의 해설입니다. 데이터 코너의 금융 데이터는 그쪽 저장소의 파일을 그대로 읽습니다.</p><div class="board">%s</div><h3>ahnboat.xyz 연구실</h3>' % fc) if fc else ''
+    return '<section class="level" id="deep"><h2>더 깊이 — 연결된 연구실</h2>%s<p>이 층의 주제를 다른 각도로 다룬 연구실 해설입니다. 같은 캐릭터들이 나오고, 직접 돌려 보는 실험이 더 있습니다.</p><div class="board">%s</div></section>' % (pre, ''.join(
+        '<a class="card deep" href="%s" target="_blank" rel="noopener"><span class="kind k-doc">연구실</span><b>%s</b><p>%s</p></a>' % (page_url(r), esc(t), esc(d)) for r, t, d in A))
+
+
+DSHORT = {'bank': '카드 고객 이탈', 'medins': '의료 보험료', 'dmkt': '쇼핑몰 소비액', 'claims': '보험 사기', 'bankrupt': '기업 부도', 'portfolio': '주가 포트폴리오', 'sentiment': '금융 뉴스 감성', 'fish': 'Fish Market', 'fish10x': 'Fish 증강판', 'parts2': '부품 2범주', 'parts3': '부품 3범주', 'newparts': '신규 부품', 'travel': '여행자 보험', 'phish': '피싱 사이트', 'airline': '항공 승객', 'env': '꽃밭·격자 환경'}
+
+
+def page_url(r): return 'https://adminmrobo.github.io/' + r + '/'
+
 # ---------- 층 페이지 ----------
 def floor_page(F, prev, nxt):
     n = F['n']; fname = F['slug'] + '.html'; url = BASE + 'floors/' + fname
     title = '%dF · %s' % (n, F['title'])
     desc = '%s %s: %s' % (F['week'], F['short'], F['three'][0])
     og = BASE + 'assets/img/og/cover_%02d.png' % n
-    widgets = [s['widget'][0] for s in F['steps'] if s.get('widget')]
-    nav = '<nav class="top"><a class="brand" href="../index.html"><span class="hex">%dF</span>기계학습 프로젝트 연구소</a><div class="links"><a href="#first">처음 오신 분</a><a href="#crew">작업판</a>%s<a href="#theory">이론 근거</a><a href="#real">실제 모델</a><a href="#ai">AI 판단</a><a href="#duel">대결</a><a href="#summary">정리</a><a href="#more">자료</a></div></nav>' % (
+    widgets = [s['widget'][0] for s in F['steps'] if s.get('widget')] + [d[0] for d in DASH.get(n, [])] + ['kgviz']
+    nav = '<nav class="top"><a class="brand" href="../index.html"><span class="hex">%dF</span>기계학습 프로젝트 연구소</a><div class="links"><a class="hot" href="#data">여기서 다룬 데이터</a><a href="#first">처음 오신 분</a><a href="#crew">작업판</a>%s<a href="#dash">대시보드</a><a href="#exp">실험 노트</a><a href="#theory">이론 근거</a><a href="#real">실제 모델</a><a href="#ai">AI 판단</a><a href="#duel">대결</a><a href="#summary">정리</a><a href="#more">자료</a></div></nav>' % (
         n, ''.join('<a href="#lv%d">%d단계</a>' % (i + 1, i + 1) for i in range(len(F['steps']))))
     h = head(title + ' · 기계학습 프로젝트 AI 소프트웨어 연구소', desc, url, og, jsonld(title, url, desc, [k[0] for k in F['kg']]))
     h += '<body><div id="prog"></div>' + nav
@@ -256,6 +362,7 @@ def floor_page(F, prev, nxt):
     h += '<main class="wrap"><header class="hero"><div class="kicker">%dF · %s (%s) · %s</div><h1>%s</h1><p class="question">%s</p>' % (n, F['week'], F['date'], esc(F['short']), esc(F['title']), esc(F['question']))
     h += '<section class="kpis" aria-label="이 층의 숫자 요약">' + ''.join('<div><b>%s</b><span>%s</span></div>' % (esc(a), esc(b)) for a, b in F['kpis']) + '</section>'
     h += talk(F['intro']) + '</header>'
+    h += data_corner(n)
     # 처음 오신 분
     h += '<section class="level" id="first" style="padding-top:24px"><div class="first"><h3>처음 오신 분께 — 이 페이지를 3줄로</h3><ol><li><b>무엇을</b> · %s</li><li><b>왜 중요한가</b> · %s</li><li><b>업무에서는</b> · %s</li></ol><p class="note">코드·수식을 몰라도 됩니다. 수식은 조수 하루가 대신 물어보고, 코드는 접어 두었습니다.</p></div>' % tuple(esc(x) for x in F['three'])
     h += '<details><summary>영어 약어 풀이</summary><ul>' + ''.join('<li><b>%s</b> — %s</li>' % (esc(a), esc(b)) for a, b in F['abbr']) + '</ul></details>'
@@ -297,6 +404,7 @@ def floor_page(F, prev, nxt):
             h += '<details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>%s</details>' % ''.join('<pre>%s</pre><p class="note">%s</p>' % (esc(c), esc(m_)) for c, m_ in s['code'])
         q, opts, a, why_ = s['quiz']
         h += '<div class="quiz" data-a="%d"><p class="qt">확인 퀴즈 · %s</p><div class="opts">%s</div><p class="res note" aria-live="polite"></p><p class="why2">%s</p></div></section>' % (a, esc(q), ''.join('<button class="bt">%s</button>' % esc(o) for o in opts), esc(why_))
+    h += dash_sec(n) + lab_sec(n)
     # 이론 근거 · 실제 모델 카드 · 실제로 돌려 본 결과
     TH = THEORY.get(n)
     if TH:
@@ -321,6 +429,7 @@ def floor_page(F, prev, nxt):
     h += '<section class="level" id="summary"><h2>이 층의 정리</h2><ul>%s</ul></section>' % ''.join('<li>%s</li>' % esc(x) for x in F['summary'])
     h += '<section class="level outro" id="outro"><h2>퇴근길</h2>%s</section>' % talk(F['outro'])
     h += '<section class="level" id="more"><h2>강의 자료와 함께 볼 것</h2><div class="tbl"><table><tr><th>자료</th><th>설명</th></tr>%s</table></div><p class="note">Colab 링크는 열람용 공유 링크입니다. 실행하려면 “드라이브에 사본 저장” 후 쓰세요.</p>%s</section>' % (refs_html(n), ''.join('<tr><td><a href="%s"%s>%s</a></td><td>%s</td></tr>' % (u, '' if u.startswith('../') else ' target="_blank" rel="noopener"', esc(t), esc(d)) for t, u, d in F['links']))
+    h += deep_sec(n)
     h += '<div class="navfl">%s<a href="../index.html">건물 안내도</a>%s</div></main>' % (
         ('<a href="%s">← %s</a>' % prev) if prev else '<span></span>', ('<a href="%s">%s →</a>' % nxt) if nxt else '<span></span>')
     # 지식 색인
@@ -330,6 +439,15 @@ def floor_page(F, prev, nxt):
         nid = 'lab:concept/' + re.sub(r'\s+', '-', lab)
         ids[lab] = nid; nodes.append({'id': nid, 'label': lab, 'type': typ, 'def': df})
     edges = [{'s': nodes[0]['id'], 'p': '다룸', 'o': ids[k[0]]} for k in F['kg']] + [{'s': ids[a], 'p': p, 'o': ids[b]} for a, p, b in F['kge'] if a in ids and b in ids]
+    for dk in FLOOR_DATA.get(n, []):
+        did = 'lab:dataset/' + dk
+        nodes.append({'id': did, 'label': DSHORT[dk] + ' 데이터', 'type': 'Dataset', 'def': DATASETS[dk]['rows'] + ' · ' + DATASETS[dk]['target']}); edges.append({'s': nodes[0]['id'], 'p': '실습 데이터', 'o': did})
+    for r in (THEORY.get(n) or {}).get('models', []):
+        mid = 'lab:model/' + re.sub(r'\s+', '-', r[0])
+        if mid in [x['id'] for x in nodes] or r[0] in [x['label'] for x in nodes]: continue
+        nodes.append({'id': mid, 'label': r[0], 'type': 'Model', 'def': '%s · 배우는 것: %s · 강점: %s · 약점: %s' % (r[1], r[3], r[4], r[5])}); edges.append({'s': nodes[0]['id'], 'p': '모델 카드', 'o': mid})
+        for dk in FLOOR_DATA.get(n, [])[:1]:
+            edges.append({'s': mid, 'p': '실습', 'o': 'lab:dataset/' + dk})
     G = {'version': '1.0', 'page': 'mlproj_f%02d' % n, 'domain': ['ml'], 'nodes': nodes, 'edges': edges, 'cite': {'title': title, 'url': url}, 'refs': [dict(key=k, author=REFS[k][0], year=REFS[k][1], title=REFS[k][2], venue=REFS[k][3]) for k in (THEORY.get(n) or {}).get('refs', [])]}
     h += kg_block(G)
     h += footer()
@@ -347,13 +465,16 @@ def index_page():
     title = '기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설'
     desc = '국민대학교 소프트웨어융합대학원 「기계학습프로젝트」(2026-2) 강의를 15층 AI 소프트웨어 연구소로 옮긴 해설 사이트. 연구소 식구들이 층마다 토의·토론·시험·개발을 하며 지도학습부터 강화학습까지 따라갑니다.'
     h = head(title, desc, url, BASE + 'assets/img/og/cover_index.png', jsonld(title, url, desc, ['지도학습', '비지도학습', '강화학습', '모델 평가']))
-    h += '<body><div id="prog"></div><nav class="top"><a class="brand" href="index.html"><span class="hex">ML</span>기계학습 프로젝트 연구소</a><div class="links"><a href="#course">강좌 안내</a><a href="#map">15층 안내도</a><a href="#crew">연구소 식구</a><a href="#how">공부하는 법</a><a href="#tools">실습 도구</a><a href="practice/index.html">B1 실전 연습장</a></div></nav>'
+    h += '<body><div id="prog"></div><nav class="top"><a class="brand" href="index.html"><span class="hex">ML</span>기계학습 프로젝트 연구소</a><div class="links"><a class="hot" href="#data">여기서 다룬 데이터</a><a href="#fin">핀테크 연구실</a><a href="#course">강좌 안내</a><a href="#map">15층 안내도</a><a href="#crew">연구소 식구</a><a href="#how">공부하는 법</a><a href="#tools">실습 도구</a><a href="practice/index.html">B1 실전 연습장</a></div></nav>'
     h += '<figure class="cover"><img class="cv" src="assets/img/cover_index.webp" alt="15층 연구소 건물 — 1~13층은 불이 켜져 있고 14·15층은 공사 중, 잔디밭에 연구소 식구 아홉 명" width="1600" height="900"><figcaption class="cover-chip">AI 소프트웨어 연구소 · 2026-2학기</figcaption></figure>'
     h += '<main class="wrap"><header class="hero"><div class="kicker">국민대학교 소프트웨어융합대학원 · 인공지능전공 · 기계학습프로젝트</div><h1>기계학습 프로젝트<br>AI 소프트웨어 연구소</h1>'
     h += '<p class="question">모델 이름은 들어 봤지만 직접 돌려 본 적은 없는 분이, 데이터로 모델을 고르고 그림으로 설명하고 앱으로 만들 수 있을까?</p>'
-    h += '<section class="kpis"><div><b>15층</b><span>15주 · 한 주에 한 층 (7층·15층은 점검실)</span></div><div><b>13층</b><span>지금 문을 연 층</span></div><div><b>2팀 + 심판</b><span>검증팀 · 개발팀 · 박사</span></div><div><b>B1</b><span>지하 실전 연습장: 생선가게 · 부품 공장 · 어장</span></div></section>'
+    h += '<section class="kpis"><div><b>15층</b><span>15주 · 한 주에 한 층 (7층·15층은 점검실)</span></div><div><b>15층</b><span>모두 열림 · 층마다 데이터 코너 · 대시보드 · 실험 노트</span></div><div><b>2팀 + 심판</b><span>검증팀 · 개발팀 · 박사</span></div><div><b>B1</b><span>지하 실전 연습장: 생선가게 · 부품 공장 · 어장</span></div></section>'
     h += talk([('doc_front', '어서 오세요. 여기는 AI 소프트웨어를 만드는 15층 연구소입니다. 한 주에 한 층씩 올라갑니다.'), ('robo_happy', '층마다 개발팀은 만들고, 검증팀은 의심하고, 마지막에 팀 대항전을 합니다!'), ('asst_soft', '저는 수식이 나오면 대신 물어볼게요. 코드는 접어 두었으니 몰라도 괜찮아요.')])
     h += '<div class="first"><h3>처음 오신 분께 — 이 사이트를 3줄로</h3><ol><li><b>무엇을</b> · 기계학습 모델(분류·회귀·로지스틱·나무·앙상블·비지도·강화학습)을 강의 순서대로 한 층씩 풀어 둔 해설입니다.</li><li><b>왜 중요한가</b> · 정확도 하나로 끝내지 않고, 성적표를 의심하고, 현장에 배포할 수 있는지까지 따지는 습관이 이 과목의 핵심입니다.</li><li><b>업무에서는</b> · 중간 과제(분석 제안)와 기말 과제(앱 개발)를 만들 때 층마다 실험판과 체크리스트를 그대로 가져다 씁니다.</li></ol><p class="note">코드·수식을 몰라도 됩니다. 페이지 속 실험은 브라우저에서 바로 돌아갑니다.</p></div></header>'
+    h += '<p class="note" style="margin-top:6px">층마다 맨 위에 「여기서 다룬 데이터」 코너가 있습니다. 아래는 시리즈 전체 데이터 모음입니다.</p>'
+    h += data_corner(0, rel='', keys=list(DATASETS))
+    h += '<section class="level" id="fin"><h2>자매 연구실 — 핀테크 데이터 연구실</h2><p><a href="%s" target="_blank" rel="noopener">핀테크 데이터 연구실</a>은 같은 연구소 식구들이 금융 공개 데이터(fintech-data)로 15회차를 진행하는 강의 해설입니다. 두 사이트는 데이터를 함께 씁니다. 여기 데이터 코너의 금융 데이터 7종은 그쪽 저장소 파일을 바로 읽고, 층마다 맨 아래 「더 깊이」에서 대응 회차로 이어집니다.</p><div class="tbl"><table><tr><th>이 연구소의 층</th><th>핀테크 데이터 연구실 회차</th></tr>%s</table></div></section>' % (FIN_SITE, ''.join('<tr><td><a href="%s">%dF %s</a></td><td>%s</td></tr>' % (floor_link(f), f['n'], esc(f['short'].split(':')[0].split(' (')[0]), ' · '.join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (FIN_SITE, FIN_FILE[c], esc(('실습편 #01' if c == 'h1' else '%d회차 ' % int(c)) + ('' if c == 'h1' else FIN_CH[c].split(' — ')[0]))) for c in FLOOR_FIN.get(f['n'], []))) for f in sorted(FLOORS, key=lambda x: x['n'])))
     # 강좌 안내
     h += '<section class="level" id="course"><h2>강좌 안내</h2><div class="tbl"><table>'
     rows = [('과목', '기계학습프로젝트 (7176301-01) · 2.0학점 / 2.0시간 · 이수학년 1~4'), ('소속', '국민대학교 소프트웨어융합대학원 인공지능전공 (타대학원생 수강 불가)'), ('시간·장소', '토요일 16:00~18:00 · 미래관 2층 32호실'), ('담당교수', '안상선 · sangsun.ahn@gmail.com · www.ahnboat.xyz'),
@@ -394,14 +515,20 @@ def index_page():
     h += '</table></div><p class="note">강의안 PDF와 이캠퍼스 영상은 수강생 전용이라 이 사이트에 올리지 않았습니다.</p></section>'
     nodes = [{'id': 'lab:series/ml-project-lab', 'label': '기계학습 프로젝트 AI 소프트웨어 연구소', 'type': 'Series', 'def': '15층 강의 해설'}]
     edges = []
-    for f in FLOORS:
+    for dk, d in DATASETS.items():
+        nodes.append({'id': 'lab:dataset/' + dk, 'label': DSHORT[dk] + ' 데이터', 'type': 'Dataset', 'def': d['rows'] + ' · ' + d['target']})
+    prevf = None
+    for f in sorted(FLOORS, key=lambda x: x['n']):
         nid = 'lab:topic/ml-project-f%02d' % f['n']
-        nodes.append({'id': nid, 'label': '%dF %s' % (f['n'], f['title']), 'type': 'Topic', 'def': f['short']}); edges.append({'s': nodes[0]['id'], 'p': '포함', 'o': nid})
+        nodes.append({'id': nid, 'label': '%dF %s' % (f['n'], f['short'].split(':')[0].split(' (')[0]), 'type': 'Topic', 'def': f['title']}); edges.append({'s': nodes[0]['id'], 'p': '포함', 'o': nid})
+        if prevf: edges.append({'s': prevf, 'p': '다음 층', 'o': nid})
+        prevf = nid
+        for dk in FLOOR_DATA.get(f['n'], []): edges.append({'s': nid, 'p': '실습 데이터', 'o': 'lab:dataset/' + dk})
     G = {'version': '1.0', 'page': 'mlproj_index', 'domain': ['ml'], 'nodes': nodes, 'edges': edges, 'cite': {'title': title, 'url': url}}
     h += '</main><div class="wrap">' + kg_block(G) + '</div>'
     h += footer()
     specs = collect_specs(h)
-    h += scripts([], specs)
+    h += scripts(['kgviz'], specs)
     return h
 
 

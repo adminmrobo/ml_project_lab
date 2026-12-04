@@ -2,7 +2,7 @@
 # B1 지하 실전 연습장 — 생선가게 · 부품 공장 · 어장
 import os, json
 import gen
-from gen import head, footer, talk, img, esc, collect_specs, sprite_js, data_js, CORE, WJS, kg_block, jsonld, BASE, ROOT, make_cover
+from gen import head, footer, talk, img, esc, collect_specs, sprite_js, data_js, CORE, WJS, WJS2, kg_block, jsonld, BASE, ROOT, make_cover
 
 PJS = r'''
 /* ---------- 실전 연습장 장면 ---------- */
@@ -95,7 +95,7 @@ def build():
          'edges': [{'s': 'lab:practice/ml-project-b1', 'p': '연습', 'o': x} for x in ('lab:concept/KNN', 'lab:concept/문턱값', 'lab:concept/K-평균')], 'cite': {'title': 'B1 지하 실전 연습장', 'url': url}}
     h += '<div class="wrap">' + kg_block(G) + '</div>' + footer()
     specs = collect_specs(h) | {'robo_happy', 'robo_calc', 'robo_coin', 'robo_smile', 'fly_point', 'fly_cry', 'fly_clip', 'asst_report', 'doc_think', 'x2_think'}
-    h += '<script>%s\n%s\n%s\n%s\n%s</script></body></html>' % (sprite_js(specs), data_js(['knn', 'thr']), CORE, WJS, PJS)
+    h += '<script>%s\n%s\n%s\n%s\n%s</script></body></html>' % (sprite_js(specs), data_js(['knn', 'thr']), CORE, WJS + WJS2, PJS)
     open(ROOT + '/practice/index.html', 'w', encoding='utf-8').write(h)
     make_cover(0, '지하 실전 연습장 — 생선가게 · 부품 공장 · 어장', '미션 · 자동 판정', ['robo_happy', 'fly_clip', 'asst_report', 'x3_wow'], ROOT + '/assets/img/cover_practice.webp', ROOT + '/assets/img/og/cover_practice.png')
     print('practice built')

@@ -24,11 +24,23 @@
 | 11F | 11 | [로봇 훈련장 — 정답 대신 꿀 한 방울](floors/f11_reinforcement_learning.html) | 개발 · 실험 |
 | 12F | 12 | [연구 발표회 — 수상한 것을 찾는 세 가지 눈](floors/f12_review_phishing_unsupervised.html) | 연구 발표 · 토의 |
 | 13F | 13 | [총정리 세미나 — 이름표를 덮어도 물고기는 무리를 짓는다](floors/f13_supervised_unsupervised_perceptron.html) | 세미나 · 쪽지시험 |
-| 14F | 14 | 딥러닝 모델 — LSTM (공사 중) | — |
-| 15F | 15 | **기말 점검실** — 앱 개발 과제 (공사 중) | — |
+| 14F | 14 | [시간 연구실 — 지난 열두 달이 다음 달을 말해 줄까](floors/f14_lstm_sequence.html) | 개발 · 실험 |
+| 15F | 15 | [**기말 점검실** — 분석을 앱으로 옮길 때 무너지는 곳](floors/f15_final_app_checkpoint.html) | 점검 · 시연 |
 | B1 | — | [**지하 실전 연습장**](practice/index.html) — 생선가게 · 부품 공장 · 어장 | 미션 자동 판정 |
 
 실제 강의는 강의계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 7층 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리). 층마다 첫머리 「강의계획서와의 관계」에 적어 두었습니다.
+
+## 층마다 있는 실험 코너
+
+- **여기서 다룬 데이터** (층 맨 위) — 데이터마다 개요 · 실습할 수 있는 모델 · 모범 코드와 실제 실행 결과 · 분석 결과 · 생성 AI 프롬프트와 확인할 점. 코드는 복사해 Colab에 붙이면 GitHub에서 데이터를 바로 읽습니다.
+- **실험실 대시보드** — 층마다 1~2개 (최적화 경로, 다항 회귀, ROC, 차원의 저주, 결정나무, 부스팅, 비용 문턱, PSI, SMOTE, PCA, Q-러닝, 베이즈 갱신, 은닉층, 시계열 창, LSTM 게이트, 앱 점검 레이더).
+- **파이썬 실험 노트** — 층마다 2~3개. 모든 코드와 출력은 `build/run_codes.py`로 실제 실행한 값입니다.
+- **지식 그래프** — 개념 · 방법 · 모델 · 데이터를 눌러서 연결을 보는 그래프 (건물 안내도에는 층 ↔ 데이터 전체 그래프).
+- **더 깊이 — 연결된 연구실** — 자매 사이트 [핀테크 데이터 연구실](https://adminmrobo.github.io/fintech_data_analysis/)의 대응 회차와 ahnboat.xyz 연구실.
+
+## 자매 사이트 — 핀테크 데이터 연구실
+
+[adminmrobo/fintech_data_analysis](https://github.com/adminmrobo/fintech_data_analysis)와 데이터를 함께 씁니다. 금융 데이터 7종(카드 고객 이탈 · 의료 보험료 · 쇼핑몰 소비액 · 보험 사기 · 기업 부도 · 주가 포트폴리오 · 금융 뉴스 감성)은 그쪽 저장소 `data/` 파일을 바로 읽고, 여행자 보험과 피싱 데이터는 두 사이트에 같은 파일이 있습니다. 층 ↔ 회차 대응표는 건물 안내도의 「핀테크 연구실」에 있습니다.
 
 ## 구성
 
@@ -37,7 +49,7 @@ index.html                  건물 안내도 (강좌 안내 · 15층 · 연구�
 floors/fNN_*.html           층 페이지 (CSS·JS·캐릭터 그림이 한 파일에 들어 있음)
 practice/index.html         지하 실전 연습장 (세 장면, 미션 자동 판정)
 materials/                  강의 HTML 자료 (텐서 대시보드, 품질검사 실습, Fish 2종 대시보드, 중간 과제 안내, 13주차 강의안)
-data/                       실습 데이터 CSV (Fish Market, 공장 부품)
+data/                       실습 데이터 CSV (Fish Market, 공장 부품, 피싱, 항공 승객)
 notebooks/                  실습 노트북
 assets/img/                 표지(16비트 픽셀아트, 원본은 assets/img/src)와 공유 미리보기
 docs/                       표지 그림 지시문 (16비트 픽셀아트)
@@ -56,10 +68,11 @@ docs/                       표지 그림 지시문 (16비트 픽셀아트)
 
 ```
 cd build
-python3 practice.py   # 층 페이지 13개 + 건물 안내도 + 실전 연습장 + 임시 표지
+python3 run_codes.py  # 데이터 코너·실험 노트의 코드를 모두 실행해 출력 저장 (torch · imbalanced-learn 필요, 핀테크 저장소를 ../../fintech_data_analysis에 받아 둘 것)
+python3 practice.py   # 층 페이지 15개 + 건물 안내도 + 실전 연습장 + 임시 표지
 python3 docs_gen.py   # 표지 그림 지시문
 python3 real_models.py    # 층별 실제 모델 결과 (scikit-learn, random_state=42)
 python3 real_models_2.py  # 피싱 재현 · 신뢰구간과 보정 t검정 · PSI (imbalanced-learn 필요)
 ```
 
-층 내용은 `build/content.py` 한 파일에 모여 있습니다.
+층 내용은 `build/content.py`(1~13F)와 `build/extra.py`(14·15F, 대시보드, 연결 연구실), 데이터 코너는 `build/datasets.py`, 실험 노트는 `build/labcode.py`에 있습니다.
