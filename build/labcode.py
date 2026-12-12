@@ -398,23 +398,64 @@ for name, cell in [("LSTM", nn.LSTM), ("GRU", nn.GRU)]:
 ]
 
 LAB[15] = [
- ('실험 1 · 앱에 넣을 모델을 파일 하나로 저장하고 다시 불러오기', '전처리와 모델을 파이프라인 하나로 묶어 저장합니다.', '''import joblib, pandas as pd
-from sklearn.pipeline import make_pipeline
+ ('실험 1 · 회귀 방정식 출력과 계수 5개 일괄 이동', '정규방정식 계수에 같은 값 d를 더하고 빼며 훈련·시험 RMSE를 잽니다 (random_state = 50, seed_id 묶음 분할).', '''import numpy as np, pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import root_mean_squared_error as rmse
+df = pd.read_csv("RAWfish_market_x10.csv")
+df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
+F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
+tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
+Xtr, Xte = df.loc[tr, F].to_numpy(), df.loc[te, F].to_numpy()
+ytr, yte = df.loc[tr, "weight_g"].to_numpy(), df.loc[te, "weight_g"].to_numpy()
+lin = LinearRegression().fit(Xtr, ytr)
+coef, b0 = lin.coef_, lin.intercept_
+print("weight_g = " + " ".join(f"{c:+.3f}*{f}" for c, f in zip(coef, F)) + f" {b0:+.3f}")
+for d in [-0.10, -0.05, 0.0, 0.05, 0.10]:
+    print(f"d = {d:+.2f}  훈련 RMSE {rmse(ytr, Xtr @ (coef + d) + b0):.3f}  시험 RMSE {rmse(yte, Xte @ (coef + d) + b0):.3f}")'''),
+ ('실험 2 · Cost = RMSE 경사하강법 — 학습률 5가지', 'Cost를 RMSE로 정의하고 학습률 0.1 · 1 · 5 · 20 · 100을 배치 32로 100에포크 학습합니다. 에포크마다 훈련 Cost를 기록합니다.', '''import numpy as np, pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-df = pd.read_csv("RAWfish_market_full.csv")
-X, y = df[["weight_g", "length2_cm", "height_cm", "width_cm"]], df.species
-pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000)).fit(X, y)
-joblib.dump(pipe, "fish_model.joblib")
-app_model = joblib.load("fish_model.joblib")
-new = pd.DataFrame([[300, 25.0, 10.0, 4.0]], columns=X.columns)
-print("앱 판정:", app_model.predict(new)[0], " 확률 상위 2:", sorted(zip(app_model.predict_proba(new)[0].round(3), app_model.classes_), reverse=True)[:2])'''),
- ('실험 2 · 앱 입력 검증 — 학습 범위 밖 입력에 경고 붙이기', '외삽(2층)과 분포 이동(8층)을 앱에서 막는 가장 단순한 장치.', '''import pandas as pd
-df = pd.read_csv("RAWfish_market_full.csv")
-rng = df[["weight_g", "length2_cm"]].agg(["min", "max"])
-def check(weight, length):
-    warn = [c for c, v in [("weight_g", weight), ("length2_cm", length)] if not rng.loc["min", c] <= v <= rng.loc["max", c]]
-    return "정상 입력" if not warn else "학습 범위 밖: " + ", ".join(warn)
-for w, l in [(300, 25), (3000, 70), (-5, 20)]:
-    print(w, l, "→", check(w, l))'''),
+df = pd.read_csv("RAWfish_market_x10.csv")
+df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
+F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
+tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
+sc = StandardScaler().fit(df.loc[tr, F])
+X = np.c_[np.ones(len(tr)), sc.transform(df.loc[tr, F])]
+y = df.loc[tr, "weight_g"].to_numpy()
+LRS, B, E = np.array([0.1, 1, 5, 20, 100]), 32, 100
+W, rng = np.zeros((X.shape[1], len(LRS))), np.random.default_rng(50)
+cost = lambda W: np.sqrt(((X @ W - y[:, None]) ** 2).mean(0))
+hist = [cost(W)]
+for ep in range(E):
+    p = rng.permutation(len(X))
+    for s in range(0, len(X), B):
+        j = p[s:s + B]
+        e = X[j] @ W - y[j][:, None]
+        W = W - LRS * (X[j].T @ e) / (len(j) * np.sqrt((e ** 2).mean(0)))   # RMSE의 기울기
+    hist.append(cost(W))
+hist = np.array(hist)
+for ep in [0, 1, 10, 50, 100]:
+    print(f"에포크 {ep:>3}: " + "  ".join(f"lr={l:g} {c:6.1f}" for l, c in zip(LRS, hist[ep])))'''),
+ ('실험 3 · 학습률 × 배치 × 에포크 격자 (scikit-learn)', '은닉층 없는 MLPRegressor는 미니배치 경사하강법으로 학습하는 선형회귀입니다. 120개 조합 중 일부를 출력합니다.', '''import warnings, numpy as np, pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPRegressor
+from sklearn.metrics import root_mean_squared_error as rmse
+warnings.filterwarnings("ignore")
+df = pd.read_csv("RAWfish_market_x10.csv")
+df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
+F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
+tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
+sc = StandardScaler().fit(df.loc[tr, F])
+Xtr, Xte = sc.transform(df.loc[tr, F]), sc.transform(df.loc[te, F])
+ytr, yte = df.loc[tr, "weight_g"].to_numpy(), df.loc[te, "weight_g"].to_numpy()
+for lr, b in [(0.0001, 32), (0.01, 32), (0.01, 512), (0.1, 32), (0.5, 8)]:
+    row = []
+    for ep in [1, 20, 100]:
+        m = MLPRegressor(hidden_layer_sizes=(), activation="identity", solver="sgd", learning_rate_init=lr, batch_size=b,
+                         max_iter=ep, momentum=0, alpha=0, tol=0, n_iter_no_change=10**9, random_state=50).fit(Xtr, ytr)
+        r = rmse(yte, np.nan_to_num(m.predict(Xte), nan=1e12, posinf=1e12, neginf=-1e12))
+        row.append("발산" if r > 1000 else f"{r:.1f}")
+    print(f"학습률 {lr:<6} 배치 {b:<4} 에포크 1·20·100 → " + " · ".join(row))'''),
 ]

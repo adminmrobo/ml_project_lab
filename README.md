@@ -25,10 +25,10 @@
 | 12F | 12 | [연구 발표회 — 수상한 것을 찾는 세 가지 눈](floors/f12_review_phishing_unsupervised.html) | 연구 발표 · 토의 |
 | 13F | 13 | [총정리 세미나 — 이름표를 덮어도 물고기는 무리를 짓는다](floors/f13_supervised_unsupervised_perceptron.html) | 세미나 · 쪽지시험 |
 | 14F | 14 | [시간 연구실 — 지난 열두 달이 다음 달을 말해 줄까](floors/f14_lstm_sequence.html) | 개발 · 실험 |
-| 15F | 15 | [**기말 점검실** — 분석을 앱으로 옮길 때 무너지는 곳](floors/f15_final_app_checkpoint.html) | 점검 · 시연 |
+| 15F | 15 | [**기말 점검실** — 경사하강법으로 물고기 무게 맞히기](floors/f15_final_gd_linear_regression.html) | 실험 · 과제 |
 | B1 | — | [**지하 실전 연습장**](practice/index.html) — 생선가게 · 부품 공장 · 어장 | 미션 자동 판정 |
 
-실제 강의는 강의계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 7층 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리). 층마다 첫머리 「강의계획서와의 관계」에 적어 두었습니다.
+실제 강의는 강의계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 7층 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리, 15주차 기말 과제 앱 개발 → 경사하강법 선형회귀 실험). 층마다 첫머리 「강의계획서와의 관계」에 적어 두었습니다.
 
 ## 층마다 있는 실험 코너
 
@@ -36,11 +36,18 @@
 - **실험실 대시보드** — 층마다 1~2개 (최적화 경로, 다항 회귀, ROC, 차원의 저주, 결정나무, 부스팅, 비용 문턱, PSI, SMOTE, PCA, Q-러닝, 베이즈 갱신, 은닉층, 시계열 창, LSTM 게이트, 앱 점검 레이더).
 - **파이썬 실험 노트** — 층마다 2~3개. 모든 코드와 출력은 `build/run_codes.py`로 실제 실행한 값입니다.
 - **지식 그래프** — 개념 · 방법 · 모델 · 데이터를 눌러서 연결을 보는 그래프 (건물 안내도에는 층 ↔ 데이터 전체 그래프).
-- **더 깊이 — 연결된 연구실** — 자매 사이트 [핀테크 데이터 연구실](https://adminmrobo.github.io/fintech_data_analysis/)의 대응 회차와 ahnboat.xyz 연구실.
+- **더 깊이 — 연결된 연구실** — ahnboat.xyz 연구실.
 
-## 자매 사이트 — 핀테크 데이터 연구실
+## 15주차 기말 과제 — 경사하강법 선형회귀
 
-[adminmrobo/fintech_data_analysis](https://github.com/adminmrobo/fintech_data_analysis)와 데이터를 함께 씁니다. 금융 데이터 7종(카드 고객 이탈 · 의료 보험료 · 쇼핑몰 소비액 · 보험 사기 · 기업 부도 · 주가 포트폴리오 · 금융 뉴스 감성)은 그쪽 저장소 `data/` 파일을 바로 읽고, 여행자 보험과 피싱 데이터는 두 사이트에 같은 파일이 있습니다. 층 ↔ 회차 대응표는 건물 안내도의 「핀테크 연구실」에 있습니다.
+- 데이터: [`data/fish_market_x10.csv`](data/fish_market_x10.csv) (1,590행 × 9열) — ahnboat.xyz 연구실 [Fish Market Data로 쉽게 따라하는 머신러닝](https://adminmrobo.github.io/Fish_Market_Data_Machine_Learning/)의 증강 데이터. 코드에서는 `https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/fish_market_x10.csv`로 바로 불러옵니다.
+- 노트북: [`notebooks/w15_final_gd_3d.ipynb`](notebooks/w15_final_gd_3d.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_3d.ipynb)
+- 내용: 무게 예측 선형회귀(random_state = 50) → 회귀 방정식 출력 → 계수 5개를 0.01씩 ±0.1까지 일괄 이동하며 RMSE 그래프 → Cost = RMSE 경사하강법, 학습률 5가지 학습 곡선(x축 = 에포크) → 학습률 × 배치 × 에포크 120개 조합을 3차원 좌표에 출력.
+- 다시 만들기: `python3 build/w15_notebook.py` (노트북) · `python3 build/gd3d_grid.py` (사이트 위젯 결과)
+
+## 금융 공개 데이터
+
+금융 데이터 7종(카드 고객 이탈 · 의료 보험료 · 쇼핑몰 소비액 · 보험 사기 · 기업 부도 · 주가 포트폴리오 · 금융 뉴스 감성)은 GitHub 저장소 [adminmrobo/fintech_data_analysis](https://github.com/adminmrobo/fintech_data_analysis)의 `data/` 파일을 바로 읽습니다.
 
 ## 구성
 

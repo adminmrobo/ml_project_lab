@@ -255,19 +255,12 @@ for eps in [0.0, 0.1, 0.3]:
 FLOOR_DATA = {1: ['fish'], 2: ['fish', 'parts2', 'parts3', 'newparts'], 3: ['fish', 'parts2'], 4: ['parts2', 'fish'], 5: ['parts2', 'fish'], 6: ['fish', 'fish10x'],
               7: ['travel'], 8: ['parts3', 'fish10x'], 9: ['phish'], 10: ['fish'], 11: ['env'], 12: ['phish', 'parts2'], 13: ['fish'], 14: ['airline'], 15: ['fish', 'parts2', 'phish', 'airline']}
 
-# ---------------- 핀테크 데이터 연구실(adminmrobo/fintech_data_analysis)과 같이 쓰는 데이터 ----------------
+# ---------------- 금융 공개 데이터 (adminmrobo/fintech_data_analysis 저장소 파일) ----------------
 FIN = 'https://raw.githubusercontent.com/adminmrobo/fintech_data_analysis/main/data/'
-FIN_SITE = 'https://adminmrobo.github.io/fintech_data_analysis/'
-FIN_CH = {'01': '핀테크 산업의 이해와 핀테크 데이터', '02': '핀테크 데이터 수집 기술', '03': '데이터 분석을 위한 준비 — 수집 계획 세우기', '04': '데이터 분석 개념의 이해 — 도구, 모델, 검증',
-          '05': '분류모형(1) — Colab 환경과 데이터 입력·전처리', '06': '데이터 분석 실습 — KNN·SVM, 데이터 분할과 표준화', '07': '데이터 분석 모델의 평가 — 혼동행렬, ROC, 최적화', '08': '중간 요약·퀴즈',
-          '09': '회귀모형(1) — “얼마”를 맞히는 모델', '10': '회귀모형(2) — 로지스틱 회귀, 결정나무, 특성공학', '11': '딥러닝 모델과 시계열 데이터 분석', '12': '핀테크 데이터 시각화 — 대표값, 상관, 차트 고르기',
-          '13': '데이터 기반의 핀테크 서비스 기획 — 로보어드바이저', '14': '데이터 보안 및 품질 관리', '15': '기말 요약·퀴즈', 'h1': '실습편 #01 (실습 A–F)'}
-FIN_FILE = {'01': '01_fintech_industry.html', '02': '02_data_collection.html', '03': '03_collection_plan.html', '04': '04_analysis_concepts.html', '05': '05_preprocessing.html', '06': '06_knn_svm.html', '07': '07_model_evaluation.html',
-            '08': '08_midterm_review.html', '09': '09_regression.html', '10': '10_logistic_tree.html', '11': '11_deep_learning_timeseries.html', '12': '12_visualization.html', '13': '13_robo_advisor.html', '14': '14_security_quality.html', '15': '15_final_review.html', 'h1': 'hands_on_01.html'}
 
 DATASETS['bank'] = dict(
  name='신용카드 고객 이탈 (Bank_customers_data.csv)', url=FIN + 'Revolution/Bank_customers_data.csv', rows='10,127명 × 21열', target='Attrition_Flag (이탈 고객 16.1%)',
- source='GitHub fintech-data/Revolution 공개 데이터 · 핀테크 데이터 연구실 사본', cols='Customer_Age · Gender · Income_Category · Card_Category · Months_on_book · Credit_Limit · Total_Trans_Amt · Total_Trans_Ct · Avg_Utilization_Ratio 등 20개',
+ source='GitHub fintech-data/Revolution 공개 데이터 · fintech_data_analysis 저장소 사본', cols='Customer_Age · Gender · Income_Category · Card_Category · Months_on_book · Credit_Limit · Total_Trans_Amt · Total_Trans_Ct · Avg_Utilization_Ratio 등 20개',
  note='CLIENTNUM은 고객 번호라 특성에서 빼야 합니다. 이탈 고객이 16%라 정확도만 보면 “전부 유지”도 84%입니다.',
  models=['로지스틱 회귀', 'KNN', '의사결정나무', '랜덤 포레스트', '그래디언트 부스팅', 'K-평균 고객 군집'],
  code='''import pandas as pd
@@ -295,12 +288,11 @@ y = (df["Attrition_Flag"] == "Attrited Customer").astype(int)
 X = pd.get_dummies(df.drop(columns=["CLIENTNUM", "Attrition_Flag"]), drop_first=True)
 rf = RandomForestClassifier(random_state=42).fit(X, y)
 print(pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False).head(5).round(3).to_string())''',
- ai_check=['중요도는 전체 데이터로 학습한 값이라 “이 특성이 이탈의 원인”이라는 뜻이 아님(상관과 인과)', '거래 횟수·금액처럼 이탈 뒤에 줄어드는 값이 섞였는지(시점 누수) 업무 담당자와 확인', '정확도 대신 재현율·AUC로 비교했는지'],
- fin=['01', '04', '05', '06', '07', '10'])
+ ai_check=['중요도는 전체 데이터로 학습한 값이라 “이 특성이 이탈의 원인”이라는 뜻이 아님(상관과 인과)', '거래 횟수·금액처럼 이탈 뒤에 줄어드는 값이 섞였는지(시점 누수) 업무 담당자와 확인', '정확도 대신 재현율·AUC로 비교했는지'])
 
 DATASETS['medins'] = dict(
  name='의료 보험료 (insurance.csv)', url=FIN + 'Revolution/insurance.csv', rows='1,338명 × 7열', target='charges (연간 보험료, 달러)',
- source='GitHub fintech-data/Revolution 공개 데이터 · 핀테크 데이터 연구실 사본', cols='age · sex · bmi · children · smoker · region · charges',
+ source='GitHub fintech-data/Revolution 공개 데이터 · fintech_data_analysis 저장소 사본', cols='age · sex · bmi · children · smoker · region · charges',
  note='흡연 여부 하나가 보험료를 크게 가릅니다. 보험료는 오른쪽으로 긴 꼬리라 평균보다 중앙값이 작습니다.',
  models=['선형 회귀', '다항·상호작용 회귀', '릿지·라쏘', '결정나무 회귀', '그래디언트 부스팅 회귀'],
  code='''import pandas as pd
@@ -318,12 +310,11 @@ for name, m, a, b in [("선형", LinearRegression(), Xtr, Xte), ("선형 + 흡�
     print(f"{name:12s} R² {r2_score(yte, p):.3f}  MAE {mean_absolute_error(yte, p):,.0f}달러")''',
  result=[['선형 회귀 · 시험 20%', 'R² 0.784 · MAE 4,181달러'], ['선형 + 흡연×BMI', 'R² 0.865 · MAE 2,757달러'], ['그래디언트 부스팅', 'R² 0.879 · MAE 2,446달러']],
  prompt='insurance.csv로 보험료(charges)를 예측하는 회귀 코드를 써 줘. 범주형은 원-핫 인코딩, 시험 20%, 선형 회귀와 그래디언트 부스팅을 R²와 MAE로 비교하고, 흡연 여부별 잔차 평균도 보여 줘.',
- ai_code=None, ai_check=['흡연자와 비흡연자의 잔차를 따로 보았는지(한 직선으로 두 무리를 맞히면 체계적으로 틀림)', 'MAE를 달러로 말할 수 있는지 — 업무 말로 바꾸기'],
- fin=['02', '09', '10', '12', '14'])
+ ai_code=None, ai_check=['흡연자와 비흡연자의 잔차를 따로 보았는지(한 직선으로 두 무리를 맞히면 체계적으로 틀림)', 'MAE를 달러로 말할 수 있는지 — 업무 말로 바꾸기'])
 
 DATASETS['dmkt'] = dict(
  name='쇼핑몰 연간 소비액 (DirectMarketing.csv)', url=FIN + 'Revolution/DirectMarketing.csv', rows='1,000명 × 10열', target='AmountSpent (연간 소비액)',
- source='GitHub fintech-data/Revolution 공개 데이터 · 핀테크 데이터 연구실 사본', cols='Age · Gender · OwnHome · Married · Location · Salary · Children · History · Mailing · AmountSpent',
+ source='GitHub fintech-data/Revolution 공개 데이터 · fintech_data_analysis 저장소 사본', cols='Age · Gender · OwnHome · Married · Location · Salary · Children · History · Mailing · AmountSpent',
  note='History에 결측이 있습니다(신규 고객). 결측을 “기록 없음” 범주로 둘지 지울지가 첫 판단입니다.',
  models=['선형 회귀', '릿지', '결정나무 회귀', 'K-평균 고객 군집'],
  code='''import pandas as pd
@@ -337,11 +328,11 @@ X = pd.get_dummies(df.drop(columns="AmountSpent"), drop_first=True); y = df["Amo
 cv = KFold(5, shuffle=True, random_state=42)
 print("연봉 하나 R²:", cross_val_score(LinearRegression(), X[["Salary"]], y, cv=cv).mean().round(3))
 print("전체 특성 R²:", cross_val_score(LinearRegression(), X, y, cv=cv).mean().round(3))''',
- result=[['History 결측', '303명'], ['연봉 하나 · 5겹 R²', '0.478'], ['전체 특성 · 5겹 R²', '0.736']], prompt=None, ai_code=None, ai_check=None, fin=['09'])
+ result=[['History 결측', '303명'], ['연봉 하나 · 5겹 R²', '0.478'], ['전체 특성 · 5겹 R²', '0.736']], prompt=None, ai_code=None, ai_check=None)
 
 DATASETS['claims'] = dict(
  name='자동차 보험 사기 (insurance_claims.csv)', url=FIN + 'Revolution2/insurance_claims.csv', rows='1,000건 × 39열', target='fraud_reported (사기 Y 24.7%)',
- source='GitHub fintech-data/Revolution2 공개 데이터 · 핀테크 데이터 연구실 사본', cols='months_as_customer · age · policy_annual_premium · incident_type · incident_severity · total_claim_amount · insured_hobbies 등 38개',
+ source='GitHub fintech-data/Revolution2 공개 데이터 · fintech_data_analysis 저장소 사본', cols='months_as_customer · age · policy_annual_premium · incident_type · incident_severity · total_claim_amount · insured_hobbies 등 38개',
  note='충돌 유형·재물 피해·경찰 보고서 여부에 “?”로 표시된 결측이 178~360건 있습니다. 증권 번호·날짜는 그대로 특성으로 쓰면 안 됩니다. 7층 중간 과제와 같은 “드문 청구” 문제를 미리 연습하기 좋습니다(과제 데이터와는 다름).',
  models=['클래스 가중 로지스틱', '결정나무', '랜덤 포레스트', 'Isolation Forest(라벨 없이)'],
  code='''import pandas as pd
@@ -360,12 +351,11 @@ for d in [2, 4, None]:
 print(pd.Series(DecisionTreeClassifier(max_depth=2, class_weight="balanced", random_state=42).fit(X, y).feature_importances_, index=X.columns).sort_values().tail(2).round(3).to_string())''',
  result=[['사기 비율', '24.7%'], ['균형 가중 나무 깊이 4 · 5겹', '재현율 0.826 · AUC 0.836'], ['깊이 제한 없음', '재현율 0.555 · AUC 0.704 (과적합)'], ['깊이 2 나무의 핵심 단서', '사고 심각도']],
  prompt='insurance_claims.csv로 보험 사기(fraud_reported)를 찾는 모델을 만들어 줘. "?"는 결측으로 보고, 증권 번호·날짜·우편번호·빈 열은 빼고, class_weight="balanced" 결정나무를 깊이별로 StratifiedKFold(5) 재현율과 AUC로 비교해 줘. 깊이 2 나무의 규칙도 글로 보여 줘.',
- ai_code=None, ai_check=['식별자(증권 번호·우편번호)를 특성으로 넣지 않았는지', '“?”를 결측으로 처리했는지', '눈에 띄는 단서(예: 사고 심각도)가 사기 판정 뒤에 기록된 값은 아닌지'],
- fin=['h1'])
+ ai_code=None, ai_check=['식별자(증권 번호·우편번호)를 특성으로 넣지 않았는지', '“?”를 결측으로 처리했는지', '눈에 띄는 단서(예: 사고 심각도)가 사기 판정 뒤에 기록된 값은 아닌지'])
 
 DATASETS['bankrupt'] = dict(
  name='기업 부도 (company_bankruptcy.csv)', url=FIN + 'Revolution5/company_bankruptcy.csv', rows='6,819개사 × 96열', target='Bankrupt? (부도 3.2%)',
- source='GitHub fintech-data/Revolution5 공개 데이터 · 핀테크 데이터 연구실 사본', cols='ROA · 영업이익률 · 부채비율 등 재무 비율 95개 (열 이름 앞에 공백이 있음)',
+ source='GitHub fintech-data/Revolution5 공개 데이터 · fintech_data_analysis 저장소 사본', cols='ROA · 영업이익률 · 부채비율 등 재무 비율 95개 (열 이름 앞에 공백이 있음)',
  note='열이 95개이고 부도가 3.2%라, 특성 고르기·불균형·차원의 저주를 한꺼번에 연습할 수 있습니다. 열 이름 앞 공백을 먼저 지우세요.',
  models=['클래스 가중 로지스틱', '랜덤 포레스트', '그래디언트 부스팅', 'PCA 뒤 분류', 'Isolation Forest'],
  code='''import pandas as pd
@@ -384,12 +374,11 @@ for cw in [None, "balanced"]:
     print(f"class_weight={cw}: 정확도 {s['test_accuracy'].mean():.3f}  재현율 {s['test_recall'].mean():.3f}  정밀도 {s['test_precision'].mean():.3f}")''',
  result=[['부도 비율', '3.23%'], ['로지스틱 · 가중 없음', '정확도 0.967 · 재현율 0.214'], ['로지스틱 · balanced', '정확도 0.870 · 재현율 0.800 · 정밀도 0.173']],
  prompt='company_bankruptcy.csv로 부도 예측 모델을 만들어 줘. 열 이름 공백을 지우고, 표준화는 파이프라인 안에, StratifiedKFold(5)로 class_weight 없음/balanced 로지스틱을 정확도·재현율·정밀도로 비교해 줘. SMOTE는 쓰지 마.',
- ai_code=None, ai_check=['정확도 96.8%가 “전부 정상”과 같은 수준인지 먼저 비교', '표준화를 교차검증 밖(전체)에서 하지 않았는지', '재현율을 올린 대신 정밀도가 얼마나 떨어졌는지 함께 보고'],
- fin=['10', 'h1'])
+ ai_code=None, ai_check=['정확도 96.8%가 “전부 정상”과 같은 수준인지 먼저 비교', '표준화를 교차검증 밖(전체)에서 하지 않았는지', '재현율을 올린 대신 정밀도가 얼마나 떨어졌는지 함께 보고'])
 
 DATASETS['portfolio'] = dict(
  name='주가 포트폴리오 (portfolio_data.csv)', url=FIN + 'Revolution3/portfolio_data.csv', rows='1,520거래일 × 5열 (2013-05 ~ 2019-05)', target='일별 종가 AMZN · DPZ · BTC · NFLX',
- source='GitHub fintech-data/Revolution3 공개 데이터 · 핀테크 데이터 연구실 사본', cols='Date · AMZN · DPZ · BTC · NFLX',
+ source='GitHub fintech-data/Revolution3 공개 데이터 · fintech_data_analysis 저장소 사본', cols='Date · AMZN · DPZ · BTC · NFLX',
  note='가격 자체보다 수익률(전날 대비 변화율)을 맞히는 편이 정직합니다. 가격을 맞히면 “어제 가격 그대로”가 거의 이기기 때문입니다. 교육용이며 투자 자문이 아닙니다.',
  models=['나이브(어제 그대로)', '창 선형 회귀', 'LSTM', 'GRU'],
  code='''import numpy as np, pandas as pd
@@ -406,12 +395,11 @@ print(f"창 5일 선형 회귀  RMSE {rmse(p):.5f}")
 print(f"방향(오름/내림) 맞힌 비율 {np.mean(np.sign(p) == np.sign(y[-test:])):.3f}")''',
  result=[['수익률 0 기준선 · 시험 250일 RMSE', '0.02192'], ['창 5일 선형 회귀 RMSE', '0.02194 (기준선과 같음)'], ['방향 적중률', '0.548']],
  prompt='portfolio_data.csv의 AMZN 종가로 다음 날 로그 수익률을 예측하는 코드를 써 줘. 마지막 250거래일을 시험으로 남기고, “수익률 0” 기준선과 창 5일 선형 회귀를 RMSE와 방향 적중률로 비교해 줘.',
- ai_code=None, ai_check=['가격이 아니라 수익률을 맞혔는지', '시험 구간을 섞지 않았는지(시간 순서)', '방향 적중률 50% 언저리는 동전 던지기와 다르지 않음 — 과장하지 않기'],
- fin=['03', '11', '12', '13'])
+ ai_code=None, ai_check=['가격이 아니라 수익률을 맞혔는지', '시험 구간을 섞지 않았는지(시간 순서)', '방향 적중률 50% 언저리는 동전 던지기와 다르지 않음 — 과장하지 않기'])
 
 DATASETS['sentiment'] = dict(
  name='금융 뉴스 감성 (Financial_Sentiment_Analysis.csv)', url=FIN + 'Revolution6/Financial_Sentiment_Analysis.csv', rows='5,842문장 × 3열', target='Sentiment (positive · neutral · negative)',
- source='GitHub fintech-data/Revolution6 공개 데이터 · 핀테크 데이터 연구실 사본', cols='Sentence (영문 금융 뉴스 문장) · Sentiment',
+ source='GitHub fintech-data/Revolution6 공개 데이터 · fintech_data_analysis 저장소 사본', cols='Sentence (영문 금융 뉴스 문장) · Sentiment',
  note='중립이 절반 이상입니다. 같은 문장이 다른 라벨로 두 번 나오는 경우가 있어 라벨 잡음이 있습니다. 계획서 13주차의 원래 주제(자연어 모델)를 연습하기 좋습니다.',
  models=['TF-IDF + 로지스틱 회귀', 'TF-IDF + 선형 SVM', '나이브 베이즈', 'LSTM(문장)'],
  code='''import pandas as pd
@@ -434,15 +422,38 @@ print("정확도", round(accuracy_score(yte, p), 3), " macro F1", round(f1_score
 df = pd.read_csv("FINRevolution6/Financial_Sentiment_Analysis.csv")
 g = df.groupby("Sentence")["Sentiment"].nunique()
 print("중복 문장:", df["Sentence"].duplicated().sum(), " 라벨이 엇갈리는 문장:", (g > 1).sum())''',
- ai_check=['중복 문장이 학습·시험에 나뉘어 들어가면 점수가 부풀려짐', '라벨이 엇갈리는 문장 때문에 정확도 상한이 100%보다 낮음(9층 피싱과 같은 문제)'],
- fin=['14', 'h1'])
+ ai_check=['중복 문장이 학습·시험에 나뉘어 들어가면 점수가 부풀려짐', '라벨이 엇갈리는 문장 때문에 정확도 상한이 100%보다 낮음(9층 피싱과 같은 문제)'])
 
-for _k in ('travel', 'phish'):
-    DATASETS[_k]['fin'] = {'travel': ['07', '14', 'h1'], 'phish': ['02', 'h1']}[_k]
 DATASETS['phish']['also'] = FIN + 'Revolution2/Website%20Phishing.csv'
 
 FLOOR_DATA.update({2: ['fish', 'parts2', 'parts3', 'newparts', 'medins', 'dmkt'], 3: ['fish', 'parts2', 'bank', 'medins'], 4: ['parts2', 'fish', 'bank'], 5: ['parts2', 'fish', 'bank'],
                    6: ['fish', 'fish10x', 'bank'], 7: ['travel', 'claims', 'bankrupt'], 8: ['parts3', 'fish10x', 'claims'], 9: ['phish', 'bankrupt'], 10: ['fish', 'bank', 'dmkt'],
-                   12: ['phish', 'parts2', 'claims', 'bankrupt'], 13: ['fish', 'sentiment'], 14: ['airline', 'portfolio'], 15: ['fish', 'parts2', 'phish', 'airline', 'bank']})
-# 층 ↔ 핀테크 데이터 연구실 회차
-FLOOR_FIN = {1: ['04'], 2: ['06', '09'], 3: ['07'], 4: ['05', '06'], 5: ['10'], 6: ['10'], 7: ['08', '14'], 8: ['14'], 9: ['02', '14'], 10: ['12'], 11: ['13'], 12: ['14', 'h1'], 13: ['11', 'h1'], 14: ['11'], 15: ['13', '15']}
+                   12: ['phish', 'parts2', 'claims', 'bankrupt'], 13: ['fish', 'sentiment'], 14: ['airline', 'portfolio'], 15: ['fishx10']})
+
+# 15층 기말 과제 데이터 — ahnboat.xyz 연구실 「Fish Market Data로 쉽게 따라하는 머신러닝」(adminmrobo/Fish_Market_Data_Machine_Learning)의 data/fish_market_x10.csv
+_x10 = dict(
+ name='증강 Fish Market — 기말 과제 (fish_market_x10.csv)', file='fish_market_x10.csv', rows='1,590행 × 9열 (무게 0g 1행 · 완전 중복 35행 정리 → 1,554마리)', target='weight_g (무게, g)',
+ source='ahnboat.xyz 연구실 「Fish Market Data로 쉽게 따라하는 머신러닝」 · 원자료 Kaggle Fish Market 159마리를 종별 평균·분산을 유지하는 정규분포로 증강',
+ cols='species · weight_g · length1_cm · length2_cm · length3_cm · height_cm · width_cm · source · seed_id',
+ note='같은 원본에서 증강된 물고기는 같은 seed_id를 가집니다. 무작위 분할로 쌍둥이가 훈련과 시험에 갈리면 누수이므로 seed_id 묶음째 나눕니다(GroupShuffleSplit, random_state = 50).',
+ models=['정규방정식 선형회귀 (기준선)', '경사하강법 선형회귀 (Cost = RMSE)', 'MLPRegressor 은닉층 없음 · sgd', '학습률 · 배치 · 에포크 격자'],
+ code='''import pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import root_mean_squared_error, r2_score
+
+df = pd.read_csv("RAWfish_market_x10.csv")
+print("원본", len(df), "행")
+df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
+F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
+tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
+m = LinearRegression().fit(df.loc[tr, F], df.loc[tr, "weight_g"])
+p = m.predict(df.loc[te, F])
+print("정리 후", len(df), "마리 · 훈련", len(tr), "· 시험", len(te))
+print("시험 RMSE", round(root_mean_squared_error(df.loc[te, "weight_g"], p), 1), "g  R²", round(r2_score(df.loc[te, "weight_g"], p), 3))''',
+ result=[['정규방정식 시험 RMSE', '134.0g (R² 0.886)'], ['경사하강법 격자 최적', '136.8g (학습률 0.1 · 배치 32 · 에포크 100)'], ['훈련 · 시험', '1,241 · 313마리 (seed_id 겹침 0)']],
+ prompt=None, ai_code=None, ai_check=None)
+_items = list(DATASETS.items()); DATASETS.clear()
+for _k, _v in _items:
+    DATASETS[_k] = _v
+    if _k == 'fish10x': DATASETS['fishx10'] = _x10

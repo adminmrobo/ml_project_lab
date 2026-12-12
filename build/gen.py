@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import FLOORS, WIP
 from theory import T as THEORY, REFS, bib
 from extra import DASH, AHN, NEW_REFS, T_ADD, T12_NOTE, F14, F15, COVER_ALT
-from datasets import DATASETS, FLOOR_DATA, RAW, FIN, FIN_SITE, FIN_CH, FIN_FILE, FLOOR_FIN
+from datasets import DATASETS, FLOOR_DATA, RAW, FIN
 from labcode import LAB
 REFS.update(NEW_REFS)
 if 14 not in THEORY:
@@ -87,8 +87,9 @@ def sprite_js(specs):
 SPC = ['Bream', 'Roach', 'Whitefish', 'Parkki', 'Perch', 'Pike', 'Smelt']
 FISH = [[SPC.index(r['species']), float(r['weight_g']), float(r['length2_cm']), float(r['height_cm'])] for r in csv.DictReader(open(ROOT + '/data/fish_market_full.csv', encoding='utf-8'))]
 PARTS = [[float(r['thickness_mm']), float(r['diameter_mm']), float(r['height_mm']), float(r['weight_g']), 1 if r['label'] == 'NG' else 0] for r in csv.DictReader(open(ROOT + '/data/parts_2class.csv', encoding='utf-8'))]
+GD3D = json.load(open(B + '/gd3d_results.json', encoding='utf-8'))
 AIR = [float(r['Passengers']) for r in csv.DictReader(open(ROOT + '/data/airline_passengers.csv', encoding='utf-8'))]
-WNEED = {'knn': 'FISH', 'kmeans': 'FISH', 'perc': 'FISH', 'thr': 'PARTS', 'cv': 'PARTS', 'sig': 'PARTS', 'gini': 'PARTS', 'polyfit': 'FISH', 'pcarot': 'FISH', 'roc': 'PARTS', 'tree2d': 'PARTS', 'seqwin': 'AIR'}
+WNEED = {'knn': 'FISH', 'kmeans': 'FISH', 'perc': 'FISH', 'thr': 'PARTS', 'cv': 'PARTS', 'sig': 'PARTS', 'gini': 'PARTS', 'polyfit': 'FISH', 'pcarot': 'FISH', 'roc': 'PARTS', 'tree2d': 'PARTS', 'seqwin': 'AIR', 'coefshift': 'GD3D', 'gdcurve': 'GD3D', 'gd3d': 'GD3D'}
 
 
 def data_js(widgets):
@@ -98,6 +99,7 @@ def data_js(widgets):
         if k == 'FISH': d['FISH'] = FISH
         if k == 'PARTS': d['PARTS'] = PARTS
         if k == 'AIR': d['AIR'] = AIR
+        if k == 'GD3D': d['GD3D'] = GD3D
     return 'window.DATA=' + json.dumps(d, separators=(',', ':')) + ';'
 
 
@@ -292,8 +294,6 @@ def data_corner(n, rel='../', heading=True, keys=None):
         h += '<div><p class="dsnote"><b>주의할 점</b> · %s</p><p><b>이 데이터로 실습할 수 있는 모델</b></p><div class="chips2">%s</div>' % (esc(d['note']), ''.join('<span>%s</span>' % esc(m) for m in d['models']))
         if d.get('result'):
             h += '<p style="margin-top:12px"><b>분석 결과 (다시 돌린 값)</b></p><div class="tbl"><table>%s</table></div>' % ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in d['result'])
-        if d.get('fin'):
-            h += '<p class="finlink"><b>핀테크 데이터 연구실에서 이 데이터를 다루는 곳</b> · %s</p>' % ' · '.join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (FIN_SITE, FIN_FILE[c], ('실습편 #01' if c == 'h1' else '%s회차 %s' % (int(c), FIN_CH[c].split(' — ')[0]))) for c in d['fin'])
         h += '</div></div>'
         if d.get('code'):
             h += code_box(d['code'], 'data:%s:code' % k, '모범 코드')
@@ -328,21 +328,15 @@ def lab_sec(n):
     return h + '</section>'
 
 
-def fin_cards(n):
-    return ''.join('<a class="card deep fin" href="%s%s" target="_blank" rel="noopener"><span class="kind k-test">핀테크 데이터 연구실</span><b>%s</b><p>%s</p></a>' % (
-        FIN_SITE, FIN_FILE[c], ('실습편 #01' if c == 'h1' else '%s회차' % int(c)), esc(FIN_CH[c])) for c in FLOOR_FIN.get(n, []))
-
-
 def deep_sec(n):
     A = AHN.get(n)
     if not A: return ''
-    fc = fin_cards(n)
-    pre = ('<h3>자매 연구실 — 핀테크 데이터 연구실</h3><p>같은 데이터(여행자 보험·피싱 등)와 같은 모델을 핀테크 업무 장면으로 다룬 강의 해설입니다. 데이터 코너의 금융 데이터는 그쪽 저장소의 파일을 그대로 읽습니다.</p><div class="board">%s</div><h3>ahnboat.xyz 연구실</h3>' % fc) if fc else ''
+    pre = ''
     return '<section class="level" id="deep"><h2>더 깊이 — 연결된 연구실</h2>%s<p>이 층의 주제를 다른 각도로 다룬 연구실 해설입니다. 같은 캐릭터들이 나오고, 직접 돌려 보는 실험이 더 있습니다.</p><div class="board">%s</div></section>' % (pre, ''.join(
         '<a class="card deep" href="%s" target="_blank" rel="noopener"><span class="kind k-doc">연구실</span><b>%s</b><p>%s</p></a>' % (page_url(r), esc(t), esc(d)) for r, t, d in A))
 
 
-DSHORT = {'bank': '카드 고객 이탈', 'medins': '의료 보험료', 'dmkt': '쇼핑몰 소비액', 'claims': '보험 사기', 'bankrupt': '기업 부도', 'portfolio': '주가 포트폴리오', 'sentiment': '금융 뉴스 감성', 'fish': 'Fish Market', 'fish10x': 'Fish 증강판', 'parts2': '부품 2범주', 'parts3': '부품 3범주', 'newparts': '신규 부품', 'travel': '여행자 보험', 'phish': '피싱 사이트', 'airline': '항공 승객', 'env': '꽃밭·격자 환경'}
+DSHORT = {'bank': '카드 고객 이탈', 'medins': '의료 보험료', 'dmkt': '쇼핑몰 소비액', 'claims': '보험 사기', 'bankrupt': '기업 부도', 'portfolio': '주가 포트폴리오', 'sentiment': '금융 뉴스 감성', 'fish': 'Fish Market', 'fish10x': 'Fish 증강판', 'fishx10': '증강 Fish (기말)', 'parts2': '부품 2범주', 'parts3': '부품 3범주', 'newparts': '신규 부품', 'travel': '여행자 보험', 'phish': '피싱 사이트', 'airline': '항공 승객', 'env': '꽃밭·격자 환경'}
 
 
 def page_url(r): return 'https://adminmrobo.github.io/' + r + '/'
@@ -465,20 +459,19 @@ def index_page():
     title = '기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설'
     desc = '국민대학교 소프트웨어융합대학원 「기계학습프로젝트」(2026-2) 강의를 15층 AI 소프트웨어 연구소로 옮긴 해설 사이트. 연구소 식구들이 층마다 토의·토론·시험·개발을 하며 지도학습부터 강화학습까지 따라갑니다.'
     h = head(title, desc, url, BASE + 'assets/img/og/cover_index.png', jsonld(title, url, desc, ['지도학습', '비지도학습', '강화학습', '모델 평가']))
-    h += '<body><div id="prog"></div><nav class="top"><a class="brand" href="index.html"><span class="hex">ML</span>기계학습 프로젝트 연구소</a><div class="links"><a class="hot" href="#data">여기서 다룬 데이터</a><a href="#fin">핀테크 연구실</a><a href="#course">강좌 안내</a><a href="#map">15층 안내도</a><a href="#crew">연구소 식구</a><a href="#how">공부하는 법</a><a href="#tools">실습 도구</a><a href="practice/index.html">B1 실전 연습장</a></div></nav>'
+    h += '<body><div id="prog"></div><nav class="top"><a class="brand" href="index.html"><span class="hex">ML</span>기계학습 프로젝트 연구소</a><div class="links"><a class="hot" href="#data">여기서 다룬 데이터</a><a href="#course">강좌 안내</a><a href="#map">15층 안내도</a><a href="#crew">연구소 식구</a><a href="#how">공부하는 법</a><a href="#tools">실습 도구</a><a href="practice/index.html">B1 실전 연습장</a></div></nav>'
     h += '<figure class="cover"><img class="cv" src="assets/img/cover_index.webp" alt="15층 연구소 건물 — 1~13층은 불이 켜져 있고 14·15층은 공사 중, 잔디밭에 연구소 식구 아홉 명" width="1600" height="900"><figcaption class="cover-chip">AI 소프트웨어 연구소 · 2026-2학기</figcaption></figure>'
     h += '<main class="wrap"><header class="hero"><div class="kicker">국민대학교 소프트웨어융합대학원 · 인공지능전공 · 기계학습프로젝트</div><h1>기계학습 프로젝트<br>AI 소프트웨어 연구소</h1>'
-    h += '<p class="question">모델 이름은 들어 봤지만 직접 돌려 본 적은 없는 분이, 데이터로 모델을 고르고 그림으로 설명하고 앱으로 만들 수 있을까?</p>'
+    h += '<p class="question">모델 이름은 들어 봤지만 직접 돌려 본 적은 없는 분이, 데이터로 모델을 고르고 그림으로 설명하고, 경사하강법의 손잡이까지 직접 돌려 볼 수 있을까?</p>'
     h += '<section class="kpis"><div><b>15층</b><span>15주 · 한 주에 한 층 (7층·15층은 점검실)</span></div><div><b>15층</b><span>모두 열림 · 층마다 데이터 코너 · 대시보드 · 실험 노트</span></div><div><b>2팀 + 심판</b><span>검증팀 · 개발팀 · 박사</span></div><div><b>B1</b><span>지하 실전 연습장: 생선가게 · 부품 공장 · 어장</span></div></section>'
     h += talk([('doc_front', '어서 오세요. 여기는 AI 소프트웨어를 만드는 15층 연구소입니다. 한 주에 한 층씩 올라갑니다.'), ('robo_happy', '층마다 개발팀은 만들고, 검증팀은 의심하고, 마지막에 팀 대항전을 합니다!'), ('asst_soft', '저는 수식이 나오면 대신 물어볼게요. 코드는 접어 두었으니 몰라도 괜찮아요.')])
-    h += '<div class="first"><h3>처음 오신 분께 — 이 사이트를 3줄로</h3><ol><li><b>무엇을</b> · 기계학습 모델(분류·회귀·로지스틱·나무·앙상블·비지도·강화학습)을 강의 순서대로 한 층씩 풀어 둔 해설입니다.</li><li><b>왜 중요한가</b> · 정확도 하나로 끝내지 않고, 성적표를 의심하고, 현장에 배포할 수 있는지까지 따지는 습관이 이 과목의 핵심입니다.</li><li><b>업무에서는</b> · 중간 과제(분석 제안)와 기말 과제(앱 개발)를 만들 때 층마다 실험판과 체크리스트를 그대로 가져다 씁니다.</li></ol><p class="note">코드·수식을 몰라도 됩니다. 페이지 속 실험은 브라우저에서 바로 돌아갑니다.</p></div></header>'
+    h += '<div class="first"><h3>처음 오신 분께 — 이 사이트를 3줄로</h3><ol><li><b>무엇을</b> · 기계학습 모델(분류·회귀·로지스틱·나무·앙상블·비지도·강화학습)을 강의 순서대로 한 층씩 풀어 둔 해설입니다.</li><li><b>왜 중요한가</b> · 정확도 하나로 끝내지 않고, 성적표를 의심하고, 현장에 배포할 수 있는지까지 따지는 습관이 이 과목의 핵심입니다.</li><li><b>업무에서는</b> · 중간 과제(분석 제안)와 기말 과제(경사하강법 실험)를 만들 때 층마다 실험판과 체크리스트를 그대로 가져다 씁니다.</li></ol><p class="note">코드·수식을 몰라도 됩니다. 페이지 속 실험은 브라우저에서 바로 돌아갑니다.</p></div></header>'
     h += '<p class="note" style="margin-top:6px">층마다 맨 위에 「여기서 다룬 데이터」 코너가 있습니다. 아래는 시리즈 전체 데이터 모음입니다.</p>'
     h += data_corner(0, rel='', keys=list(DATASETS))
-    h += '<section class="level" id="fin"><h2>자매 연구실 — 핀테크 데이터 연구실</h2><p><a href="%s" target="_blank" rel="noopener">핀테크 데이터 연구실</a>은 같은 연구소 식구들이 금융 공개 데이터(fintech-data)로 15회차를 진행하는 강의 해설입니다. 두 사이트는 데이터를 함께 씁니다. 여기 데이터 코너의 금융 데이터 7종은 그쪽 저장소 파일을 바로 읽고, 층마다 맨 아래 「더 깊이」에서 대응 회차로 이어집니다.</p><div class="tbl"><table><tr><th>이 연구소의 층</th><th>핀테크 데이터 연구실 회차</th></tr>%s</table></div></section>' % (FIN_SITE, ''.join('<tr><td><a href="%s">%dF %s</a></td><td>%s</td></tr>' % (floor_link(f), f['n'], esc(f['short'].split(':')[0].split(' (')[0]), ' · '.join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (FIN_SITE, FIN_FILE[c], esc(('실습편 #01' if c == 'h1' else '%d회차 ' % int(c)) + ('' if c == 'h1' else FIN_CH[c].split(' — ')[0]))) for c in FLOOR_FIN.get(f['n'], []))) for f in sorted(FLOORS, key=lambda x: x['n'])))
     # 강좌 안내
     h += '<section class="level" id="course"><h2>강좌 안내</h2><div class="tbl"><table>'
     rows = [('과목', '기계학습프로젝트 (7176301-01) · 2.0학점 / 2.0시간 · 이수학년 1~4'), ('소속', '국민대학교 소프트웨어융합대학원 인공지능전공 (타대학원생 수강 불가)'), ('시간·장소', '토요일 16:00~18:00 · 미래관 2층 32호실'), ('담당교수', '안상선 · sangsun.ahn@gmail.com · www.ahnboat.xyz'),
-            ('평가', '출석 10% · 중간 45% · 기말 45% · 절대평가. 중간·기말은 시험이 아닌 제출 과제'), ('중간 과제', '데이터 분석 제안 — 여행자 보험금 청구(Claim) 예측 (7층)'), ('기말 과제', '앱 개발 — 중간에 제안한 분석을 실사용 앱으로 (15층, 개인 과제)'), ('실습 환경', 'Colab (설치 없이 인터넷만 연결되면 시작) · 데이터는 강의 측 제공 + GitHub fintech-data'),
+            ('평가', '출석 10% · 중간 45% · 기말 45% · 절대평가. 중간·기말은 시험이 아닌 제출 과제'), ('중간 과제', '데이터 분석 제안 — 여행자 보험금 청구(Claim) 예측 (7층)'), ('기말 과제', '경사하강법 선형회귀 — 증강 물고기 데이터로 무게 예측, 회귀 방정식과 계수 일괄 이동, Cost = RMSE 학습률 5가지 학습 곡선, 학습률 · 배치 · 에포크를 3차원 좌표로 (15층, random_state = 50)'), ('실습 환경', 'Colab (설치 없이 인터넷만 연결되면 시작) · 데이터는 강의 측 제공 + GitHub fintech-data'),
             ('AI 활용 원칙', '출처 표기 · 결과 검증은 본인 책임 · 이해하지 못한 코드는 제출하지 않음'), ('계획서와의 차이', '실제 강의는 계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리). 층마다 첫머리에 적어 두었습니다.')]
     h += ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in rows) + '</table></div></section>'
     # 안내도
@@ -509,7 +502,7 @@ def index_page():
     h += '</div></section>'
     # 도구
     h += '<section class="level" id="tools"><h2>실습 도구와 자료</h2><div class="tbl"><table><tr><th>자료</th><th>설명</th></tr>'
-    tools = [('Google Colab', 'https://colab.research.google.com', '설치 없는 파이썬 실습 공간. 층마다 노트북 링크가 있습니다.'), ('Fish Market 데이터 (fish_market_full.csv)', 'data/fish_market_full.csv', '7종 159마리 · 무게·길이 세 가지·높이·폭'), ('Fish Market 증강 데이터 (fish_market_10x.csv)', 'data/fish_market_10x.csv', '원본 158 + 증강 1,422 = 1,580행 (6층 실습용)'), ('공장 부품 데이터 (parts_2class.csv)', 'data/parts_2class.csv', '부품 90개 · 두께·지름·높이·무게 · 정상/불량'), ('공장 부품 데이터 (parts_3class.csv)', 'data/parts_3class.csv', '부품 150개 · 정상/불량/판정오류'), ('신규 부품 (new_samples.csv)', 'data/new_samples.csv', '정답이 없는 신규 부품 8개'), ('Website Phishing 데이터 (website_phishing_uci379.csv)', 'data/website_phishing_uci379.csv', 'UCI 379 · 1,353행 · 단서 9개 (9층 재현용)'),
+    tools = [('Google Colab', 'https://colab.research.google.com', '설치 없는 파이썬 실습 공간. 층마다 노트북 링크가 있습니다.'), ('Fish Market 데이터 (fish_market_full.csv)', 'data/fish_market_full.csv', '7종 159마리 · 무게·길이 세 가지·높이·폭'), ('Fish Market 증강 데이터 (fish_market_10x.csv)', 'data/fish_market_10x.csv', '원본 158 + 증강 1,422 = 1,580행 (6층 실습용)'), ('기말 과제 증강 데이터 (fish_market_x10.csv)', 'data/fish_market_x10.csv', 'ahnboat.xyz 연구실 원본 · 1,590행 × 9열 · seed_id 묶음 (15층 기말 과제)'), ('기말 과제 Colab 노트북', 'https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_3d.ipynb', '경사하강법 선형회귀 · 계수 일괄 이동 · Cost = RMSE 학습 곡선 · 3차원 좌표'), ('공장 부품 데이터 (parts_2class.csv)', 'data/parts_2class.csv', '부품 90개 · 두께·지름·높이·무게 · 정상/불량'), ('공장 부품 데이터 (parts_3class.csv)', 'data/parts_3class.csv', '부품 150개 · 정상/불량/판정오류'), ('신규 부품 (new_samples.csv)', 'data/new_samples.csv', '정답이 없는 신규 부품 8개'), ('Website Phishing 데이터 (website_phishing_uci379.csv)', 'data/website_phishing_uci379.csv', 'UCI 379 · 1,353행 · 단서 9개 (9층 재현용)'),
              ('1주차 대시보드 「저는 벡터, 행렬, 텐서가 너무 싫어요」', 'materials/w01_tensor_dashboard.html', '텐서 계급 · 차원으로 보는 최적화 · 텐서 미분 6가지'), ('2주차 품질검사 분류 실습', 'materials/w02_quality_inspection_2d_to_3d.html', '2차원에서 실패한 분류를 3차원에서 해내기'), ('3주차 Fish 2종 분류 대시보드', 'materials/w03_fish_two_species_dashboard.html', 'CSV 업로드 → KNN·SVM → 결정경계'), ('중간 과제 안내', 'materials/w07_midterm_travel_insurance_claim.html', '여행자 보험금 청구 예측 5문항'), ('13주차 강의안', 'materials/w13_unsupervised_learning_slides.html', '지도학습·비지도학습·퍼셉트론 45장'), ('2주차 강의안 (Notion)', 'https://mrobo2016.notion.site/02-31c17a4520ed81dbb927d7971c73d434', '지도학습 분류모형과 회귀모형')]
     h += ''.join('<tr><td><a href="%s"%s>%s</a></td><td>%s</td></tr>' % (u, ' target="_blank" rel="noopener"' if u.startswith('http') else '', esc(t), esc(d)) for t, u, d in tools)
     h += '</table></div><p class="note">강의안 PDF와 이캠퍼스 영상은 수강생 전용이라 이 사이트에 올리지 않았습니다.</p></section>'

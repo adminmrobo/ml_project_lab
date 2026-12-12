@@ -211,6 +211,74 @@ W.appradar=function(e){var AX=[['u','사용자','누가 어떤 결정을 내리�
     L.$('.out',e).innerHTML=ro([[tot+' / 30','여섯 축 합계',tot>=20?'good':'bad'],[w[1],'가장 약한 축','bad']])}
   bindSl(e,st,draw);draw()};
 
+/* 15F · 기말 과제: 회귀 방정식 계수 일괄 이동 */
+W.coefshift=function(e){var G=D().GD3D;if(!G)return;var S=G.shift,st={d:0};
+  H(e,'<div class="ctrl">'+sl('d','계수 5개에 더할 값 d',-0.1,0.1,0.01,0)+'</div><div class="viz"></div><div class="out"></div>');
+  function draw(){var i=Math.round((st.d+0.1)/0.01),cur=S[i],s=L.svg(660,330,L.$('.viz',e));
+    var eq='무게 = '+G.coef.map(function(c,j){var v=c+st.d;return (v<0?'− ':(j?'+ ':''))+Math.abs(v).toFixed(2)+'×'+G.feats[j].replace('_cm','')}).join(' ')+(G.b0<0?' − ':' + ')+Math.abs(G.b0).toFixed(1);
+    txt(s,10,18,eq,{size:11.5,weight:700,fill:'#16212b'});
+    [['tr','훈련 RMSE',1,'#1e55c8',20],['te','시험 RMSE',2,'#c9302c',345]].forEach(function(p){var X0=p[4]+40,Y0=44,Wd=260,Hh=230,ys=S.map(function(r){return r[p[2]]}),lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*0.12||1;lo-=pad;hi+=pad;
+      el('rect',{x:X0,y:Y0,width:Wd,height:Hh,fill:'#fff',stroke:'#d5dbe2'},s);
+      function X(d){return X0+(d+0.1)/0.2*Wd}function Y(v){return Y0+Hh-(v-lo)/(hi-lo)*Hh}
+      [-0.1,-0.05,0,0.05,0.1].forEach(function(d){txt(s,X(d),Y0+Hh+15,(d>0?'+':'')+d,{anchor:'middle',size:10})});
+      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;txt(s,X0-4,Y(v)+4,v.toFixed(1),{anchor:'end',size:10})}
+      el('line',{x1:X(0),y1:Y0,x2:X(0),y2:Y0+Hh,stroke:'#d5dbe2','stroke-dasharray':'3 3'},s);
+      el('path',{d:path(S.map(function(r){return[X(r[0]),Y(r[p[2]])]})),fill:'none',stroke:p[3],'stroke-width':2.2},s);
+      el('circle',{cx:X(cur[0]),cy:Y(cur[p[2]]),r:6,fill:p[3]},s);
+      txt(s,X0+Wd/2,Y0-6,p[1]+' '+cur[p[2]].toFixed(2)+'g',{anchor:'middle',size:12.5,weight:700,fill:p[3]});
+      txt(s,X0+Wd/2,Y0+Hh+30,'계수에 더한 값 d',{anchor:'middle',size:10.5})});
+    var dtr=cur[1]-S[10][1],dte=cur[2]-S[10][2];
+    L.$('.out',e).innerHTML=ro([[(dtr>=0?'+':'')+dtr.toFixed(2)+'g','훈련 RMSE 변화 (d = 0 대비)',dtr>0.001?'bad':'good'],[(dte>=0?'+':'')+dte.toFixed(2)+'g','시험 RMSE 변화 (d = 0 대비)',dte>0?'bad':'good'],[(st.d*G.sum_te).toFixed(1)+'g','시험 물고기 예측이 평균적으로 밀린 양']])+'<p class="note">훈련 RMSE는 d = 0(정규방정식)에서 가장 작고 양쪽으로 똑같이 커집니다. 시험 RMSE는 이 시험 313마리가 예측보다 평균 '+G.resid_te.toFixed(1)+'g 무거워서, 예측을 무겁게 밀수록(d > 0) 줄어듭니다.</p>'}
+  bindSl(e,st,draw);draw()};
+
+/* 15F · 기말 과제: Cost = RMSE 경사하강법 학습 곡선 (학습률 5가지) */
+W.gdcurve=function(e){var G=D().GD3D;if(!G)return;var C=G.curve,COL=['#1e55c8','#a35c00','#13733a','#c9302c','#9b3fb5'],on=C.lrs.map(function(){return true}),set='tr',st={ep:100};
+  H(e,'<div class="ctrl" role="group" aria-label="학습률 고르기">'+C.lrs.map(function(l,i){return '<button class="bt" data-lr="'+i+'" aria-pressed="true"><span style="color:'+COL[i]+'">●</span> 학습률 '+l+'</button>'}).join('')+'</div><div class="ctrl" role="group" aria-label="데이터">'+btns([['tr','훈련 Cost'],['te','시험 Cost']],'tr')+sl('ep','에포크',0,100,1,100)+'</div><div class="viz"></div><div class="out"></div>');
+  function draw(){var s=L.svg(660,330,L.$('.viz',e)),X0=56,Y0=16,Wd=580,Hh=260,hi=620,lo=100,ref=set==='tr'?C.floor_tr:G.base;
+    function X(t){return X0+t/100*Wd}function Y(v){return Y0+Hh-(Math.min(v,hi)-lo)/(hi-lo)*Hh}
+    el('rect',{x:X0,y:Y0,width:Wd,height:Hh,fill:'#fff',stroke:'#d5dbe2'},s);
+    [0,20,40,60,80,100].forEach(function(t){txt(s,X(t),Y0+Hh+15,t,{anchor:'middle',size:10})});[100,200,300,400,500,600].forEach(function(v){txt(s,X0-5,Y(v)+4,v,{anchor:'end',size:10});el('line',{x1:X0,y1:Y(v),x2:X0+Wd,y2:Y(v),stroke:'#eef2f6'},s)});
+    txt(s,X0+Wd/2,Y0+Hh+32,'x축 = 에포크 (1에포크 = 훈련 물고기 1,241마리를 한 바퀴 다 봄 = 가중치 업데이트 '+C.nb+'번)',{anchor:'middle',size:11,weight:700});
+    txt(s,14,Y0+Hh/2,'Cost = RMSE (g)',{size:10.5,anchor:'middle'}).setAttribute('transform','rotate(-90 14 '+(Y0+Hh/2)+')');
+    el('line',{x1:X0,y1:Y(ref),x2:X0+Wd,y2:Y(ref),stroke:'#5b6874','stroke-dasharray':'5 4'},s);var rl=txt(s,X0+Wd-6,Y(ref)+16,'점선 = 정규방정식 '+ref.toFixed(1)+'g',{anchor:'end',size:10.5,weight:700,fill:'#16212b'});rl.setAttribute('stroke','#fff');rl.setAttribute('stroke-width','4');rl.setAttribute('paint-order','stroke');
+    C.lrs.forEach(function(l,i){if(!on[i])return;var a=C[set][i].slice(0,st.ep+1);el('path',{d:path(a.map(function(v,t){return[X(t),Y(v)]})),fill:'none',stroke:COL[i],'stroke-width':2},s);el('circle',{cx:X(st.ep),cy:Y(a[a.length-1]),r:4.5,fill:COL[i]},s)});
+    el('line',{x1:X(st.ep),y1:Y0,x2:X(st.ep),y2:Y0+Hh,stroke:'#16212b','stroke-opacity':.25},s);
+    L.$('.out',e).innerHTML=ro(C.lrs.map(function(l,i){var v=C[set][i][st.ep];return[v.toFixed(1)+'g','학습률 '+l+' · '+st.ep+'에포크 ('+st.ep*C.nb+'번 업데이트)',v<ref*1.08?'good':(v>ref*1.5?'bad':'')]}))+'<p class="note">Cost를 RMSE로 정의하면 기울기 크기가 오차 크기로 나뉘어 한 걸음의 폭이 거의 학습률만큼으로 정해집니다. 그래서 학습률 100은 폭발하지 않고 바닥 근처를 크게 튀어 다닙니다.</p>'}
+  L.$$('button[data-lr]',e).forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-lr');on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]));draw()})});
+  bindBtns(L.$$('.ctrl',e)[1],function(v){set=v;draw()});bindSl(e,st,draw);draw()};
+
+/* 15F · 기말 과제: 학습률 × 배치 × 에포크를 3차원 좌표로 */
+W.gd3d=function(e){var G=D().GD3D;if(!G)return;var P=G.pts,st={az:-55,tilt:24},pick=null,fl='all';
+  var ok=P.filter(function(p){return !p[4]}),best=ok.reduce(function(a,b){return b[3]<a[3]?b:a});
+  H(e,'<div class="ctrl" role="group" aria-label="학습률 거르기">'+btns([['all','전체']].concat([0.0001,0.001,0.01,0.1,0.5].map(function(l){return[String(l),'학습률 '+l]})),'all')+'</div><div class="ctrl">'+sl('az','돌리기(°)',-180,180,5,-55)+sl('tilt','기울이기(°)',0,80,2,24)+'</div><div class="viz" style="touch-action:none"></div><div class="out"></div>');
+  var STOPS=[[253,231,37],[94,201,98],[33,145,140],[59,82,139],[68,1,84]];
+  function col(v){var t=Math.max(0,Math.min(1,(v-G.base)/(600-G.base)))*4,i=Math.min(3,Math.floor(t)),f=t-i,a=STOPS[i],b=STOPS[i+1];return 'rgb('+[0,1,2].map(function(k){return Math.round(a[k]+(b[k]-a[k])*f)}).join(',')+')'}
+  function nx(p){return[(Math.log10(p[0])+4)/3.7*2-1,(Math.log2(p[1])-3)/6*2-1,(p[2]-1)/99*2-1]}
+  function proj(v){var a=st.az*Math.PI/180,t=st.tilt*Math.PI/180,x1=v[0]*Math.cos(a)-v[1]*Math.sin(a),y1=v[0]*Math.sin(a)+v[1]*Math.cos(a);return[330+150*x1,215-150*(v[2]*Math.cos(t)*0.85+y1*Math.sin(t)*0.55),y1]}
+  function draw(){var s=L.svg(660,430,L.$('.viz',e));
+    var C=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(proj);
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(q){el('line',{x1:C[q[0]][0],y1:C[q[0]][1],x2:C[q[1]][0],y2:C[q[1]][1],stroke:'#d5dbe2'},s)});
+    [0.0001,0.001,0.01,0.1,0.5].forEach(function(l){var q=proj([(Math.log10(l)+4)/3.7*2-1,-1.18,-1]);txt(s,q[0],q[1]+4,String(l),{anchor:'middle',size:9.5})});
+    [8,32,128,512].forEach(function(b){var q=proj([1.15,(Math.log2(b)-3)/6*2-1,-1]);txt(s,q[0],q[1]+4,String(b),{anchor:'middle',size:9.5})});
+    
+    var a1=proj([0,-1.45,-1]),a2=proj([1.5,0,-1]),a3=proj([-1.15,1.15,1.22]);txt(s,a1[0],a1[1]+4,'학습률 (log)',{anchor:'middle',size:11,weight:700,fill:'#16212b'});txt(s,a2[0],a2[1]+4,'배치 (log)',{anchor:'middle',size:11,weight:700,fill:'#16212b'});txt(s,a3[0],a3[1],'에포크',{anchor:'middle',size:11,weight:700,fill:'#16212b'});
+    var Q=P.map(function(p,i){return{p:p,i:i,q:proj(nx(p))}}).filter(function(o){return fl==='all'||String(o.p[0])===fl});Q.sort(function(a,b){return b.q[2]-a.q[2]});
+    Q.forEach(function(o){var p=o.p,q=o.q,g=el('g',{style:'cursor:pointer',tabindex:0,role:'button','aria-label':'학습률 '+p[0]+' 배치 '+p[1]+' 에포크 '+p[2]},s);
+      if(p[4]){el('path',{d:'M'+(q[0]-5)+' '+(q[1]-5)+'L'+(q[0]+5)+' '+(q[1]+5)+'M'+(q[0]+5)+' '+(q[1]-5)+'L'+(q[0]-5)+' '+(q[1]+5),stroke:'#c9302c','stroke-width':2.4},g)}
+      else el('circle',{cx:q[0],cy:q[1],r:6.5,fill:col(p[3]),stroke:p===best?'#16212b':'#fff','stroke-width':p===best?3:1},g);
+      if(pick===o.i)el('circle',{cx:q[0],cy:q[1],r:11,fill:'none',stroke:'#16212b','stroke-width':2},g);
+      function f(){pick=o.i;draw()}g.addEventListener('click',f);g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}})});
+    [1,20,50,100].forEach(function(t){var q=proj([-1.22,1.22,(t-1)/99*2-1]),o=txt(s,q[0],q[1]+4,String(t),{anchor:'middle',size:10,weight:700,fill:'#16212b'});o.setAttribute('stroke','#fff');o.setAttribute('stroke-width','4');o.setAttribute('paint-order','stroke')});
+    for(var k=0;k<=4;k++){var v=G.base+(600-G.base)*k/4;el('rect',{x:600,y:40+k*36,width:18,height:36,fill:col(v)},s);txt(s,596,62+k*36,Math.round(v)+(k===4?'+':''),{anchor:'end',size:9.5})}
+    txt(s,609,30,'시험 RMSE',{anchor:'middle',size:10});el('path',{d:'M604 236L614 246M614 236L604 246',stroke:'#c9302c','stroke-width':2.4},s);txt(s,620,245,'발산',{size:10});
+    var p=pick===null?best:P[pick],up=p[2]*Math.ceil(G.ntr/p[1]);
+    L.$('.out',e).innerHTML=ro([[p[4]?'발산':p[3].toFixed(1)+'g',(pick===null?'격자 최적 · ':'')+'학습률 '+p[0]+' · 배치 '+p[1]+' · 에포크 '+p[2],p[4]?'bad':(p[3]<G.base+6?'good':'')],[up.toLocaleString('ko-KR')+'번','가중치 업데이트 횟수 = 에포크 × ⌈'+G.ntr+' ÷ 배치⌉'],[G.base.toFixed(1)+'g','정규방정식 기준선 (시험 RMSE)']])+'<p class="note">점을 누르면 그 조합이 나옵니다. 그림을 끌어서 돌릴 수도 있습니다. 노랑일수록 시험 RMSE가 작고, 빨간 ×는 RMSE가 1,000g을 넘은 발산입니다. scikit-learn MLPRegressor(Cost = 오차 제곱 평균의 절반)로 학습한 120개 조합입니다.</p>'}
+  bindBtns(L.$$('.ctrl',e)[0],function(v){fl=v;pick=null;draw()});bindSl(e,st,draw);
+  var vz=L.$('.viz',e),drag=null;vz.addEventListener('pointerdown',function(ev){if(ev.target.closest('g'))return;drag=[ev.clientX,ev.clientY,st.az,st.tilt]});window.addEventListener('pointerup',function(){drag=null});
+  vz.addEventListener('pointermove',function(ev){if(!drag)return;st.az=Math.round(drag[2]+(ev.clientX-drag[0])*0.5);st.tilt=Math.max(0,Math.min(80,Math.round(drag[3]-(ev.clientY-drag[1])*0.3)));if(st.az>180)st.az-=360;if(st.az<-180)st.az+=360;
+    ['az','tilt'].forEach(function(k){var i=L.$('input[data-k="'+k+'"]',e),o=L.$('[data-o="'+k+'"]',e);if(i)i.value=st[k];if(o)o.textContent=st[k]});draw()});
+  draw()};
+
 /* 공통 · 지식 그래프 보기 */
 W.kgviz=function(e){var raw=document.getElementById(e.getAttribute('data-src')||'kg-raw');if(!raw)return;var G=JSON.parse(raw.textContent);var N=G.nodes,E=G.edges,ix={};N.forEach(function(n,i){ix[n.id]=i});
   var col={Topic:'#16212b',Concept:'#1e55c8',Method:'#13733a',Model:'#9b3fb5',Dataset:'#a35c00',Metric:'#c9302c',Tool:'#0b7a86'};
