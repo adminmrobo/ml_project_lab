@@ -28,7 +28,7 @@
 | 15F | 15 | [**기말 점검실** — 경사하강법으로 물고기 무게 맞히기](floors/f15_final_gd_linear_regression.html) | 실험 · 과제 |
 | B1 | — | [**지하 실전 연습장**](practice/index.html) — 생선가게 · 부품 공장 · 어장 | 미션 자동 판정 |
 
-실제 강의는 강의계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 7층 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리, 15주차 기말 과제 앱 개발 → 경사하강법 선형회귀 실험). 층마다 첫머리 「강의계획서와의 관계」에 적어 두었습니다.
+실제 강의는 강의계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 7층 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리, 15주차 기말 과제 앱 개발 → 경사하강법 과제(택1)). 층마다 첫머리 「강의계획서와의 관계」에 적어 두었습니다.
 
 ## 층마다 있는 실험 코너
 
@@ -38,15 +38,14 @@
 - **지식 그래프** — 개념 · 방법 · 모델 · 데이터를 눌러서 연결을 보는 그래프 (건물 안내도에는 층 ↔ 데이터 전체 그래프).
 - **더 깊이 — 연결된 연구실** — ahnboat.xyz 연구실.
 
-## 15주차 기말 과제 — 경사하강법 선형회귀
+## 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 (택1)
 
-- 데이터: [`data/fish_market_x10.csv`](data/fish_market_x10.csv) (1,590행 × 9열) — ahnboat.xyz 연구실 [Fish Market Data로 쉽게 따라하는 머신러닝](https://adminmrobo.github.io/Fish_Market_Data_Machine_Learning/)의 증강 데이터. 코드에서는 `https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/fish_market_x10.csv`로 바로 불러옵니다.
-- 노트북: [`notebooks/w15_final_gd_3d.ipynb`](notebooks/w15_final_gd_3d.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_3d.ipynb)
-- 내용: 무게 예측 선형회귀(random_state = 50) → 회귀 방정식 출력 → 계수 5개를 0.01씩 ±0.1까지 일괄 이동하며 RMSE 그래프 → Cost = RMSE 경사하강법, 학습률 5가지 학습 곡선(x축 = 에포크) → 학습률 × 배치 × 에포크 120개 조합을 3차원 좌표에 출력.
-- 과제 안내문(MSE 기준, 택1 — 과제 1 알고리즘 / 과제 2 제안서): [`materials/w15_final_gd_assignment.md`](materials/w15_final_gd_assignment.md)
-- 과제 2 제안서 예시: [`materials/w15_final_gd_proposal_example.md`](materials/w15_final_gd_proposal_example.md) · 나눠 주는 그림: `materials/w15_figures/` (다시 만들기: `python3 build/w15_figures.py`)
-- 시작 코드(데이터 불러오기 · 정리 · 변수 정의 · 분할까지): [`notebooks/w15_final_gd_starter.ipynb`](notebooks/w15_final_gd_starter.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb)
-- 다시 만들기: `python3 build/w15_notebook.py` (노트북) · `python3 build/gd3d_grid.py` (사이트 위젯 결과)
+- 과제 안내문(MSE 기준, 택1 — 과제 1 알고리즘 / 과제 2 제안서): [`materials/w15_final_gd_assignment.md`](materials/w15_final_gd_assignment.md) · [웹으로 보기](https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_assignment.html)
+- 과제 2 제안서 예시: [`materials/w15_final_gd_proposal_example.md`](materials/w15_final_gd_proposal_example.md) · [웹으로 보기](https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_proposal_example.html) · 나눠 주는 그림: `materials/w15_figures/`
+- 과제 1 시작 코드(데이터 불러오기 · 정리 · 변수 정의 · 분할까지): [`notebooks/w15_final_gd_starter.ipynb`](notebooks/w15_final_gd_starter.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb)
+- 데이터: [`data/fish_market_x10.csv`](data/fish_market_x10.csv) (1,590행 × 9열) — ahnboat.xyz 연구실 [Fish Market Data로 쉽게 따라하는 머신러닝](https://github.com/adminmrobo/Fish_Market_Data_Machine_Learning)의 증강 데이터. 코드에서는 `https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/fish_market_x10.csv`로 읽습니다.
+- 15층 해설: [기말 점검실](floors/f15_final_gd_linear_regression.html) — 계수 비율 이동, 학습률·배치 학습 곡선, 비용 곡면 A·B·C를 직접 움직여 보는 위젯
+- 다시 만들기: `python3 build/w15_figures.py` (나눠 주는 그림) · `python3 build/w15_results.py` (15층 위젯 수치) · `python3 build/w15_assignment_html.py` (과제 안내·제안서 예시 웹 페이지)
 
 ## 금융 공개 데이터
 
