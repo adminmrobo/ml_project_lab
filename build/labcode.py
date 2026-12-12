@@ -398,64 +398,33 @@ for name, cell in [("LSTM", nn.LSTM), ("GRU", nn.GRU)]:
 ]
 
 LAB[15] = [
- ('실험 1 · 회귀 방정식 출력과 계수 5개 일괄 이동', '정규방정식 계수에 같은 값 d를 더하고 빼며 훈련·시험 RMSE를 잽니다 (random_state = 50, seed_id 묶음 분할).', '''import numpy as np, pandas as pd
+ ('실험 1 · 과제 1 시작 코드 — 불러오기부터 학습/평가 분할까지', 'Colab 시작 코드(notebooks/w15_final_gd_starter.ipynb)와 같은 내용입니다. 과제 2번부터는 이 변수들로 이어서 작성합니다.', '''import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import root_mean_squared_error as rmse
+RANDOM_STATE = 50
 df = pd.read_csv("RAWfish_market_x10.csv")
-df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
-F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
-tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
-Xtr, Xte = df.loc[tr, F].to_numpy(), df.loc[te, F].to_numpy()
-ytr, yte = df.loc[tr, "weight_g"].to_numpy(), df.loc[te, "weight_g"].to_numpy()
-lin = LinearRegression().fit(Xtr, ytr)
-coef, b0 = lin.coef_, lin.intercept_
-print("weight_g = " + " ".join(f"{c:+.3f}*{f}" for c, f in zip(coef, F)) + f" {b0:+.3f}")
-for d in [-0.10, -0.05, 0.0, 0.05, 0.10]:
-    print(f"d = {d:+.2f}  훈련 RMSE {rmse(ytr, Xtr @ (coef + d) + b0):.3f}  시험 RMSE {rmse(yte, Xte @ (coef + d) + b0):.3f}")'''),
- ('실험 2 · Cost = RMSE 경사하강법 — 학습률 5가지', 'Cost를 RMSE로 정의하고 학습률 0.1 · 1 · 5 · 20 · 100을 배치 32로 100에포크 학습합니다. 에포크마다 훈련 Cost를 기록합니다.', '''import numpy as np, pandas as pd
+print("불러온 행 수:", len(df))
+df = df[df["weight_g"] > 0].drop_duplicates().reset_index(drop=True)
+FEATURES = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
+X, y = df[FEATURES].to_numpy(float), df["weight_g"].to_numpy(float)
+tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=RANDOM_STATE).split(X, y, groups=df["seed_id"]))
+X_train, X_test, y_train, y_test = X[tr], X[te], y[tr], y[te]
+print("정리 후", len(df), "마리 · 학습", len(X_train), "· 평가", len(X_test), "· 겹치는 묶음", len(set(df.seed_id[tr]) & set(df.seed_id[te])))'''),
+ ('실험 2 · 손으로 따라가는 MSE 경사하강법 한 걸음', '물고기 세 마리, 특성 하나로 기울기 식을 직접 계산합니다. 과제 데이터가 아니라 원리 확인용 작은 예입니다.', '''import numpy as np
+x = np.array([-1.0, 0.0, 1.0])        # 표준화한 길이 (세 마리)
+y = np.array([100.0, 300.0, 500.0])   # 무게 (g)
+w, b, lr = 0.0, 0.0, 0.1
+for step in range(1, 4):
+    r = y - (w * x + b)                     # 잔차 = 정답 − 예측
+    gw, gb = -2 * np.mean(r * x), -2 * np.mean(r)
+    w, b = w - lr * gw, b - lr * gb
+    print(f"{step}걸음: 기울기 (∂J/∂w {gw:7.1f}, ∂J/∂b {gb:7.1f}) → w {w:6.1f}, b {b:6.1f}, MSE {np.mean((y - (w * x + b)) ** 2):9.1f}")'''),
+ ('실험 3 · 곡률로 학습률 한계 구하기 — 표준화 전과 후', '두 특성(Length3·Height)의 곡률 행렬 H = 2XᵀX/n의 가장 큰 고윳값으로, 전체 배치 경사하강법이 발산하지 않는 학습률 한계 2/λmax를 구합니다.', '''import numpy as np, pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
-from sklearn.preprocessing import StandardScaler
 df = pd.read_csv("RAWfish_market_x10.csv")
-df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
-F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
-tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
-sc = StandardScaler().fit(df.loc[tr, F])
-X = np.c_[np.ones(len(tr)), sc.transform(df.loc[tr, F])]
-y = df.loc[tr, "weight_g"].to_numpy()
-LRS, B, E = np.array([0.1, 1, 5, 20, 100]), 32, 100
-W, rng = np.zeros((X.shape[1], len(LRS))), np.random.default_rng(50)
-cost = lambda W: np.sqrt(((X @ W - y[:, None]) ** 2).mean(0))
-hist = [cost(W)]
-for ep in range(E):
-    p = rng.permutation(len(X))
-    for s in range(0, len(X), B):
-        j = p[s:s + B]
-        e = X[j] @ W - y[j][:, None]
-        W = W - LRS * (X[j].T @ e) / (len(j) * np.sqrt((e ** 2).mean(0)))   # RMSE의 기울기
-    hist.append(cost(W))
-hist = np.array(hist)
-for ep in [0, 1, 10, 50, 100]:
-    print(f"에포크 {ep:>3}: " + "  ".join(f"lr={l:g} {c:6.1f}" for l, c in zip(LRS, hist[ep])))'''),
- ('실험 3 · 학습률 × 배치 × 에포크 격자 (scikit-learn)', '은닉층 없는 MLPRegressor는 미니배치 경사하강법으로 학습하는 선형회귀입니다. 120개 조합 중 일부를 출력합니다.', '''import warnings, numpy as np, pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
-from sklearn.preprocessing import StandardScaler
-from sklearn.neural_network import MLPRegressor
-from sklearn.metrics import root_mean_squared_error as rmse
-warnings.filterwarnings("ignore")
-df = pd.read_csv("RAWfish_market_x10.csv")
-df = df[df.weight_g > 0].drop_duplicates().reset_index(drop=True)
-F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
-tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
-sc = StandardScaler().fit(df.loc[tr, F])
-Xtr, Xte = sc.transform(df.loc[tr, F]), sc.transform(df.loc[te, F])
-ytr, yte = df.loc[tr, "weight_g"].to_numpy(), df.loc[te, "weight_g"].to_numpy()
-for lr, b in [(0.0001, 32), (0.01, 32), (0.01, 512), (0.1, 32), (0.5, 8)]:
-    row = []
-    for ep in [1, 20, 100]:
-        m = MLPRegressor(hidden_layer_sizes=(), activation="identity", solver="sgd", learning_rate_init=lr, batch_size=b,
-                         max_iter=ep, momentum=0, alpha=0, tol=0, n_iter_no_change=10**9, random_state=50).fit(Xtr, ytr)
-        r = rmse(yte, np.nan_to_num(m.predict(Xte), nan=1e12, posinf=1e12, neginf=-1e12))
-        row.append("발산" if r > 1000 else f"{r:.1f}")
-    print(f"학습률 {lr:<6} 배치 {b:<4} 에포크 1·20·100 → " + " · ".join(row))'''),
+df = df[df["weight_g"] > 0].drop_duplicates().reset_index(drop=True)
+tr, _ = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df["seed_id"]))
+X = df.loc[tr, ["length3_cm", "height_cm"]].to_numpy(float)
+for name, Z in [("중심화만 (cm)", X - X.mean(0)), ("표준화", (X - X.mean(0)) / X.std(0))]:
+    ev = np.linalg.eigvalsh(2 * Z.T @ Z / len(Z))
+    print(f"{name:10s} 곡률 {ev.round(3)}  곡률 비 {ev[1] / ev[0]:5.1f}  학습률 한계 2/λmax = {2 / ev[1]:.5f}")'''),
 ]

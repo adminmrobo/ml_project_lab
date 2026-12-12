@@ -87,9 +87,9 @@ def sprite_js(specs):
 SPC = ['Bream', 'Roach', 'Whitefish', 'Parkki', 'Perch', 'Pike', 'Smelt']
 FISH = [[SPC.index(r['species']), float(r['weight_g']), float(r['length2_cm']), float(r['height_cm'])] for r in csv.DictReader(open(ROOT + '/data/fish_market_full.csv', encoding='utf-8'))]
 PARTS = [[float(r['thickness_mm']), float(r['diameter_mm']), float(r['height_mm']), float(r['weight_g']), 1 if r['label'] == 'NG' else 0] for r in csv.DictReader(open(ROOT + '/data/parts_2class.csv', encoding='utf-8'))]
-GD3D = json.load(open(B + '/gd3d_results.json', encoding='utf-8'))
+W15 = json.load(open(B + '/w15_results.json', encoding='utf-8'))
 AIR = [float(r['Passengers']) for r in csv.DictReader(open(ROOT + '/data/airline_passengers.csv', encoding='utf-8'))]
-WNEED = {'knn': 'FISH', 'kmeans': 'FISH', 'perc': 'FISH', 'thr': 'PARTS', 'cv': 'PARTS', 'sig': 'PARTS', 'gini': 'PARTS', 'polyfit': 'FISH', 'pcarot': 'FISH', 'roc': 'PARTS', 'tree2d': 'PARTS', 'seqwin': 'AIR', 'coefshift': 'GD3D', 'gdcurve': 'GD3D', 'gd3d': 'GD3D'}
+WNEED = {'knn': 'FISH', 'kmeans': 'FISH', 'perc': 'FISH', 'thr': 'PARTS', 'cv': 'PARTS', 'sig': 'PARTS', 'gini': 'PARTS', 'polyfit': 'FISH', 'pcarot': 'FISH', 'roc': 'PARTS', 'tree2d': 'PARTS', 'seqwin': 'AIR', 'coefshift': 'W15', 'gdcurve': 'W15', 'costsurf': 'W15', 'costsurf3d': 'W15'}
 
 
 def data_js(widgets):
@@ -99,7 +99,7 @@ def data_js(widgets):
         if k == 'FISH': d['FISH'] = FISH
         if k == 'PARTS': d['PARTS'] = PARTS
         if k == 'AIR': d['AIR'] = AIR
-        if k == 'GD3D': d['GD3D'] = GD3D
+        if k == 'W15': d['W15'] = W15
     return 'window.DATA=' + json.dumps(d, separators=(',', ':')) + ';'
 
 
@@ -471,7 +471,7 @@ def index_page():
     # 강좌 안내
     h += '<section class="level" id="course"><h2>강좌 안내</h2><div class="tbl"><table>'
     rows = [('과목', '기계학습프로젝트 (7176301-01) · 2.0학점 / 2.0시간 · 이수학년 1~4'), ('소속', '국민대학교 소프트웨어융합대학원 인공지능전공 (타대학원생 수강 불가)'), ('시간·장소', '토요일 16:00~18:00 · 미래관 2층 32호실'), ('담당교수', '안상선 · sangsun.ahn@gmail.com · www.ahnboat.xyz'),
-            ('평가', '출석 10% · 중간 45% · 기말 45% · 절대평가. 중간·기말은 시험이 아닌 제출 과제'), ('중간 과제', '데이터 분석 제안 — 여행자 보험금 청구(Claim) 예측 (7층)'), ('기말 과제', '경사하강법 선형회귀 — 증강 물고기 데이터로 무게 예측, 회귀 방정식과 계수 일괄 이동, Cost = RMSE 학습률 5가지 학습 곡선, 학습률 · 배치 · 에포크를 3차원 좌표로 (15층, random_state = 50)'), ('실습 환경', 'Colab (설치 없이 인터넷만 연결되면 시작) · 데이터는 강의 측 제공 + GitHub fintech-data'),
+            ('평가', '출석 10% · 중간 45% · 기말 45% · 절대평가. 중간·기말은 시험이 아닌 제출 과제'), ('중간 과제', '데이터 분석 제안 — 여행자 보험금 청구(Claim) 예측 (7층)'), ('기말 과제', '경사하강법으로 물고기 무게 예측하기 (택1) — 과제 1 알고리즘(Colab 실습: 계수 이동 · 학습률·배치·에포크 · 비용 곡면) 또는 과제 2 제안서(KIPRIS 특허 분석 + 명세서 초안). Cost = MSE, random_state = 50 (15층)'), ('실습 환경', 'Colab (설치 없이 인터넷만 연결되면 시작) · 데이터는 강의 측 제공 + GitHub fintech-data'),
             ('AI 활용 원칙', '출처 표기 · 결과 검증은 본인 책임 · 이해하지 못한 코드는 제출하지 않음'), ('계획서와의 차이', '실제 강의는 계획서와 몇 주가 다릅니다(3주차 인슈어테크 → 중간 과제, 12주차 베이지안 → 피싱·비지도 이어서, 13주차 자연어 → 지도·비지도·퍼셉트론 총정리). 층마다 첫머리에 적어 두었습니다.')]
     h += ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in rows) + '</table></div></section>'
     # 안내도
@@ -502,7 +502,7 @@ def index_page():
     h += '</div></section>'
     # 도구
     h += '<section class="level" id="tools"><h2>실습 도구와 자료</h2><div class="tbl"><table><tr><th>자료</th><th>설명</th></tr>'
-    tools = [('Google Colab', 'https://colab.research.google.com', '설치 없는 파이썬 실습 공간. 층마다 노트북 링크가 있습니다.'), ('Fish Market 데이터 (fish_market_full.csv)', 'data/fish_market_full.csv', '7종 159마리 · 무게·길이 세 가지·높이·폭'), ('Fish Market 증강 데이터 (fish_market_10x.csv)', 'data/fish_market_10x.csv', '원본 158 + 증강 1,422 = 1,580행 (6층 실습용)'), ('기말 과제 증강 데이터 (fish_market_x10.csv)', 'data/fish_market_x10.csv', 'ahnboat.xyz 연구실 원본 · 1,590행 × 9열 · seed_id 묶음 (15층 기말 과제)'), ('기말 과제 Colab 노트북', 'https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_3d.ipynb', '경사하강법 선형회귀 · 계수 일괄 이동 · Cost = RMSE 학습 곡선 · 3차원 좌표'), ('공장 부품 데이터 (parts_2class.csv)', 'data/parts_2class.csv', '부품 90개 · 두께·지름·높이·무게 · 정상/불량'), ('공장 부품 데이터 (parts_3class.csv)', 'data/parts_3class.csv', '부품 150개 · 정상/불량/판정오류'), ('신규 부품 (new_samples.csv)', 'data/new_samples.csv', '정답이 없는 신규 부품 8개'), ('Website Phishing 데이터 (website_phishing_uci379.csv)', 'data/website_phishing_uci379.csv', 'UCI 379 · 1,353행 · 단서 9개 (9층 재현용)'),
+    tools = [('Google Colab', 'https://colab.research.google.com', '설치 없는 파이썬 실습 공간. 층마다 노트북 링크가 있습니다.'), ('Fish Market 데이터 (fish_market_full.csv)', 'data/fish_market_full.csv', '7종 159마리 · 무게·길이 세 가지·높이·폭'), ('Fish Market 증강 데이터 (fish_market_10x.csv)', 'data/fish_market_10x.csv', '원본 158 + 증강 1,422 = 1,580행 (6층 실습용)'), ('기말 과제 증강 데이터 (fish_market_x10.csv)', 'data/fish_market_x10.csv', 'ahnboat.xyz 연구실 원본 · 1,590행 × 9열 · seed_id 묶음 (15층 기말 과제)'), ('기말 과제 안내', 'materials/w15_final_gd_assignment.html', '과제 1 알고리즘 · 과제 2 제안서 중 택1 · 그림 1~3'), ('기말 과제 1 Colab 시작 코드', 'https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb', '불러오기부터 학습/평가 분할까지'), ('공장 부품 데이터 (parts_2class.csv)', 'data/parts_2class.csv', '부품 90개 · 두께·지름·높이·무게 · 정상/불량'), ('공장 부품 데이터 (parts_3class.csv)', 'data/parts_3class.csv', '부품 150개 · 정상/불량/판정오류'), ('신규 부품 (new_samples.csv)', 'data/new_samples.csv', '정답이 없는 신규 부품 8개'), ('Website Phishing 데이터 (website_phishing_uci379.csv)', 'data/website_phishing_uci379.csv', 'UCI 379 · 1,353행 · 단서 9개 (9층 재현용)'),
              ('1주차 대시보드 「저는 벡터, 행렬, 텐서가 너무 싫어요」', 'materials/w01_tensor_dashboard.html', '텐서 계급 · 차원으로 보는 최적화 · 텐서 미분 6가지'), ('2주차 품질검사 분류 실습', 'materials/w02_quality_inspection_2d_to_3d.html', '2차원에서 실패한 분류를 3차원에서 해내기'), ('3주차 Fish 2종 분류 대시보드', 'materials/w03_fish_two_species_dashboard.html', 'CSV 업로드 → KNN·SVM → 결정경계'), ('중간 과제 안내', 'materials/w07_midterm_travel_insurance_claim.html', '여행자 보험금 청구 예측 5문항'), ('13주차 강의안', 'materials/w13_unsupervised_learning_slides.html', '지도학습·비지도학습·퍼셉트론 45장'), ('2주차 강의안 (Notion)', 'https://mrobo2016.notion.site/02-31c17a4520ed81dbb927d7971c73d434', '지도학습 분류모형과 회귀모형')]
     h += ''.join('<tr><td><a href="%s"%s>%s</a></td><td>%s</td></tr>' % (u, ' target="_blank" rel="noopener"' if u.startswith('http') else '', esc(t), esc(d)) for t, u, d in tools)
     h += '</table></div><p class="note">강의안 PDF와 이캠퍼스 영상은 수강생 전용이라 이 사이트에 올리지 않았습니다.</p></section>'

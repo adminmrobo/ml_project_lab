@@ -435,12 +435,12 @@ _x10 = dict(
  name='증강 Fish Market — 기말 과제 (fish_market_x10.csv)', file='fish_market_x10.csv', rows='1,590행 × 9열 (무게 0g 1행 · 완전 중복 35행 정리 → 1,554마리)', target='weight_g (무게, g)',
  source='ahnboat.xyz 연구실 「Fish Market Data로 쉽게 따라하는 머신러닝」 · 원자료 Kaggle Fish Market 159마리를 종별 평균·분산을 유지하는 정규분포로 증강',
  cols='species · weight_g · length1_cm · length2_cm · length3_cm · height_cm · width_cm · source · seed_id',
- note='같은 원본에서 증강된 물고기는 같은 seed_id를 가집니다. 무작위 분할로 쌍둥이가 훈련과 시험에 갈리면 누수이므로 seed_id 묶음째 나눕니다(GroupShuffleSplit, random_state = 50).',
- models=['정규방정식 선형회귀 (기준선)', '경사하강법 선형회귀 (Cost = RMSE)', 'MLPRegressor 은닉층 없음 · sgd', '학습률 · 배치 · 에포크 격자'],
+ note='같은 원본에서 증강된 물고기는 같은 seed_id를 가집니다. 무작위 분할로 쌍둥이가 훈련과 시험에 갈리면 누수이므로 seed_id 묶음째 8:2로 나눕니다(GroupShuffleSplit, random_state = 50).',
+ models=['LinearRegression (기준 모델)', '경사하강법 선형회귀 (Cost = MSE, NumPy 직접 구현)', '두 특성 모델의 비용 곡면'],
  code='''import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import root_mean_squared_error, r2_score
+from sklearn.metrics import mean_squared_error, r2_score
 
 df = pd.read_csv("RAWfish_market_x10.csv")
 print("원본", len(df), "행")
@@ -449,9 +449,9 @@ F = ["length1_cm", "length2_cm", "length3_cm", "height_cm", "width_cm"]
 tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=50).split(df, groups=df.seed_id))
 m = LinearRegression().fit(df.loc[tr, F], df.loc[tr, "weight_g"])
 p = m.predict(df.loc[te, F])
-print("정리 후", len(df), "마리 · 훈련", len(tr), "· 시험", len(te))
-print("시험 RMSE", round(root_mean_squared_error(df.loc[te, "weight_g"], p), 1), "g  R²", round(r2_score(df.loc[te, "weight_g"], p), 3))''',
- result=[['정규방정식 시험 RMSE', '134.0g (R² 0.886)'], ['경사하강법 격자 최적', '136.8g (학습률 0.1 · 배치 32 · 에포크 100)'], ['훈련 · 시험', '1,241 · 313마리 (seed_id 겹침 0)']],
+print("정리 후", len(df), "마리 · 학습", len(tr), "· 평가", len(te))
+print("평가 MSE", round(mean_squared_error(df.loc[te, "weight_g"], p), 1), "g²  (RMSE", round(mean_squared_error(df.loc[te, "weight_g"], p) ** 0.5, 1), "g)  R²", round(r2_score(df.loc[te, "weight_g"], p), 3))''',
+ result=[['LinearRegression 학습 MSE', '14,680 g²'], ['LinearRegression 평가 MSE', '17,952 g² (RMSE 134.0g, R² 0.886)'], ['학습 · 평가', '1,241 · 313마리 (seed_id 겹침 0)']],
  prompt=None, ai_code=None, ai_check=None)
 _items = list(DATASETS.items()); DATASETS.clear()
 for _k, _v in _items:

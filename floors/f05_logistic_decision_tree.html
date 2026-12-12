@@ -830,71 +830,83 @@ W.appradar=function(e){var AX=[['u','사용자','누가 어떤 결정을 내리�
     L.$('.out',e).innerHTML=ro([[tot+' / 30','여섯 축 합계',tot>=20?'good':'bad'],[w[1],'가장 약한 축','bad']])}
   bindSl(e,st,draw);draw()};
 
-/* 15F · 기말 과제: 회귀 방정식 계수 일괄 이동 */
-W.coefshift=function(e){var G=D().GD3D;if(!G)return;var S=G.shift,st={d:0};
-  H(e,'<div class="ctrl">'+sl('d','계수 5개에 더할 값 d',-0.1,0.1,0.01,0)+'</div><div class="viz"></div><div class="out"></div>');
-  function draw(){var i=Math.round((st.d+0.1)/0.01),cur=S[i],s=L.svg(660,330,L.$('.viz',e));
-    var eq='무게 = '+G.coef.map(function(c,j){var v=c+st.d;return (v<0?'− ':(j?'+ ':''))+Math.abs(v).toFixed(2)+'×'+G.feats[j].replace('_cm','')}).join(' ')+(G.b0<0?' − ':' + ')+Math.abs(G.b0).toFixed(1);
-    txt(s,10,18,eq,{size:11.5,weight:700,fill:'#16212b'});
-    [['tr','훈련 RMSE',1,'#1e55c8',20],['te','시험 RMSE',2,'#c9302c',345]].forEach(function(p){var X0=p[4]+40,Y0=44,Wd=260,Hh=230,ys=S.map(function(r){return r[p[2]]}),lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*0.12||1;lo-=pad;hi+=pad;
-      el('rect',{x:X0,y:Y0,width:Wd,height:Hh,fill:'#fff',stroke:'#d5dbe2'},s);
-      function X(d){return X0+(d+0.1)/0.2*Wd}function Y(v){return Y0+Hh-(v-lo)/(hi-lo)*Hh}
-      [-0.1,-0.05,0,0.05,0.1].forEach(function(d){txt(s,X(d),Y0+Hh+15,(d>0?'+':'')+d,{anchor:'middle',size:10})});
-      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;txt(s,X0-4,Y(v)+4,v.toFixed(1),{anchor:'end',size:10})}
-      el('line',{x1:X(0),y1:Y0,x2:X(0),y2:Y0+Hh,stroke:'#d5dbe2','stroke-dasharray':'3 3'},s);
-      el('path',{d:path(S.map(function(r){return[X(r[0]),Y(r[p[2]])]})),fill:'none',stroke:p[3],'stroke-width':2.2},s);
-      el('circle',{cx:X(cur[0]),cy:Y(cur[p[2]]),r:6,fill:p[3]},s);
-      txt(s,X0+Wd/2,Y0-6,p[1]+' '+cur[p[2]].toFixed(2)+'g',{anchor:'middle',size:12.5,weight:700,fill:p[3]});
-      txt(s,X0+Wd/2,Y0+Hh+30,'계수에 더한 값 d',{anchor:'middle',size:10.5})});
-    var dtr=cur[1]-S[10][1],dte=cur[2]-S[10][2];
-    L.$('.out',e).innerHTML=ro([[(dtr>=0?'+':'')+dtr.toFixed(2)+'g','훈련 RMSE 변화 (d = 0 대비)',dtr>0.001?'bad':'good'],[(dte>=0?'+':'')+dte.toFixed(2)+'g','시험 RMSE 변화 (d = 0 대비)',dte>0?'bad':'good'],[(st.d*G.sum_te).toFixed(1)+'g','시험 물고기 예측이 평균적으로 밀린 양']])+'<p class="note">훈련 RMSE는 d = 0(정규방정식)에서 가장 작고 양쪽으로 똑같이 커집니다. 시험 RMSE는 이 시험 313마리가 예측보다 평균 '+G.resid_te.toFixed(1)+'g 무거워서, 예측을 무겁게 밀수록(d > 0) 줄어듭니다.</p>'}
+/* 15F · 기말 과제: 계수 비율 이동 (w × (1 + δ)), Cost = MSE */
+W.coefshift=function(e){var G=D().W15;if(!G)return;var S=G.shift,O=G.ols,st={d:0},NM=['Length1','Length2','Length3','Height','Width'];
+  H(e,'<div class="ctrl">'+sl('d','δ (계수에 곱하는 1 + δ)',-0.1,0.1,0.01,0)+'</div><div class="viz"></div><div class="out"></div>');
+  function draw(){var i=Math.round((st.d+0.1)/0.01),cur=S[i],s=L.svg(660,340,L.$('.viz',e)),X0=60,Y0=46,Wd=560,Hh=230;
+    var eq='Weight = '+O.b.toFixed(1)+' '+O.w.map(function(c,j){var v=c*(1+st.d);return (v<0?'− ':'+ ')+Math.abs(v).toFixed(1)+'·'+NM[j]}).join(' ');
+    txt(s,10,18,eq,{size:11.5,weight:700,fill:'#16212b'});txt(s,10,34,'특성은 표준화한 값 · 절편은 그대로',{size:10.5});
+    var all=S.map(function(r){return r[1]}).concat(S.map(function(r){return r[2]})),lo=Math.min.apply(null,all)*0.97,hi=Math.max.apply(null,all)*1.01;
+    function X(d){return X0+(d+0.1)/0.2*Wd}function Y(v){return Y0+Hh-(v-lo)/(hi-lo)*Hh}
+    el('rect',{x:X0,y:Y0,width:Wd,height:Hh,fill:'#fff',stroke:'#d5dbe2'},s);
+    [-0.1,-0.05,0,0.05,0.1].forEach(function(d){txt(s,X(d),Y0+Hh+15,(d>0?'+':'')+d,{anchor:'middle',size:10})});
+    for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;txt(s,X0-5,Y(v)+4,Math.round(v).toLocaleString('ko-KR'),{anchor:'end',size:10})}
+    el('line',{x1:X(0),y1:Y0,x2:X(0),y2:Y0+Hh,stroke:'#5b6874','stroke-dasharray':'4 4'},s);txt(s,X(0)+4,Y0+12,'δ = 0 (LinearRegression)',{size:10});
+    [[1,'학습 MSE','#1e55c8'],[2,'평가 MSE','#c9302c']].forEach(function(p){el('path',{d:path(S.map(function(r){return[X(r[0]),Y(r[p[0]])]})),fill:'none',stroke:p[2],'stroke-width':2.2},s);el('circle',{cx:X(cur[0]),cy:Y(cur[p[0]]),r:5.5,fill:p[2]},s);
+      var lastv=S[20][p[0]];txt(s,X(0.1)-4,Y(lastv)+(p[0]===1?16:-8),p[1],{anchor:'end',size:11,weight:700,fill:p[2]})});
+    txt(s,X0+Wd/2,Y0+Hh+32,'δ (−0.10 ~ +0.10, 0.01 간격 21개)',{anchor:'middle',size:10.5});
+    var mt=S.reduce(function(a,r){return r[2]<a[2]?r:a});
+    L.$('.out',e).innerHTML=ro([[Math.round(cur[1]).toLocaleString('ko-KR'),'학습 MSE (g²) · δ = '+st.d.toFixed(2),cur[1]<=S[10][1]+0.01?'good':'bad'],[Math.round(cur[2]).toLocaleString('ko-KR'),'평가 MSE (g²)',cur[2]<=mt[2]+0.01?'good':''],['δ = '+(mt[0]>0?'+':'')+mt[0].toFixed(2),'평가 MSE가 가장 작은 δ']])+'<p class="note">학습 MSE의 바닥은 δ = 0에 있습니다. 평가 MSE의 바닥은 0에서 조금 벗어날 수 있습니다. 왜 그런지는 과제 2번의 질문입니다.</p>'}
   bindSl(e,st,draw);draw()};
 
-/* 15F · 기말 과제: Cost = RMSE 경사하강법 학습 곡선 (학습률 5가지) */
-W.gdcurve=function(e){var G=D().GD3D;if(!G)return;var C=G.curve,COL=['#1e55c8','#a35c00','#13733a','#c9302c','#9b3fb5'],on=C.lrs.map(function(){return true}),set='tr',st={ep:100};
-  H(e,'<div class="ctrl" role="group" aria-label="학습률 고르기">'+C.lrs.map(function(l,i){return '<button class="bt" data-lr="'+i+'" aria-pressed="true"><span style="color:'+COL[i]+'">●</span> 학습률 '+l+'</button>'}).join('')+'</div><div class="ctrl" role="group" aria-label="데이터">'+btns([['tr','훈련 Cost'],['te','시험 Cost']],'tr')+sl('ep','에포크',0,100,1,100)+'</div><div class="viz"></div><div class="out"></div>');
-  function draw(){var s=L.svg(660,330,L.$('.viz',e)),X0=56,Y0=16,Wd=580,Hh=260,hi=620,lo=100,ref=set==='tr'?C.floor_tr:G.base;
-    function X(t){return X0+t/100*Wd}function Y(v){return Y0+Hh-(Math.min(v,hi)-lo)/(hi-lo)*Hh}
+/* 15F · 기말 과제: 학습 곡선 — 학습률 5가지(전체 배치) / 배치 크기 3가지 */
+W.gdcurve=function(e){var G=D().W15;if(!G)return;var COL=['#1e55c8','#a35c00','#13733a','#c9302c','#9b3fb5'],mode='lr',xa='epoch';
+  H(e,'<div class="ctrl" role="group" aria-label="실험">'+btns([['lr','3-1 학습률 (전체 배치 · 200에포크)'],['batch','3-2 배치 (학습률 0.01 · 100에포크)']],'lr')+'</div><div class="ctrl xa" role="group" aria-label="x축">'+btns([['epoch','x축 = 에포크'],['iter','x축 = 반복 횟수']],'epoch')+'</div><div class="viz"></div><div class="out"></div>');
+  function draw(){var s=L.svg(660,340,L.$('.viz',e)),X0=64,Y0=14,Wd=570,Hh=262,series=[],xmax,lo=1e4,hi=1e7,floor=G.ols.mse_tr;
+    if(mode==='lr'){xmax=G.lr_curves.E;G.lr_curves.lrs.forEach(function(l,i){series.push({name:'학습률 '+l,c:COL[i],pts:G.lr_curves.mse[String(l)].map(function(v,t){return[t,v]})})})}
+    else{var B=G.batch;[['1','배치 1 (SGD)'],['32','배치 32 (미니배치)'],['full','배치 전체']].forEach(function(b,i){var d=B[b[0]];series.push({name:b[1],c:COL[i],per:d.per_epoch,pts:xa==='epoch'?d.epoch.map(function(v,t){return[t,v]}):d.iter})});
+      xmax=xa==='epoch'?100:Math.max.apply(null,series.map(function(q){return q.pts[q.pts.length-1][0]}));hi=1e6}
+    var logx=mode==='batch'&&xa==='iter';
+    function X(t){return logx?X0+Math.log10(Math.max(t,1))/Math.log10(xmax)*Wd:X0+t/xmax*Wd}function Y(v){var c=Math.max(lo,Math.min(hi,v));return Y0+Hh-(Math.log10(c)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*Hh}
     el('rect',{x:X0,y:Y0,width:Wd,height:Hh,fill:'#fff',stroke:'#d5dbe2'},s);
-    [0,20,40,60,80,100].forEach(function(t){txt(s,X(t),Y0+Hh+15,t,{anchor:'middle',size:10})});[100,200,300,400,500,600].forEach(function(v){txt(s,X0-5,Y(v)+4,v,{anchor:'end',size:10});el('line',{x1:X0,y1:Y(v),x2:X0+Wd,y2:Y(v),stroke:'#eef2f6'},s)});
-    txt(s,X0+Wd/2,Y0+Hh+32,'x축 = 에포크 (1에포크 = 훈련 물고기 1,241마리를 한 바퀴 다 봄 = 가중치 업데이트 '+C.nb+'번)',{anchor:'middle',size:11,weight:700});
-    txt(s,14,Y0+Hh/2,'Cost = RMSE (g)',{size:10.5,anchor:'middle'}).setAttribute('transform','rotate(-90 14 '+(Y0+Hh/2)+')');
-    el('line',{x1:X0,y1:Y(ref),x2:X0+Wd,y2:Y(ref),stroke:'#5b6874','stroke-dasharray':'5 4'},s);var rl=txt(s,X0+Wd-6,Y(ref)+16,'점선 = 정규방정식 '+ref.toFixed(1)+'g',{anchor:'end',size:10.5,weight:700,fill:'#16212b'});rl.setAttribute('stroke','#fff');rl.setAttribute('stroke-width','4');rl.setAttribute('paint-order','stroke');
-    C.lrs.forEach(function(l,i){if(!on[i])return;var a=C[set][i].slice(0,st.ep+1);el('path',{d:path(a.map(function(v,t){return[X(t),Y(v)]})),fill:'none',stroke:COL[i],'stroke-width':2},s);el('circle',{cx:X(st.ep),cy:Y(a[a.length-1]),r:4.5,fill:COL[i]},s)});
-    el('line',{x1:X(st.ep),y1:Y0,x2:X(st.ep),y2:Y0+Hh,stroke:'#16212b','stroke-opacity':.25},s);
-    L.$('.out',e).innerHTML=ro(C.lrs.map(function(l,i){var v=C[set][i][st.ep];return[v.toFixed(1)+'g','학습률 '+l+' · '+st.ep+'에포크 ('+st.ep*C.nb+'번 업데이트)',v<ref*1.08?'good':(v>ref*1.5?'bad':'')]}))+'<p class="note">Cost를 RMSE로 정의하면 기울기 크기가 오차 크기로 나뉘어 한 걸음의 폭이 거의 학습률만큼으로 정해집니다. 그래서 학습률 100은 폭발하지 않고 바닥 근처를 크게 튀어 다닙니다.</p>'}
-  L.$$('button[data-lr]',e).forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-lr');on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]));draw()})});
-  bindBtns(L.$$('.ctrl',e)[1],function(v){set=v;draw()});bindSl(e,st,draw);draw()};
+    for(var p=4;p<=Math.log10(hi);p++){el('line',{x1:X0,y1:Y(Math.pow(10,p)),x2:X0+Wd,y2:Y(Math.pow(10,p)),stroke:'#eef2f6'},s);txt(s,X0-5,Y(Math.pow(10,p))+4,'10^'+p,{anchor:'end',size:10})}
+    var ticks=logx?[1,10,100,1000,10000,100000]:[0,0.25,0.5,0.75,1].map(function(f){return Math.round(f*xmax)});ticks.filter(function(t){return t<=xmax}).forEach(function(t){txt(s,X(t),Y0+Hh+15,t.toLocaleString('ko-KR'),{anchor:'middle',size:10})});
+    el('line',{x1:X0,y1:Y(floor),x2:X0+Wd,y2:Y(floor),stroke:'#5b6874','stroke-dasharray':'5 4'},s);
+    series.forEach(function(q){el('path',{d:path(q.pts.map(function(p){return[X(p[0]),Y(p[1])]})),fill:'none',stroke:q.c,'stroke-width':mode==='batch'&&q.per>1000?1:2},s)});
+    series.forEach(function(q,i){txt(s,X0+Wd-8,Y0+16+i*15,q.name,{anchor:'end',size:11,weight:700,fill:q.c})});
+    var xl=mode==='lr'?'x축 = 에포크 (전체 배치라 1에포크 = 가중치 1번 고침)':(xa==='epoch'?'x축 = 에포크 (학습 데이터 '+G.ntr.toLocaleString('ko-KR')+'행을 한 바퀴 본 횟수)':'x축 = 반복 횟수 (가중치를 고친 횟수, 로그 눈금)');
+    txt(s,X0+Wd/2,Y0+Hh+32,xl,{anchor:'middle',size:11,weight:700});txt(s,16,Y0+Hh/2,'학습 MSE (g², 로그)',{size:10.5,anchor:'middle'}).setAttribute('transform','rotate(-90 16 '+(Y0+Hh/2)+')');
+    L.$('.xa',e).style.display=mode==='batch'?'':'none';
+    L.$('.out',e).innerHTML=ro(series.map(function(q){var v=q.pts[q.pts.length-1][1];return[v>=1e7?'발산':Math.round(v).toLocaleString('ko-KR'),q.name+' · 끝 값'+(q.per?' (1에포크 = '+q.per.toLocaleString('ko-KR')+'번)':''),v>=1e7?'bad':(v<floor*1.1?'good':'')]}))+'<p class="note">점선은 LinearRegression의 학습 MSE('+Math.round(floor).toLocaleString('ko-KR')+')입니다. 전체 배치에서 이 판의 학습률 한계(2 ÷ 가장 큰 곡률)는 약 '+G.lr_limit+'입니다.</p>'}
+  bindBtns(L.$$('.ctrl',e)[0],function(v){mode=v;draw()});bindBtns(L.$('.xa',e),function(v){xa=v;draw()});draw()};
 
-/* 15F · 기말 과제: 학습률 × 배치 × 에포크를 3차원 좌표로 */
-W.gd3d=function(e){var G=D().GD3D;if(!G)return;var P=G.pts,st={az:-55,tilt:24},pick=null,fl='all';
-  var ok=P.filter(function(p){return !p[4]}),best=ok.reduce(function(a,b){return b[3]<a[3]?b:a});
-  H(e,'<div class="ctrl" role="group" aria-label="학습률 거르기">'+btns([['all','전체']].concat([0.0001,0.001,0.01,0.1,0.5].map(function(l){return[String(l),'학습률 '+l]})),'all')+'</div><div class="ctrl">'+sl('az','돌리기(°)',-180,180,5,-55)+sl('tilt','기울이기(°)',0,80,2,24)+'</div><div class="viz" style="touch-action:none"></div><div class="out"></div>');
-  var STOPS=[[253,231,37],[94,201,98],[33,145,140],[59,82,139],[68,1,84]];
-  function col(v){var t=Math.max(0,Math.min(1,(v-G.base)/(600-G.base)))*4,i=Math.min(3,Math.floor(t)),f=t-i,a=STOPS[i],b=STOPS[i+1];return 'rgb('+[0,1,2].map(function(k){return Math.round(a[k]+(b[k]-a[k])*f)}).join(',')+')'}
-  function nx(p){return[(Math.log10(p[0])+4)/3.7*2-1,(Math.log2(p[1])-3)/6*2-1,(p[2]-1)/99*2-1]}
-  function proj(v){var a=st.az*Math.PI/180,t=st.tilt*Math.PI/180,x1=v[0]*Math.cos(a)-v[1]*Math.sin(a),y1=v[0]*Math.sin(a)+v[1]*Math.cos(a);return[330+150*x1,215-150*(v[2]*Math.cos(t)*0.85+y1*Math.sin(t)*0.55),y1]}
-  function draw(){var s=L.svg(660,430,L.$('.viz',e));
-    var C=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(proj);
-    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(q){el('line',{x1:C[q[0]][0],y1:C[q[0]][1],x2:C[q[1]][0],y2:C[q[1]][1],stroke:'#d5dbe2'},s)});
-    [0.0001,0.001,0.01,0.1,0.5].forEach(function(l){var q=proj([(Math.log10(l)+4)/3.7*2-1,-1.18,-1]);txt(s,q[0],q[1]+4,String(l),{anchor:'middle',size:9.5})});
-    [8,32,128,512].forEach(function(b){var q=proj([1.15,(Math.log2(b)-3)/6*2-1,-1]);txt(s,q[0],q[1]+4,String(b),{anchor:'middle',size:9.5})});
-    
-    var a1=proj([0,-1.45,-1]),a2=proj([1.5,0,-1]),a3=proj([-1.15,1.15,1.22]);txt(s,a1[0],a1[1]+4,'학습률 (log)',{anchor:'middle',size:11,weight:700,fill:'#16212b'});txt(s,a2[0],a2[1]+4,'배치 (log)',{anchor:'middle',size:11,weight:700,fill:'#16212b'});txt(s,a3[0],a3[1],'에포크',{anchor:'middle',size:11,weight:700,fill:'#16212b'});
-    var Q=P.map(function(p,i){return{p:p,i:i,q:proj(nx(p))}}).filter(function(o){return fl==='all'||String(o.p[0])===fl});Q.sort(function(a,b){return b.q[2]-a.q[2]});
-    Q.forEach(function(o){var p=o.p,q=o.q,g=el('g',{style:'cursor:pointer',tabindex:0,role:'button','aria-label':'학습률 '+p[0]+' 배치 '+p[1]+' 에포크 '+p[2]},s);
-      if(p[4]){el('path',{d:'M'+(q[0]-5)+' '+(q[1]-5)+'L'+(q[0]+5)+' '+(q[1]+5)+'M'+(q[0]+5)+' '+(q[1]-5)+'L'+(q[0]-5)+' '+(q[1]+5),stroke:'#c9302c','stroke-width':2.4},g)}
-      else el('circle',{cx:q[0],cy:q[1],r:6.5,fill:col(p[3]),stroke:p===best?'#16212b':'#fff','stroke-width':p===best?3:1},g);
-      if(pick===o.i)el('circle',{cx:q[0],cy:q[1],r:11,fill:'none',stroke:'#16212b','stroke-width':2},g);
-      function f(){pick=o.i;draw()}g.addEventListener('click',f);g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}})});
-    [1,20,50,100].forEach(function(t){var q=proj([-1.22,1.22,(t-1)/99*2-1]),o=txt(s,q[0],q[1]+4,String(t),{anchor:'middle',size:10,weight:700,fill:'#16212b'});o.setAttribute('stroke','#fff');o.setAttribute('stroke-width','4');o.setAttribute('paint-order','stroke')});
-    for(var k=0;k<=4;k++){var v=G.base+(600-G.base)*k/4;el('rect',{x:600,y:40+k*36,width:18,height:36,fill:col(v)},s);txt(s,596,62+k*36,Math.round(v)+(k===4?'+':''),{anchor:'end',size:9.5})}
-    txt(s,609,30,'시험 RMSE',{anchor:'middle',size:10});el('path',{d:'M604 236L614 246M614 236L604 246',stroke:'#c9302c','stroke-width':2.4},s);txt(s,620,245,'발산',{size:10});
-    var p=pick===null?best:P[pick],up=p[2]*Math.ceil(G.ntr/p[1]);
-    L.$('.out',e).innerHTML=ro([[p[4]?'발산':p[3].toFixed(1)+'g',(pick===null?'격자 최적 · ':'')+'학습률 '+p[0]+' · 배치 '+p[1]+' · 에포크 '+p[2],p[4]?'bad':(p[3]<G.base+6?'good':'')],[up.toLocaleString('ko-KR')+'번','가중치 업데이트 횟수 = 에포크 × ⌈'+G.ntr+' ÷ 배치⌉'],[G.base.toFixed(1)+'g','정규방정식 기준선 (시험 RMSE)']])+'<p class="note">점을 누르면 그 조합이 나옵니다. 그림을 끌어서 돌릴 수도 있습니다. 노랑일수록 시험 RMSE가 작고, 빨간 ×는 RMSE가 1,000g을 넘은 발산입니다. scikit-learn MLPRegressor(Cost = 오차 제곱 평균의 절반)로 학습한 120개 조합입니다.</p>'}
-  bindBtns(L.$$('.ctrl',e)[0],function(v){fl=v;pick=null;draw()});bindSl(e,st,draw);
-  var vz=L.$('.viz',e),drag=null;vz.addEventListener('pointerdown',function(ev){if(ev.target.closest('g'))return;drag=[ev.clientX,ev.clientY,st.az,st.tilt]});window.addEventListener('pointerup',function(){drag=null});
-  vz.addEventListener('pointermove',function(ev){if(!drag)return;st.az=Math.round(drag[2]+(ev.clientX-drag[0])*0.5);st.tilt=Math.max(0,Math.min(80,Math.round(drag[3]-(ev.clientY-drag[1])*0.3)));if(st.az>180)st.az-=360;if(st.az<-180)st.az+=360;
+/* 15F · 기말 과제: 두 특성 비용 곡면의 등고선과 경사하강법 경로 (경우 A · B · C) */
+W.costsurf=function(e){var G=D().W15;if(!G)return;var cs='B',st={ep:100};
+  H(e,'<div class="ctrl" role="group" aria-label="경우">'+btns([['A','A · Length3·Height (중심화만)'],['B','B · 같은 두 특성 (표준화)'],['C','C · Length1·Length3 (표준화)']],'B')+'</div><div class="ctrl">'+sl('ep','에포크',0,100,1,100)+'</div><div class="viz"></div><div class="out"></div>');
+  function draw(){var c=G.cases[cs],S=c.S,wo=c.wopt,P=c.path,s=L.svg(660,392,L.$('.viz',e)),X0=60,Y0=12,Wd=560,Hh=320;
+    var xs=P.map(function(p){return p[0]}).concat([wo[0]]),ys=P.map(function(p){return p[1]}).concat([wo[1]]),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),px=(x1-x0)*0.3+1e-9,py=(y1-y0)*0.3+1e-9;x0-=px;x1+=px;y0-=py;y1+=py;
+    function X(v){return X0+(v-x0)/(x1-x0)*Wd}function Y(v){return Y0+Hh-(v-y0)/(y1-y0)*Hh}
+    el('rect',{x:X0,y:Y0,width:Wd,height:Hh,fill:'#fff',stroke:'#d5dbe2'},s);var cid='csclip'+Math.random().toString(36).slice(2,8),cp=el('clipPath',{id:cid},el('defs',{},s));el('rect',{x:X0,y:Y0,width:Wd,height:Hh},cp);var gg=el('g',{'clip-path':'url(#'+cid+')'},s);
+    var a=S[0][0],b=S[0][1],d=S[1][1],tr=a+d,det=a*d-b*b,l1=tr/2+Math.sqrt(tr*tr/4-det),l2=tr/2-Math.sqrt(tr*tr/4-det),th=Math.atan2(l1-a,b);
+    var J0=c.mse[0];[0.002,0.01,0.03,0.08,0.18,0.35,0.6,1,1.6].forEach(function(f,k){var dl=(J0-c.jopt)*f,r1=Math.sqrt(dl/l1),r2=Math.sqrt(dl/l2),pts=[];for(var t=0;t<=120;t++){var u=t/120*2*Math.PI,p1=r1*Math.cos(u),p2=r2*Math.sin(u);pts.push([X(wo[0]+p1*Math.cos(th)-p2*Math.sin(th)),Y(wo[1]+p1*Math.sin(th)+p2*Math.cos(th))])}
+      el('path',{d:path(pts)+'Z',fill:'none',stroke:['#3b528b','#31688e','#26828e','#1f9e89','#35b779','#6ece58','#b5de2b','#d8e219','#fde725'][k],'stroke-width':1.3},gg)});
+    var Q=P.slice(0,st.ep+1);el('path',{d:path(Q.map(function(p){return[X(p[0]),Y(p[1])]})),fill:'none',stroke:'#c9302c','stroke-width':1.8},gg);Q.forEach(function(p){el('circle',{cx:X(p[0]),cy:Y(p[1]),r:2.2,fill:'#c9302c'},gg)});
+    el('circle',{cx:X(Q[Q.length-1][0]),cy:Y(Q[Q.length-1][1]),r:5,fill:'#c9302c'},s);
+    var sx=X(wo[0]),sy=Y(wo[1]),sp=[];for(var k=0;k<10;k++){var r=k%2?5:12,u=-Math.PI/2+k*Math.PI/5;sp.push([sx+r*Math.cos(u),sy+r*Math.sin(u)])}el('path',{d:path(sp)+'Z',fill:'#f2c200',stroke:'#16212b'},s);
+    txt(s,X0+Wd/2,Y0+Hh+36,'w1 ('+c.f1.replace('_cm','')+')',{anchor:'middle',size:11,weight:700});txt(s,16,Y0+Hh/2,'w2 ('+c.f2.replace('_cm','')+')',{anchor:'middle',size:11,weight:700}).setAttribute('transform','rotate(-90 16 '+(Y0+Hh/2)+')');
+    [0,0.5,1].forEach(function(f){txt(s,X(x0+(x1-x0)*f),Y0+Hh+15,(x0+(x1-x0)*f).toFixed(cs==='A'?1:0),{anchor:'middle',size:9.5});txt(s,X0-4,Y(y0+(y1-y0)*f)+4,(y0+(y1-y0)*f).toFixed(cs==='A'?1:0),{anchor:'end',size:9.5})});
+    var cur=Q[Q.length-1],gap=Math.hypot(cur[0]-wo[0],cur[1]-wo[1])/Math.hypot(wo[0],wo[1]);
+    L.$('.out',e).innerHTML=ro([[c.lr,'학습률 (= 0.9 ÷ 가장 큰 곡률 · 한계 '+c.lr_limit+')'],[c.corr.toFixed(2),'두 특성의 상관계수'],[(gap*100).toFixed(1)+'%','최적점까지 남은 거리 · '+st.ep+'에포크',gap<0.01?'good':(gap>0.2?'bad':'')],[Math.round(c.mse[st.ep]).toLocaleString('ko-KR'),'학습 MSE (최적 '+Math.round(c.jopt).toLocaleString('ko-KR')+')']])+'<p class="note">빨간 점은 (0, 0)에서 출발한 경사하강법(전체 배치, b = 학습 무게 평균 고정), 별표는 LinearRegression의 최적점입니다. 등고선 타원이 길쭉할수록(곡률 비 '+(c.eig[1]/c.eig[0]).toFixed(1)+') 쓸 수 있는 학습률이 작아지고 바닥을 따라 천천히 갑니다.</p>'}
+  bindBtns(L.$$('.ctrl',e)[0],function(v){cs=v;draw()});bindSl(e,st,draw);draw()};
+
+/* 15F · 기말 과제: 비용 곡면을 3차원으로 돌려 보기 */
+W.costsurf3d=function(e){var G=D().W15;if(!G)return;var cs='B',st={az:-40,tilt:30};
+  H(e,'<div class="ctrl" role="group" aria-label="경우">'+btns([['A','경우 A'],['B','경우 B'],['C','경우 C']],'B')+'</div><div class="ctrl">'+sl('az','돌리기(°)',-180,180,5,-40)+sl('tilt','기울이기(°)',5,85,1,30)+'</div><div class="viz" style="touch-action:none"></div><div class="out"></div>');
+  function draw(){var c=G.cases[cs],S=c.S,wo=c.wopt,P=c.path,s=L.svg(660,420,L.$('.viz',e));
+    var xs=P.map(function(p){return p[0]}).concat([wo[0]]),ys=P.map(function(p){return p[1]}).concat([wo[1]]),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),px=(x1-x0)*0.35+1e-9,py=(y1-y0)*0.35+1e-9;x0-=px;x1+=px;y0-=py;y1+=py;
+    function J(a,b){var d0=a-wo[0],d1=b-wo[1];return c.jopt+S[0][0]*d0*d0+2*S[0][1]*d0*d1+S[1][1]*d1*d1}
+    var N=18,jmax=0,grid=[];for(var i=0;i<=N;i++){grid.push([]);for(var k=0;k<=N;k++){var a=x0+(x1-x0)*i/N,b=y0+(y1-y0)*k/N,v=J(a,b);grid[i].push([a,b,v]);if(v>jmax)jmax=v}}
+    function nz(a,b,v){return[(a-x0)/(x1-x0)*2-1,(b-y0)/(y1-y0)*2-1,(v-c.jopt)/(jmax-c.jopt)*1.6-0.8]}
+    function pr(q){var A=st.az*Math.PI/180,T=st.tilt*Math.PI/180,X1=q[0]*Math.cos(A)-q[1]*Math.sin(A),Y1=q[0]*Math.sin(A)+q[1]*Math.cos(A);return[330+140*X1,205-140*(q[2]*Math.cos(T)+Y1*Math.sin(T)*0.6)]}
+    function col(v){var t=(v-c.jopt)/(jmax-c.jopt),C=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]],f=Math.min(3.999,t*4),i=Math.floor(f),g=f-i;return 'rgb('+[0,1,2].map(function(m){return Math.round(C[i][m]+(C[i+1][m]-C[i][m])*g)}).join(',')+')'}
+    for(var i=0;i<=N;i++){el('path',{d:path(grid[i].map(function(p){return pr(nz(p[0],p[1],p[2]))})),fill:'none',stroke:col(grid[i][Math.round(N/2)][2]),'stroke-width':1,'stroke-opacity':.8},s);el('path',{d:path(grid.map(function(r){return pr(nz(r[i][0],r[i][1],r[i][2]))})),fill:'none',stroke:col(grid[Math.round(N/2)][i][2]),'stroke-width':1,'stroke-opacity':.8},s)}
+    var pp=P.map(function(p){return pr(nz(p[0],p[1],J(p[0],p[1])))});el('path',{d:path(pp),fill:'none',stroke:'#c9302c','stroke-width':2.2},s);pp.forEach(function(q){el('circle',{cx:q[0],cy:q[1],r:2.2,fill:'#c9302c'},s)});
+    var o=pr(nz(wo[0],wo[1],c.jopt)),sp=[];for(var k=0;k<10;k++){var r=k%2?5:12,u=-Math.PI/2+k*Math.PI/5;sp.push([o[0]+r*Math.cos(u),o[1]+r*Math.sin(u)])}el('path',{d:path(sp)+'Z',fill:'#f2c200',stroke:'#16212b'},s);
+    var ax1=pr([0,-1.35,-0.8]),ax2=pr([1.35,0,-0.8]),ax3=pr([-1,-1,1.05]);txt(s,ax1[0],ax1[1],'w1 '+c.f1.replace('_cm',''),{anchor:'middle',size:11,weight:700,fill:'#16212b'});txt(s,ax2[0],ax2[1],'w2 '+c.f2.replace('_cm',''),{anchor:'middle',size:11,weight:700,fill:'#16212b'});txt(s,ax3[0],ax3[1],'MSE',{anchor:'middle',size:11,weight:700,fill:'#16212b'});
+    L.$('.out',e).innerHTML=ro([['('+wo[0].toFixed(1)+', '+wo[1].toFixed(1)+')','최적점 (w1, w2) · 별표'],[Math.round(c.jopt).toLocaleString('ko-KR'),'최저 MSE (g²)'],['1개','최저점 개수 — 아래로 볼록한 그릇']])+'<p class="note">그림을 끌어서 돌릴 수 있습니다. C는 바닥이 한 방향으로 길고 평평한 골짜기라 경로가 골짜기 바닥에서 천천히 움직입니다.</p>'}
+  bindBtns(L.$$('.ctrl',e)[0],function(v){cs=v;draw()});bindSl(e,st,draw);
+  var vz=L.$('.viz',e),drag=null;vz.addEventListener('pointerdown',function(ev){drag=[ev.clientX,ev.clientY,st.az,st.tilt]});window.addEventListener('pointerup',function(){drag=null});
+  vz.addEventListener('pointermove',function(ev){if(!drag)return;st.az=Math.round(drag[2]+(ev.clientX-drag[0])*0.5);st.tilt=Math.max(5,Math.min(85,Math.round(drag[3]-(ev.clientY-drag[1])*0.3)));if(st.az>180)st.az-=360;if(st.az<-180)st.az+=360;
     ['az','tilt'].forEach(function(k){var i=L.$('input[data-k="'+k+'"]',e),o=L.$('[data-o="'+k+'"]',e);if(i)i.value=st[k];if(o)o.textContent=st[k]});draw()});
   draw()};
 
