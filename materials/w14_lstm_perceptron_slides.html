@@ -82,6 +82,8 @@ pre.code i{color:#8fb7bc;font-style:normal}
 .w-doc{background:#7a3fd6}.w-robo{background:#0b7a86}.w-fly{background:#c93030}.w-haru{background:#c42a6e}
 .chart svg,.dia svg{display:block;width:100%;height:auto}
 .chart text,.dia text{font-family:var(--sans)}
+.golinks{position:absolute;right:64px;bottom:46px;display:flex;gap:8px;z-index:2}.golinks a{font-size:13px;font-weight:700;color:var(--acc-d);background:#fff;border:1.5px solid var(--acc);border-radius:999px;padding:4px 12px;text-decoration:none}.golinks a:hover{background:var(--acc);color:#fff}.golinks a::after{content:" ↗"}
+.part .golinks{left:64px;right:auto;bottom:70px}
 .sfoot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:12.5px;color:#93a0ab}
 /* 넘기기 장치 */
 #bar{position:fixed;left:0;top:0;height:4px;background:var(--acc);z-index:9;transition:width .2s}
@@ -613,6 +615,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
     <div class="step on"><span class="n">3</span>특징을 저울질하는 뉴런 — 퍼셉트론과 그 이점</div>
   </div>
   <div class="tag">사람은 '왜 푸들인지' 말로 설명하지 못해도 1초 만에 알아봅니다.</div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" target="_blank" rel="noopener">초파리 특별편 홈</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html" target="_blank" rel="noopener">특별편 1 · 초파리 뇌 탐사</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html" target="_blank" rel="noopener">특별편 4 · 뉴럴링크와 동물의 뇌</a></div>
   <div class="notes">참고: ahnboat.xyz 「딥러닝 A to Z · 초파리 특별편」 1편(초파리 뇌 탐사 — 규칙 vs 학습, 버섯체, 시각 경로), 4편(뉴럴링크와 동물의 뇌 — 다가오면 뛴다).</div>
 </section>
 
@@ -648,6 +651,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       <div class="box amb"><span class="lab">규칙 기반의 한계</span>세상의 모든 경우를 미리 알아야 합니다. 조명 · 각도 · 품종이 바뀔 때마다 규칙을 쓴 사람이 직접 고쳐야 하고, 규칙은 끝없이 늘어납니다.</div>
     </div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#rule" target="_blank" rel="noopener">특별편 1 · 규칙 vs 학습</a></div>
   <div class="notes">초파리 특별편 1의 '규칙 기반(Rule base)' 상자와 같은 결론: "규칙에 없는 상황에서는 속수무책". 학생들이 쓴 규칙을 몇 개 받아 반례를 바로 찾아보면 효과가 큽니다.</div>
 </section>
 
@@ -665,6 +669,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
     <div class="hl">대신 우리는 수많은 경험에서 <b>특징의 조합</b>을 익힙니다 — 털의 결, 눈과 코의 배치, 짠맛과 신맛의 어울림, 목소리의 높낮이와 떨림. 그리고 그 조합에 <b>얼마나 무게를 둘지</b>를 경험이 정합니다.</div>
     <div class="say"><span class="who w-doc">박사</span><span>그렇다면 질문을 바꿔야 합니다. "규칙을 어떻게 쓸까?"가 아니라 "동물의 뇌는 어떻게 기억하는가?"</span></div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#map" target="_blank" rel="noopener">특별편 1 · 감각 → 신경 → 뇌</a></div>
   <div class="notes">학생에게 묻기: 어제 먹은 음식 맛을 '규칙'으로 설명해 보라. 설명이 안 되는데도 다음에 같은 맛을 알아본다 — 그것이 학습입니다.</div>
 </section>
 
@@ -685,6 +690,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       <div class="box"><span class="lab">신경망으로 옮기면</span>입력 → 넓은 특징층 → 출력. 특징을 많이 펼쳐 두면, 마지막 가중치만 고쳐도 꽤 어려운 구분을 해냅니다 (초파리 특별편 1 실험).</div>
     </div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv3" target="_blank" rel="noopener">특별편 1 · ③ 버섯체 회로</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#brain" target="_blank" rel="noopener">특별편 1 · 3D 뇌</a></div>
   <div class="notes">초파리 특별편 1: 케니언 세포로 들어가는 연결은 거의 무작위로 정해진 채 바뀌지 않고, 도파민이 마지막 연결만 고친다. 기계학습의 랜덤 특징 · 극한 학습 기계와 같은 발상. 도파민이 '결과 − 예상'을 계산하는지는 아직 연구 중.</div>
 </section>
 
@@ -702,6 +708,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
     </div>
     <div class="note">합성곱 신경망(CNN)이 바로 이 짜임입니다: 픽셀 → 가장자리 → 무늬 → 부분 → 판정. 뉴럴링크 편의 까마귀 실험에서도 연합 영역의 일부 뉴런이 '봤다/못 봤다'라는 판단을 따라 움직였습니다.</div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv4" target="_blank" rel="noopener">특별편 1 · ④ 시각 경로</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html#lv2" target="_blank" rel="noopener">특별편 4 · ② 까마귀와 YOLO</a></div>
   <div class="notes">초파리 특별편 1 ④ 여러 층: 겹눈 → 라미나(밝아짐·어두워짐) → 메둘라·로뷸라(T4·T5, 움직임 방향) → 로뷸라 LPLC2(사방으로 퍼지는 움직임 = 다가옴) → 거대 섬유 → 도약. 낱눈은 한쪽 약 800개(= 픽셀).</div>
 </section>
 
@@ -719,6 +726,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       <tr><td><b>대가</b></td><td>예외마다 사람이 고침</td><td>특징이 나쁘면 끝</td><td>데이터 · 계산이 많이 듦, 설명이 어려움</td></tr></table>
     <div class="term"><span class="lab">용어</span><b>특징(feature)</b> — 판정에 쓰려고 원시 값에서 뽑아낸 쓸모 있는 숫자. 물고기의 '통통함(높이/길이)', 시계열의 '작년 같은 달 값', 사진의 '가장자리'가 모두 특징입니다.</div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#arch" target="_blank" rel="noopener">특별편 1 · 실습(초파리 학습기)</a></div>
   <div class="notes">1부의 창 회귀도 사실 특징 추출이었습니다: 144개 값에서 '지난 12개월'이라는 특징 12개를 뽑은 것. 그리고 그 특징을 저울질하는 것이 다음 장의 뉴런입니다.</div>
 </section>
 
@@ -739,6 +747,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
     </div>
     <div class="note">Rosenblatt(1958)의 퍼셉트론. 뉴럴링크 편 ① '다가오면 뛴다'. 실제 초파리 회로는 이보다 복잡하며, 그림은 설명용 모형입니다.</div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html#lv1" target="_blank" rel="noopener">특별편 4 · ① 다가오면 뛴다</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv1" target="_blank" rel="noopener">특별편 1 · ① 초간단</a></div>
   <div class="notes">숫자 예(설명용): 가중치 커짐 1.0 · 어두움 0.4 · 옆 이동 −0.8, b = −0.7. 정면으로 다가오는 파리채(0.9, 0.8, 0.1) → z = 0.44 > 0 → 뛴다. 옆으로 지나가는 새(0.3, 0.9, 0.9) → z = −0.76 → 가만히. 옆 이동 가중치를 +0.8로 바꾸면 새에도 z = 0.68 → 헛경보.</div>
 </section>
 
@@ -758,6 +767,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       <div class="box"><span class="lab">퍼셉트론은</span>틀릴 때마다 <b>스스로</b> 무게를 조금 옮깁니다. 규칙은 무게 안에 저절로 생깁니다.</div>
     </div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv2" target="_blank" rel="noopener">특별편 1 · ② 간단(오차로 고치기)</a></div>
   <div class="notes">이 규칙이 15주차 경사하강법의 가장 단순한 형태입니다.</div>
 </section>
 
@@ -794,6 +804,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       </div>
     </div>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv4" target="_blank" rel="noopener">특별편 1 · ④ 여러 층</a></div>
   <div class="notes">퍼셉트론 → 다층 퍼셉트론(MLP) → 합성곱(CNN). 그리고 뉴런에 '기억'을 붙이면 2부의 RNN·LSTM입니다. 층별 특징 이름은 이해를 돕는 단순화입니다.</div>
 </section>
 
@@ -908,8 +919,8 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       <div class="box amb"><h3>3부 · 특징과 뉴런</h3><p>사람도 동물도 규칙이 아니라 특징으로 기억한다. 퍼셉트론은 그 특징을 저울질하는 가장 작은 단위.</p></div>
     </div>
     <div class="hl" style="text-align:center;font-family:var(--serif);font-size:22px">"복잡한 모델은 기준선을 넘었을 때만 의미가 있다."</div>
-    <p class="note">더 깊이 — ahnboat.xyz 「딥러닝 A to Z · 초파리 특별편」 adminmrobo.github.io/AI_Model_Review_Fruit_fly_special · 「뉴럴링크와 동물의 뇌」 adminmrobo.github.io/neuralink_animal_brain_ai · 14F adminmrobo.github.io/ml_project_lab/floors/f14_lstm_sequence.html</p>
   </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" target="_blank" rel="noopener">초파리 특별편 홈</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html" target="_blank" rel="noopener">특별편 1</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/" target="_blank" rel="noopener">뉴럴링크와 동물의 뇌</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html" target="_blank" rel="noopener">특별편 4 본편</a><a href="https://adminmrobo.github.io/ml_project_lab/floors/f14_lstm_sequence.html" target="_blank" rel="noopener">14F 페이지</a></div>
   <div class="notes">참고 문헌: Hyndman &amp; Athanasopoulos(2021) FPP3; Box &amp; Jenkins(1976); Hochreiter &amp; Schmidhuber(1997); Bengio 외(1994); Cho 외(2014); Rosenblatt(1958); Novikoff(1962); Minsky &amp; Papert(1969); Dorkenwald 외(2024). 주가: adminmrobo/fintech_data_analysis (AMZN).</div>
 </section>
 
