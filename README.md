@@ -43,7 +43,8 @@
 - 데이터: [`data/fish_market_x10.csv`](data/fish_market_x10.csv) (1,590행 × 9열) — ahnboat.xyz 연구실 [Fish Market Data로 쉽게 따라하는 머신러닝](https://adminmrobo.github.io/Fish_Market_Data_Machine_Learning/)의 증강 데이터. 코드에서는 `https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/fish_market_x10.csv`로 바로 불러옵니다.
 - 노트북: [`notebooks/w15_final_gd_3d.ipynb`](notebooks/w15_final_gd_3d.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_3d.ipynb)
 - 내용: 무게 예측 선형회귀(random_state = 50) → 회귀 방정식 출력 → 계수 5개를 0.01씩 ±0.1까지 일괄 이동하며 RMSE 그래프 → Cost = RMSE 경사하강법, 학습률 5가지 학습 곡선(x축 = 에포크) → 학습률 × 배치 × 에포크 120개 조합을 3차원 좌표에 출력.
-- 과제 안내문(MSE 기준): [`materials/w15_final_gd_assignment.md`](materials/w15_final_gd_assignment.md)
+- 과제 안내문(MSE 기준, 택1 — 과제 1 알고리즘 / 과제 2 제안서): [`materials/w15_final_gd_assignment.md`](materials/w15_final_gd_assignment.md)
+- 과제 2 제안서 예시: [`materials/w15_final_gd_proposal_example.md`](materials/w15_final_gd_proposal_example.md) · 나눠 주는 그림: `materials/w15_figures/` (다시 만들기: `python3 build/w15_figures.py`)
 - 시작 코드(데이터 불러오기 · 정리 · 변수 정의 · 분할까지): [`notebooks/w15_final_gd_starter.ipynb`](notebooks/w15_final_gd_starter.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb)
 - 다시 만들기: `python3 build/w15_notebook.py` (노트북) · `python3 build/gd3d_grid.py` (사이트 위젯 결과)
 
