@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차</title>
-<meta name="description" content="기계학습 프로젝트 14주차 강의 슬라이드 44장 — 항공 승객 144개월로 보는 시계열 기준선·창 회귀·RNN·LSTM·GRU, 초파리 뇌로 보는 퍼셉트론과 그 이점. 글 · 안상선 ((주)M-Robo 대표)">
+<meta name="description" content="기계학습 프로젝트 14주차 강의 슬라이드 46장 — 항공 승객 144개월로 보는 시계열 기준선·창 회귀·RNN·LSTM·GRU와 주가 이동평균선, 머핀 vs 푸들로 시작하는 규칙 기반의 한계·동물의 기억·특징 추출·퍼셉트론과 그 이점. 글 · 안상선 ((주)M-Robo 대표)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -138,9 +138,9 @@ pre.code i{color:#8fb7bc;font-style:normal}
     <div class="flow">
       <div class="box out" style="padding:20px 22px"><h3>① 시계열 모델</h3><p>기준선 → 창 회귀 → RNN → LSTM · GRU</p><p class="note">지난 값으로 다음 값 맞히기 · 1부와 2부</p></div>
       <div class="arr">→</div>
-      <div class="box dark" style="padding:20px 22px"><h3>② 신경망 모델 — 퍼셉트론</h3><p>초파리 뇌 → 뉴런 하나 → 학습 규칙 → 한계와 이점</p><p style="font-size:14.5px;color:#cfe9ec">곱하고 더하고 문턱 거르기 · 3부</p></div>
+      <div class="box dark" style="padding:20px 22px"><h3>② 신경망 모델 — 퍼셉트론</h3><p>머핀 vs 푸들 → 규칙의 한계 → 동물의 기억 → 특징 추출 → 퍼셉트론과 이점</p><p style="font-size:14.5px;color:#cfe9ec">규칙을 쓰지 않고 특징을 저울질하기 · 3부</p></div>
     </div>
-    <div class="box amb"><b>오늘의 연결 고리</b> — 1부의 승자인 '창 선형 회귀'는 사실 <b>뉴런 하나</b>와 같은 모양입니다. 2부의 LSTM 게이트도 뉴런 하나의 묶음입니다. 그래서 3부에서 퍼셉트론을 다시 보면, 왜 작은 모델이 이겼는지와 퍼셉트론으로 시작하는 이점이 함께 보입니다.</div>
+    <div class="box amb"><b>오늘의 연결 고리</b> — 이동평균은 무게를 사람이 고정한 <b>규칙</b>이고, 창 회귀는 무게를 데이터가 정하는 <b>뉴런 하나</b>입니다. 3부에서는 같은 질문을 이미지로 던집니다: 규칙으로 못 맞히는 머핀 vs 푸들을, 사람과 동물은 어떻게 알아볼까?</div>
   </div>
   <div class="notes">순서가 중요합니다. 시계열을 먼저 보고, 결과(단순한 모델의 승리)를 들고 퍼셉트론으로 넘어가면 '이점'이 자연스럽게 나옵니다.</div>
 </section>
@@ -152,7 +152,7 @@ pre.code i{color:#8fb7bc;font-style:normal}
   <div class="pno">PART 1</div>
   <h1>순서가 정보다 —<br>기준선부터 잰다</h1>
   <div class="steps">
-    <div class="step"><span class="n">1</span>시계열 데이터의 모양(추세 · 계절성)을 본다</div>
+    <div class="step"><span class="n">1</span>시계열의 모양(추세 · 계절성)과 주가의 이동평균선을 본다</div>
     <div class="step"><span class="n">2</span>섞지 않고 나눈다 — 시험은 마지막 구간</div>
     <div class="step on"><span class="n">3</span>나이브 · 계절 나이브 · 창 회귀를 같은 시험으로 잰다</div>
   </div>
@@ -215,7 +215,44 @@ pre.code i{color:#8fb7bc;font-style:normal}
       </div>
     </div>
   </div>
-  <div class="notes">답(12)은 말하지 말고 12번 장의 실험으로 확인합니다.</div>
+  <div class="notes">답(12)은 말하지 말고 14번 장의 실험으로 확인합니다.</div>
+</section>
+
+<!-- 8a -->
+<section class="slide" data-part="1" data-title="주가 이동평균선">
+  <div class="kick">참고 · 주가의 이동평균선</div><span class="chip">🤖 AI · 해설</span>
+  <h2>주식 창의 <em>20일선 · 60일선</em>도 시계열 모델이다</h2>
+  <p class="sub">아마존 종가(2017-11 ~ 2019-05). 이동평균선 = 지난 L일 종가를 같은 무게로 평균 낸 선입니다.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="amzn"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula" style="font-size:21px">MA<sub>20</sub>(t) = (y(t) + … + y(t−19)) / 20</div>
+        <div class="box"><span class="lab">무엇을 하나</span>매일의 출렁임을 지우고 <b>추세</b>만 남깁니다. 창이 길수록(60일) 더 매끈하고 더 늦습니다.</div>
+        <div class="box out"><span class="lab">골든크로스 · 데드크로스</span>짧은 선이 긴 선을 위로 뚫으면 골든, 아래로 뚫으면 데드라고 부릅니다. 2018년 4월 17일 데드 → 5월 3일 골든처럼 <b>보름 만에 뒤집히기</b>도 합니다.</div>
+        <div class="warn">이동평균은 과거의 요약이라 늘 늦습니다. 교육용 예시이며 투자 자문이 아닙니다.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">데이터: adminmrobo/fintech_data_analysis 저장소 Revolution3/portfolio_data.csv (AMZN). 이 구간의 교차: 2018-04-17 데드, 2018-05-03 골든, 2018-10-16 데드, 2019-01-25 골든. 이동평균선은 '창(lookback)'이라는 말을 학생들이 이미 아는 말로 바꿔 주는 다리입니다.</div>
+</section>
+
+<!-- 8b -->
+<section class="slide" data-part="1" data-title="이동평균과 창">
+  <div class="kick">이동평균 → 창 회귀</div><span class="chip p">🙋 사람 · 판단</span>
+  <h2>12개월 이동평균은 추세를 보여 주지만, <em class="a">다음 달은 못 맞힌다</em></h2>
+  <p class="sub">항공 승객에 12개월 이동평균(가운데 맞춤)을 그리면 계절이 지워지고 추세만 남습니다.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="ma12"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">추세를 보는 도구</span>창을 주기(12)와 같게 잡으면 여름 정점과 겨울 바닥이 서로 상쇄됩니다.</div>
+        <div class="box amb"><span class="lab">예측에 쓰면?</span>지난 12개월 평균으로 다음 달을 맞히면 시험 RMSE <b>74.3</b>. 나이브(51.8)보다 나쁩니다. 열두 달을 <b>모두 1/12로 같은 무게</b>로 믿었기 때문입니다.</div>
+        <div class="hl">그렇다면 — 달마다 <b>무게를 다르게</b>, 그 무게를 <b>데이터가 정하게</b> 하자. → 창 회귀 (12~15번 장)</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">74.3은 이 저장소 데이터로 다시 계산한 값(마지막 24개월, 매달 직전 12개월 평균으로 예측). 이동평균 = 가중치가 모두 1/L로 고정된 창 회귀입니다. 3부에서 '고정된 무게(규칙) vs 배운 무게(학습)'로 다시 만납니다.</div>
 </section>
 
 <!-- 9 -->
@@ -233,7 +270,7 @@ pre.code i{color:#8fb7bc;font-style:normal}
       <div class="box out"><span class="lab">함정 ③ 시험 한 번의 운</span>시험 구간이 하나뿐이면 운이 섞입니다. 현업은 시험 구간을 한 달씩 밀며 여러 번 잽니다(시간 순 교차검증).</div>
     </div>
   </div>
-  <div class="notes">섞기와 정규화, 두 누수는 25번 장 'AI 판단 코너'에서 그대로 다시 나옵니다.</div>
+  <div class="notes">섞기와 정규화, 두 누수는 27번 장 'AI 판단 코너'에서 그대로 다시 나옵니다.</div>
 </section>
 
 <!-- 10 -->
@@ -401,7 +438,7 @@ pre.code i{color:#8fb7bc;font-style:normal}
     <div class="term"><span class="lab">용어</span><b>기울기 소실(vanishing gradient)</b> — 오차 신호가 여러 걸음을 거꾸로 지나며 1보다 작은 수를 계속 곱해져 0에 가까워지는 현상 (Bengio 외, 1994).</div>
     <div class="hl">해법의 아이디어 — 덮어쓰지 말고, <b>따로 들고 다니는 메모장</b>을 두자. 지울 때만 지우자. → LSTM</div>
   </div>
-  <div class="notes">숫자 감: 0.5를 열 번 곱하면 0.001. 21번 장의 잊음 게이트 그래프와 같은 계산입니다.</div>
+  <div class="notes">숫자 감: 0.5를 열 번 곱하면 0.001. 23번 장의 잊음 게이트 그래프와 같은 계산입니다.</div>
 </section>
 
 <!-- 20 -->
@@ -436,9 +473,9 @@ pre.code i{color:#8fb7bc;font-style:normal}
       <tr><td>i · g(t)</td><td>입력 게이트 × 새 내용</td><td>이번에 새로 적을 양</td><td>0 ~ 1 × −1 ~ 1</td></tr>
       <tr><td>o</td><td>출력 게이트</td><td>메모를 얼마나 꺼내 쓸지</td><td>0 ~ 1</td></tr>
       <tr><td>h(t)</td><td>출력(은닉 상태)</td><td>다음 걸음과 예측에 넘기는 값</td><td>−1 ~ 1</td></tr></table>
-    <div class="warn">h(t)는 tanh를 거쳐 <b>−1 ~ 1</b>에 갇힙니다. 이 사실이 24번 장 'LSTM이 진 이유'의 열쇠입니다.</div>
+    <div class="warn">h(t)는 tanh를 거쳐 <b>−1 ~ 1</b>에 갇힙니다. 이 사실이 26번 장 'LSTM이 진 이유'의 열쇠입니다.</div>
   </div>
-  <div class="notes">f, i, o가 0~1인 이유: 시그모이드를 씌운 가중합이기 때문. 3부 39번 장에서 "게이트 하나 = 퍼셉트론 하나"로 연결.</div>
+  <div class="notes">f, i, o가 0~1인 이유: 시그모이드를 씌운 가중합이기 때문. 3부 42번 장에서 "게이트 하나 = 퍼셉트론 하나"로 연결.</div>
 </section>
 
 <!-- 22 -->
@@ -529,7 +566,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
     </div>
     <div class="say"><span class="who w-doc">박사</span><span>마지막 24개월을 떼고 학습 구간으로만 정규화하면 48.8 안팎이 됩니다. 숫자가 좋을수록 먼저 의심하세요.</span></div>
   </div>
-  <div class="notes">학생에게 1분 주고 찾게 합니다. 8번 장의 함정 두 개가 그대로 들어 있습니다.</div>
+  <div class="notes">학생에게 1분 주고 찾게 합니다. 10번 장의 함정 두 개가 그대로 들어 있습니다.</div>
 </section>
 
 <!-- 27 -->
@@ -542,7 +579,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
       <div class="box blue" style="padding:20px 24px"><h3>개발팀 · 주판봇 조</h3><p>"LSTM은 긴 기억이 있으니 무조건 이깁니다! 딥러닝이니까요!"</p><div class="stat" style="color:var(--blue)">48.8 <small>(GRU 25.2)</small></div></div>
     </div>
     <div class="hl"><b>박사의 판정 — 검증팀 승.</b> 같은 시험 구간에서 창 선형 회귀 18.5, LSTM 48.8. 단, 이 결론은 이 데이터와 설정(정규화 · 에포크)에 한정됩니다.</div>
-    <div class="say"><span class="who w-robo">주판봇</span><span>LSTM이 질 줄은 몰랐어요… 그럼 가장 작은 신경망부터 다시 볼까요?</span></div>
+    <div class="say"><span class="who w-robo">주판봇</span><span>LSTM이 질 줄은 몰랐어요… 그런데 신경망은 애초에 무엇을 배우는 거죠?</span></div>
   </div>
   <div class="notes">주판봇의 마지막 말로 3부(퍼셉트론)로 넘어갑니다.</div>
 </section>
@@ -567,203 +604,216 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
 <!-- ===================== PART 3 ===================== -->
 <section class="slide part" data-part="3" data-title="3부 표지">
   <div class="blob"></div>
-  <div class="art"><svg viewBox="0 0 330 300" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="165" cy="190" rx="38" ry="70" fill="#f3f9fa"/><path d="M135 165h60M131 190h68M135 215h60" stroke="#9fc9ce"/><circle cx="165" cy="108" r="30" fill="#f3f9fa"/><path d="M128 150 C 60 110, 40 60, 70 40 C 100 30, 130 90, 140 140" fill="rgba(230,242,243,.7)"/><path d="M202 150 C 270 110, 290 60, 260 40 C 230 30, 200 90, 190 140" fill="rgba(230,242,243,.7)"/><path d="M152 82 l-14 -30M178 82 l14 -30"/><path d="M135 230 l-40 30M195 230 l40 30M130 200 l-50 6M200 200 l50 6"/></g><circle cx="150" cy="104" r="11" fill="#e0a24a" stroke="#a35c00" stroke-width="2.5"/><circle cx="180" cy="104" r="11" fill="#e0a24a" stroke="#a35c00" stroke-width="2.5"/></svg></div>
+  <div class="art"><svg viewBox="0 0 330 300" id="p3art" aria-hidden="true"></svg></div>
   <div class="pno">PART 3</div>
-  <h1>신경망의 가장 작은 단위 —<br>퍼셉트론</h1>
+  <h1>규칙으로는 못 맞힌다 —<br>특징을 배우는 뉴런</h1>
   <div class="steps">
-    <div class="step"><span class="n">1</span>초파리 뇌에서 신경망의 틀(입력 → 은닉 → 출력)을 본다</div>
-    <div class="step"><span class="n">2</span>"다가오면 뛴다" — 뉴런 하나로 판정하고, 틀리면 고친다</div>
-    <div class="step on"><span class="n">3</span>퍼셉트론으로 시작하면 무엇이 좋은가 — 이점과 한계</div>
+    <div class="step"><span class="n">1</span>머핀 vs 푸들 — 규칙(rule base)은 어디서 무너지나</div>
+    <div class="step"><span class="n">2</span>사람과 동물은 규칙이 아니라 특징으로 기억한다</div>
+    <div class="step on"><span class="n">3</span>특징을 저울질하는 뉴런 — 퍼셉트론과 그 이점</div>
   </div>
-  <div class="tag">곱하고, 더하고, 문턱을 넘으면 1. 모든 신경망이 이것을 쌓은 것입니다.</div>
-  <div class="notes">참고: ahnboat.xyz 「딥러닝 A to Z · 초파리 특별편」 1편(초파리 뇌 탐사), 4편(뉴럴링크와 동물의 뇌).</div>
+  <div class="tag">사람은 '왜 푸들인지' 말로 설명하지 못해도 1초 만에 알아봅니다.</div>
+  <div class="notes">참고: ahnboat.xyz 「딥러닝 A to Z · 초파리 특별편」 1편(초파리 뇌 탐사 — 규칙 vs 학습, 버섯체, 시각 경로), 4편(뉴럴링크와 동물의 뇌 — 다가오면 뛴다).</div>
 </section>
 
-<!-- 30 -->
-<section class="slide" data-part="3" data-title="초파리 뇌와 신경망">
-  <div class="kick">초파리 특별편 1 · 초파리 뇌 탐사</div><span class="chip">🤖 AI · 해설</span>
-  <h2>감각 → 신경 → 뇌 → 행동은 곧 <em>입력 → 은닉층 → 출력</em></h2>
-  <p class="sub">깨알만 한 머리 안에서도 신호는 정해진 길을 따라갑니다. 그 네 단계가 신경망의 기본 구조와 맞아떨어집니다.</p>
+<!-- P3-1 -->
+<section class="slide" data-part="3" data-title="머핀 vs 푸들">
+  <div class="kick">문제 하나</div><span class="chip p">🙋 사람 · 판단</span>
+  <h2>머핀일까, <em class="a">푸들</em>일까? — 3초 안에</h2>
+  <p class="sub">갈색, 둥근 모양, 검은 점 세 개. 겉으로 적을 수 있는 성질은 거의 같습니다. (설명용으로 새로 그린 그림)</p>
+  <div class="body top">
+    <div class="dia"><svg viewBox="0 0 1150 330" id="mp-grid"></svg></div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <button class="reveal" id="mp-btn">정답 보기</button>
+      <div class="warn" style="flex:1">여러분은 방금 거의 다 맞혔습니다. 그런데 <b>"어떻게 알았나요?"</b>를 규칙으로 적어 보라고 하면 막힙니다. 이것이 오늘 3부의 출발점입니다.</div>
+    </div>
+  </div>
+  <div class="notes">인터넷에서 유명한 '강아지 vs 머핀' 사진 퍼즐과 같은 발상입니다. 사진은 쓰지 않고 새로 그렸습니다. 먼저 손을 들어 맞히게 한 뒤, "어떻게 알았는지 한 줄로 써 보라"고 시킵니다.</div>
+</section>
+
+<!-- P3-2 -->
+<section class="slide" data-part="3" data-title="규칙으로 써 보기">
+  <div class="kick">규칙 기반 (Rule base)</div><span class="chip p">🙋 사람 · 판단</span>
+  <h2>규칙을 하나 쓰면, <em class="a">반례가 하나</em> 생긴다</h2>
+  <p class="sub">"어떻게 알았나"를 if 문으로 적어 봅니다. 규칙을 고칠 때마다 다른 사진이 틀립니다.</p>
+  <div class="body">
+    <table class="tbl"><tr><th style="width:44%">써 본 규칙</th><th>무너지는 사진</th></tr>
+      <tr><td><code>갈색 and 둥글다 and 검은 점 3개 → 푸들</code></td><td>블루베리가 세 개 박힌 머핀</td></tr>
+      <tr><td><code>점 셋이 역삼각형이면 → 푸들</code></td><td>블루베리가 우연히 역삼각형으로 놓인 머핀 · 고개를 돌린 푸들</td></tr>
+      <tr><td><code>눈을 감았으면(점 1개) → 머핀</code></td><td>졸고 있는 푸들</td></tr>
+      <tr><td><code>털이 곱슬곱슬하면 → 푸들</code></td><td>'곱슬'을 픽셀 숫자로 어떻게 적을까? · 결이 거친 머핀</td></tr>
+      <tr><td><code>색이 진한 갈색이면 → 머핀</code></td><td>초코색 푸들 · 흰 푸들 · 그늘에서 찍은 사진</td></tr></table>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">규칙 기반의 장점</span>규칙이 눈에 보여서 이해하기 쉽고, 맞는 경우에는 확실합니다.</div>
+      <div class="box amb"><span class="lab">규칙 기반의 한계</span>세상의 모든 경우를 미리 알아야 합니다. 조명 · 각도 · 품종이 바뀔 때마다 규칙을 쓴 사람이 직접 고쳐야 하고, 규칙은 끝없이 늘어납니다.</div>
+    </div>
+  </div>
+  <div class="notes">초파리 특별편 1의 '규칙 기반(Rule base)' 상자와 같은 결론: "규칙에 없는 상황에서는 속수무책". 학생들이 쓴 규칙을 몇 개 받아 반례를 바로 찾아보면 효과가 큽니다.</div>
+</section>
+
+<!-- P3-3 -->
+<section class="slide" data-part="3" data-title="사람은 규칙으로 기억하지 않는다">
+  <div class="kick">질문 바꾸기</div><span class="chip p">🙋 사람 · 판단</span>
+  <h2>사람은 <em>규칙</em>으로 보고, 맛보고, 듣지 않는다</h2>
+  <p class="sub">우리가 매일 하는 알아보기 중 규칙으로 적을 수 있는 것은 거의 없습니다.</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box" style="padding:20px 22px"><h3>👁 이미지</h3><p>엄마 얼굴을 군중 속에서 0.5초 만에 찾습니다.</p><p class="note">"눈 사이 거리가 몇 cm면 엄마"라는 규칙을 아는 사람은 없습니다.</p></div>
+      <div class="box" style="padding:20px 22px"><h3>👅 맛</h3><p>한 숟갈에 "우리 집 김치 맛"을 압니다.</p><p class="note">염도 몇 %, 산도 몇이라는 규칙으로 기억하지 않습니다.</p></div>
+      <div class="box" style="padding:20px 22px"><h3>👂 소리</h3><p>전화 첫마디 "여보세요"로 친구를 압니다.</p><p class="note">목소리의 주파수 규칙을 외워 둔 사람은 없습니다.</p></div>
+    </div>
+    <div class="hl">대신 우리는 수많은 경험에서 <b>특징의 조합</b>을 익힙니다 — 털의 결, 눈과 코의 배치, 짠맛과 신맛의 어울림, 목소리의 높낮이와 떨림. 그리고 그 조합에 <b>얼마나 무게를 둘지</b>를 경험이 정합니다.</div>
+    <div class="say"><span class="who w-doc">박사</span><span>그렇다면 질문을 바꿔야 합니다. "규칙을 어떻게 쓸까?"가 아니라 "동물의 뇌는 어떻게 기억하는가?"</span></div>
+  </div>
+  <div class="notes">학생에게 묻기: 어제 먹은 음식 맛을 '규칙'으로 설명해 보라. 설명이 안 되는데도 다음에 같은 맛을 알아본다 — 그것이 학습입니다.</div>
+</section>
+
+<!-- P3-4 -->
+<section class="slide" data-part="3" data-title="동물의 기억 ① 냄새">
+  <div class="kick">동물은 어떻게 기억하나 ① · 초파리의 냄새</div><span class="chip">🤖 AI · 해설</span>
+  <h2>냄새는 <em>조합</em>으로 나뉘고, 기억은 <em class="a">마지막 연결</em>에 남는다</h2>
+  <p class="sub">초파리는 냄새 이름을 외우지 않습니다. 수용 뉴런의 반응을 조합 특징으로 펼치고, 결과를 겪을 때 연결의 세기를 바꿉니다.</p>
   <div class="body">
     <div class="flow">
-      <div class="box"><span class="lab">1 · 감각기관</span><b>세상을 숫자로</b><p class="note">더듬이 · 겹눈의 반응 세기<br>→ 입력층(데이터)</p></div><div class="arr">→</div>
-      <div class="box"><span class="lab">2 · 신경</span><b>고르고 다듬기</b><p class="note">더듬이엽 · 라미나가 세기를 맞춤<br>→ 전처리 · 첫 층</p></div><div class="arr">→</div>
-      <div class="box"><span class="lab">3 · 뇌</span><b>패턴 알아차리기</b><p class="note">버섯체 · 로뷸라: "먹이다", "천적이다"<br>→ 은닉층(특징)</p></div><div class="arr">→</div>
-      <div class="box amb"><span class="lab">4 · 행동</span><b>하나를 고르기</b><p class="note">다가갈까, 피할까, 날아오를까<br>→ 출력층(판정)</p></div>
+      <div class="box"><span class="lab">더듬이 · 약 50종</span><b>후각 수용 뉴런</b><p class="note">냄새 분자마다 켜지는 종류와 세기가 다름 → 원시 입력</p></div><div class="arr">→</div>
+      <div class="box"><span class="lab">더듬이엽</span><b>사구체로 모으기</b><p class="note">같은 종류끼리 모아 세기를 맞춤 → 전처리</p></div><div class="arr">→</div>
+      <div class="box"><span class="lab">버섯체 · 약 2,000개</span><b>케니언 세포</b><p class="note">세포마다 사구체 몇 개를 골라 받아 <b>자기만의 냄새 조합</b>에 반응 → 특징</p></div><div class="arr">→</div>
+      <div class="box amb"><span class="lab">출력 뉴런</span><b>다가갈까, 피할까</b><p class="note">특징들을 모아 판정 → 출력</p></div>
     </div>
-    <div class="grid g4">
-      <div class="box out"><div class="stat">약 14만</div><p class="note">초파리 뇌 전체 뉴런 수</p></div>
-      <div class="box out"><div class="stat">약 5천만</div><p class="note">시냅스(연결) 수 = 가중치의 자리</p></div>
-      <div class="box out"><div class="stat">약 800</div><p class="note">한쪽 겹눈의 낱눈 = 픽셀</p></div>
-      <div class="box out"><div class="stat">약 860억</div><p class="note">비교: 사람 뇌의 뉴런 수</p></div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">기억은 어디에?</span>설탕을 맛보거나 전기충격을 받으면 <b>도파민</b> 신호가 와서 '케니언 세포 → 출력 뉴런' 연결의 세기를 바꿉니다. 규칙 문장은 어디에도 없고, <b>연결의 세기(가중치)</b>가 곧 기억입니다.</div>
+      <div class="box"><span class="lab">신경망으로 옮기면</span>입력 → 넓은 특징층 → 출력. 특징을 많이 펼쳐 두면, 마지막 가중치만 고쳐도 꽤 어려운 구분을 해냅니다 (초파리 특별편 1 실험).</div>
     </div>
   </div>
-  <div class="notes">초파리 특별편 1의 핵심 그림. 2024년 초파리 뇌 전체 배선도(커넥톰)가 완성되어, 모델의 구조를 통째로 볼 수 있는 셈입니다.</div>
+  <div class="notes">초파리 특별편 1: 케니언 세포로 들어가는 연결은 거의 무작위로 정해진 채 바뀌지 않고, 도파민이 마지막 연결만 고친다. 기계학습의 랜덤 특징 · 극한 학습 기계와 같은 발상. 도파민이 '결과 − 예상'을 계산하는지는 아직 연구 중.</div>
 </section>
 
-<!-- 31 -->
-<section class="slide" data-part="3" data-title="뇌의 크기">
-  <div class="kick">초파리 특별편 4 · 뉴럴링크와 동물의 뇌</div><span class="chip p">🙋 사람 · 판단</span>
-  <h2>뉴런 수는 수만 배씩 다르다 — <em class="a">무엇을 셌는지</em>부터</h2>
-  <p class="sub">막대마다 센 범위가 다릅니다(뇌 전체 / 외투 / 신피질). 로그 눈금이 아니면 초파리 막대가 보이지 않습니다.</p>
-  <div class="body top">
-    <div class="grid g32">
-      <div class="chart" data-chart="neurons"></div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div class="box"><span class="lab">139,255</span>초파리 뇌 뉴런 — 배선도까지 완성 (Dorkenwald 외, 2024, FlyWire)</div>
-        <div class="box out"><span class="lab">1,024</span>뉴럴링크가 2020년 돼지 거트루드에 심은 칩의 채널 수. 수억 개 뉴런 중 아주 일부만 읽습니다.</div>
-        <div class="warn">뉴런 수 · 밀도 · 배선도는 다른 개념입니다. 같은 범위끼리만 줄 세우세요. 신경망도 <b>크기보다 연결과 데이터</b>가 성능을 정합니다.</div>
-      </div>
+<!-- P3-5 -->
+<section class="slide" data-part="3" data-title="동물의 기억 ② 보기">
+  <div class="kick">동물은 어떻게 기억하나 ② · 초파리의 눈</div><span class="chip">🤖 AI · 해설</span>
+  <h2>보는 길은 <em>층을 지날수록</em> 특징이 복잡해진다</h2>
+  <p class="sub">파리채가 다가오면 초파리는 순식간에 날아오릅니다. 그 사이 신호는 층을 지날 때마다 더 쓸모 있는 특징으로 바뀝니다.</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 230" id="eye-path"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">아래층 특징</span>밝기, 밝아짐 · 어두워짐 — 머핀 · 푸들이라면 <b>가장자리와 명암</b></div>
+      <div class="box"><span class="lab">가운데층 특징</span>움직임의 방향 — 머핀 · 푸들이라면 <b>털의 곱슬 결, 빵의 결</b></div>
+      <div class="box amb"><span class="lab">위층 특징</span>"사방으로 퍼진다 = 다가온다" — 머핀 · 푸들이라면 <b>눈 · 코의 배치, 컵 모양</b></div>
     </div>
+    <div class="note">합성곱 신경망(CNN)이 바로 이 짜임입니다: 픽셀 → 가장자리 → 무늬 → 부분 → 판정. 뉴럴링크 편의 까마귀 실험에서도 연합 영역의 일부 뉴런이 '봤다/못 봤다'라는 판단을 따라 움직였습니다.</div>
   </div>
-  <div class="notes">출처: Dorkenwald et al. 2024 Nature; Olkowicz et al. 2016 PNAS(큰까마귀 외투 약 12억); Jelsing et al. 2006(돼지 신피질 약 4.3억); Herculano-Houzel(사람 약 860억). 2부의 교훈(LSTM 4,500개 < 선형 13개)과 같은 이야기.</div>
+  <div class="notes">초파리 특별편 1 ④ 여러 층: 겹눈 → 라미나(밝아짐·어두워짐) → 메둘라·로뷸라(T4·T5, 움직임 방향) → 로뷸라 LPLC2(사방으로 퍼지는 움직임 = 다가옴) → 거대 섬유 → 도약. 낱눈은 한쪽 약 800개(= 픽셀).</div>
 </section>
 
-<!-- 32 -->
-<section class="slide" data-part="3" data-title="다가오면 뛴다">
+<!-- P3-6 -->
+<section class="slide" data-part="3" data-title="특징 추출">
+  <div class="kick">특징 추출 (Feature extraction)</div><span class="chip">🤖 AI · 해설</span>
+  <h2>원시 데이터 → <em>특징</em> → 판정</h2>
+  <p class="sub">기계학습의 절반은 '무엇을 볼 것인가', 곧 특징을 정하는 일입니다. 누가 특징을 만드느냐에 따라 세 방식으로 나뉩니다.</p>
+  <div class="body">
+    <table class="tbl"><tr><th></th><th>① 규칙 기반</th><th>② 사람이 뽑은 특징 + 학습</th><th>③ 특징까지 학습 (신경망)</th></tr>
+      <tr><td><b>특징은 누가</b></td><td>사람</td><td>사람</td><td class="win">데이터에서 스스로</td></tr>
+      <tr><td><b>판정 규칙은 누가</b></td><td>사람 (if 문)</td><td class="win">학습 (가중치)</td><td class="win">학습 (가중치)</td></tr>
+      <tr><td><b>오늘의 예</b></td><td>머핀 vs 푸들 if 문, 이동평균(무게 1/12 고정)</td><td>창 12개월 회귀(지난 12개월 = 특징), 물고기 '높이/길이'</td><td>CNN의 머핀 vs 푸들, LSTM의 기억</td></tr>
+      <tr><td><b>잘하는 곳</b></td><td>경우의 수가 적고 분명할 때</td><td>데이터가 적고 특징을 알 때</td><td>이미지 · 소리 · 글처럼 규칙을 못 쓸 때</td></tr>
+      <tr><td><b>대가</b></td><td>예외마다 사람이 고침</td><td>특징이 나쁘면 끝</td><td>데이터 · 계산이 많이 듦, 설명이 어려움</td></tr></table>
+    <div class="term"><span class="lab">용어</span><b>특징(feature)</b> — 판정에 쓰려고 원시 값에서 뽑아낸 쓸모 있는 숫자. 물고기의 '통통함(높이/길이)', 시계열의 '작년 같은 달 값', 사진의 '가장자리'가 모두 특징입니다.</div>
+  </div>
+  <div class="notes">1부의 창 회귀도 사실 특징 추출이었습니다: 144개 값에서 '지난 12개월'이라는 특징 12개를 뽑은 것. 그리고 그 특징을 저울질하는 것이 다음 장의 뉴런입니다.</div>
+</section>
+
+<!-- P3-7 -->
+<section class="slide" data-part="3" data-title="퍼셉트론">
   <div class="kick">퍼셉트론</div><span class="chip">🤖 AI · 해설</span>
-  <h2>초파리의 도약 회로 = <em>가장 작은 신경망</em></h2>
-  <p class="sub">눈에 비친 그림자가 빠르게 커지면 다가옴 감지 뉴런이 켜지고, 거대 섬유를 거쳐 다리가 튀어 오릅니다.</p>
+  <h2>특징을 <em>저울질하는</em> 뉴런 하나</h2>
+  <p class="sub">초파리의 도약 회로: 앞층이 뽑은 특징(커짐 속도 · 어두움 · 옆 이동)에 무게를 곱해 더하고, 문턱을 넘으면 뛴다.</p>
   <div class="body">
     <div class="grid g32">
       <div class="dia"><svg viewBox="0 0 700 300" id="perc"></svg></div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="formula">출력 = 문턱(w·x + b)</div>
-        <div class="box"><span class="lab">입력 x</span>커짐 속도 · 어두움 · 옆 이동 (0~1)</div>
-        <div class="box"><span class="lab">가중치 w</span>시냅스 강도 — 각 신호를 얼마나 믿을지</div>
-        <div class="box amb"><span class="lab">문턱</span>가중합이 0을 넘으면 1(뛴다), 아니면 0(가만히)</div>
+        <div class="box"><span class="lab">입력 x = 특징</span>원시 픽셀이 아니라, 앞층이 뽑아 준 쓸모 있는 숫자</div>
+        <div class="box"><span class="lab">가중치 w = 기억</span>시냅스 강도 — 각 특징을 얼마나 믿을지. 규칙 대신 이 숫자가 바뀝니다.</div>
+        <div class="box amb"><span class="lab">이동평균과 비교</span>이동평균은 무게를 1/12로 <b>고정</b>, 퍼셉트론은 무게를 <b>배운다</b>.</div>
       </div>
     </div>
-    <div class="note">Rosenblatt(1958)의 퍼셉트론. 실제 초파리 회로는 이보다 복잡하며, 그림은 설명용 모형입니다.</div>
+    <div class="note">Rosenblatt(1958)의 퍼셉트론. 뉴럴링크 편 ① '다가오면 뛴다'. 실제 초파리 회로는 이보다 복잡하며, 그림은 설명용 모형입니다.</div>
   </div>
-  <div class="notes">뉴럴링크 편 ①단계 "퍼셉트론 — 다가오면 뛴다". 페이지에서는 가중치 손잡이를 돌려 헛경보가 생기는 것을 볼 수 있습니다.</div>
+  <div class="notes">숫자 예(설명용): 가중치 커짐 1.0 · 어두움 0.4 · 옆 이동 −0.8, b = −0.7. 정면으로 다가오는 파리채(0.9, 0.8, 0.1) → z = 0.44 > 0 → 뛴다. 옆으로 지나가는 새(0.3, 0.9, 0.9) → z = −0.76 → 가만히. 옆 이동 가중치를 +0.8로 바꾸면 새에도 z = 0.68 → 헛경보.</div>
 </section>
 
-<!-- 33 -->
-<section class="slide" data-part="3" data-title="숫자로 판정">
-  <div class="kick">숫자로 한 번</div><span class="chip">🤖 AI · 예측</span>
-  <h2>그림자 네 개, <em>가중합 하나</em>로 판정한다</h2>
-  <p class="sub">가중치 커짐 1.0 · 어두움 0.4 · 옆 이동 −0.8, 편향 b = −0.7 (설명용 예시값).</p>
-  <div class="body">
-    <table class="tbl"><tr><th>그림자</th><th>커짐</th><th>어두움</th><th>옆 이동</th><th>가중합 z</th><th>판정</th><th>맞나</th></tr>
-      <tr><td>① 정면으로 다가오는 파리채</td><td>0.9</td><td>0.8</td><td>0.1</td><td>0.9+0.32−0.08−0.7 = <b>0.44</b></td><td class="win">뛴다</td><td>✓</td></tr>
-      <tr><td>② 천천히 내려오는 손</td><td>0.6</td><td>0.6</td><td>0.2</td><td>0.6+0.24−0.16−0.7 = <b>−0.02</b></td><td>가만히</td><td>✓ (아직 멀다)</td></tr>
-      <tr><td>③ 옆으로 지나가는 새</td><td>0.3</td><td>0.9</td><td>0.9</td><td>0.3+0.36−0.72−0.7 = <b>−0.76</b></td><td>가만히</td><td>✓</td></tr>
-      <tr><td>④ 구름이 지나감</td><td>0.1</td><td>0.5</td><td>0.3</td><td>0.1+0.2−0.24−0.7 = <b>−0.64</b></td><td>가만히</td><td>✓</td></tr></table>
-    <div class="grid g2">
-      <div class="box"><span class="lab">가중치를 읽으면</span>"커짐은 강하게 믿고, 옆 이동은 반대로 친다." 규칙이 숫자 세 개에 다 들어 있습니다.</div>
-      <div class="box amb"><span class="lab">옆 이동 가중치를 +로 바꾸면?</span>③ 새가 지나갈 때도 z = 0.68 → 뛴다. <b>헛경보</b>가 생깁니다.</div>
-    </div>
-  </div>
-  <div class="notes">③을 옆 이동 +0.8로 다시 계산: 0.3+0.36+0.72−0.7 = 0.68. 뉴럴링크 편 퍼셉트론 실험판과 같은 생각의 흐름입니다.</div>
-</section>
-
-<!-- 34 -->
+<!-- P3-8 -->
 <section class="slide" data-part="3" data-title="학습 규칙">
   <div class="kick">학습 규칙</div><span class="chip">🤖 AI · 해설</span>
-  <h2>가중치는 사람이 아니라 — <em>틀렸을 때만</em> 고친다</h2>
-  <p class="sub">한 마리씩 보며, 판정이 틀린 생선 쪽으로 직선을 조금 옮기기를 반복합니다. 틀린 문제만 다시 보는 오답 노트와 같습니다.</p>
+  <h2>무게는 사람이 아니라 — <em>틀렸을 때만</em> 고친다</h2>
+  <p class="sub">한 마리씩 보며, 판정이 틀린 쪽으로 직선을 조금 옮기기를 반복합니다. 초파리의 도파민처럼, 결과를 겪을 때 연결이 바뀝니다.</p>
   <div class="body">
     <div class="formula" style="font-size:27px">틀리면(y·z ≤ 0): &nbsp; w ← w + η·y·x, &nbsp; b ← b + η·y</div>
     <div class="grid g2">
-      <table class="tbl"><tr><th>식 조각</th><th>뜻</th></tr><tr><td>y</td><td>정답 부호 — 도미 +1, 빙어 −1</td></tr><tr><td>x</td><td>입력 (길이, 무게) 표준화 값</td></tr><tr><td>η</td><td>학습률 — 한 번에 옮기는 크기 (0.1)</td></tr><tr><td>y·z ≤ 0</td><td>판정이 틀렸을 때만 고침</td></tr></table>
+      <table class="tbl"><tr><th>식 조각</th><th>뜻</th></tr><tr><td>y</td><td>정답 부호 — 도미 +1, 빙어 −1</td></tr><tr><td>x</td><td>특징 (길이, 무게) 표준화 값</td></tr><tr><td>η</td><td>학습률 — 한 번에 옮기는 크기 (0.1)</td></tr><tr><td>y·z ≤ 0</td><td>판정이 틀렸을 때만 고침</td></tr></table>
       <div class="box amb" style="padding:18px 22px"><span class="lab">숫자로 한 번 (13F)</span><p>w = (0, 0), b = 0에서 도미 x = (1.2, 0.8)<br>z = 0 → 틀림 → w = (0.12, 0.08), b = 0.1</p><p style="font-size:20px;font-weight:700;margin-top:8px">다시 보면 z = 0.144 + 0.064 + 0.1 = <span style="color:var(--amb)">0.308 &gt; 0</span> → 맞음</p></div>
     </div>
-    <div class="say"><span class="who w-haru">조수 하루</span><span>y를 곱하니까 도미는 끌어당기고 빙어는 밀어내는 방향이 되는군요!</span></div>
-  </div>
-  <div class="notes">13F 1단계 내용. 이 규칙이 15주차 경사하강법의 가장 단순한 형태입니다.</div>
-</section>
-
-<!-- 35 -->
-<section class="slide" data-part="3" data-title="규칙 vs 학습">
-  <div class="kick">초파리 특별편 1 · 규칙 vs 학습</div><span class="chip p">🙋 사람 · 판단</span>
-  <h2>규칙을 <em>써 주는가</em>, 규칙을 <em class="a">배우는가</em></h2>
-  <p class="sub">같은 성향으로 태어난 두 파리. 과일 향 A 쪽에 전기충격이 생기면 어떻게 될까요?</p>
-  <div class="body">
     <div class="grid g2">
-      <div class="box out" style="padding:20px 24px"><h3>규칙 기반 — 측각의 타고난 반응</h3><pre class="code" style="font-size:15px">만약 과일 향 &gt; 0.5 이면 → 다가간다
-만약 이산화탄소 &gt; 0.3 이면 → 피한다</pre><p style="margin-top:10px">이해하기 쉽지만, 환경이 바뀌면 규칙을 쓴 쪽이 직접 고쳐야 합니다. 파리 한 마리는 평생 못 고칩니다.</p></div>
-      <div class="box" style="padding:20px 24px"><h3>학습 기반 — 버섯체</h3><pre class="code" style="font-size:15px">값 ← 값 + η × (결과 − 예상)
-<i># 먹이 +1, 전기충격 −1</i></pre><p style="margin-top:10px">규칙을 문장으로 쓰지 않습니다. 예상이 틀린 만큼 가중치를 고치면, 규칙이 가중치 안에 저절로 생깁니다.</p></div>
-    </div>
-    <div class="warn">초파리 버섯체의 도파민 신호가 정말 '결과 − 예상'을 계산하는지는 아직 연구 중입니다. 여기서는 이해를 돕기 위해 단순화했습니다.</div>
-  </div>
-  <div class="notes">퍼셉트론 학습 규칙(33번)과 같은 구조: 틀린 만큼 고친다. 딥러닝의 수십억 가중치도 곧 규칙입니다.</div>
-</section>
-
-<!-- 36 -->
-<section class="slide" data-part="3" data-title="쉬운 짝">
-  <div class="kick">실험 · 쉬운 짝</div><span class="chip">🤖 AI · 예측</span>
-  <h2>도미 vs 빙어 — 직선 하나로 <em>100%</em></h2>
-  <p class="sub">Fish Market 49마리(도미 35 · 빙어 14), 길이 · 무게 표준화, 학습률 0.1, 20바퀴. 위 규칙을 그대로 구현해 돌린 결과입니다.</p>
-  <div class="body top">
-    <div class="grid g32">
-      <div class="chart" data-chart="easy"></div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="box"><span class="lab">훈련 정확도</span><div class="stat">100%</div><p>많은 쪽(도미) 찍기는 71.4%</p></div>
-        <div class="box"><span class="lab">왜 쉬운가</span>두 무리 사이에 넓은 빈자리가 있어서, 직선 하나가 깔끔하게 지나갑니다.</div>
-        <div class="box amb"><span class="lab">보장</span>직선으로 갈리는 데이터라면 퍼셉트론은 <b>유한 번 고친 뒤 반드시 멈춥니다</b> (Novikoff, 1962).</div>
-      </div>
+      <div class="box out"><span class="lab">규칙 기반이라면</span>틀릴 때마다 <b>사람이</b> if 문을 고칩니다.</div>
+      <div class="box"><span class="lab">퍼셉트론은</span>틀릴 때마다 <b>스스로</b> 무게를 조금 옮깁니다. 규칙은 무게 안에 저절로 생깁니다.</div>
     </div>
   </div>
-  <div class="notes">수렴 정리: 간격 γ, 반지름 R이면 고친 횟수 ≤ (R/γ)². 이 보장이 이점 목록의 한 줄이 됩니다.</div>
+  <div class="notes">이 규칙이 15주차 경사하강법의 가장 단순한 형태입니다.</div>
 </section>
 
-<!-- 37 -->
-<section class="slide" data-part="3" data-title="어려운 짝">
-  <div class="kick">실험 · 어려운 짝</div><span class="chip p">🙋 사람 · 판단</span>
-  <h2>농어 vs 로치 — 20바퀴를 돌아도 <em class="a">73.7%</em></h2>
-  <p class="sub">76마리(농어 56 · 로치 20). 같은 규칙, 같은 학습률. 길이 · 무게만으로는 두 무리가 겹쳐 있습니다.</p>
-  <div class="body top">
-    <div class="grid g32">
-      <div class="chart" data-chart="hard"></div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="box amb"><span class="lab">훈련 정확도</span><div class="stat a">73.7%</div><p>= 전부 농어라고 찍은 것과 같음</p></div>
-        <div class="box out"><span class="lab">에포크를 늘리면?</span>정확도는 움직이지 않습니다. 직선이 갈 곳을 못 찾고 계속 흔들립니다.</div>
-        <div class="box"><span class="lab">13F 해법</span>층을 쌓은 신경망도 길이 · 무게만으로는 0.737. '높이/길이' 축을 더하자 0.842 (5겹 교차검증).</div>
-      </div>
-    </div>
-  </div>
-  <div class="notes">막힘의 원인은 연습량이 아니라 모양(직선 하나)과 축입니다. 이것이 퍼셉트론의 '진단 도구' 이점으로 이어집니다.</div>
-</section>
-
-<!-- 38 -->
-<section class="slide" data-part="3" data-title="XOR과 층 쌓기">
-  <div class="kick">한계와 다음 걸음</div><span class="chip">🤖 AI · 해설</span>
-  <h2>직선 하나로 못 가르면, <em>뉴런을 겹쳐</em> 울타리를 만든다</h2>
-  <p class="sub">XOR: 점 네 개를 직선 하나로는 가를 수 없습니다 (Minsky &amp; Papert, 1969). 뉴런을 늘리면 경계가 둥글어집니다.</p>
+<!-- P3-9 -->
+<section class="slide" data-part="3" data-title="특징이 답을 바꾼다">
+  <div class="kick">실험 · 같은 뉴런, 다른 특징</div><span class="chip">🤖 AI · 예측</span>
+  <h2>뉴런이 같아도, <em>특징</em>이 답을 바꾼다</h2>
+  <p class="sub">Fish Market, 특징은 길이 · 무게 둘. 학습률 0.1, 20바퀴. 위 규칙을 그대로 구현해 돌린 결과입니다.</p>
   <div class="body top">
     <div class="grid g2">
-      <div style="display:flex;flex-direction:column;gap:14px">
+      <div><div class="chart" data-chart="easy"></div><p class="note" style="margin:6px 0 0"><b style="color:var(--acc)">도미 vs 빙어 49마리 — 100%</b> · 길이 · 무게만으로 깔끔하게 갈립니다.</p></div>
+      <div><div class="chart" data-chart="hard"></div><p class="note" style="margin:6px 0 0"><b style="color:var(--amb)">농어 vs 로치 76마리 — 73.7%</b> · 전부 농어라고 찍은 것과 같습니다. 에포크를 늘려도 그대로.</p></div>
+    </div>
+    <div class="hl">처방은 연습이 아니라 <b>특징</b>이었습니다. '통통함 = 높이/길이' 특징 하나를 더하자 신경망이 0.737 → <b>0.842</b> (13F, 처음 보는 생선 기준 5겹 교차검증).</div>
+  </div>
+  <div class="notes">머핀 vs 푸들도 같습니다. '갈색·둥근·점 셋'이라는 특징으로는 어떤 뉴런도 못 가릅니다. 털의 결이나 눈·코의 배치 같은 특징이 있어야 합니다. 퍼셉트론이 찍기 수준이면 '특징이 부족하다'는 신호입니다.</div>
+</section>
+
+<!-- P3-10 -->
+<section class="slide" data-part="3" data-title="층이 특징을 만든다">
+  <div class="kick">층을 쌓으면</div><span class="chip">🤖 AI · 해설</span>
+  <h2>뉴런을 겹치면, 특징을 <em>스스로 만든다</em></h2>
+  <p class="sub">직선 하나로 못 가르는 XOR도 뉴런 둘이면 풀립니다. 층을 더 쌓으면 초파리 눈처럼 특징이 층층이 생깁니다.</p>
+  <div class="body top">
+    <div class="grid g2">
+      <div style="display:flex;flex-direction:column;gap:12px">
         <div class="dia"><svg viewBox="0 0 520 250" id="xor"></svg></div>
         <table class="tbl"><tr><th>모델</th><th>XOR 정확도</th></tr><tr><td>퍼셉트론 (직선 하나)</td><td class="lose">0.5</td></tr><tr><td>은닉층 4개 신경망</td><td class="win">1.0</td></tr></table>
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="chart" data-chart="hidden"></div>
-        <div class="box"><span class="lab">13F 대시보드 · 두 겹 원</span>뉴런 하나 = 직선 하나. 직선 셋을 겹치면 삼각형 비슷한 울타리가 생깁니다.</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">다시 머핀 vs 푸들</span>합성곱 신경망은 사람이 규칙을 쓰지 않아도, 사진 수천 장에서 층마다 특징을 배웁니다.</div>
+        <div class="flow" style="gap:0"><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>1층</b><br>가장자리 · 명암</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>2층</b><br>곱슬 털 · 빵 결</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>3층</b><br>눈 · 코 · 컵</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box amb" style="padding:10px 12px;font-size:14.5px"><b>출력</b><br>푸들 / 머핀</div></div>
+        <div class="warn">사람도 헷갈리는 사진은 모델도 헷갈립니다. 그래서 규칙을 더 쓰는 대신 <b>헷갈리는 예시를 더 모읍니다</b>.</div>
       </div>
     </div>
   </div>
-  <div class="notes">퍼셉트론 → 다층 퍼셉트론(MLP) → 그 뉴런에 '기억'을 붙이면 RNN·LSTM. 오늘 1·2부와 다시 만납니다.</div>
+  <div class="notes">퍼셉트론 → 다층 퍼셉트론(MLP) → 합성곱(CNN). 그리고 뉴런에 '기억'을 붙이면 2부의 RNN·LSTM입니다. 층별 특징 이름은 이해를 돕는 단순화입니다.</div>
 </section>
 
-<!-- 39 -->
+<!-- P3-11 -->
 <section class="slide" data-part="3" data-title="퍼셉트론의 이점">
   <div class="kick">핵심 정리 · 퍼셉트론으로 시작하면</div><span class="chip p">🙋 사람 · 판단</span>
   <h2>뉴런 하나로 할 때의 <em>여섯 가지 이점</em></h2>
-  <p class="sub">한계(직선 하나)를 알고 쓰면, 퍼셉트론은 가장 싸고 가장 투명한 출발점입니다.</p>
+  <p class="sub">규칙 기반보다 유연하고, 큰 신경망보다 싸고 투명합니다. 한계(직선 하나)를 알고 쓰면 가장 좋은 출발점입니다.</p>
   <div class="body">
     <div class="grid g3">
-      <div class="box"><h3>① 가볍다</h3><p>곱하고 더하고 문턱. 가중치 = 입력 수 + 1. 창 12개월이면 <b>13개</b> (LSTM 약 4,500개).</p></div>
-      <div class="box"><h3>② 읽을 수 있다</h3><p>가중치가 곧 규칙. "12개월 전 0.534, 지난달 0.510" — 설명을 따로 만들 필요가 없습니다.</p></div>
-      <div class="box"><h3>③ 하나씩, 바로 배운다</h3><p>틀린 사례만 그 자리에서 고칩니다. 데이터가 들어오는 대로 고치는 온라인 학습에 맞습니다.</p></div>
-      <div class="box"><h3>④ 멈춤이 보장된다</h3><p>직선으로 갈리는 데이터라면 유한 번 고친 뒤 반드시 멈춥니다. 큰 신경망에는 없는 보장입니다.</p></div>
-      <div class="box"><h3>⑤ 진단 도구가 된다</h3><p>퍼셉트론이 찍기 수준이면 "직선으로는 안 된다"는 신호. 에포크 대신 <b>축이나 층</b>을 바꿀 때입니다.</p></div>
-      <div class="box amb"><h3>⑥ 모든 신경망의 벽돌</h3><p>다층 신경망은 퍼셉트론을 쌓은 것, LSTM 게이트도 퍼셉트론의 묶음입니다. 하나를 알면 전부 읽힙니다.</p></div>
+      <div class="box"><h3>① 규칙을 쓰지 않아도 된다</h3><p>예시와 정답만 주면 무게가 스스로 맞춰집니다. 예외가 생겨도 사람이 if 문을 고치지 않습니다.</p></div>
+      <div class="box"><h3>② 가볍다</h3><p>곱하고 더하고 문턱. 가중치 = 특징 수 + 1. 창 12개월이면 <b>13개</b> (LSTM 약 4,500개).</p></div>
+      <div class="box"><h3>③ 읽을 수 있다</h3><p>무게가 곧 배운 규칙. "12개월 전 0.534, 지난달 0.510" — 설명을 따로 만들 필요가 없습니다.</p></div>
+      <div class="box"><h3>④ 멈춤이 보장된다</h3><p>직선으로 갈리는 데이터라면 유한 번 고친 뒤 반드시 멈춥니다 (Novikoff, 1962).</p></div>
+      <div class="box"><h3>⑤ 특징을 진단한다</h3><p>퍼셉트론이 찍기 수준이면 "이 특징으로는 안 된다"는 신호. 에포크 대신 <b>특징이나 층</b>을 바꿀 때입니다.</p></div>
+      <div class="box amb"><h3>⑥ 모든 신경망의 벽돌</h3><p>다층 신경망 · CNN은 퍼셉트론을 쌓은 것, LSTM 게이트도 퍼셉트론의 묶음입니다. 하나를 알면 전부 읽힙니다.</p></div>
     </div>
-    <div class="warn">대가는 하나 — <b>직선(평면) 하나</b>로 갈리는 문제만 풉니다. XOR, 섞인 짝, 긴 순서 의존성은 층이나 기억이 필요합니다.</div>
+    <div class="warn">대가는 하나 — <b>주어진 특징 위에서 직선(평면) 하나</b>로 갈리는 문제만 풉니다. 특징을 스스로 만들려면 층이, 순서를 기억하려면 LSTM 같은 구조가 필요합니다.</div>
   </div>
-  <div class="notes">이 장이 오늘 수업의 핵심 질문("퍼셉트론으로 할 경우 어떤 이점?")에 대한 답입니다. ①②는 1부 결과로, ④⑤는 35·36번 실험으로, ⑥은 다음 장으로 뒷받침합니다.</div>
+  <div class="notes">오늘 수업의 핵심 질문("퍼셉트론으로 할 경우 어떤 이점?")에 대한 답. ①은 머핀 vs 푸들 규칙 실패로, ②③은 1부 결과로, ④⑤는 물고기 실험으로, ⑥은 다음 장으로 뒷받침합니다.</div>
 </section>
 
 <!-- 40 -->
@@ -795,35 +845,18 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
 <section class="slide" data-part="3" data-title="언제 무엇을">
   <div class="kick">비교 정리</div><span class="chip p">🙋 사람 · 판단</span>
   <h2>작게 시작해서, <em>막힐 때만</em> 키운다</h2>
-  <p class="sub">세 모델을 같은 질문으로 비교합니다. 정답은 데이터가 정합니다.</p>
+  <p class="sub">네 방식을 같은 질문으로 비교합니다. 정답은 데이터가 정합니다.</p>
   <div class="body">
-    <table class="tbl"><tr><th>질문</th><th>퍼셉트론 · 창 선형 회귀</th><th>다층 신경망</th><th>LSTM · GRU</th></tr>
-      <tr><td>무엇을 그리나</td><td>직선(평면) 하나</td><td>곡선 경계</td><td>곡선 + 순서에 따른 기억</td></tr>
-      <tr><td>가중치 수 (오늘 예)</td><td class="win">13</td><td>수백~수천</td><td>약 4,500</td></tr>
-      <tr><td>규칙을 읽을 수 있나</td><td class="win">바로 읽힘</td><td>어려움</td><td>어려움</td></tr>
-      <tr><td>필요한 데이터</td><td class="win">적어도 됨</td><td>많이</td><td>많이 (긴 순서)</td></tr>
-      <tr><td>잘하는 일</td><td>기준선, 직선으로 갈리는 문제</td><td>XOR, 섞인 짝 (축과 함께)</td><td>긴 의존성, 문장 · 음성</td></tr>
-      <tr><td>오늘 항공 승객</td><td class="win">18.5</td><td>—</td><td>48.8 · 25.2</td></tr></table>
-    <div class="hl">작업 순서 — <b>① 기준선</b>(나이브) → <b>② 뉴런 하나</b>(창 선형 회귀 · 퍼셉트론) → <b>③ 막히면</b> 축을 만들거나 층 · 기억을 더한다. 보고서 첫 장은 늘 이 비교표입니다.</div>
+    <table class="tbl"><tr><th>질문</th><th>규칙 기반 · 이동평균</th><th>퍼셉트론 · 창 선형 회귀</th><th>다층 신경망 · CNN</th><th>LSTM · GRU</th></tr>
+      <tr><td>무엇을 그리나</td><td>사람이 정한 경계</td><td>직선(평면) 하나</td><td>곡선 경계</td><td>곡선 + 순서에 따른 기억</td></tr>
+      <tr><td>가중치 수 (오늘 예)</td><td>0 (고정 1/12)</td><td class="win">13</td><td>수백~수천</td><td>약 4,500</td></tr>
+      <tr><td>규칙을 읽을 수 있나</td><td class="win">그대로 읽힘</td><td class="win">바로 읽힘</td><td>어려움</td><td>어려움</td></tr>
+      <tr><td>필요한 데이터</td><td>없음 (대신 사람의 지식)</td><td class="win">적어도 됨</td><td>많이</td><td>많이 (긴 순서)</td></tr>
+      <tr><td>잘하는 일</td><td>경우가 적고 분명한 일</td><td>기준선, 직선으로 갈리는 문제</td><td>XOR, 머핀 vs 푸들</td><td>긴 의존성, 문장 · 음성</td></tr>
+      <tr><td>오늘 항공 승객</td><td>74.3</td><td class="win">18.5</td><td>—</td><td>48.8 · 25.2</td></tr></table>
+    <div class="hl">작업 순서 — <b>① 기준선</b>(나이브) → <b>② 뉴런 하나</b>(창 선형 회귀 · 퍼셉트론) → <b>③ 막히면</b> 특징을 더하거나 층 · 기억을 더한다. 보고서 첫 장은 늘 이 비교표입니다.</div>
   </div>
   <div class="notes">요즘 긴 순서는 트랜스포머가 많이 맡지만, 이 순서(기준선 → 작은 모델 → 큰 모델)는 그대로입니다.</div>
-</section>
-
-<!-- 42 -->
-<section class="slide" data-part="3" data-title="확인 퀴즈 3">
-  <div class="kick">확인 퀴즈 · 30초</div><span class="chip p">🙋 사람 · 판단</span>
-  <h2>퍼셉트론 학습이 끝까지 <em>멈추는 것(수렴)</em>이<br>보장되는 경우는?</h2>
-  <div class="body">
-    <div class="qz hide">
-      <div class="opt"><span class="k">A</span>데이터가 충분히 많을 때</div>
-      <div class="opt ans"><span class="k">B</span>두 무리가 직선(평면)으로 갈릴 때</div>
-      <div class="opt"><span class="k">C</span>에포크를 충분히 늘렸을 때</div>
-      <div class="opt"><span class="k">D</span>학습률을 크게 잡았을 때</div>
-    </div>
-    <button class="reveal">정답 보기</button>
-    <div class="warn">농어 vs 로치는 20바퀴, 100바퀴를 돌아도 73.7%였습니다. 갈리지 않는 데이터에서는 에포크를 늘려도 풀리지 않습니다.</div>
-  </div>
-  <div class="notes">정답 B. AI가 "퍼셉트론은 에포크만 늘리면 어떤 데이터든 100%"라고 쓰면 이 실험 하나로 반박할 수 있습니다.</div>
 </section>
 
 <!-- 43 -->
@@ -854,7 +887,7 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
   <p class="sub">퍼셉트론은 틀렸을 때 η만큼 옮겼습니다. 15주차에는 오차의 기울기를 따라 얼마나 옮길지 정합니다.</p>
   <div class="body">
     <div class="flow">
-      <div class="box out" style="padding:20px 22px"><h3>오늘 (14F)</h3><p>시계열 기준선 · 창 회귀 · LSTM<br>퍼셉트론 학습 규칙과 이점</p></div>
+      <div class="box out" style="padding:20px 22px"><h3>오늘 (14F)</h3><p>이동평균 · 창 회귀 · LSTM<br>규칙 vs 특징 · 퍼셉트론과 이점</p></div>
       <div class="arr">→</div>
       <div class="box dark" style="padding:20px 22px"><h3>다음 (15F) 기말 과제</h3><p>경사하강법으로 물고기 무게 맞히기<br>학습률 × 배치 × 에포크를 3차원 좌표로</p></div>
     </div>
@@ -866,25 +899,25 @@ h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12걸음을 읽은 뒤의 h로 �
 <!-- 45 -->
 <section class="slide" data-part="4" data-title="마무리">
   <div class="kick">14주차 마무리</div>
-  <h2>순서를 지키는 시험, 기준선을 넘는 모델,<br><em>뉴런 하나에서 시작하는</em> 사람</h2>
+  <h2>순서를 지키는 시험, 기준선을 넘는 모델,<br><em>규칙 대신 특징</em>을 배우는 뉴런</h2>
   <div class="body">
-    <div class="box out" style="font-size:17px;text-align:center">시계열 보기 → 마지막 구간 시험 → 기준선 → 창 회귀 → RNN → LSTM · GRU → 퍼셉트론 → 이점과 한계 → 작게 시작해 막힐 때만 키우기</div>
+    <div class="box out" style="font-size:17px;text-align:center">이동평균 → 마지막 구간 시험 → 기준선 → 창 회귀 → LSTM · GRU → 머핀 vs 푸들 → 규칙의 한계 → 동물의 기억 → 특징 추출 → 퍼셉트론과 이점</div>
     <div class="grid g3">
       <div class="box"><h3>1부 · 순서</h3><p>섞지 말고, 정규화도 학습 구간으로만. 창은 주기(12)를 담아야 한다.</p></div>
       <div class="box"><h3>2부 · 기억</h3><p>LSTM은 세포 기억과 세 게이트로 오래 기억한다. 그래도 기준선을 넘어야 의미가 있다.</p></div>
-      <div class="box amb"><h3>3부 · 뉴런 하나</h3><p>가볍고, 읽히고, 수렴이 보장되고, 모든 신경망의 벽돌. 대가는 직선 하나.</p></div>
+      <div class="box amb"><h3>3부 · 특징과 뉴런</h3><p>사람도 동물도 규칙이 아니라 특징으로 기억한다. 퍼셉트론은 그 특징을 저울질하는 가장 작은 단위.</p></div>
     </div>
     <div class="hl" style="text-align:center;font-family:var(--serif);font-size:22px">"복잡한 모델은 기준선을 넘었을 때만 의미가 있다."</div>
     <p class="note">더 깊이 — ahnboat.xyz 「딥러닝 A to Z · 초파리 특별편」 adminmrobo.github.io/AI_Model_Review_Fruit_fly_special · 「뉴럴링크와 동물의 뇌」 adminmrobo.github.io/neuralink_animal_brain_ai · 14F adminmrobo.github.io/ml_project_lab/floors/f14_lstm_sequence.html</p>
   </div>
-  <div class="notes">참고 문헌: Hyndman &amp; Athanasopoulos(2021) FPP3; Box &amp; Jenkins(1976); Hochreiter &amp; Schmidhuber(1997); Bengio 외(1994); Cho 외(2014); Rosenblatt(1958); Novikoff(1962); Minsky &amp; Papert(1969); Dorkenwald 외(2024).</div>
+  <div class="notes">참고 문헌: Hyndman &amp; Athanasopoulos(2021) FPP3; Box &amp; Jenkins(1976); Hochreiter &amp; Schmidhuber(1997); Bengio 외(1994); Cho 외(2014); Rosenblatt(1958); Novikoff(1962); Minsky &amp; Papert(1969); Dorkenwald 외(2024). 주가: adminmrobo/fintech_data_analysis (AMZN).</div>
 </section>
 
 </main>
 <div id="nav"><button id="prev" aria-label="이전">◀</button><button id="obtn">목록 (O)</button><button id="nbtn">노트 (N)</button><button id="next" aria-label="다음">▶</button></div>
 <div id="notes-panel"><b>발표자 노트</b> <span id="notes-body"></span></div>
 <div id="ov"></div>
-<script>window.__D={"series":[112.0,118.0,132.0,129.0,121.0,135.0,148.0,148.0,136.0,119.0,104.0,118.0,115.0,126.0,141.0,135.0,125.0,149.0,170.0,170.0,158.0,133.0,114.0,140.0,145.0,150.0,178.0,163.0,172.0,178.0,199.0,199.0,184.0,162.0,146.0,166.0,171.0,180.0,193.0,181.0,183.0,218.0,230.0,242.0,209.0,191.0,172.0,194.0,196.0,196.0,236.0,235.0,229.0,243.0,264.0,272.0,237.0,211.0,180.0,201.0,204.0,188.0,235.0,227.0,234.0,264.0,302.0,293.0,259.0,229.0,203.0,229.0,242.0,233.0,267.0,269.0,270.0,315.0,364.0,347.0,312.0,274.0,237.0,278.0,284.0,277.0,317.0,313.0,318.0,374.0,413.0,405.0,355.0,306.0,271.0,306.0,315.0,301.0,356.0,348.0,355.0,422.0,465.0,467.0,404.0,347.0,305.0,336.0,340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0,432.0],"naive":[337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0],"snaive":[340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0],"lin12":[372.8,344.4,381.9,375.8,410.3,472.9,533.8,555.9,460.6,402.1,338.6,374.7,398.3,390.0,419.7,414.3,477.6,508.4,609.5,602.0,526.8,436.8,412.2,414.0],"byL":{"1":51.7,"2":48.6,"3":47.5,"4":46.8,"5":46.1,"6":46.1,"7":44.8,"8":44.5,"9":38.7,"10":37.4,"11":23.4,"12":18.5,"13":18.8,"14":17.6,"15":17.6,"16":18.0,"17":18.0,"18":17.9,"19":17.3,"20":17.5,"21":17.4,"22":16.3,"23":16.0,"24":16.0},"easy":{"X":[[-0.163,-0.624],[-0.074,-0.476],[-0.055,-0.322],[0.192,-0.251],[0.192,-0.045],[0.261,0.017],[0.261,0.171],[0.29,-0.168],[0.29,0.017],[0.36,0.171],[0.389,0.094],[0.389,0.171],[0.438,0.171],[0.488,-0.322],[0.488,0.479],[0.488,0.479],[0.586,0.787],[0.586,0.787],[0.636,0.51],[0.636,0.633],[0.685,0.402],[0.685,0.741],[0.734,0.54],[0.784,0.725],[0.784,0.787],[0.784,0.864],[0.784,0.848],[0.882,0.83],[0.882,1.249],[0.981,1.71],[1.129,1.464],[1.129,1.572],[1.228,1.479],[1.376,1.633],[1.376,1.556],[-1.702,-1.348],[-1.633,-1.346],[-1.623,-1.347],[-1.584,-1.339],[-1.564,-1.338],[-1.554,-1.342],[-1.505,-1.338],[-1.505,-1.338],[-1.485,-1.338],[-1.465,-1.331],[-1.446,-1.327],[-1.386,-1.331],[-1.258,-1.308],[-1.189,-1.307]],"y":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"w":[0.08177158485061693,0.10868977114642522],"b":0.2},"hard":{"X":[[-1.489,-0.892],[-0.994,-0.8],[-0.921,-0.772],[-0.8,-0.743],[-0.776,-0.639],[-0.715,-1.019],[-0.679,-0.67],[-0.655,-0.639],[-0.534,-0.544],[-0.534,-0.56],[-0.473,-0.512],[-0.473,-0.575],[-0.473,-0.512],[-0.292,-0.483],[-0.365,-0.509],[-0.353,-0.385],[-0.147,-0.449],[-0.05,-0.1],[0.071,-0.157],[0.639,0.216],[-2.179,-1.0],[-1.538,-0.917],[-1.381,-0.892],[-1.235,-0.856],[-1.09,-0.797],[-1.018,-0.702],[-0.933,-0.772],[-0.897,-0.765],[-0.824,-0.75],[-0.776,-0.75],[-0.655,-0.67],[-0.655,-0.655],[-0.655,-0.623],[-0.619,-0.607],[-0.534,-0.639],[-0.534,-0.639],[-0.534,-0.607],[-0.534,-0.591],[-0.534,-0.67],[-0.473,-0.607],[-0.473,-0.544],[-0.449,-0.56],[-0.413,-0.544],[-0.353,-0.48],[-0.292,-0.306],[-0.292,-0.56],[-0.219,-0.423],[-0.171,-0.449],[-0.099,-0.395],[0.01,-0.328],[0.107,-0.069],[0.131,-0.195],[0.131,-0.179],[0.131,-0.227],[0.192,-0.227],[0.276,-0.069],[0.434,-0.005],[0.772,0.609],[0.978,0.742],[1.038,1.642],[1.22,1.151],[1.159,1.198],[1.28,1.198],[1.28,1.167],[1.522,1.832],[1.522,1.04],[1.522,1.578],[1.643,1.673],[1.643,1.832],[1.643,2.196],[1.643,1.578],[1.885,2.465],[2.006,2.148],[2.006,2.465],[2.067,2.148],[2.127,2.148]],"y":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"w":[-0.41781155817058113,0.4160651432503289],"b":0.30000000000000004},"coef":[0.534,0.369,-0.279,0.299,-0.36,0.275,-0.279,0.323,-0.294,0.226,-0.297,0.51]};</script>
+<script>window.__D={"series":[112.0,118.0,132.0,129.0,121.0,135.0,148.0,148.0,136.0,119.0,104.0,118.0,115.0,126.0,141.0,135.0,125.0,149.0,170.0,170.0,158.0,133.0,114.0,140.0,145.0,150.0,178.0,163.0,172.0,178.0,199.0,199.0,184.0,162.0,146.0,166.0,171.0,180.0,193.0,181.0,183.0,218.0,230.0,242.0,209.0,191.0,172.0,194.0,196.0,196.0,236.0,235.0,229.0,243.0,264.0,272.0,237.0,211.0,180.0,201.0,204.0,188.0,235.0,227.0,234.0,264.0,302.0,293.0,259.0,229.0,203.0,229.0,242.0,233.0,267.0,269.0,270.0,315.0,364.0,347.0,312.0,274.0,237.0,278.0,284.0,277.0,317.0,313.0,318.0,374.0,413.0,405.0,355.0,306.0,271.0,306.0,315.0,301.0,356.0,348.0,355.0,422.0,465.0,467.0,404.0,347.0,305.0,336.0,340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0,432.0],"naive":[337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0],"snaive":[340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0],"lin12":[372.8,344.4,381.9,375.8,410.3,472.9,533.8,555.9,460.6,402.1,338.6,374.7,398.3,390.0,419.7,414.3,477.6,508.4,609.5,602.0,526.8,436.8,412.2,414.0],"byL":{"1":51.7,"2":48.6,"3":47.5,"4":46.8,"5":46.1,"6":46.1,"7":44.8,"8":44.5,"9":38.7,"10":37.4,"11":23.4,"12":18.5,"13":18.8,"14":17.6,"15":17.6,"16":18.0,"17":18.0,"18":17.9,"19":17.3,"20":17.5,"21":17.4,"22":16.3,"23":16.0,"24":16.0},"easy":{"X":[[-0.163,-0.624],[-0.074,-0.476],[-0.055,-0.322],[0.192,-0.251],[0.192,-0.045],[0.261,0.017],[0.261,0.171],[0.29,-0.168],[0.29,0.017],[0.36,0.171],[0.389,0.094],[0.389,0.171],[0.438,0.171],[0.488,-0.322],[0.488,0.479],[0.488,0.479],[0.586,0.787],[0.586,0.787],[0.636,0.51],[0.636,0.633],[0.685,0.402],[0.685,0.741],[0.734,0.54],[0.784,0.725],[0.784,0.787],[0.784,0.864],[0.784,0.848],[0.882,0.83],[0.882,1.249],[0.981,1.71],[1.129,1.464],[1.129,1.572],[1.228,1.479],[1.376,1.633],[1.376,1.556],[-1.702,-1.348],[-1.633,-1.346],[-1.623,-1.347],[-1.584,-1.339],[-1.564,-1.338],[-1.554,-1.342],[-1.505,-1.338],[-1.505,-1.338],[-1.485,-1.338],[-1.465,-1.331],[-1.446,-1.327],[-1.386,-1.331],[-1.258,-1.308],[-1.189,-1.307]],"y":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"w":[0.08177158485061693,0.10868977114642522],"b":0.2},"hard":{"X":[[-1.489,-0.892],[-0.994,-0.8],[-0.921,-0.772],[-0.8,-0.743],[-0.776,-0.639],[-0.715,-1.019],[-0.679,-0.67],[-0.655,-0.639],[-0.534,-0.544],[-0.534,-0.56],[-0.473,-0.512],[-0.473,-0.575],[-0.473,-0.512],[-0.292,-0.483],[-0.365,-0.509],[-0.353,-0.385],[-0.147,-0.449],[-0.05,-0.1],[0.071,-0.157],[0.639,0.216],[-2.179,-1.0],[-1.538,-0.917],[-1.381,-0.892],[-1.235,-0.856],[-1.09,-0.797],[-1.018,-0.702],[-0.933,-0.772],[-0.897,-0.765],[-0.824,-0.75],[-0.776,-0.75],[-0.655,-0.67],[-0.655,-0.655],[-0.655,-0.623],[-0.619,-0.607],[-0.534,-0.639],[-0.534,-0.639],[-0.534,-0.607],[-0.534,-0.591],[-0.534,-0.67],[-0.473,-0.607],[-0.473,-0.544],[-0.449,-0.56],[-0.413,-0.544],[-0.353,-0.48],[-0.292,-0.306],[-0.292,-0.56],[-0.219,-0.423],[-0.171,-0.449],[-0.099,-0.395],[0.01,-0.328],[0.107,-0.069],[0.131,-0.195],[0.131,-0.179],[0.131,-0.227],[0.192,-0.227],[0.276,-0.069],[0.434,-0.005],[0.772,0.609],[0.978,0.742],[1.038,1.642],[1.22,1.151],[1.159,1.198],[1.28,1.198],[1.28,1.167],[1.522,1.832],[1.522,1.04],[1.522,1.578],[1.643,1.673],[1.643,1.832],[1.643,2.196],[1.643,1.578],[1.885,2.465],[2.006,2.148],[2.006,2.465],[2.067,2.148],[2.127,2.148]],"y":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"w":[-0.41781155817058113,0.4160651432503289],"b":0.30000000000000004},"amzn":{"d":["2017-11-01","2017-11-02","2017-11-03","2017-11-06","2017-11-07","2017-11-08","2017-11-09","2017-11-10","2017-11-13","2017-11-14","2017-11-15","2017-11-16","2017-11-17","2017-11-20","2017-11-21","2017-11-22","2017-11-24","2017-11-27","2017-11-28","2017-11-29","2017-11-30","2017-12-01","2017-12-04","2017-12-05","2017-12-06","2017-12-07","2017-12-08","2017-12-11","2017-12-12","2017-12-13","2017-12-14","2017-12-15","2017-12-18","2017-12-19","2017-12-20","2017-12-21","2017-12-22","2017-12-26","2017-12-27","2017-12-28","2017-12-29","2018-01-02","2018-01-03","2018-01-04","2018-01-05","2018-01-08","2018-01-09","2018-01-10","2018-01-11","2018-01-12","2018-01-16","2018-01-17","2018-01-18","2018-01-19","2018-01-22","2018-01-23","2018-01-24","2018-01-25","2018-01-26","2018-01-29","2018-01-30","2018-01-31","2018-02-01","2018-02-02","2018-02-05","2018-02-06","2018-02-07","2018-02-08","2018-02-09","2018-02-12","2018-02-13","2018-02-14","2018-02-15","2018-02-16","2018-02-20","2018-02-21","2018-02-22","2018-02-23","2018-02-26","2018-02-27","2018-02-28","2018-03-01","2018-03-02","2018-03-05","2018-03-06","2018-03-07","2018-03-08","2018-03-09","2018-03-12","2018-03-13","2018-03-14","2018-03-15","2018-03-16","2018-03-19","2018-03-20","2018-03-21","2018-03-22","2018-03-23","2018-03-26","2018-03-27","2018-03-28","2018-03-29","2018-04-02","2018-04-03","2018-04-04","2018-04-05","2018-04-06","2018-04-09","2018-04-10","2018-04-11","2018-04-12","2018-04-13","2018-04-16","2018-04-17","2018-04-18","2018-04-19","2018-04-20","2018-04-23","2018-04-24","2018-04-25","2018-04-26","2018-04-27","2018-04-30","2018-05-01","2018-05-02","2018-05-03","2018-05-04","2018-05-07","2018-05-08","2018-05-09","2018-05-10","2018-05-11","2018-05-14","2018-05-15","2018-05-16","2018-05-17","2018-05-18","2018-05-21","2018-05-22","2018-05-23","2018-05-24","2018-05-25","2018-05-29","2018-05-30","2018-05-31","2018-06-01","2018-06-04","2018-06-05","2018-06-06","2018-06-07","2018-06-08","2018-06-11","2018-06-12","2018-06-13","2018-06-14","2018-06-15","2018-06-18","2018-06-19","2018-06-20","2018-06-21","2018-06-22","2018-06-25","2018-06-26","2018-06-27","2018-06-28","2018-06-29","2018-07-02","2018-07-03","2018-07-05","2018-07-06","2018-07-09","2018-07-10","2018-07-11","2018-07-12","2018-07-13","2018-07-16","2018-07-17","2018-07-18","2018-07-19","2018-07-20","2018-07-23","2018-07-24","2018-07-25","2018-07-26","2018-07-27","2018-07-30","2018-07-31","2018-08-01","2018-08-02","2018-08-03","2018-08-06","2018-08-07","2018-08-08","2018-08-09","2018-08-10","2018-08-13","2018-08-14","2018-08-15","2018-08-16","2018-08-17","2018-08-20","2018-08-21","2018-08-22","2018-08-23","2018-08-24","2018-08-27","2018-08-28","2018-08-29","2018-08-30","2018-08-31","2018-09-04","2018-09-05","2018-09-06","2018-09-07","2018-09-10","2018-09-11","2018-09-12","2018-09-13","2018-09-14","2018-09-17","2018-09-18","2018-09-19","2018-09-20","2018-09-21","2018-09-24","2018-09-25","2018-09-26","2018-09-27","2018-09-28","2018-10-01","2018-10-02","2018-10-03","2018-10-04","2018-10-05","2018-10-08","2018-10-09","2018-10-10","2018-10-11","2018-10-12","2018-10-15","2018-10-16","2018-10-17","2018-10-18","2018-10-19","2018-10-22","2018-10-23","2018-10-24","2018-10-25","2018-10-26","2018-10-29","2018-10-30","2018-10-31","2018-11-01","2018-11-02","2018-11-05","2018-11-06","2018-11-07","2018-11-08","2018-11-09","2018-11-12","2018-11-13","2018-11-14","2018-11-15","2018-11-16","2018-11-19","2018-11-20","2018-11-21","2018-11-23","2018-11-26","2018-11-27","2018-11-28","2018-11-29","2018-11-30","2018-12-03","2018-12-04","2018-12-06","2018-12-07","2018-12-10","2018-12-11","2018-12-12","2018-12-13","2018-12-14","2018-12-17","2018-12-18","2018-12-19","2018-12-20","2018-12-21","2018-12-24","2018-12-26","2018-12-27","2018-12-28","2018-12-31","2019-01-02","2019-01-03","2019-01-04","2019-01-07","2019-01-08","2019-01-09","2019-01-10","2019-01-11","2019-01-14","2019-01-15","2019-01-16","2019-01-17","2019-01-18","2019-01-22","2019-01-23","2019-01-24","2019-01-25","2019-01-28","2019-01-29","2019-01-30","2019-01-31","2019-02-01","2019-02-04","2019-02-05","2019-02-06","2019-02-07","2019-02-08","2019-02-11","2019-02-12","2019-02-13","2019-02-14","2019-02-15","2019-02-19","2019-02-20","2019-02-21","2019-02-22","2019-02-25","2019-02-26","2019-02-27","2019-02-28","2019-03-01","2019-03-04","2019-03-05","2019-03-06","2019-03-07","2019-03-08","2019-03-11","2019-03-12","2019-03-13","2019-03-14","2019-03-15","2019-03-18","2019-03-19","2019-03-20","2019-03-21","2019-03-22","2019-03-25","2019-03-26","2019-03-27","2019-03-28","2019-03-29","2019-04-01","2019-04-02","2019-04-03","2019-04-04","2019-04-05","2019-04-08","2019-04-09","2019-04-10","2019-04-11","2019-04-12","2019-04-15","2019-04-16","2019-04-17","2019-04-18","2019-04-22","2019-04-23","2019-04-24","2019-04-25","2019-04-26","2019-04-29","2019-04-30","2019-05-01","2019-05-02","2019-05-03","2019-05-06","2019-05-07","2019-05-08","2019-05-09","2019-05-10","2019-05-13","2019-05-14"],"p":[1103.7,1094.2,1111.6,1120.7,1123.2,1132.9,1129.1,1125.3,1129.2,1136.8,1126.7,1137.3,1129.9,1126.3,1139.5,1156.2,1186.0,1195.8,1193.6,1161.3,1176.8,1162.3,1133.9,1141.6,1152.3,1159.8,1162.0,1168.9,1165.1,1164.1,1174.3,1179.1,1190.6,1187.4,1177.6,1174.8,1168.4,1176.8,1182.3,1186.1,1169.5,1189.0,1204.2,1209.6,1229.1,1246.9,1252.7,1254.3,1276.7,1305.2,1304.9,1295.0,1293.3,1294.6,1327.3,1362.5,1357.5,1377.9,1402.1,1417.7,1437.8,1450.9,1390.0,1429.9,1390.0,1442.8,1416.8,1350.5,1339.6,1386.2,1414.5,1451.1,1461.8,1448.7,1468.3,1482.9,1485.3,1500.0,1521.9,1512.0,1512.4,1493.4,1500.2,1523.6,1537.6,1545.0,1551.9,1578.9,1598.4,1588.2,1591.0,1582.3,1571.7,1544.9,1586.5,1581.9,1544.9,1495.6,1555.9,1497.1,1431.4,1447.3,1372.0,1392.1,1410.6,1451.8,1405.2,1406.1,1436.2,1427.1,1448.5,1430.8,1441.5,1503.8,1527.8,1556.9,1527.5,1517.9,1460.1,1460.2,1518.0,1572.6,1566.1,1582.3,1569.7,1572.1,1580.9,1600.1,1592.4,1608.0,1609.1,1602.9,1601.5,1576.1,1587.3,1581.8,1574.4,1585.5,1581.4,1601.9,1603.1,1610.2,1612.9,1624.9,1629.6,1641.5,1665.3,1696.3,1695.8,1689.3,1684.0,1689.1,1698.8,1704.9,1723.9,1716.0,1723.8,1734.8,1750.1,1730.2,1715.7,1663.2,1691.1,1660.5,1701.4,1699.8,1713.8,1694.0,1699.7,1710.6,1739.0,1743.1,1755.0,1796.6,1813.0,1822.5,1843.9,1842.9,1813.0,1813.7,1802.0,1829.2,1863.6,1808.0,1817.3,1779.2,1777.4,1797.2,1834.3,1823.3,1847.8,1862.5,1886.5,1898.5,1886.3,1896.2,1919.7,1882.6,1886.5,1882.2,1876.7,1883.4,1904.9,1902.9,1905.4,1927.7,1932.8,1998.1,2002.4,2012.7,2039.5,1994.8,1958.3,1952.1,1939.0,1987.2,1990.0,1989.9,1970.2,1908.0,1941.1,1926.4,1944.3,1915.0,1934.4,1974.6,1974.8,2013.0,2003.0,2004.4,1971.3,1952.8,1909.4,1889.7,1864.4,1870.3,1755.2,1719.4,1788.6,1760.9,1820.0,1831.7,1770.7,1764.0,1789.3,1768.7,1664.2,1782.2,1642.8,1538.9,1530.4,1598.0,1665.5,1665.5,1627.8,1642.8,1755.5,1754.9,1712.4,1636.8,1631.2,1599.0,1619.4,1593.4,1512.3,1495.5,1516.7,1502.1,1581.3,1581.4,1677.8,1673.6,1690.2,1772.4,1668.4,1699.2,1629.1,1641.0,1643.2,1663.5,1658.4,1591.9,1520.9,1551.5,1495.1,1460.8,1377.4,1344.0,1470.9,1461.6,1478.0,1502.0,1539.1,1500.3,1575.4,1629.5,1656.6,1659.4,1656.2,1640.6,1617.2,1674.6,1683.8,1693.2,1696.2,1632.2,1640.0,1654.9,1670.6,1637.9,1593.9,1670.4,1718.7,1626.2,1633.3,1658.8,1640.3,1614.4,1588.2,1591.0,1638.0,1640.0,1622.7,1607.9,1627.6,1622.1,1619.4,1631.6,1633.0,1636.4,1641.1,1639.8,1671.7,1696.2,1692.4,1668.9,1625.9,1620.8,1670.6,1673.1,1690.8,1686.2,1712.4,1742.2,1761.8,1797.3,1819.3,1764.8,1774.3,1783.8,1765.7,1773.4,1780.8,1814.2,1814.0,1820.7,1818.9,1837.3,1849.9,1835.8,1847.3,1844.1,1843.1,1844.9,1863.0,1864.8,1861.7,1887.3,1923.8,1901.8,1902.2,1950.6,1938.4,1926.5,1911.5,1900.8,1962.5,1950.6,1921.0,1917.8,1899.9,1890.0,1822.7,1840.1],"m20":[1011.9,1017.6,1023.7,1030.1,1036.9,1043.8,1050.2,1056.4,1062.5,1068.9,1075.4,1082.9,1090.3,1098.3,1106.4,1115.6,1126.3,1131.0,1135.2,1138.0,1141.6,1145.0,1146.1,1147.2,1148.6,1150.0,1151.6,1153.8,1155.6,1157.0,1159.3,1161.4,1164.5,1167.5,1169.4,1170.4,1169.5,1168.5,1168.0,1169.2,1168.8,1170.2,1173.7,1177.1,1180.9,1185.3,1189.8,1194.1,1199.7,1206.7,1213.3,1219.0,1224.2,1229.5,1237.0,1246.4,1255.9,1265.9,1276.9,1288.5,1301.9,1315.0,1324.3,1335.3,1343.4,1353.2,1361.4,1366.2,1369.3,1373.4,1378.9,1386.7,1395.1,1402.8,1409.8,1415.9,1422.2,1428.3,1434.3,1439.1,1442.8,1444.9,1450.4,1455.1,1462.5,1467.6,1474.4,1485.8,1498.7,1508.8,1517.6,1524.2,1529.7,1534.5,1540.4,1545.4,1548.3,1548.1,1549.8,1549.1,1545.0,1542.7,1536.3,1529.7,1523.4,1518.7,1511.4,1502.7,1494.6,1486.6,1479.4,1471.9,1465.4,1463.3,1460.4,1459.1,1458.3,1459.4,1454.6,1452.7,1457.1,1463.3,1473.0,1482.5,1490.5,1496.5,1505.3,1515.0,1522.8,1531.9,1539.9,1548.5,1556.5,1560.1,1563.1,1564.3,1566.7,1570.0,1576.1,1583.2,1587.5,1589.3,1591.7,1593.8,1596.8,1600.3,1604.5,1609.3,1614.5,1618.5,1622.3,1626.6,1631.4,1637.9,1644.7,1651.4,1658.9,1666.4,1674.8,1681.2,1686.8,1689.5,1693.4,1695.2,1698.8,1701.7,1704.1,1704.0,1704.2,1705.3,1708.0,1710.7,1713.5,1718.1,1722.6,1727.9,1733.9,1739.3,1742.5,1746.6,1750.9,1759.2,1767.9,1775.2,1781.0,1785.0,1788.2,1793.4,1800.1,1805.7,1811.2,1817.1,1823.7,1828.8,1832.5,1836.1,1839.9,1841.9,1845.6,1849.0,1852.8,1855.5,1857.5,1862.3,1866.7,1874.1,1881.9,1891.9,1900.3,1909.8,1919.4,1926.0,1929.6,1932.3,1934.9,1939.4,1943.0,1948.3,1952.5,1953.8,1957.0,1959.2,1961.1,1961.7,1963.2,1965.5,1967.6,1968.4,1968.4,1968.0,1964.6,1962.5,1960.0,1956.9,1953.2,1947.3,1935.6,1922.1,1913.0,1905.6,1899.6,1894.9,1886.2,1878.6,1871.4,1861.1,1845.6,1834.0,1816.0,1792.7,1770.7,1752.9,1740.8,1729.5,1717.7,1706.3,1706.4,1708.1,1704.3,1698.1,1688.7,1677.0,1669.5,1660.9,1647.1,1633.4,1626.1,1612.1,1609.0,1611.1,1618.5,1622.2,1623.5,1628.8,1630.9,1633.7,1627.4,1621.7,1618.2,1619.5,1620.9,1620.5,1615.6,1613.5,1612.7,1610.9,1604.0,1596.1,1590.5,1584.5,1574.6,1566.0,1558.4,1544.8,1540.2,1536.7,1538.1,1539.0,1539.6,1538.5,1536.4,1540.6,1548.7,1555.8,1565.8,1574.4,1587.5,1603.1,1613.1,1621.9,1627.7,1636.1,1645.1,1651.4,1654.3,1655.7,1654.9,1652.7,1649.3,1646.8,1647.8,1646.1,1643.0,1638.8,1635.4,1634.8,1633.8,1632.6,1630.8,1630.7,1633.1,1631.5,1629.2,1632.7,1635.6,1636.1,1635.4,1635.7,1639.9,1644.0,1646.6,1648.9,1653.4,1660.1,1666.8,1675.6,1685.6,1692.2,1699.3,1706.7,1712.9,1719.6,1725.0,1730.9,1737.0,1744.6,1754.2,1765.1,1774.0,1782.2,1790.0,1797.9,1804.4,1809.6,1814.6,1818.0,1820.1,1826.2,1833.7,1839.6,1846.4,1855.3,1863.2,1868.8,1873.7,1877.7,1884.9,1890.5,1894.1,1898.2,1900.8,1903.1,1902.1,1901.8],"m60":[981.6,983.4,986.0,988.6,990.9,993.4,995.9,998.7,1001.5,1004.6,1007.2,1010.2,1013.2,1016.2,1019.4,1022.8,1026.4,1030.0,1033.6,1036.9,1040.3,1043.4,1046.2,1048.9,1051.7,1054.4,1057.2,1060.3,1063.5,1066.7,1070.0,1073.6,1077.5,1081.7,1085.7,1089.4,1092.9,1096.5,1100.2,1104.0,1107.4,1110.9,1114.5,1118.1,1122.2,1126.4,1130.6,1134.8,1139.3,1144.2,1149.3,1154.5,1159.6,1165.1,1171.0,1177.5,1183.9,1188.5,1193.3,1198.6,1204.1,1210.1,1214.7,1219.9,1224.3,1229.5,1234.3,1238.0,1241.5,1245.7,1250.5,1255.7,1261.2,1266.6,1272.1,1277.5,1282.5,1287.6,1293.1,1298.9,1304.5,1310.0,1316.1,1322.5,1328.9,1335.3,1341.8,1348.7,1355.9,1363.0,1369.9,1376.6,1383.0,1388.9,1395.8,1402.5,1408.8,1414.1,1420.4,1425.5,1429.9,1434.2,1437.0,1440.1,1443.1,1446.5,1449.0,1451.6,1454.2,1456.3,1458.6,1460.9,1463.4,1466.9,1470.2,1473.4,1476.3,1478.6,1479.6,1480.3,1481.6,1483.7,1486.6,1489.1,1492.1,1494.3,1497.0,1501.2,1505.4,1509.1,1512.3,1514.9,1517.2,1519.3,1521.3,1522.9,1524.4,1525.8,1526.8,1528.3,1529.8,1531.8,1533.7,1535.4,1536.9,1538.5,1540.4,1542.3,1544.0,1545.7,1547.2,1549.0,1551.1,1553.8,1556.1,1558.3,1561.3,1565.3,1568.5,1572.4,1577.1,1580.7,1586.0,1590.5,1595.4,1599.5,1604.6,1609.4,1613.8,1618.5,1623.4,1628.6,1633.8,1638.7,1643.5,1647.9,1653.2,1658.6,1664.5,1670.3,1675.1,1679.4,1684.3,1688.1,1692.2,1695.7,1698.9,1702.2,1706.2,1709.8,1713.8,1718.1,1722.9,1728.3,1733.2,1738.5,1744.2,1749.2,1754.3,1759.0,1763.5,1768.1,1772.9,1777.6,1782.2,1786.9,1791.4,1796.4,1801.5,1806.9,1812.8,1817.9,1822.3,1826.4,1830.0,1834.5,1838.9,1843.2,1846.9,1849.8,1853.6,1858.0,1862.2,1866.4,1870.3,1874.9,1879.2,1884.5,1889.6,1894.5,1898.4,1901.9,1904.4,1906.0,1906.8,1907.6,1906.2,1904.1,1903.7,1902.8,1903.1,1903.2,1901.6,1900.9,1900.4,1900.2,1898.4,1898.1,1894.9,1890.2,1884.9,1880.5,1876.8,1872.9,1868.6,1864.4,1861.6,1859.5,1856.6,1852.5,1848.4,1843.7,1838.9,1833.8,1827.2,1820.0,1813.1,1804.8,1797.8,1790.6,1784.6,1779.2,1774.8,1771.8,1767.3,1762.5,1756.4,1750.6,1745.2,1741.1,1736.4,1730.8,1723.8,1717.7,1710.4,1701.8,1691.9,1680.7,1671.8,1662.8,1654.6,1647.1,1640.9,1634.4,1629.6,1625.6,1623.9,1622.9,1620.7,1618.7,1615.3,1612.7,1611.3,1610.1,1608.5,1606.3,1605.9,1603.7,1604.2,1605.8,1606.9,1608.1,1609.0,1608.3,1608.4,1608.7,1606.8,1604.4,1602.4,1601.6,1601.7,1602.4,1602.5,1602.7,1604.6,1606.7,1608.4,1610.6,1611.5,1612.4,1611.8,1611.2,1610.9,1609.6,1610.0,1609.5,1609.5,1609.1,1609.6,1609.7,1610.3,1611.9,1615.0,1618.2,1622.7,1628.3,1635.6,1642.7,1647.7,1653.1,1657.9,1662.4,1666.4,1671.7,1675.6,1678.8,1681.5,1684.5,1687.7,1691.0,1694.8,1697.6,1700.3,1702.8,1705.6,1709.5,1713.2,1717.0,1721.3,1725.7,1730.8,1735.5,1739.1,1744.1,1748.8,1752.8,1758.2,1763.8,1769.3,1774.8,1779.1,1783.3,1786.6,1790.5]},"ma12":[null,null,null,null,null,null,126.7,126.9,127.6,128.3,128.8,129.2,130.3,132.2,134.0,135.8,137.0,137.8,139.7,142.2,144.2,147.2,149.6,153.5,155.9,158.3,160.8,162.9,165.3,168.0,170.2,172.3,174.8,176.1,177.6,178.5,181.8,184.4,188.0,190.1,192.5,194.7,197.0,199.1,200.4,204.0,208.5,212.3,214.4,217.2,219.8,222.1,223.8,224.4,225.0,225.7,225.0,224.9,224.2,224.7,226.4,229.6,231.3,233.2,234.7,236.6,238.9,242.1,245.8,248.5,252.0,255.0,259.2,264.4,268.9,273.3,277.1,279.9,284.0,287.5,291.2,295.3,299.0,303.0,307.9,312.0,316.8,320.4,323.1,325.9,328.2,330.8,332.8,336.1,339.0,342.1,346.1,350.4,355.6,359.7,363.1,365.9,368.4,370.5,371.9,372.4,372.4,373.1,374.2,376.3,379.5,379.5,380.5,380.9,381.0,382.7,384.7,388.3,392.3,397.1,400.2,404.9,409.4,414.3,418.3,422.7,428.3,433.1,437.2,438.2,443.7,448.0,453.2,459.4,463.3,467.1,471.6,473.9,476.2,null,null,null,null,null],"coef":[0.534,0.369,-0.279,0.299,-0.36,0.275,-0.279,0.323,-0.294,0.226,-0.297,0.51]};</script>
 <script>
 (function(){
 var D=window.__D,$=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
@@ -1032,6 +1065,50 @@ scat('easy',D.easy,'도미 (+1) 35마리','빙어 (−1) 14마리',540,300);scat
  pts.forEach(function(p){s+=el('circle',{cx:Xb(p[0]),cy:Y(p[1]),r:13,fill:p[2]?C.acc:C.ambb})+T(Xb(p[0]),Y(p[1])+5,p[2],{a:'middle',fs:13,c:'#fff',w:700})});
  $('#xor').innerHTML=s})();
 /* 퀴즈 */
+/* 아마존 이동평균 */
+(function(){var A=D.amzn;if(!A)return;var W=760,H=440,m={l:56,r:16,t:44,b:40},n=A.p.length,f=frame(W,H,m,[0,n-1],[1000,2100]),s=grid(f,W,H,m,[1000,1200,1400,1600,1800,2000]);
+ function ln(arr,c,w,dash){var p=[];arr.forEach(function(v,i){if(v!=null)p.push([i,v])});return el('path',{d:path(p,f),fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash||''})}
+ A.d.forEach(function(d,i){if(d.slice(8)<='03'&&(i==0||A.d[i-1].slice(5,7)!=d.slice(5,7))&&['01','04','07','10'].indexOf(d.slice(5,7))>=0)s+=T(f.X(i),H-m.b+18,d.slice(0,7),{a:'middle',fs:11.5})});
+ s+=ln(A.p,'#b8c3cc',1.6)+ln(A.m20,C.acc,2.8)+ln(A.m60,C.ambb,2.8);
+ [['2018-04-17','데드'],['2018-05-03','골든']].forEach(function(c,k){var i=A.d.indexOf(c[0]);if(i<0)return;s+=el('circle',{cx:f.X(i),cy:f.Y(A.m20[i]),r:7,fill:'none',stroke:k?C.grn:C.red,'stroke-width':2.5})+T(f.X(i)+(k?10:-10),f.Y(A.m20[i])+(k?28:-14),c[1],{a:k?'start':'end',fs:12.5,c:k?C.grn:C.red,w:700})});
+ [['종가','#b8c3cc'],['20일 이동평균',C.acc],['60일 이동평균',C.ambb]].forEach(function(it,k){var x=m.l+[0,80,230][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ s+=T(W-m.r,23,'달러',{a:'end',fs:12});put('amzn',W,H,s)})();
+/* 항공 12개월 이동평균 */
+(function(){var W=760,H=440,m={l:50,r:16,t:44,b:40},f=frame(W,H,m,[0,N-1],[0,650]),s=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ for(var yr=0;yr<12;yr++)s+=T(f.X(yr*12),H-m.b+18,(1949+yr)+'',{fs:11.5});
+ s+=el('path',{d:path(S.map(function(v,i){return[i,v]}),f),fill:'none',stroke:'#9fc9ce','stroke-width':2});
+ var p=[];D.ma12.forEach(function(v,i){if(v!=null)p.push([i,v])});s+=el('path',{d:path(p,f),fill:'none',stroke:C.amb,'stroke-width':3.5});
+ [['월별 승객 수','#9fc9ce'],['12개월 이동평균 (가운데 맞춤)',C.amb]].forEach(function(it,k){var x=m.l+[0,140][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ put('ma12',W,H,s)})();
+/* 머핀 · 푸들 그림 */
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+function muffin(cx,cy,R,seed,col){var r=rnd(seed),s='',c=col||'#b9844f';
+ s+=el('path',{d:'M'+(cx-R*0.78)+' '+(cy+R*0.35)+' L'+(cx-R*0.62)+' '+(cy+R*1.05)+' L'+(cx+R*0.62)+' '+(cy+R*1.05)+' L'+(cx+R*0.78)+' '+(cy+R*0.35)+' Z',fill:'#d9c3a3',stroke:'#a8916f','stroke-width':2});
+ for(var k=-3;k<=3;k++)s+=el('line',{x1:cx+k*R*0.2,y1:cy+R*0.4,x2:cx+k*R*0.17,y2:cy+R*1.02,stroke:'#b9a27f','stroke-width':1.6});
+ s+=el('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.78,fill:c});
+ for(var i=0;i<16;i++){var a=r()*6.28,d=r()*R*0.85;s+=el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d*0.75,r:R*(0.05+r()*0.06),fill:'#d7a873','fill-opacity':.8})}
+ var b=[[-0.32,-0.12],[0.3,-0.16],[0.02+r()*0.1-0.05,0.3]];b.forEach(function(q){s+=el('circle',{cx:cx+q[0]*R+(r()-0.5)*R*0.12,cy:cy+q[1]*R,r:R*0.13,fill:'#2b2440'})+el('circle',{cx:cx+q[0]*R-R*0.04,cy:cy+q[1]*R-R*0.05,r:R*0.035,fill:'#8a83a8'})});return s}
+function poodle(cx,cy,R,seed,col){var r=rnd(seed),s='',c=col||'#b07a48',dk='#94643a';
+ s+=el('ellipse',{cx:cx-R*0.85,cy:cy+R*0.45,rx:R*0.32,ry:R*0.62,fill:dk})+el('ellipse',{cx:cx+R*0.85,cy:cy+R*0.45,rx:R*0.32,ry:R*0.62,fill:dk});
+ s+=el('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.86,fill:c});
+ for(var i=0;i<22;i++){var a=r()*6.28,d=R*(0.35+r()*0.6);s+=el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d*0.82,r:R*(0.1+r()*0.06),fill:'none',stroke:'#c8955f','stroke-width':2})}
+ s+=el('ellipse',{cx:cx,cy:cy+R*0.38,rx:R*0.42,ry:R*0.3,fill:'#c99a68'});
+ s+=el('circle',{cx:cx-R*0.3,cy:cy-R*0.1,r:R*0.12,fill:'#1d1a22'})+el('circle',{cx:cx+R*0.3,cy:cy-R*0.1,r:R*0.12,fill:'#1d1a22'})+el('circle',{cx:cx-R*0.27,cy:cy-R*0.14,r:R*0.035,fill:'#fff'})+el('circle',{cx:cx+R*0.33,cy:cy-R*0.14,r:R*0.035,fill:'#fff'});
+ s+=el('ellipse',{cx:cx,cy:cy+R*0.3,rx:R*0.15,ry:R*0.12,fill:'#1d1a22'});return s}
+(function(){var g=$('#mp-grid');if(!g)return;var kinds=['p','m','m','p','m','p','p','m'],cols=['#b07a48','#b9844f','#a87545','#9c6c40','#c08b55','#b98552','#a9784a','#ae7a47'],s='',lab='';
+ kinds.forEach(function(k,i){var x=78+i*142,y=150;s+=el('rect',{x:x-66,y:40,width:132,height:220,rx:12,fill:'#f6f1ea',stroke:'#e5dccf'});
+  s+=(k=='p'?poodle(x,y,50,i*7+3,cols[i]):muffin(x,y-6,52,i*11+5,cols[i]));s+=T(x,285,(i+1)+'',{a:'middle',fs:18,c:C.ink,w:700});
+  lab+=T(x,316,k=='p'?'푸들':'머핀',{a:'middle',fs:16,c:k=='p'?C.amb:C.acc,w:700})});
+ g.innerHTML=s+'<g id="mp-ans" style="display:none">'+lab+'</g>';
+ $('#mp-btn').addEventListener('click',function(){var a=$('#mp-ans'),on=a.style.display=='none';a.style.display=on?'':'none';this.textContent=on?'정답 숨기기':'정답 보기'})})();
+(function(){var g=$('#p3art');if(!g)return;g.innerHTML=el('rect',{x:10,y:40,width:150,height:220,rx:14,fill:'#f6f1ea',stroke:'#e5dccf'})+muffin(85,140,55,5)+el('rect',{x:170,y:40,width:150,height:220,rx:14,fill:'#f6f1ea',stroke:'#e5dccf'})+poodle(245,140,52,3)+T(165,290,'?',{a:'middle',fs:34,c:C.amb,w:700})})();
+/* 초파리 시각 경로 */
+(function(){var g=$('#eye-path');if(!g)return;var st=[['겹눈 낱눈','약 800개 = 픽셀','밝기'],['라미나','밝아짐 · 어두워짐','명암 변화'],['메둘라 · 로뷸라','T4 · T5 뉴런','움직임 방향'],['로뷸라 LPLC2','사방으로 퍼짐','다가온다!'],['거대 섬유','→ 다리','도약']],s='<defs><marker id="a5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#a35c00"/></marker></defs>';
+ st.forEach(function(t,i){var x=20+i*228,h=96+i*18,y=214-h;var last=i==4;s+=el('rect',{x:x,y:y,width:180,height:h,rx:10,fill:last?C.ambs:(i==0?'#f6f8fa':C.accs),stroke:last?C.ambb:C.acc,'stroke-width':2});
+  s+=T(x+90,y+26,t[0],{a:'middle',fs:16,c:C.ink,w:700})+T(x+90,y+48,t[1],{a:'middle',fs:13.5,c:C.mut})+T(x+90,y+h-14,(last?'행동: ':'특징: ')+t[2],{a:'middle',fs:14,c:last?C.amb:C.accd,w:700});
+  if(i<4)s+=el('line',{x1:x+184,x2:x+224,y1:186,y2:186,stroke:C.amb,'stroke-width':3,'marker-end':'url(#a5)'})});
+ s+=T(20,24,'층을 지날수록 원시 신호(밝기)가 쓸모 있는 의미(다가온다)로 바뀝니다',{fs:14,c:C.mut});g.innerHTML=s})();
+
 $$('.reveal').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode.querySelector('.qz');q.classList.toggle('hide');b.textContent=q.classList.contains('hide')?'정답 보기':'정답 숨기기'})});
 /* ===== 넘기기 ===== */
 var slides=$$('.slide'),NS=slides.length,cur=0,deck=$('#deck'),PN=['','1부 · ','2부 · ','3부 · ','정리 · '];
