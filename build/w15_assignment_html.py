@@ -1,4 +1,4 @@
-# materials/w15_final_gd_assignment.md · w15_final_gd_proposal_example.md → 같은 이름의 .html (흰 배경 과제 안내 페이지)
+# materials/w15_final_gd_assignment.md → 같은 이름의 .html (흰 배경 과제 안내 페이지)
 import os, re, html, markdown
 HERE = os.path.dirname(os.path.abspath(__file__)); M = os.path.join(HERE, '..', 'materials')
 def render(name, title, desc):
@@ -36,7 +36,7 @@ def render(name, title, desc):
   figure+p{font-size:14px;color:#41525c}
   a{color:#0b7a86}li{margin:3px 0}
   </style></head><body>
-  <nav class="top"><a href="../index.html">← 기계학습 프로젝트 연구소</a><a href="../floors/f15_final_gd_linear_regression.html">15층 해설</a><a href="w15_final_gd_assignment.html">과제 안내</a><a href="w15_final_gd_proposal_example.html">제안서 예시</a><a href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb" target="_blank" rel="noopener">시작 코드(Colab)</a></nav>
+  <nav class="top"><a href="../index.html">← 기계학습 프로젝트 연구소</a><a href="../floors/f15_final_gd_linear_regression.html">15층 해설</a><a href="w15_final_gd_assignment.html">과제 안내</a><a href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb" target="_blank" rel="noopener">시작 코드(Colab)</a></nav>
   <main>%s</main>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true}]})"></script>
@@ -45,4 +45,3 @@ def render(name, title, desc):
   print('ok', name, len(maths), 'formulas')
 
 render('w15_final_gd_assignment', '15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내', '국민대 기계학습프로젝트 15주차 기말 과제 안내 — 과제 1 경사하강법 실습(Colab) 또는 과제 2 특허 제안서 중 택1. 증강 Fish Market 데이터, Cost = MSE, random_state = 50.')
-render('w15_final_gd_proposal_example', '15주차 기말 과제 2 — 제안서 예시', '국민대 기계학습프로젝트 15주차 기말 과제 2(특허 제안서) 작성 예시 — 관련 특허 분석, 그림 해석, 명세서 초안.')

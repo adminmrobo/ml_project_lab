@@ -41,7 +41,7 @@
 ## 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 (택1)
 
 - 과제 안내문(MSE 기준, 택1 — 과제 1 알고리즘 / 과제 2 제안서): [`materials/w15_final_gd_assignment.md`](materials/w15_final_gd_assignment.md) · [웹으로 보기](https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_assignment.html)
-- 과제 2 제안서 예시: [`materials/w15_final_gd_proposal_example.md`](materials/w15_final_gd_proposal_example.md) · [웹으로 보기](https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_proposal_example.html) · 나눠 주는 그림: `materials/w15_figures/`
+- 과제 2에 나눠 주는 그림: `materials/w15_figures/`
 - 과제 1 시작 코드(데이터 불러오기 · 정리 · 변수 정의 · 분할까지): [`notebooks/w15_final_gd_starter.ipynb`](notebooks/w15_final_gd_starter.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb)
 - 데이터: [`data/fish_market_x10.csv`](data/fish_market_x10.csv) (1,590행 × 9열) — ahnboat.xyz 연구실 [Fish Market Data로 쉽게 따라하는 머신러닝](https://github.com/adminmrobo/Fish_Market_Data_Machine_Learning)의 증강 데이터. 코드에서는 `https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/fish_market_x10.csv`로 읽습니다.
 - 15층 해설: [기말 점검실](floors/f15_final_gd_linear_regression.html) — 계수 비율 이동, 학습률·배치 학습 곡선, 비용 곡면 A·B·C를 직접 움직여 보는 위젯
