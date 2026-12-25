@@ -254,6 +254,7 @@ input[type=range]{width:100%; accent-color:var(--teal)}
 @media (prefers-reduced-motion:reduce){*{animation:none !important}}
 :focus-visible{outline:2px solid var(--teal); outline-offset:2px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="张量微分与机器学习优化 · 安尚善">
 <meta name="dc.title" content="张量微分与机器学习优化 · 安尚善">
@@ -282,7 +283,7 @@ input[type=range]{width:100%; accent-color:var(--teal)}
     <li><a href="#s2"><b>02</b><span>从维度看优化</span></a></li>
     <li><a href="#s3"><b>03</b><span>张量微分的6种</span></a></li>
   </ol>
-  <button class="motion-btn" id="motionToggle" aria-pressed="false">stop the motion</button>
+  <button class="motion-btn" id="motionToggle" aria-pressed="false">停止运动</button>
   <div class="foot">所有图像都是实际计算结果。<br>请直接点击滑块与画布。</div>
 </nav>
 
@@ -852,8 +853,8 @@ mini('cv2','ro2','ro2b',(g,w,h,t,o)=>{
   label(g,'经∇修正后的向量（不变）',bx,20,C.teal,11.5,'right');
   label(g,'仅移动∂分量的向量（打转）',bx,38,C.amber,11.5,'right');
   const err=Math.abs(th*180/Math.PI);
-  o.ro.textContent='Angle by which the basis has rotated';
-  o.rob.textContent=err.toFixed(0)+'° ← the amount Γ subtracts';
+  o.ro.textContent='基底旋转的角度';
+  o.rob.textContent=err.toFixed(0)+'° ← Γ 减去的量';
 });
 
 /* --- 3. directional derivative: contour + slice profile --- */
@@ -880,9 +881,9 @@ mini('cv3','ro3','ro3b',(g,w,h,t,o)=>{
     const X=px0+(s+1.6)/3.2*pw, Y=py0-v*11;
     i?g.lineTo(X,Y):g.moveTo(X,Y); }
   g.stroke();
-  label(g,'cross-section cut along direction u',px0,20,C.ink3,11.5);
+  label(g,'沿 u 方向的截面',px0,20,C.ink3,11.5);
   const curv=f(ux,uy)*2;
-  o.ro.textContent='degree of bending in this direction';
+  o.ro.textContent='此方向的弯曲程度';
   o.rob.textContent=curv.toFixed(2)+(curv>3.2?' (sharp)':' (gentle)');
 });
 
@@ -913,9 +914,9 @@ mini('cv4','ro4','ro4b',(g,w,h,t,o)=>{
   g.fillStyle=C.ink; g.beginPath(); g.arc(P(0,0)[0],P(0,0)[1],3,0,7); g.fill();
   label(g,'X first → Y',w-14,20,C.violet,11.5,'right');
   label(g,'Y first → X',w-14,38,C.teal,11.5,'right');
-  label(g,'the gap that opens = [X,V]',w-14,56,C.rose,11.5,'right');
+  label(g,'张开的缝隙 = [X,V]',w-14,56,C.rose,11.5,'right');
   const gap=Math.hypot(a2[0]-b2[0],a2[1]-b2[1]);
-  o.ro.textContent='the mismatch when the order is swapped';
+  o.ro.textContent='交换顺序后的偏差';
   o.rob.textContent=gap.toFixed(3);
 });
 
@@ -935,14 +936,14 @@ mini('cv5','ro5','ro5b',(g,w,h,t,o)=>{
   const hx=cx+Math.cos(a)*r, hy=cy-Math.sin(a)*r;
   const tang=[-Math.sin(a)*(rot>=0?1:-1), -Math.cos(a)*(rot>=0?1:-1)];
   arrow(g,hx,hy,hx+tang[0]*20,hy+tang[1]*20,C.blue,2.4,8);
-  label(g,'one turn around a small loop',cx,cy+r+20,C.ink3,11.5,'center');
+  label(g,'一个小环绕一圈',cx,cy+r+20,C.ink3,11.5,'center');
   const gx=w-92, gy=h/2;
   g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(gx-6,gy); g.lineTo(gx+66,gy); g.stroke();
   g.fillStyle=rot>=0?C.blue:C.amber;
   g.fillRect(gx+22, gy-(rot>0?Math.abs(rot)*44:0), 22, Math.abs(rot)*44);
-  label(g,'dω (amount of rotation)',gx+30,22,C.ink3,11,'center');
-  label(g, Math.abs(rot)<.05?'no rotation → gradient field':'', gx+30, h-16, C.teal,11,'center');
-  o.ro.textContent='accumulated amount over one loop ÷ area';
+  label(g,'dω（旋转量）',gx+30,22,C.ink3,11,'center');
+  label(g, Math.abs(rot)<.05?'无旋转 → 梯度场':'', gx+30, h-16, C.teal,11,'center');
+  o.ro.textContent='绕一圈累积量 ÷ 面积';
   o.rob.textContent=(rot*2).toFixed(3);
 });
 
@@ -967,8 +968,8 @@ const div6 = mini('cv6','ro6','ro6b',(g,w,h,t,o)=>{
   }
   g.fillStyle=d>0?'rgba(31,78,156,.62)':'rgba(180,64,94,.6)';
   o.pts.forEach(p=>{ g.beginPath(); g.arc(cx+p[0]*S, cy-p[1]*S, 1.7,0,7); g.fill(); });
-  label(g, d>0?'spreading out — density drops':'gathering in — density rises', w-14, 20, d>0?C.blue:C.rose,11.5,'right');
-  o.ro.textContent='div V (rate of volume change)';
+  label(g, d>0?'扩散 — 密度降低':'聚拢 — 密度升高', w-14, 20, d>0?C.blue:C.rose,11.5,'right');
+  o.ro.textContent='div V（体积变化率）';
   o.rob.textContent=(d*1.2>=0?'+':'')+(d*1.2).toFixed(3);
 });
 
@@ -985,9 +986,9 @@ secs.forEach(s=>s&&io.observe(s));
 
 const mt=document.getElementById('motionToggle');
 mt.addEventListener('click',()=>{ MOTION=!MOTION;
-  mt.textContent = MOTION?'stop the motion':'resume the motion';
+  mt.textContent = MOTION?'停止运动':'重新开始运动';
   mt.setAttribute('aria-pressed', MOTION?'false':'true'); });
-if(!MOTION){ mt.textContent='resume the motion'; mt.setAttribute('aria-pressed','true'); }
+if(!MOTION){ mt.textContent='重新开始运动'; mt.setAttribute('aria-pressed','true'); }
 </script>
 <!-- lab-kg:body -->
 <section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">

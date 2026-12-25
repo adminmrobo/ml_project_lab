@@ -40,7 +40,7 @@ function mount(){if(document.getElementById('i18nSel'))return;
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Travel insurance claim (Claim) prediction · assignment guide</title>
+<title>旅行者保险理赔（Claim）预测 · 作业说明</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -327,9 +327,10 @@ footer .mono{color:#DCE7EA;}
   footer{background:#fff;color:#000;}
 }
 </style>
+
 <!-- lab-kg:head -->
-<meta name="citation_title" content="Travel insurance claim (Claim) prediction · assignment guide">
-<meta name="dc.title" content="Travel insurance claim (Claim) prediction · assignment guide">
+<meta name="citation_title" content="旅行者保险理赔（Claim）预测 · 作业说明">
+<meta name="dc.title" content="旅行者保险理赔（Claim）预测 · 作业说明">
 <meta name="dc.date" content="2026-12-25">
 <meta name="dc.language" content="ko">
 <meta name="dc.type" content="InteractiveResource">
@@ -344,18 +345,19 @@ footer .mono{color:#DCE7EA;}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Machine Learning Project · assignment guide</p>
-        <h1>Travel insurance <span class="l2"><em>claim (Claim)</em> prediction</span></h1>
+        <p class="eyebrow">机器学习项目 · 作业说明</p>
+        <h1>旅行者保险金 <span class="l2"><em>理赔（Claim）</em> 预测</span></h1>
         <p class="lede">
-          Of 63,326 records, only 927 are claims. Build a classification model on this extremely imbalanced data, where there is one claim for every 67 non-claims, and examine whether that model can be exported as a standalone HTML.
+          63,326 条记录中理赔仅 927 条。在每 67 条未理赔中才有 1 条理赔的极端不均衡数据上
+          建立分类模型，并探讨能否将该模型导出为独立的 HTML。
         </p>
 
         <ul class="facts">
-          <li><span class="k">Course</span><span class="v"><span class="ph">Enter course name</span> <span class="note">Also list instructor and section</span></span></li>
-          <li><span class="k">Submit to</span><span class="v"><strong>Cyber Campus</strong> — assignment submission banner<span class="note">Banner opens: 2026.10.18 (Sun), planned</span></span></li>
-          <li><span class="k">Deadline</span><span class="v"><strong>2026.10.31 (Sat) 23:59</strong><span class="note">Submissions after the deadline will not be counted</span></span></li>
-          <li><span class="k">Points</span><span class="v"><span class="ph">Enter points</span> <span class="note">See announcement for per-question point table</span></span></li>
-          <li><span class="k">Key constraints</span><span class="v">No data augmentation · 5-fold cross-validation required<span class="note">Imbalance is handled only through class weights and threshold tuning</span></span></li>
+          <li><span class="k">课程</span><span class="v"><span class="ph">输入课程名称</span> <span class="note">需标注授课教师与班级</span></span></li>
+          <li><span class="k">提交处</span><span class="v"><strong>Cyber Campus</strong> — 作业提交栏<span class="note">栏目开设：2026.10.18（日）预定</span></span></li>
+          <li><span class="k">截止</span><span class="v"><strong>2026.10.31（六）23:59</strong> 前<span class="note">截止后提交不予计入</span></span></li>
+          <li><span class="k">分值</span><span class="v"><span class="ph">输入分值</span> <span class="note">各题分值见通知</span></span></li>
+          <li><span class="k">核心约束</span><span class="v">禁止数据增强 · 必须 5 折交叉验证<span class="note">不均衡仅可通过类别权重与阈值调整处理</span></span></li>
         </ul>
 
         <div class="stamp">
@@ -364,7 +366,7 @@ footer .mono{color:#DCE7EA;}
         </div>
       </div>
 
-      <aside class="imb" aria-label="Class imbalance visualization">
+      <aside class="imb" aria-label="类别不均衡可视化">
         <p class="imb-cap">Class imbalance</p>
         <div class="dots" id="dots" aria-hidden="true"></div>
         <p class="imb-num">1.46%</p>
@@ -376,11 +378,11 @@ footer .mono{color:#DCE7EA;}
 
 <div class="ticker">
   <div class="wrap">
-    <span>SMOTE · no oversampling</span>
+    <span>SMOTE · 禁止过采样</span>
     <span>StratifiedKFold(n_splits=5)</span>
-    <span>Threshold tuned on training data only</span>
-    <span>Do not report accuracy alone</span>
-    <span>Deadline 2026.10.31</span>
+    <span>阈值只用训练数据确定</span>
+    <span>禁止仅以 Accuracy 报告</span>
+    <span>截止 2026.10.31</span>
   </div>
 </div>
 
@@ -391,19 +393,19 @@ footer .mono{color:#DCE7EA;}
     <div class="sec-head rv">
       <span class="sec-no">00 — Data</span>
       <h2>Data overview</h2>
-      <p class="desc">The figures below are reference values. <strong>Before starting, verify them yourself against your own code's output</strong>, and report only values you have confirmed.</p>
+      <p class="desc">以下数值为参考值。<strong>开始作业前务必以自己代码的输出重新确认</strong>，报告中请使用亲自验证的数值。</p>
     </div>
 
     <div class="tbl-scroll rv">
       <table>
         <caption>Dataset summary</caption>
         <tbody>
-          <tr><th scope="row">数据</th><td>Travel insurance sales and claims data (Travel Insurance)</td></tr>
+          <tr><th scope="row">数据</th><td>旅行者保险销售与理赔数据（Travel Insurance）</td></tr>
           <tr><th scope="row">Load URL</th><td class="mono" style="word-break:break-all;">https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv</td></tr>
           <tr><th scope="row">大小</th><td><span class="mono">63,326</span> rows × <span class="mono">11</span> columns</td></tr>
-          <tr><th scope="row">Target variable</th><td><span class="mono">Claim</span> — <span class="mono">Yes</span> (claim filed) / <span class="mono">No</span> (no claim)</td></tr>
-          <tr><th scope="row">Class distribution</th><td>No claim <span class="mono">62,399</span> (98.54%) / claim <span class="mono">927</span> (<strong style="color:var(--carbon)">1.46%</strong>) → about <strong>1 : 67</strong></td></tr>
-          <tr><th scope="row">Missing values</th><td><span class="mono">Gender</span> <strong>71.23%</strong> (45,107 records) — the other 10 columns have no missing values</td></tr>
+          <tr><th scope="row">Target variable</th><td><span class="mono">Claim</span> — <span class="mono">Yes</span>（申请理赔）/ <span class="mono">No</span>（未理赔）</td></tr>
+          <tr><th scope="row">Class distribution</th><td>未理赔 <span class="mono">62,399</span> 条（98.54%）/ 理赔 <span class="mono">927</span> 条（<strong style="color:var(--carbon)">1.46%</strong>）→ 约 <strong>1 : 67</strong></td></tr>
+          <tr><th scope="row">Missing values</th><td><span class="mono">Gender</span> <strong>71.23%</strong>（45,107 条）— 其余 10 列无缺失值</td></tr>
         </tbody>
       </table>
     </div>
@@ -413,17 +415,17 @@ footer .mono{color:#DCE7EA;}
         <caption>Column dictionary</caption>
         <thead><tr><th scope="col">Columns</th><th scope="col">解释</th></tr></thead>
         <tbody>
-          <tr><td class="mono">Agency</td><td>str, insurance sales agency</td></tr>
-          <tr><td class="mono">Agency Type</td><td>str, agency type</td></tr>
-          <tr><td class="mono">Distribution Channel</td><td>str, sales channel</td></tr>
-          <tr><td class="mono">Product Name</td><td>str, product type sold</td></tr>
-          <tr><td class="mono">Duration</td><td>str, insurance period</td></tr>
-          <tr><td class="mono">Destination</td><td>str, destination country</td></tr>
-          <tr><td class="mono">Net Sales</td><td>int, net margin</td></tr>
+          <tr><td class="mono">Agency</td><td>str，保险销售点</td></tr>
+          <tr><td class="mono">Agency Type</td><td>str，销售点类型</td></tr>
+          <tr><td class="mono">Distribution Channel</td><td>str，销售渠道</td></tr>
+          <tr><td class="mono">Product Name</td><td>str，保险产品种类</td></tr>
+          <tr><td class="mono">Duration</td><td>str，保险期限</td></tr>
+          <tr><td class="mono">Destination</td><td>str，旅行目的地国家</td></tr>
+          <tr><td class="mono">Net Sales</td><td>int，净利润</td></tr>
           <tr><td class="mono">Commision (in value)</td><td>float, commission</td></tr>
           <tr><td class="mono">Gender</td><td>str, gender</td></tr>
           <tr><td class="mono">Age</td><td>int, age</td></tr>
-          <tr><td class="mono">Claim</td><td>Claim filed <strong>— target variable</strong></td></tr>
+          <tr><td class="mono">Claim</td><td>保险金理赔 <strong>— 因变量</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -433,25 +435,25 @@ footer .mono{color:#DCE7EA;}
   <section id="tasks">
     <div class="sec-head rv">
       <span class="sec-no">01 — 05 · Requirements</span>
-      <h2>Assignment questions (5 questions)</h2>
-      <p class="desc">Each question requires both a <strong>code output</strong> and a <strong>written answer</strong>. Support written answers with tables and numbers as evidence.</p>
+      <h2>作业题目（5 题）</h2>
+      <p class="desc">每题均要求同时提交<strong>代码结果</strong>与<strong>文字答案</strong>。文字答案请以表格与数值提供依据。</p>
     </div>
 
     <article class="clause rv">
       <div class="spine"><span class="no">01</span><span class="lab">TASK</span></div>
       <div>
-        <h3>Compute accuracy under 5-fold validation without data augmentation</h3>
+        <h3>在不使用数据增强的前提下，以 5 折交叉验证为基准计算准确率</h3>
         <div class="chips">
-          <span class="chip ban">No augmentation</span>
+          <span class="chip ban">禁止增强</span>
           <span class="chip">StratifiedKFold = 5</span>
-          <span class="chip">2 or more models</span>
+          <span class="chip">至少 2 个模型</span>
         </div>
         <ul class="field">
-          <li>Use the original data only, with <strong>no data augmentation</strong> of any kind (SMOTE, ADASYN, oversampling, synthetic data generation, etc.).</li>
-          <li>Report performance on a <strong>5-fold cross-validation</strong> basis. Submitting only a single holdout result will be penalized.</li>
-          <li>For at least 2 classification models, submit a table of <strong>5 per-fold scores + mean ± standard deviation</strong>.</li>
-          <li>Report Precision, Recall, F1, and ROC-AUC <strong>in addition to</strong> Accuracy.</li>
-          <li>Explain, with numerical evidence, <strong>why reporting Accuracy alone is dangerous</strong> on this data.</li>
+          <li><strong>完全不使用</strong>数据增强（SMOTE、ADASYN、过采样、合成数据生成等），仅使用原始数据。</li>
+          <li>性能以<strong>5 折交叉验证</strong>为基准计算。仅提交一次留出法结果将被扣分。</li>
+          <li>至少对 2 个以上分类模型，以表格提交<strong>各 Fold 的 5 个分数 + 平均 ± 标准差</strong>。</li>
+          <li>除 Accuracy <strong>外</strong>，还需计算 Precision、Recall、F1、ROC-AUC。</li>
+          <li>请结合数值依据，说明为何在此数据上<strong>仅报告 Accuracy 会有何风险</strong>。</li>
           <li>请说明为在“不做增强”的前提下处理不平衡所用的机制，并给出依据。</li>
         </ul>
       </div>
@@ -460,14 +462,14 @@ footer .mono{color:#DCE7EA;}
     <article class="clause rv">
       <div class="spine"><span class="no">02</span><span class="lab">TASK</span></div>
       <div>
-        <h3>Accuracy when predicting only for customers who actually filed a claim</h3>
+        <h3>仅针对实际申请了保险金的客户进行预测时的准确率</h3>
         <div class="chips">
-          <span class="chip">Conditional accuracy</span>
-          <span class="chip">Compare two groups</span>
+          <span class="chip">条件准确率</span>
+          <span class="chip">两组比较</span>
         </div>
         <ul class="field">
-          <li>Compute the model's prediction accuracy <strong>only</strong> for customers whose actual <span class="mono">Claim = Yes</span>.</li>
-          <li>In the same way, compute accuracy <strong>only</strong> for customers with <span class="mono">Claim = No</span>, and <strong>compare the two values side by side</strong>.</li>
+          <li>실제 <span class="mono">Claim = Yes</span> 인 고객 <strong>만</strong>을 대상으로 모델의 예측 정확도를 산출합니다.</li>
+          <li>同样地，仅针对 <span class="mono">Claim = No</span> 的客户<strong>，</strong>计算准确率，并将<strong>两个数值并排比较</strong>。</li>
           <li>明确写出两个值各自是<strong>什么条件概率的定义</strong>，并说明它们与第1题整体准确率之间的关系。</li>
         </ul>
       </div>
@@ -476,15 +478,15 @@ footer .mono{color:#DCE7EA;}
     <article class="clause rv">
       <div class="spine"><span class="no">03</span><span class="lab">TASK</span></div>
       <div>
-        <h3>Describe the problems with the question 2 result and propose improvements</h3>
+        <h3>指出第 2 题结果存在的问题并提出改进方案</h3>
         <div class="chips">
-          <span class="chip">At least 3 problems</span>
-          <span class="chip">1:1 mapping</span>
+          <span class="chip">至少 3 个问题</span>
+          <span class="chip">一一对应</span>
         </div>
         <ul class="field">
-          <li>Describe <strong>at least 3 problems</strong> with reporting the question 2 result directly as "model performance."</li>
-          <li>For each problem, propose an improvement that <strong>maps 1:1</strong> to it.</li>
-          <li>Each improvement must include (a) what is changed, (b) why it solves the problem, and (c) <strong>which metric</strong> will confirm the improvement.</li>
+          <li>若直接将第 2 题的结果当作“模型性能”报告，请<strong>至少指出 3 个问题</strong>。</li>
+          <li>针对每个问题，请<strong>一一对应地</strong>提出改进方案。</li>
+          <li>每项改进方案需包含：(a) 改变什么，(b) 为何能解决该问题，(c) 改进后以<strong>何种指标</strong>确认。</li>
         </ul>
       </div>
     </article>
@@ -492,16 +494,16 @@ footer .mono{color:#DCE7EA;}
     <article class="clause rv">
       <div class="spine"><span class="no">04</span><span class="lab">TASK</span></div>
       <div>
-        <h3>When deploying as a standalone HTML, can the question 2 model be applied as-is?</h3>
+        <h3>在独立 HTML 中部署时，能否直接应用第 2 题的模型？</h3>
         <div class="chips">
-          <span class="chip">Conclusion first</span>
-          <span class="chip">2 or more alternatives</span>
+          <span class="chip">先给结论</span>
+          <span class="chip">至少 2 个替代方案</span>
         </div>
         <ul class="field">
-          <li>When trying to run the trained model in a <strong>single HTML file</strong> with no external server, state <strong>up front</strong> whether the question 2 model can be applied to the deployment environment <strong>as-is</strong>, and give the reasoning.</li>
-          <li>Describe how the data distribution at training time differs from the input distribution at deployment time, and how that affects predictions.</li>
-          <li>Summarize what must be exported to run inference in the browser (model weights, preprocessing rules, encoding dictionaries, thresholds, etc.).</li>
-          <li>Propose <strong>2 or more alternatives</strong>, explain the pros and cons of each, and state your recommendation.</li>
+          <li>若要在无外部服务器的情况下，于<strong>单个 HTML 文件</strong>中运行已训练的模型，请<strong>先给出结论</strong>，说明第 2 题的模型能否<strong>原样</strong>用于部署环境，并提供依据。</li>
+          <li>请说明训练时的数据分布与部署时的输入分布有何不同，以及这对预测有何影响。</li>
+          <li>请整理为在浏览器中进行推理需要一并导出的内容（模型权重、预处理规则、编码字典、阈值等）。</li>
+          <li>请提出<strong>至少 2 个</strong>解决方案，分别说明优缺点，并给出推荐方案。</li>
         </ul>
       </div>
     </article>
@@ -509,15 +511,15 @@ footer .mono{color:#DCE7EA;}
     <article class="clause rv">
       <div class="spine"><span class="no">05</span><span class="lab">TASK</span></div>
       <div>
-        <h3>Find similar cases and describe the reasons and solution strategies</h3>
+        <h3>查找类似案例，并说明其原因与解决策略</h3>
         <div class="chips">
-          <span class="chip">At least 2 cases</span>
-          <span class="chip">Citations required</span>
+          <span class="chip">至少 2 个案例</span>
+          <span class="chip">必须注明出处</span>
         </div>
         <ul class="field">
-          <li>Find at least 2 real industrial or academic cases with a structure of <strong>class imbalance + rare-event detection</strong> (fraud detection, anomalous transactions, medical diagnosis, equipment failure, churn prediction, etc.).</li>
-          <li>For each case, describe (a) a summary and <strong>source</strong>, (b) what is structurally similar to this data, (c) why the problem arises, and (d) the solution strategies used in practice.</li>
-          <li>Finally, summarize <strong>no more than 3 prioritized solution strategies</strong> that could apply to this assignment's data.</li>
+          <li>请找出至少 2 个在产业或学界中具有<strong>类别不均衡 + 稀有事件检测</strong>结构的案例（欺诈检测、异常交易、医疗诊断、设备故障、流失预测等）。</li>
+          <li>针对每个案例，请说明：(a) 摘要与<strong>出处</strong>，(b) 与本数据在结构上的相似之处，(c) 为何会产生此类问题，(d) 实务中使用的解决策略。</li>
+          <li>最后，请将可应用于本作业数据的解决策略<strong>按优先级整理为 3 个以内</strong>。</li>
         </ul>
       </div>
     </article>
@@ -527,17 +529,17 @@ footer .mono{color:#DCE7EA;}
   <section id="skeleton">
     <div class="sec-head rv">
       <span class="sec-no">06 — Provided</span>
-      <h2>Provided code (up to preprocessing)</h2>
+      <h2>提供的代码（至数据预处理之前）</h2>
       <p class="desc">
-        Answer code has been removed; only <strong>up to loading the data</strong> is provided.
-        Write everything below the <span class="mono"># 2. Data preprocessing</span> comment yourself.
+        去除标准答案代码，仅提供<strong>至数据读取</strong>部分。
+        <span class="mono"># 2. 数据预处理</span> 注释之后请自行编写。
       </p>
     </div>
 
     <div class="code-block rv">
-      <div class="cb-head"><span class="cb-title">1. Load the data</span><button class="copy" type="button" data-copy="cb1">Copy</button></div>
+      <div class="cb-head"><span class="cb-title">1. 读取数据</span><button class="copy" type="button" data-copy="cb1">Copy</button></div>
 <pre id="cb1"><span class="c"># =========================================================</span>
-<span class="c"># 1. Load the data</span>
+<span class="c"># 1. 读取数据</span>
 <span class="c"># =========================================================</span>
 <span class="k">import</span> pandas <span class="k">as</span> pd
 <span class="k">import</span> warnings
@@ -560,36 +562,36 @@ travel_insurance.rename(columns={
     </div>
 
     <div class="code-block rv">
-      <div class="cb-head"><span class="cb-title">2. Data preprocessing — write from here yourself</span><button class="copy" type="button" data-copy="cb3">Copy</button></div>
+      <div class="cb-head"><span class="cb-title">2. 数据预处理 — 从此处开始自行编写</span><button class="copy" type="button" data-copy="cb3">Copy</button></div>
 <pre id="cb3"><span class="c"># =========================================================</span>
-<span class="c"># 2. Data preprocessing  ← ★ write from here yourself ★</span>
+<span class="c"># 2. 数据预处理  ← ★ 从此处开始自行编写 ★</span>
 <span class="c"># =========================================================</span>
-<span class="c"># (writing guide)</span>
-<span class="c">#  - First check data size / data types / missing-value status</span>
-<span class="c">#  - Decide the missing-value method and its rationale yourself (drop / impute / keep as separate category)</span>
-<span class="c">#  - Distinguish between the outlier detection criterion (e.g. IQR) and the actual action criterion</span>
-<span class="c">#  - Compare all actions before/after with tables and figures</span></pre>
+<span class="c"># （编写指南）</span>
+<span class="c">#  - 先确认数据规模 / 数据类型 / 缺失情况</span>
+<span class="c">#  - 自行决定缺失值处理的“方法”与“依据”（删除 / 填补 / 保留为独立类别）</span>
+<span class="c">#  - 区分异常值检测标准（如 IQR）与实际处理标准并加以判断</span>
+<span class="c">#  - 以表格与图形比较所有处理前后的结果</span></pre>
     </div>
 
     <div class="callout rv">
-      <span class="ct">Removed answer section</span>
-      In the original notebook, the following correspond to the answers and have been removed — preprocessing decisions and adjusted values, EDA code, computation of encoding, scaling, and class weights, the five model training codes and feature visualizations, the performance comparison table, final model and threshold search, the cumulative gain curve, and the conclusion. All of them must be written by you.
+      <span class="ct">已删除的标准答案部分</span>
+      原始笔记本中以下内容属于标准答案，已删除 — 预处理决策与处理数值、EDA 代码、编码·标准化·类别权重计算、五个模型的训练代码与特征可视化、性能比较表、最终模型与阈值搜索、累积增益曲线、结论。全部需自行编写。
     </div>
 
     <div class="tbl-scroll rv" style="margin-top:28px;">
       <table>
-        <caption>Notebook outline — table of contents to complete</caption>
+        <caption>Notebook outline — 需完成的目录</caption>
         <thead><tr><th scope="col">Section</th><th scope="col">内容</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><td>1. Load the data</td><td>loading · column name cleanup</td><td class="mono">provided</td></tr>
-          <tr><td>2. Data preprocessing</td><td>missing-value and outlier detection</td><td class="mono">write yourself</td></tr>
-          <tr><td>3. Exploratory data analysis (EDA)</td><td>categorical frequencies, target distribution, continuous distributions, correlations</td><td class="mono">write yourself</td></tr>
-          <tr><td>4. Fixing missing values and outliers</td><td>deciding on the method and applying it, before/after comparison, summary of results</td><td class="mono">write yourself</td></tr>
-          <tr><td>5. Modeling data preparation</td><td>categorical encoding, train/test split, scaling, handling imbalance</td><td class="mono">write yourself</td></tr>
-          <tr><td>6. Per-model training and feature visualization</td><td>check features such as decision boundaries, coefficients, and importances per model</td><td class="mono">write yourself</td></tr>
-          <tr><td>7. Model performance comparison</td><td>metric tables, confusion matrices, ROC / PR curve comparison</td><td class="mono">write yourself</td></tr>
-          <tr><td>8. Final model and deployment review</td><td>final model selection, threshold decision, review of HTML porting</td><td class="mono">write yourself</td></tr>
-          <tr><td>Conclusion</td><td>summary of answers to questions 1–5</td><td class="mono">write yourself</td></tr>
+          <tr><td>1. 读取数据</td><td>加载 · 整理列名</td><td class="mono">provided</td></tr>
+          <tr><td>2. Data preprocessing</td><td>缺失值、异常值检测</td><td class="mono">write yourself</td></tr>
+          <tr><td>3. 探索性数据分析（EDA）</td><td>类别变量频数、因变量分布、连续变量分布、相关性</td><td class="mono">write yourself</td></tr>
+          <tr><td>4. 缺失值 · 异常值修正</td><td>确定处理方法并实际修改，前后对比，结果摘要</td><td class="mono">write yourself</td></tr>
+          <tr><td>5. 建模数据准备</td><td>类别编码、训练/测试划分、标准化、不均衡处理</td><td class="mono">write yourself</td></tr>
+          <tr><td>6. 各模型训练与特征可视化</td><td>确认各模型的决策边界 · 系数 · 重要性等特征</td><td class="mono">write yourself</td></tr>
+          <tr><td>7. 模型性能比较</td><td>指标表、混淆矩阵、ROC / PR 曲线比较</td><td class="mono">write yourself</td></tr>
+          <tr><td>8. 最终模型与部署审查</td><td>选定最终模型、确定阈值、审查 HTML 移植可行性</td><td class="mono">write yourself</td></tr>
+          <tr><td>Conclusion</td><td>整理第 1~5 题的答案</td><td class="mono">write yourself</td></tr>
         </tbody>
       </table>
     </div>
@@ -599,9 +601,9 @@ travel_insurance.rename(columns={
   <section id="prompt">
     <div class="sec-head rv">
       <span class="sec-no">07 — Prompt</span>
-      <h2>Prompt for completing the code</h2>
+      <h2>代码完成用提示词</h2>
       <p class="desc">
-        You can paste this as-is into an AI tool to complete the notebook. <strong>Edit the values in parentheses to match your environment</strong> before using it.
+        直接复制粘贴给 AI 即可完成笔记本。<strong>请根据自己的环境修改括号中的值</strong>后使用。
       </p>
     </div>
 
@@ -781,7 +783,7 @@ travel_insurance.rename(columns={
 <script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w07_midterm_travel_insurance_claim", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "zh": "准确率"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:concept/threshold", "type": "Concept", "label": {"ko": "임계값", "en": "decision threshold"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#dots", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "확률이 이 값을 넘으면 양성으로 부르는 기준."}}, {"id": "lab:concept/data-augmentation", "type": "Concept", "label": {"ko": "데이터 증강", "en": "Data augmentation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다."}}, {"id": "lab:concept/deployment", "type": "Concept", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cross-validation", "type": "Method", "label": {"ko": "교차검증", "en": "Cross-validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다섯 조각으로 다섯 번 재기"}}, {"id": "lab:term/outlier", "type": "Term", "label": {"ko": "이상치", "en": "outlier"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다른 값들에서 멀리 떨어진 값. 오타일 수도, 실제 사건일 수도 있다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "zh": "Status"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation", "zh": "标准差"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/confusion-matrix", "type": "Concept", "label": {"ko": "혼동 행렬", "en": "Confusion matrix"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-augmentation", "type": "Topic", "label": {"ko": "데이터 증강", "en": "Data augmentation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deployment", "type": "Topic", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cross-validation", "type": "Topic", "label": {"ko": "교차검증", "en": "Cross-validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "zh": "散布"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/confusion-matrix", "type": "Topic", "label": {"ko": "혼동 행렬", "en": "Confusion matrix"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/data-augmentation", "p": "lab:broader", "o": "lab:topic/data-augmentation", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/deployment", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/cross-validation", "p": "lab:broader", "o": "lab:topic/cross-validation", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:term/outlier", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/confusion-matrix", "p": "lab:broader", "o": "lab:topic/confusion-matrix", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#tasks", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/threshold", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#dots", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
 <script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"여행자 보험금 청구(Claim) 예측 · 과제 안내","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:concept/threshold"},{"@id":"lab:concept/data-augmentation"},{"@id":"lab:concept/deployment"},{"@id":"lab:concept/cross-validation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}],"lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:concept/threshold","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"임계값","@language":"ko"},{"@value":"decision threshold","@language":"en"}],"skos:definition":[{"@value":"확률이 이 값을 넘으면 양성으로 부르는 기준.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#dots","lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:concept/data-augmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"skos:definition":[{"@value":"원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/data-augmentation"}],"skos:broader":[{"@id":"lab:topic/data-augmentation"}]},{"@id":"lab:concept/deployment","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/deployment"}],"skos:broader":[{"@id":"lab:topic/deployment"}]},{"@id":"lab:concept/cross-validation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"skos:definition":[{"@value":"다섯 조각으로 다섯 번 재기","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/cross-validation"}],"skos:broader":[{"@id":"lab:topic/cross-validation"}]},{"@id":"lab:term/outlier","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"이상치","@language":"ko"},{"@value":"outlier","@language":"en"}],"skos:definition":[{"@value":"다른 값들에서 멀리 떨어진 값. 오타일 수도, 실제 사건일 수도 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/confusion-matrix","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"skos:definition":[{"@value":"정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/confusion-matrix"}],"skos:broader":[{"@id":"lab:topic/confusion-matrix"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/data-augmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/deployment","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/cross-validation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/confusion-matrix","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"}]}</script>
 <script type="application/json" id="refs-csl">[]</script>
-<script type="application/json" id="page-meta">{"title": "Travel insurance claim (Claim) prediction · assignment guide", "number": "05", "series": "机器学习项目 AI软件研究所——15层课程解说", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:concept/threshold", "lab:concept/data-augmentation", "lab:concept/deployment", "lab:concept/cross-validation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w07_midterm_travel_insurance_claim.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "여행자 보험금 청구(Claim) 예측 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["zh"], "translationOf": "w07_midterm_travel_insurance_claim.html"}</script>
+<script type="application/json" id="page-meta">{"title": "旅行者保险理赔（Claim）预测 · 作业说明", "number": "05", "series": "机器学习项目 AI软件研究所——15层课程解说", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:concept/threshold", "lab:concept/data-augmentation", "lab:concept/deployment", "lab:concept/cross-validation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w07_midterm_travel_insurance_claim.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "여행자 보험금 청구(Claim) 예측 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["zh"], "translationOf": "w07_midterm_travel_insurance_claim.html"}</script>
 <!-- /lab-kg:body -->
 <footer>
   <div class="wrap">

@@ -54,7 +54,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   figure{margin:18px 0 6px}figure img{max-width:100%;border:1px solid #e3e8ee;border-radius:8px}
   figure+p{font-size:14px;color:#41525c}
   a{color:#0b7a86}li{margin:3px 0}
-  </style><!-- lab-kg:head -->
+  </style>
+<!-- lab-kg:head -->
 <meta name="citation_title" content="第 15 周期末作业 — 用梯度下降预测鱼的重量 · 作业说明">
 <meta name="dc.title" content="第 15 周期末作业 — 用梯度下降预测鱼的重量 · 作业说明">
 <meta name="dc.date" content="2026-12-25">
@@ -228,7 +229,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>要把代价曲面画成三维，移动的系数必须是两个（x 轴 w1，y 轴 w2，z 轴 MSE）。因此通过特征工程将模型简化为两个特征，并观察改变特征尺度时曲面如何变化。</p>
 <ol>
 <li>构建只使用两个特征的模型 <code>Weight = b + w1·x1 + w2·x2</code>。</li>
-<li>若先对特征减去均值（中心化），最优截距总是等于重量的均值。因此将 b 固定为训练数据中重量的均值，只让 w1、w2 变动。</li>
+<li>如果先从特征中减去均值（中心化），最优截距始终等于体重的均值。因此把 b 固定为训练数据体重的均值，只调整 w1、w2。</li>
 <li>对下列三种情况分别绘制 (a) 三维曲面、(b) 等高线图。两张图上都要叠加梯度下降从 (0, 0) 出发所经过的路径（点与线），并用星号标出 LinearRegression 求得的最优点。</li>
 <li>每种情况下选择不会发散的学习率并写明该值。批量取全部训练数据。</li>
 </ol>

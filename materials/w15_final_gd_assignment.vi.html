@@ -54,7 +54,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   figure{margin:18px 0 6px}figure img{max-width:100%;border:1px solid #e3e8ee;border-radius:8px}
   figure+p{font-size:14px;color:#41525c}
   a{color:#0b7a86}li{margin:3px 0}
-  </style><!-- lab-kg:head -->
+  </style>
+<!-- lab-kg:head -->
 <meta name="citation_title" content="Bài tập cuối kỳ tuần 15 — đoán cân nặng cá bằng hạ gradient (chọn một)">
 <meta name="dc.title" content="Bài tập cuối kỳ tuần 15 — đoán cân nặng cá bằng hạ gradient (chọn một)">
 <meta name="dc.date" content="2026-12-25">
@@ -228,7 +229,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>Với ba trường hợp dưới đây, vẽ (a) bề mặt 3 chiều, (b) biểu đồ đường đồng mức. Trên cả hai hình, chồng đường đi của hạ gradient xuất phát từ (0, 0) bằng chấm và đường, đánh dấu điểm tối ưu bằng LinearRegression bằng dấu sao.</p>
 <ol>
 <li>Tạo mô hình chỉ dùng hai đặc trưng <code>Weight = b + w1·x1 + w2·x2</code>.</li>
-<li>Nếu trừ đi trung bình khỏi các đặc trưng (chuẩn hóa tâm), thì hệ số chặn tối ưu luôn bằng trung bình của cân nặng. Vì vậy ta cố định b bằng trung bình cân nặng trong dữ liệu học và chỉ cập nhật w1, w2.</li>
+<li>Nếu trừ trung bình khỏi các đặc trưng (căn giữa), hệ số chặn tối ưu luôn bằng trung bình của cân nặng. Vì vậy cố định b bằng trung bình cân nặng của dữ liệu huấn luyện và chỉ di chuyển w1, w2.</li>
 <li>Hai đặc trưng</li>
 <li>Xử lý đặc trưng</li>
 </ol>

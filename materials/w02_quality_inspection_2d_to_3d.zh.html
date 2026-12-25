@@ -40,7 +40,7 @@ function mount(){if(document.getElementById('i18nSel'))return;
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quality-inspection classification practice · solving in 3D what failed in 2D</title>
+<title>质量检验分类实训 · 在三维中完成二维失败的分类</title>
 <style>:root{
   --steel:#1c2530; --panel:#243140; --panel2:#2b3a4b; --rule:#3a4a5c;
   --text:#e6edf3; --muted:#8ea0b3; --run:#3cc6b0; --warn:#f2c230; --stop:#e5533d; --info:#63b3ed;
@@ -135,48 +135,49 @@ td.mark{color:var(--stop);font-weight:650}
 .tw table{min-width:600px}
 #newt{min-width:760px}
 </style>
+
 <link rel="alternate" hreflang="ko" href="w02_quality_inspection_2d_to_3d.html"><link rel="alternate" hreflang="en" href="w02_quality_inspection_2d_to_3d.en.html"><link rel="alternate" hreflang="zh-CN" href="w02_quality_inspection_2d_to_3d.zh.html"><link rel="alternate" hreflang="ja" href="w02_quality_inspection_2d_to_3d.ja.html"><link rel="alternate" hreflang="uz" href="w02_quality_inspection_2d_to_3d.uz.html"><link rel="alternate" hreflang="ru" href="w02_quality_inspection_2d_to_3d.ru.html"><link rel="alternate" hreflang="vi" href="w02_quality_inspection_2d_to_3d.vi.html"><link rel="alternate" hreflang="x-default" href="w02_quality_inspection_2d_to_3d.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 
 <div class="head">
   <div>
-    <div class="caseno">Machine learning project, week 2 · supervised classification</div>
-    <h1>Precision part quality inspection · four measurements decide normal vs defective</h1>
+    <div class="caseno">机器学习项目第 2 周 · 监督学习分类</div>
+    <h1>精密零件质量检验 · 用 4 个测量值区分合格与不良</h1>
   </div>
-  <div class="tags"><span class="tag">Classification</span><span class="tag">Supervised learning</span><span class="tag">KNN · SVC</span><span class="tag">Feature engineering</span></div>
+  <div class="tags"><span class="tag">分类</span><span class="tag">监督学习</span><span class="tag">KNN · SVC</span><span class="tag">特征工程</span></div>
 </div>
-<p class="sub">The screen the inspector used (thickness and diameter, 2 values) and a screen with the deviation from spec as a new axis (3D) run side by side on the same parts and the same train/test split. The model actually trains on this page, and is graded on test parts it never saw during training.</p>
+<p class="sub">同时用相同的零件与相同的训练/测试划分，运行并对比检验员所看的画面（厚度·直径 2 个）与以规格偏离度作为新轴的画面（三维）。模型在本页实际学习，并用未参与训练的测试零件评分。</p>
 
 <section class="steps">
-  <div><small><span class="n">1</span>Problem</small><b>A screen that shows only 2 of 4</b><p>Defective parts whose height and weight are off, but whose thickness and diameter look fine, land right in the middle of the normal cluster. Neither the eye nor the model catches them.</p></div>
-  <div><small><span class="n">2</span>Approach</small><b>4 measurements → 1 deviation value</b><p>Each measurement is converted to a multiple of its allowed tolerance (z-score), and the deviations in four directions are merged into one distance that becomes a third axis.</p></div>
-  <div><small><span class="n">3</span>What changes</small><b>Missed defects disappear</b><p>It is separated by a single straight boundary, and the field rule becomes one sentence: "if the deviation exceeds the threshold, it is defective."</p></div>
+  <div><small><span class="n">1</span>问题情境</small><b>只看到 4 个中的 2 个的画面</b><p>厚度与直径正常、但高度和重量超出范围的不良品，会落在合格群中央。无论用眼看还是用模型，都抓不到。</p></div>
+  <div><small><span class="n">2</span>应用方式</small><b>4 个测量值 → 1 个规格偏离度</b><p>将每个测量值换算为允许偏差的倍数（z 值），并把四个方向的偏离合并为一个距离，作为第三根轴。</p></div>
+  <div><small><span class="n">3</span>变化之处</small><b>漏检的不良品消失了</b><p>被一条直线边界分开，现场规则变成一句话：“偏离度超过阈值即为不良”。</p></div>
 </section>
 
 <section class="kpis" id="kpis" aria-live="polite"></section>
 
 <section class="panel">
-  <h2 id="sceneTitle">Three ways of looking at the same part</h2>
-  <div class="linewrap"><canvas id="scene" class="wide" aria-label="A figure showing part measurements as 2D, 3D, and multi-dimensional views"></canvas></div>
+  <h2 id="sceneTitle">看同一零件的三种方式</h2>
+  <div class="linewrap"><canvas id="scene" class="wide" aria-label="以二维、三维与多维展示零件测量值的图"></canvas></div>
   <div class="legend" id="legend"></div>
   <div class="flow" id="flow">
-    <span class="s" data-st="0">4 measurements</span><span class="a">→</span>
-    <span class="s" data-st="1">Convert to z-values</span><span class="a">→</span>
-    <span class="s" data-st="2">Merge into one deviation</span><span class="a">→</span>
-    <span class="s" data-st="3">Compare with threshold</span><span class="a">→</span>
-    <span class="s" data-st="4">Verdict</span>
+    <span class="s" data-st="0">4 个测量值</span><span class="a">→</span>
+    <span class="s" data-st="1">换算为 z 值</span><span class="a">→</span>
+    <span class="s" data-st="2">合并为一个偏离度</span><span class="a">→</span>
+    <span class="s" data-st="3">与阈值比较</span><span class="a">→</span>
+    <span class="s" data-st="4">判定</span>
   </div>
   <div class="ctrl">
     <div class="group"><span class="glabel">View</span><span id="views" class="group"></span></div>
     <div class="group"><span class="glabel">Classification target</span><span id="dsets" class="group"></span></div>
   </div>
   <div class="ctrl">
-    <div class="group"><span class="glabel">Verdict threshold (deviation)</span><input type="range" id="thr" min="0.3" max="4" step="0.02" value="1.54" aria-label="Deviation threshold separating normal from defective"><span class="val" id="thrv">1.54</span><button id="autocut">auto threshold</button></div>
-    <div class="group" id="thr2row"><span class="glabel">Defective / verdict-error threshold</span><input type="range" id="thr2" min="3" max="8" step="0.05" value="4.15" aria-label="Deviation threshold separating defective from verdict error"><span class="val" id="thr2v">4.15</span></div>
+    <div class="group"><span class="glabel">判定阈值（偏离度）</span><input type="range" id="thr" min="0.3" max="4" step="0.02" value="1.54" aria-label="区分合格与不良的偏离度阈值"><span class="val" id="thrv">1.54</span><button id="autocut">auto threshold</button></div>
+    <div class="group" id="thr2row"><span class="glabel">不良 / 判定错误阈值</span><input type="range" id="thr2" min="3" max="8" step="0.05" value="4.15" aria-label="区分不良与判定错误的偏离度阈值"><span class="val" id="thr2v">4.15</span></div>
   </div>
   <div class="ctrl">
-    <div class="group"><button class="primary" id="play">▶ Run</button><button id="reset">From the start</button></div>
+    <div class="group"><button class="primary" id="play">▶ Run</button><button id="reset">从头开始</button></div>
     <div class="group"><span class="glabel">Viewing angle</span><input type="range" id="elev" min="6" max="90" step="1" value="22" aria-label="3D viewing angle"><span class="val" id="elevv">22°</span></div>
     <div class="group"><span class="glabel">Speed</span><input type="range" id="speed" min="1" max="12" step="1" value="4"><span class="val" id="speedv">4×</span></div>
   </div>
@@ -185,7 +186,7 @@ td.mark{color:var(--stop);font-weight:650}
 
 <div class="cols">
   <section class="panel">
-    <h2>What the model learned</h2>
+    <h2>模型所学的内容</h2>
     <div class="ctrl" style="border-top:0;margin-top:0;padding-top:0">
       <div class="group"><span class="glabel">Model</span><span id="models" class="group"></span></div>
     </div>
@@ -196,26 +197,26 @@ td.mark{color:var(--stop);font-weight:650}
   </section>
 
   <section class="panel">
-    <h2>View on the spec-deviation axis</h2>
-    <canvas id="strip" aria-label="Distribution of spec deviation per part and the verdict threshold"></canvas>
-    <p class="tiny">When you move the threshold, the vertical line on the curve below follows. Missed defects reach the customer, and over-rejection discards good parts.</p>
-    <canvas id="cost" aria-label="Missed defects and over-rejection counts by threshold"></canvas>
+    <h2>从规格偏离度轴看到的样子</h2>
+    <canvas id="strip" aria-label="各零件的规格偏离度分布与判定阈值"></canvas>
+    <p class="tiny">移动阈值时，下方曲线上的竖线会随之移动。漏检的不良会流向客户，过度报废则会丢弃合格零件。</p>
+    <canvas id="cost" aria-label="随阈值变化的漏检不良与过度报废数量"></canvas>
     <div class="insight" id="insight2"></div>
   </section>
 </div>
 
 <section class="panel">
-  <h2>When the input changes — same parts, same split, same model settings</h2>
+  <h2>改变输入时 — 相同零件、相同划分、相同模型设置</h2>
   <div class="tw"><table id="cmp"></table></div>
-  <p class="note">Accuracy graded on the test set (30% of the total). The train/test split is identical for all four inputs, so only the <b>input features</b> differ in the table.</p>
-  <canvas id="trend" aria-label="Accuracy bar chart by input"></canvas>
+  <p class="note">以测试集（占全部的 30%）评分的准确率。四种输入的训练/测试划分完全相同，因此表中变化的只有<b>输入特征</b>。</p>
+  <canvas id="trend" aria-label="各输入准确率对比柱状图"></canvas>
   <div class="insight" id="insight"></div>
 </section>
 
 <section class="panel">
-  <h2>Verdicts on 8 new parts with no answer</h2>
+  <h2>对 8 个无标签新零件的判定</h2>
   <div class="tw"><table id="newt"></table></div>
-  <p class="note">Rule verdicts come only from deviation and threshold; model verdicts come from the learned SVC straight boundary. Moving the threshold slider changes the rule verdicts.</p>
+  <p class="note">规则判定只依据偏离度与阈值，模型判定则是学习到的 SVC 直线边界所得结果。移动阈值滑块会改变规则判定。</p>
 </section>
 
 <script>const DATA={"D2":{"X":[[5.028,19.99,12.02,45.0],[5.026,19.88,11.99,45.2],[5.026,20.16,11.93,43.8],[4.937,19.59,11.88,44.8],[5.035,19.99,11.9,45.3],[5.004,19.97,12.01,44.9],[4.993,20.04,12.0,45.1],[4.998,20.01,12.03,45.1],[4.901,20.04,12.07,45.6],[5.373,20.08,12.75,45.7],[5.064,19.5,11.97,45.2],[5.135,19.5,12.63,43.9],[5.013,18.68,11.37,43.7],[4.976,19.91,11.96,45.3],[4.86,19.59,12.0,42.2],[5.008,19.93,11.96,45.0],[4.849,19.14,12.06,43.1],[5.014,20.99,11.13,47.2],[5.012,20.19,12.1,45.4],[5.37,20.93,11.81,43.3],[5.078,19.46,12.07,45.0],[5.025,20.31,12.05,44.9],[5.054,20.2,11.87,46.0],[5.067,19.58,11.58,48.8],[5.025,19.85,11.9,45.2],[5.148,19.77,12.06,44.8],[5.065,20.23,11.62,42.4],[4.992,19.97,11.98,45.2],[5.212,20.58,11.8,41.7],[4.627,19.36,12.11,45.3],[5.002,19.97,12.0,45.3],[4.935,18.77,12.71,45.3],[5.087,19.87,12.19,45.9],[4.959,20.01,12.21,46.0],[5.01,19.85,11.91,44.0],[5.053,20.47,11.23,44.0],[4.989,20.0,12.04,44.6],[5.106,19.93,12.25,45.7],[4.996,19.87,11.97,45.3],[4.656,20.17,11.51,45.3],[5.27,18.74,12.46,45.6],[5.072,19.97,11.99,43.8],[4.782,20.92,11.84,45.1],[4.913,19.6,12.55,47.3],[5.239,19.84,12.66,44.7],[4.85,20.08,11.38,47.7],[5.191,20.67,12.53,44.1],[4.981,19.94,12.01,45.1],[4.938,20.0,12.09,45.0],[5.289,19.78,11.36,46.7],[4.927,18.66,12.02,45.9],[4.955,19.86,12.13,45.0],[5.057,20.01,11.16,47.7],[5.005,20.15,12.04,43.7],[5.101,19.74,12.06,44.0],[4.91,19.29,12.04,48.0],[5.009,19.95,11.64,45.3],[4.92,20.0,12.0,46.1],[4.968,19.39,12.63,47.1],[4.968,19.83,11.2,43.3],[4.672,20.05,11.23,44.0],[5.012,20.08,11.95,45.0],[4.775,20.94,11.78,43.9],[5.06,19.13,12.81,45.5],[4.933,20.01,11.78,44.4],[5.005,20.08,12.04,45.0],[5.042,20.22,12.24,45.1],[5.017,20.0,12.67,41.1],[4.985,19.94,12.93,48.2],[5.163,20.27,12.61,46.3],[4.993,20.12,12.0,45.1],[5.029,20.31,11.88,44.4],[4.772,19.96,12.2,41.5],[4.975,19.83,12.08,45.0],[4.926,20.0,12.04,44.6],[4.95,19.62,12.05,46.2],[5.01,19.99,12.14,46.0],[5.005,20.04,11.9,45.2],[4.719,19.36,12.61,46.1],[5.0,20.16,12.05,44.4],[5.015,20.09,11.78,45.0],[4.775,19.55,11.92,46.6],[4.961,20.11,11.99,44.7],[4.674,19.82,11.36,43.6],[4.963,19.9,11.87,46.0],[4.964,20.15,11.87,44.7],[4.989,20.37,11.86,45.2],[4.985,20.08,12.02,45.0],[5.001,20.09,11.95,45.3],[5.045,19.88,12.0,45.1]],"y":[0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,1,1,0,1,0,0,0,1,0,0,1,0,1,1,0,1,0,0,0,1,0,0,0,1,1,0,1,1,1,1,1,0,0,1,1,0,1,0,0,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0],"id":["P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060","P061","P062","P063","P064","P065","P066","P067","P068","P069","P070","P071","P072","P073","P074","P075","P076","P077","P078","P079","P080","P081","P082","P083","P084","P085","P086","P087","P088","P089","P090"],"tr":[0,1,2,3,4,5,6,8,9,10,14,15,16,17,18,20,22,24,25,26,28,29,30,33,35,37,38,41,42,44,45,47,49,50,51,52,53,54,55,56,57,58,59,60,61,65,66,67,68,69,72,73,77,78,79,80,81,82,83,84,85,86,88],"te":[7,11,12,13,19,21,23,27,31,32,34,36,39,40,43,46,48,62,63,64,70,71,74,75,76,87,89]},"D3":{"X":[[4.947,22.95,12.83,46.8],[4.629,20.56,12.32,45.6],[4.543,20.65,11.99,44.5],[4.627,22.98,9.92,45.3],[4.952,20.24,12.26,45.3],[5.035,18.58,12.79,44.8],[4.881,18.43,12.56,44.7],[4.922,20.15,11.95,45.8],[4.994,20.26,12.08,45.0],[4.553,17.24,12.71,48.2],[4.83,20.65,12.36,34.5],[5.033,19.37,10.5,52.6],[5.201,20.37,12.81,48.0],[4.988,20.01,11.98,44.9],[4.967,19.99,12.13,44.0],[5.104,18.78,12.12,42.8],[4.717,19.72,12.94,34.6],[5.047,19.55,12.17,44.3],[4.925,19.9,11.75,44.9],[5.16,22.82,13.93,44.6],[4.804,21.95,13.79,51.9],[4.25,21.57,12.68,46.5],[5.182,19.79,11.51,42.8],[5.804,17.96,11.49,47.2],[5.2,19.09,9.5,46.9],[4.404,22.99,12.64,45.1],[4.58,20.16,11.58,46.8],[5.596,22.21,13.59,43.5],[5.826,22.03,12.83,44.0],[4.188,21.02,10.85,42.6],[4.985,20.0,12.0,45.1],[4.927,19.9,11.85,44.4],[4.945,20.02,11.78,44.0],[5.006,20.06,12.01,44.8],[4.972,19.96,12.03,45.6],[5.011,19.93,11.99,45.1],[5.088,20.28,11.97,48.9],[4.707,19.25,12.47,55.8],[4.998,20.03,11.99,45.1],[4.985,19.62,11.96,45.4],[4.926,20.14,11.95,45.0],[5.01,19.69,12.02,45.3],[5.213,20.4,12.24,42.8],[4.264,19.75,11.82,43.5],[4.83,20.64,10.75,38.4],[5.01,19.96,11.88,44.5],[5.014,19.68,12.11,45.2],[4.439,21.48,11.26,48.9],[5.07,20.19,11.72,44.6],[5.03,20.32,12.14,41.6],[4.909,19.99,11.83,45.2],[5.019,20.01,11.94,45.3],[4.891,19.32,11.11,44.1],[4.507,17.84,10.72,45.6],[5.002,20.06,11.92,44.8],[4.83,19.42,11.08,47.4],[5.225,20.14,11.96,42.5],[5.016,19.92,11.93,44.9],[4.636,19.46,11.86,44.5],[5.004,20.03,11.97,45.1],[5.086,19.7,12.07,45.0],[4.82,21.04,12.03,42.6],[4.953,20.19,11.86,44.1],[4.994,20.17,12.38,44.8],[5.733,19.39,12.96,50.5],[4.785,19.36,12.48,43.5],[4.807,20.25,12.72,43.7],[4.999,19.98,12.01,44.9],[4.985,19.3,12.41,47.6],[4.988,20.02,11.99,45.0],[4.716,20.63,12.39,45.5],[5.413,19.72,10.13,52.3],[5.378,18.28,11.89,50.0],[4.992,20.1,11.73,44.5],[5.281,20.63,11.46,44.0],[4.987,20.06,12.64,43.2],[6.154,19.82,12.07,46.3],[4.978,19.84,11.74,45.2],[4.759,19.3,10.79,51.6],[4.021,19.17,11.18,48.6],[5.054,19.95,12.19,45.6],[5.003,19.97,11.94,44.9],[5.186,20.83,12.07,43.0],[5.061,19.86,11.82,43.9],[4.879,21.29,12.55,42.5],[5.004,20.02,11.98,45.0],[5.001,18.64,11.36,47.2],[4.787,17.51,11.67,41.4],[4.932,20.31,12.27,45.1],[5.079,20.14,12.0,44.7],[5.005,19.86,11.81,45.3],[5.031,19.91,12.15,45.2],[5.095,19.49,11.2,44.7],[5.865,19.61,12.76,41.9],[5.021,19.53,11.81,45.2],[5.03,20.41,12.03,47.9],[4.805,19.27,12.77,44.5],[4.876,19.51,12.58,43.7],[5.616,16.27,10.99,44.1],[4.98,19.69,12.02,45.1],[4.899,20.27,11.84,44.6],[4.802,23.36,11.8,37.7],[4.875,20.76,11.28,46.6],[5.348,19.5,9.89,47.4],[4.964,20.33,12.68,47.4],[4.978,19.81,11.96,43.8],[5.016,20.05,11.97,45.0],[5.357,19.2,12.11,45.0],[5.112,19.03,11.43,46.4],[4.695,20.81,12.25,47.0],[4.63,21.43,12.49,53.2],[4.893,19.92,11.85,44.8],[5.062,21.19,11.82,46.0],[5.03,20.24,12.03,45.6],[4.398,21.05,13.32,48.2],[5.823,19.29,12.28,43.3],[5.064,20.27,12.17,44.4],[4.914,19.87,12.12,45.6],[4.765,20.99,11.66,43.6],[4.947,19.45,11.64,41.0],[4.541,18.02,13.86,42.8],[5.068,20.79,11.33,46.0],[5.273,19.29,9.66,51.3],[4.844,20.1,12.36,47.5],[5.332,21.22,14.15,38.7],[4.305,22.88,13.14,47.9],[5.033,20.1,12.16,45.0],[5.143,20.39,11.37,41.9],[5.815,18.03,12.82,49.3],[5.096,17.39,10.23,39.4],[4.994,19.9,11.88,45.1],[4.978,19.71,11.83,45.0],[4.939,19.87,11.95,44.3],[5.481,20.54,13.83,52.6],[4.962,19.83,12.03,45.4],[4.968,20.73,11.95,47.6],[5.006,19.98,12.03,45.4],[5.023,20.12,12.37,44.6],[5.254,18.65,11.8,47.0],[4.98,19.94,12.07,44.8],[5.059,21.21,11.88,43.5],[4.857,20.17,11.99,41.3],[5.159,18.84,11.62,46.9],[4.8,19.49,11.27,46.9],[5.154,18.69,10.18,40.3],[4.975,19.77,11.87,45.2],[5.089,19.97,12.16,44.3],[4.879,18.7,11.7,44.6],[4.992,20.21,11.84,44.9],[4.76,19.96,11.86,47.9]],"y":[2,1,1,2,0,1,1,0,0,2,2,2,1,0,0,1,2,0,0,2,2,2,1,2,2,2,1,2,2,2,0,0,0,0,0,0,1,2,0,0,0,0,1,2,2,0,0,2,0,1,0,0,1,2,0,1,1,0,1,0,0,1,0,0,2,1,1,0,1,0,1,2,2,0,1,1,2,0,2,2,0,0,1,0,1,0,1,2,0,0,0,0,1,2,0,1,1,1,2,0,0,2,1,2,1,0,0,1,1,1,2,0,1,0,2,2,0,0,1,1,2,1,2,1,2,2,0,1,2,2,0,0,0,2,0,1,0,0,1,0,1,1,1,1,2,0,0,1,0,1],"id":["Q001","Q002","Q003","Q004","Q005","Q006","Q007","Q008","Q009","Q010","Q011","Q012","Q013","Q014","Q015","Q016","Q017","Q018","Q019","Q020","Q021","Q022","Q023","Q024","Q025","Q026","Q027","Q028","Q029","Q030","Q031","Q032","Q033","Q034","Q035","Q036","Q037","Q038","Q039","Q040","Q041","Q042","Q043","Q044","Q045","Q046","Q047","Q048","Q049","Q050","Q051","Q052","Q053","Q054","Q055","Q056","Q057","Q058","Q059","Q060","Q061","Q062","Q063","Q064","Q065","Q066","Q067","Q068","Q069","Q070","Q071","Q072","Q073","Q074","Q075","Q076","Q077","Q078","Q079","Q080","Q081","Q082","Q083","Q084","Q085","Q086","Q087","Q088","Q089","Q090","Q091","Q092","Q093","Q094","Q095","Q096","Q097","Q098","Q099","Q100","Q101","Q102","Q103","Q104","Q105","Q106","Q107","Q108","Q109","Q110","Q111","Q112","Q113","Q114","Q115","Q116","Q117","Q118","Q119","Q120","Q121","Q122","Q123","Q124","Q125","Q126","Q127","Q128","Q129","Q130","Q131","Q132","Q133","Q134","Q135","Q136","Q137","Q138","Q139","Q140","Q141","Q142","Q143","Q144","Q145","Q146","Q147","Q148","Q149","Q150"],"tr":[0,1,3,4,5,7,9,10,12,13,14,16,17,18,23,24,27,28,29,31,32,34,35,36,38,40,41,42,43,44,45,47,48,49,52,53,55,58,59,60,61,62,63,64,68,69,70,71,73,74,75,76,77,78,79,80,81,82,83,84,86,87,88,89,92,94,95,96,98,99,101,102,104,105,106,107,108,109,110,111,113,117,119,120,121,122,123,124,125,129,130,132,133,134,136,137,138,139,140,142,143,145,146,147,149],"te":[2,6,8,11,15,19,20,21,22,25,26,30,33,37,39,46,50,51,54,56,57,65,66,67,72,85,90,91,93,97,100,103,112,114,115,116,118,126,127,128,131,135,141,144,148]},"NEW":{"X":[[4.963,19.75,11.97,45.2],[5.101,20.04,11.87,44.3],[5.042,20.37,12.04,44.3],[4.654,19.93,11.38,43.7],[4.795,18.8,12.62,44.7],[4.905,20.26,12.36,42.4],[4.154,20.05,11.93,43.0],[4.476,19.21,10.55,38.2]],"id":["N001","N002","N003","N004","N005","N006","N007","N008"]}};</script>
@@ -391,15 +392,15 @@ const gammaScale=Xs=>{
 const TARGET=[5.00,20.00,12.00,45.0], TOL=[0.15,0.60,0.40,1.50];
 const MEAS=['thickness','diameter','height','weight'], UNIT=['mm','mm','mm','g'];
 const CLS={
-  D2:{n:2,name:['Normal OK','Defective NG'],short:['正常','不良'],col:[COL.run,COL.warn],title:'2 classes · normal / defective',file:'parts_2class.csv'},
-  D3:{n:3,name:['Normal OK','Defective NG','Verdict error ERR'],short:['正常','不良','verdict error'],col:[COL.run,COL.warn,COL.stop],title:'3 classes · normal / defective / verdict error',file:'parts_3class.csv'}
+  D2:{n:2,name:['Normal OK','Defective NG'],short:['正常','不良'],col:[COL.run,COL.warn],title:'二分类 · 合格 / 不良',file:'parts_2class.csv'},
+  D3:{n:3,name:['Normal OK','Defective NG','判定错误 ERR'],short:['正常','不良','verdict error'],col:[COL.run,COL.warn,COL.stop],title:'三分类 · 合格 / 不良 / 判定错误',file:'parts_3class.csv'}
 };
 const COST_MISS=10, COST_OVER=1;                 /* 놓친 불량 10점 · 과잉 폐기 1점 */
 const SETS=[
   {k:'f1',label:'① 1 deviation',  dim:1},
-  {k:'f2',label:'② thickness and diameter, 2 values',dim:2},
-  {k:'f3',label:'③ deviation plus 3, 3 values', dim:3},
-  {k:'f4',label:'④ all 4 raw values',  dim:4}
+  {k:'f2',label:'② 厚度·直径 2 个',dim:2},
+  {k:'f3',label:'③ + 偏离度 3 个', dim:3},
+  {k:'f4',label:'④ 原始 4 个',  dim:4}
 ];
 const MODELS=[{k:'knn',label:'KNN (K=5)'},{k:'lin',label:'SVC curve'},{k:'rbf',label:'SVC line'}];
 
@@ -583,11 +584,11 @@ function draw3D(ctx,W,H){
     ctx.fillText(txt+' '+h.toFixed(2),Math.min(e[0]+7,W-92),e[1]+4);
   };
   const layer=(lo,hi)=>pts.filter(o=>o.d>=lo&&o.d<hi).sort((a,b)=>P(a.p)[2]-P(b.p)[2]).forEach(dot);
-  layer(-1,cut); plane(cut,COL.warn,'normal / defective threshold');
-  if(S.nC>2){ layer(cut,cut2); plane(cut2,COL.stop,'verdict-error threshold'); layer(cut2,1e9); }
+  layer(-1,cut); plane(cut,COL.warn,'合格 / 不良 阈值');
+  if(S.nC>2){ layer(cut,cut2); plane(cut2,COL.stop,'判定错误阈值'); layer(cut2,1e9); }
   else layer(cut,1e9);
-  banner(ctx,W,H,elev>78?'This is the same angle as the field monitor screen — the two clusters overlap again'
-                       :'Raise the viewing angle to 90° and it matches the field monitor screen exactly');
+  banner(ctx,W,H,elev>78?'这正是现场监视器的视角 — 两群再次重叠显示'
+                       :'将观察角度调到 90° 即与现场监视器画面完全相同');
 }
 
 /* 5-c) 다차원 ─ 평행좌표 */
@@ -609,7 +610,7 @@ function drawMD(ctx,W,H){
   ctx.textAlign='left';
   niceTicks(0,S.devMax,4).forEach(v=>ctx.fillText(v.toFixed(0),dx+8,DY(v)+4));
   ctx.textAlign='center';ctx.fillStyle=COL.muted;
-  ctx.fillText('Multiple of the allowed tolerance (z-score) — 0 is the target spec',L+zw/2,T-12);
+  ctx.fillText('允许偏差的倍数（z 值）— 0 为目标规格',L+zw/2,T-12);
   /* 규격 중심선 */
   ctx.strokeStyle='rgba(230,237,243,.45)';ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
   ctx.beginPath();ctx.moveTo(L-6,ZY(0));ctx.lineTo(L+zw+8,ZY(0));ctx.stroke();ctx.setLineDash([]);
@@ -642,14 +643,14 @@ function drawMD(ctx,W,H){
   zr.forEach((v,k)=>ctx.fillText(MEAS[k]+' '+(v>0?'+':'')+v.toFixed(1),bx+9,by+34+k*14));
   ctx.fillStyle=COL.info;ctx.font=font(11,650);
   ctx.fillText('deviation '+S.dev[cursor].toFixed(2),bx+9,by+94);
-  banner(ctx,W,H,'The axis that drifts differs per part — so one axis alone cannot catch them');
+  banner(ctx,W,H,'偏离的轴因零件而异 — 因此只看一个轴抓不到');
 }
 
 function banner(ctx,W,H,txt){
   ctx.font=font(11.5,650);ctx.textAlign='left';ctx.fillStyle=COL.info;
   ctx.fillText(txt,10,15);
   ctx.font=font(11);ctx.textAlign='right';ctx.fillStyle=COL.muted;
-  ctx.fillText(({'2d':'Field monitor screen','3d':'Screen with deviation axis','md':'All 4 raw values at a glance'})[view]+' · '+CLS[dsKey].title,W-6,H-6);
+  ctx.fillText(({'2d':'现场监视器画面','3d':'设置偏离度轴后的画面','md':'4 个原始测量值一览'})[view]+' · '+CLS[dsKey].title,W-6,H-6);
 }
 
 /* ══ 6) 패널 ═══════════════════════════════════════════ */
@@ -682,10 +683,10 @@ function renderPanels(){
             -(m3*COST_MISS+S.te.filter(i=>S.y[i]===0&&s3.pred[mdl][i]>0).length);
   kpis($('kpis'),[
     [S.X.length+'个',' parts (training '+S.tr.length+' · test '+S.te.length+')'],
-    [s2.acc[mdl].toFixed(3),'2D accuracy, thickness and diameter','bad'],
-    [s3.acc[mdl].toFixed(3),'3D accuracy, plus deviation','good'],
-    [m2+' cases','defects missed by 2D','bad'],
-    [m3+' cases','defects missed by 3D','good'],
+    [s2.acc[mdl].toFixed(3),'厚度·直径二维准确率','bad'],
+    [s3.acc[mdl].toFixed(3),'+偏离度三维准确率','good'],
+    [m2+' cases','二维漏检的不良','bad'],
+    [m3+' cases','三维漏检的不良','good'],
     [Math.abs(save)+'分','loss score '+(save>=0?'reduced':'increased'),save>=0?'good':'bad']
   ]);
   $('imp').innerHTML=SETS.map(S2=>{
@@ -694,12 +695,12 @@ function renderPanels(){
       (a>=.99?COL.run:a>=.9?COL.info:COL.warn)+'"></i></span><span>'+a.toFixed(3)+'</span></div>';
   }).join('');
   $('modelNote').textContent = mdl==='knn'
-    ? 'Decides by majority vote among the 5 nearest parts. The boundary is jagged and hard to explain on the floor.'
+    ? '按 5 个最近零件的多数表决判定。边界凹凸不平，难以向现场说明。'
     : mdl==='lin'
-    ? 'Separates by the single straight line (plane) with the widest margin. Support vectors — 2D '+s2.nSV.lin+' → 3D '+s3.nSV.lin+'.'
-    : 'Draws a curved boundary (RBF). It hits reasonably well even in 2D, but the boundary cannot be put into words.';
-  $('cmA').textContent='② thickness and diameter, 2 values — accuracy '+s2.acc[mdl].toFixed(3);
-  $('cmB').textContent='③ plus deviation, 3 values — accuracy '+s3.acc[mdl].toFixed(3);
+    ? '用间隔最大的一条直线（平面）划分。支持向量 — 二维 '+s2.nSV.lin+' → 3D '+s3.nSV.lin+'.'
+    : '绘制曲线边界（RBF）。二维也能判对不少，但无法用语言表述边界。';
+  $('cmA').textContent='② 厚度·直径 2 个 — 准确率 '+s2.acc[mdl].toFixed(3);
+  $('cmB').textContent='③ + 偏离度 3 个 — 准确率 '+s3.acc[mdl].toFixed(3);
   cmHTML(s2.cm[mdl],'cm2'); cmHTML(s3.cm[mdl],'cm3');
   drawStrip(); drawCost(rc); drawTrend(); renderTables(m2,m3,rc);
 }
@@ -717,7 +718,7 @@ function drawStrip(){
   ctx.font=font(11);ctx.textAlign='right';
   for(let k=0;k<n;k++){ctx.fillStyle=CLS[dsKey].col[k];ctx.fillText(CLS[dsKey].short[k],G.L-8,G.Y(k+1)+4);}
   ctx.textAlign='center';ctx.fillStyle=COL.muted;
-  ctx.fillText('Spec deviation (multiple of allowed tolerance)',G.L+G.pw/2,146);
+  ctx.fillText('规格偏离度（允许偏差的倍数）',G.L+G.pw/2,146);
 }
 function drawCost(rc){
   const xs=[], A=[], B=[];
@@ -729,15 +730,15 @@ function drawCost(rc){
     series:[{pts:xs.map((x,i)=>[x,A[i]]),color:COL.stop,width:2,step:true},
             {pts:xs.map((x,i)=>[x,B[i]]),color:COL.warn,width:2,step:true}],
     vlines:[{x:S.cut,color:COL.info,label:'Current threshold',align:S.cut>S.devMax*0.6?'right':'left'}],
-    yfmt:v=>v.toFixed(0),xfmt:v=>v.toFixed(1),ylabel:'Test part count',left:52,bottom:26});
+    yfmt:v=>v.toFixed(0),xfmt:v=>v.toFixed(1),ylabel:'测试零件数',left:52,bottom:26});
   $('insight2').innerHTML=
-    '<p class="'+(rc.cost===0?'g':rc.miss>0?'r':'w')+'">Threshold '+S.cut.toFixed(2)+' → missed defects '+rc.miss+' cases, over-rejection '+rc.over+
-    ' cases, loss score <b>'+rc.cost+'</b> points. (1 missed defect = 10 points, 1 over-rejection = 1 point)</p>'+
+    '<p class="'+(rc.cost===0?'g':rc.miss>0?'r':'w')+'">Threshold '+S.cut.toFixed(2)+' → missed defects '+rc.miss+'个，过度报废 '+rc.over+
+    '个，损失分数 <b>'+rc.cost+'</b>分。（漏检一个不良 = 10 分，过度报废一个 = 1 分）</p>'+
     '<p class="w">'+(rc.miss>0
-      ? 'Lowering the threshold '+S.range[1][0].toFixed(2)+' below eliminates missed defects. The cost is more over-rejection. If missing a defect is unacceptable for the process, lowering it is right.'
+      ? '将阈值 '+S.range[1][0].toFixed(2)+' 下调会消除漏检不良，但过度报废会增加。若不能漏掉不良，则应下调。'
       : rc.over>0
-      ? 'Discarding '+rc.over+' good parts. Raising the threshold '+S.range[0][1].toFixed(2)+' eliminates over-rejection.'
-      : 'Between the maximum deviation of the normal cluster ('+S.range[0][1].toFixed(2)+') and the minimum deviation of the defective cluster ('+S.range[1][0].toFixed(2)+') there is a gap, so within this range the result is the same wherever the threshold is placed.')+'</p>';
+      ? 'Discarding '+rc.over+'个合格零件被丢弃。将阈值 '+S.range[0][1].toFixed(2)+' 上调即可消除过度报废。'
+      : '合格群的最大偏离度（'+S.range[0][1].toFixed(2)+'）与不良群的最小偏离度（'+S.range[1][0].toFixed(2)+'）之间存在空隙，因此在此区间内无论阈值设在哪里，结果都相同。')+'</p>';
 }
 function drawTrend(){
   const c=$('trend'), W=c.clientWidth||700, bw=Math.max(6,(W-70)/17*0.8);
@@ -750,7 +751,7 @@ function drawTrend(){
 function renderTables(m2,m3,rc){
   const ml=MODELS.find(m=>m.k===mdl).label;
   const head='<tr><th>Input features</th>'+MODELS.map(m=>'<th>'+m.label+'</th>').join('')+
-    '<th>Missed defects ('+ml+')</th><th>Support vectors (SVC line)</th></tr>';
+    '<th>Missed defects ('+ml+')</th><th>支持向量（SVC 直线）</th></tr>';
   const rows=SETS.map(s=>{
     const st=S.sets[s.k], best=Math.max(...MODELS.map(m=>st.acc[m.k]));
     let mm=0; S.te.forEach(i=>{if(S.y[i]>0&&st.pred[mdl][i]===0)mm++;});
@@ -763,17 +764,17 @@ function renderTables(m2,m3,rc){
 
   const s2=S.sets.f2, s3=S.sets.f3;
   $('insight').innerHTML=
-    '<p class="g">Switching from thickness and diameter (②) to those plus deviation (③) raised the accuracy of '+MODELS.find(m=>m.k===mdl).label+
-    ' from '+s2.acc[mdl].toFixed(3)+' → '+s3.acc[mdl].toFixed(3)+' to '+m2+' cases, and missed defects went from '+m3+
-    ' cases. The model settings were not changed at all.</p>'+
-    '<p class="w">It differs from simply feeding in all 4 raw values (④). The curved SVC reaches '+S.sets.f4.acc.rbf.toFixed(3)+
-    ', while KNN stays at '+S.sets.f4.acc.knn.toFixed(3)+', and a boundary drawn that way cannot be explained on the floor. '+
-    'If only the single deviation (①) is used, all three models reach '+S.sets.f1.acc.lin.toFixed(3)+'。</p>'+
-    '<p class="'+(rc.miss?'r':'g')+'">In field-rule terms — deviation ≤ '+S.cut.toFixed(2)+' normal'+
-    (S.nC>2?(', '+S.cut.toFixed(2)+' to '+S.cut2.toFixed(2)+' defective, '+S.cut2.toFixed(2)+' verdict error (re-measure)'):', above it is defective')+'.</p>';
+    '<p class="g">将厚度·直径 2 个（②）加上偏离度组成 3 个（③）后，'+MODELS.find(m=>m.k===mdl).label+
+    ' from '+s2.acc[mdl].toFixed(3)+' → '+s3.acc[mdl].toFixed(3)+' to '+m2+'个 → '+m3+
+    '个。模型设置一字未改。</p>'+
+    '<p class="w">这与直接输入原始 4 个（④）不同。曲线 SVC 可升至 '+S.sets.f4.acc.rbf.toFixed(3)+
+    '，而 KNN 仅停在 '+S.sets.f4.acc.knn.toFixed(3)+'，且这样画出的边界无法向现场说明。'+
+    '若只用偏离度 1 个（①），三种模型均为 '+S.sets.f1.acc.lin.toFixed(3)+'。</p>'+
+    '<p class="'+(rc.miss?'r':'g')+'">若转换为现场规则 — 偏离度 ≤ '+S.cut.toFixed(2)+' normal'+
+    (S.nC>2?(', '+S.cut.toFixed(2)+' to '+S.cut2.toFixed(2)+' defective, '+S.cut2.toFixed(2)+' 超过 → 判定错误（重新测量）'):'，超过即为不良')+'.</p>';
 
   const nh='<tr><th>Part</th>'+MEAS.map((m,k)=>'<th>'+m+' ('+UNIT[k]+')</th>').join('')+
-    '<th>Deviation</th><th>Rule verdict</th><th>3D SVC</th><th>2D SVC</th><th>2D KNN</th></tr>';
+    '<th>偏离度</th><th>规则判定</th><th>三维 SVC</th><th>二维 SVC</th><th>二维 KNN</th></tr>';
   const P=['ok','ng','er'];
   const pill=k=>'<span class="pill '+P[k]+'">'+CLS[dsKey].short[k]+'</span>';
   const ruleCls=d=> d<=S.cut?0 : (S.nC>2 && d>S.cut2)?2:1;
@@ -790,8 +791,8 @@ function seg(el,items,cur,fn){
   $(el).innerHTML=items.map(o=>'<button data-k="'+o.k+'" aria-pressed="'+(o.k===cur)+'" class="'+(o.k===cur?'on':'')+'">'+o.label+'</button>').join('');
   [...$(el).children].forEach(b=>b.onclick=()=>fn(b.dataset.k));
 }
-const VIEWS=[{k:'2d',label:'2D (thickness and diameter)'},{k:'3d',label:'3D (plus deviation)'},{k:'md',label:'multi-dimensional (all 4 raw values)'}];
-const DSETS=[{k:'D2',label:'2 classes (normal / defective)'},{k:'D3',label:'3 classes (plus verdict error)'}];
+const VIEWS=[{k:'2d',label:'二维（厚度·直径）'},{k:'3d',label:'3D (plus deviation)'},{k:'md',label:'多维（原始 4 个）'}];
+const DSETS=[{k:'D2',label:'二分类（合格·不良）'},{k:'D3',label:'三分类（+判定错误）'}];
 function syncScene(){
   seg('views',VIEWS,view,k=>{view=k;syncScene();});
   seg('dsets',DSETS,dsKey,k=>{dsKey=k;S=ST[k]||(ST[k]=prepare(k));cursor=0;
@@ -800,16 +801,16 @@ function syncScene(){
   seg('models',MODELS,mdl,k=>{mdl=k;syncScene();renderPanels();});
   const c=CLS[dsKey];
   $('legend').innerHTML=c.col.map((x,k)=>'<span><i class="dot" style="background:'+x+'"></i>'+c.name[k]+'</span>').join('')
-    +'<span><i class="dot" style="background:'+COL.info+'"></i>Part being followed</span>'
-    +'<span><i style="background:'+COL.stop+'"></i>Wrong verdicts (test parts)</span>'
-    +'<span><i style="background:'+COL.warn+'"></i>Verdict decision surface</span>'
-    +'<span class="tiny">Light dots = training, dark dots = test</span>';
-  $('sceneTitle').textContent=({'2d':'Field monitor screen — only 2 of 4 measurements are visible',
-    '3d':'Screen with deviation as the third axis','md':'All 4 raw values on one screen — parallel coordinates'})[view];
+    +'<span><i class="dot" style="background:'+COL.info+'"></i>当前跟踪的零件</span>'
+    +'<span><i style="background:'+COL.stop+'"></i>错误判定（测试零件）</span>'
+    +'<span><i style="background:'+COL.warn+'"></i>判定阈值面</span>'
+    +'<span class="tiny">浅点 = 训练用，深点 = 测试用</span>';
+  $('sceneTitle').textContent=({'2d':'现场监视器画面 — 4 个测量值中只能看到 2 个',
+    '3d':'以偏离度作为第三轴的画面','md':'4 个原始测量值一屏展示 — 平行坐标'})[view];
   $('sceneNote').textContent=({
-    '2d':'The background color shows how the selected model divided this plane. Red X marks the test parts it judged wrong.',
-    '3d':'The floor is the same as the 2D screen above. Only the vertical axis is the newly made deviation. Same parts, same measurements.',
-    'md':'Each line is one part. The horizontal dashed line in the middle is the target spec (z=0), and the right axis is the single value merging the four deviations.'})[view];
+    '2d':'背景色表示所选模型如何划分此平面。红色 X 为测试零件中判错的样本。',
+    '3d':'底面与上方二维画面相同。仅竖轴是新建的偏离度。同一零件、同一测量值。',
+    'md':'每条线代表一个零件。中间的水平虚线为目标规格（z=0），右侧轴为把四个偏差合并后的值。'})[view];
   [...$('flow').querySelectorAll('.s')].forEach(s=>{
     const st=+s.dataset.st, on=(view==='2d'&&st===0)||(view==='md'&&(st===1||st===2))||(view==='3d'&&st>=3);
     s.classList.toggle('on',on);
