@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+  <html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w15_final_gd_assignment.html", "en": "w15_final_gd_assignment.en.html", "zh": "w15_final_gd_assignment.zh.html", "ja": "w15_final_gd_assignment.ja.html", "uz": "w15_final_gd_assignment.uz.html", "ru": "w15_final_gd_assignment.ru.html", "vi": "w15_final_gd_assignment.vi.html"}, "cur": "ja", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第15週 期末課題 — 勾配降下法で魚の重さを予測する · 課題案内</title>
+  <meta name="description" content="国民大 機械学習プロジェクト 第15週 期末課題の案内 — 課題1 勾配降下法の実習（Colab）または課題2 特許提案書のどちらか一つ。拡張された Fish Market データ、Cost = MSE、random_state = 50。">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+  body{margin:0;background:#fff;color:#16212b;font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;font-size:16px}
+  .top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e8ee;padding:10px 20px;font-size:14px;z-index:5}
+  .top a{color:#0b7a86;text-decoration:none;margin-right:16px;font-weight:600}
+  main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 6px}h2{font-size:23px;margin:46px 0 12px;padding-top:12px;border-top:2px solid #16212b}
+  h3{font-size:19px;margin:32px 0 10px;color:#0b5560}h4{font-size:16.5px;margin:22px 0 8px}
+  h1+p{color:#5b6874;font-size:14px}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}th,td{border:1px solid #d5dbe2;padding:8px 10px;vertical-align:top;text-align:left}th{background:#f4f7f9}
+  code{background:#f1f4f7;padding:1px 5px;border-radius:4px;font-size:.92em}
+  .math{overflow-x:auto;margin:14px 0;padding:10px;background:#fafbfc;border:1px solid #eef2f6;border-radius:8px}
+  figure{margin:18px 0 6px}figure img{max-width:100%;border:1px solid #e3e8ee;border-radius:8px}
+  figure+p{font-size:14px;color:#41525c}
+  a{color:#0b7a86}li{margin:3px 0}
+  </style><!-- lab-kg:head -->
+<meta name="citation_title" content="第15週 期末課題 — 勾配降下法で魚の重さを予測する · 課題案内">
+<meta name="dc.title" content="第15週 期末課題 — 勾配降下法で魚の重さを予測する · 課題案内">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="機械学習プロジェクト AI ソフトウェア研究所 — 15階建て講義の解説">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w15_final_gd_assignment.html"><link rel="alternate" hreflang="en" href="w15_final_gd_assignment.en.html"><link rel="alternate" hreflang="zh-CN" href="w15_final_gd_assignment.zh.html"><link rel="alternate" hreflang="ja" href="w15_final_gd_assignment.ja.html"><link rel="alternate" hreflang="uz" href="w15_final_gd_assignment.uz.html"><link rel="alternate" hreflang="ru" href="w15_final_gd_assignment.ru.html"><link rel="alternate" hreflang="vi" href="w15_final_gd_assignment.vi.html"><link rel="alternate" hreflang="x-default" href="w15_final_gd_assignment.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+  <nav class="top"><a href="../index.html">← 機械学習プロジェクト研究所</a><a href="../floors/f15_final_gd_linear_regression.html">15階の解説</a><a href="w15_final_gd_assignment.html">課題案内</a><a href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb" target="_blank" rel="noopener">開始コード(Colab)</a></nav>
+  <main><h1>15週の期末課題 — 勾配降下法で魚の重さを予測する（択一）</h1>
+<p>2026-12-12 · 安相善 ((株)M-Robo 代表)</p>
+<p><a target="_blank" rel="noopener" href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<h2>課題の概要と選択案内</h2>
+<p>拡張された魚データで重さを予測する線形回帰モデルをテーマに、以下の二つの課題のうち<strong>一つを選んで</strong>提出します。課題1は勾配降下法をコードで直接実習し、課題2は同じ技術が実際の特許でどう使われたかを分析して、提案書と明細書の草案を書きます。どちらも学習率・バッチ・エポックと、コスト曲面の最適点を説明できる必要があります。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>課題1. アルゴリズム</th>
+<th>課題2. 提案書</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>こんな学生に</td>
+<td>Pythonコードを実行・修正できる学生</td>
+<td>コードを書くのが難しい学生</td>
+</tr>
+<tr>
+<td>やること</td>
+<td>提供された Colab の開始コードに続けて、線形回帰・勾配降下法の実験を行い、3次元のコスト曲面を描く</td>
+<td>KIPRISで関連特許を探して分析し、提供された図を読み解いたうえで、特許出願明細書の草案を書く</td>
+</tr>
+<tr>
+<td>提出物</td>
+<td>Colabの共有リンク＋解答文書</td>
+<td>提案書（3ページ以内）＋明細書の草案</td>
+</tr>
+<tr>
+<td>文書形式</td>
+<td>マークダウン、HTML、HWPX、DOCXのいずれでも可</td>
+<td>マークダウン、HTML、HWPX、DOCXのいずれでも可</td>
+</tr>
+<tr>
+<td>ファイル形式</td>
+<td>問わない</td>
+<td>問わない</td>
+</tr>
+</tbody>
+</table>
+<p>二つの課題を一緒に出しても、採点するのは一つだけです。提出期限と配点は講義のお知らせに従ってください。</p>
+<h2>共通条件</h2>
+<p>二つの課題とも同じデータと同じ定義を使います。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>データ</td>
+<td>講義リポジトリ <code>data/fish_market_x10.csv</code> — Kaggle Fish Market の159匹を種別の平均・分散を保ったまま10倍に拡張した1,590行（整理後 1,554匹）</td>
+</tr>
+<tr>
+<td>モデル</td>
+<td>線形回帰（予測対象: 重さ <code>weight_g</code>、特徴: 長さ3つ・高さ・厚さ）</td>
+</tr>
+<tr>
+<td>コスト関数（Cost）</td>
+<td>MSE（報告するときは解釈のため RMSE を g 単位で併記してもよい）</td>
+</tr>
+<tr>
+<td>random_state</td>
+<td>50 — データ分割、ミニバッチのシャッフル、重みの初期化すべてに使用</td>
+</tr>
+<tr>
+<td>学習:評価 分割</td>
+<td>8:2、同じ元データから拡張された行（<code>seed_id</code>）は片方にだけ</td>
+</tr>
+<tr>
+<td>特徴の前処理</td>
+<td>学習データで合わせた StandardScaler で標準化（課題1の4番の比較実験は例外）</td>
+</tr>
+</tbody>
+</table>
+<p>MSE の定義は次のとおりです。n はデータ数、ŷ は予測値です。</p>
+<div class="math">\[J(\mathbf{w}, b) = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat{y}_i\right)^2, \qquad \hat{y}_i = b + \mathbf{w}^{\top}\mathbf{x}_i\]</div>
+<h2>課題1. アルゴリズム — 勾配降下法の実習（Colab）</h2>
+<p>提供された開始コードに続けて線形回帰モデルを作り、勾配降下法で再度学習しながら、学習率・バッチ・エポックの役割を確かめ、その過程を3次元のコスト曲面上に表示します。</p>
+<h3>1. データの準備（開始コード提供）</h3>
+<p>データの読み込みから学習/評価の分割までは、提供する Colab の開始コードに入っています。学生は開始コードを自分の Google Drive にコピーし、上から実行した後、下の2番（基準モデル）から続けて作成します。</p>
+<p>開始コードを開く: <a target="_blank" rel="noopener" href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb">Colab で開く</a> · <a target="_blank" rel="noopener" href="https://github.com/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb">GitHub で見る</a>. 開いたら「ファイル → ドライブにコピーを保存」を押して、自分のコピーで作業します。</p>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>開始コードがすること</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>読み込み</td>
+<td>ahnboat.xyz の <a target="_blank" rel="noopener" href="https://github.com/adminmrobo/Fish_Market_Data_Machine_Learning">Fish Market Data で簡単に学ぶ機械学習</a> 研究室の拡張データ。講義リポジトリ（ml_project_lab）にコミットされた <code>data/fish_market_x10.csv</code> を raw アドレスから読み込む</td>
+<td>1,590行（Kaggle Fish Market の159匹を種別の平均・分散を保って10倍に拡張）</td>
+</tr>
+<tr>
+<td>整理</td>
+<td>重さが0の行と完全に同じ重複行を除く</td>
+<td>1,554匹</td>
+</tr>
+<tr>
+<td>変数の定義</td>
+<td>目的変数 y = <code>weight_g</code>(g)、特徴 X = <code>length1_cm</code>, <code>length2_cm</code>, <code>length3_cm</code>, <code>height_cm</code>, <code>width_cm</code>（<code>species</code>, <code>source</code> は使わない）</td>
+<td>X 1,554×5</td>
+</tr>
+<tr>
+<td>分割</td>
+<td><code>seed_id</code>（同じ元データから拡張されたまとまり）単位で GroupShuffleSplit、test_size=0.2、random_state=50</td>
+<td>学習1,241行、評価313行、重なるまとまりは0個</td>
+</tr>
+</tbody>
+</table>
+<p>課題で引き続き使う変数は <code>X_train</code>, <code>X_test</code>, <code>y_train</code>, <code>y_test</code>, <code>FEATURES</code>, <code>RANDOM_STATE</code> です。同じ元データ由来の行が学習と評価に分かれると、評価の MSE が実際より良く出るため、分割方法は変えないでください。</p>
+<h3>2. 基準モデルと係数の移動実験</h3>
+<p>sklearn の LinearRegression で求めた係数を正解（基準点）とし、その係数をわざと少しずつ変えて MSE がどう増えるかを確認します。</p>
+<ol>
+<li>標準化した学習データで LinearRegression を学習させる。</li>
+<li>切片と5つの係数を入れた回帰式を出力する。形式は <code>Weight = b + w1·Length1 + w2·Length2 + w3·Length3 + w4·Height + w5·Width</code> で、各特徴は標準化した値。</li>
+<li>学習データの MSE と評価データの MSE を併記する。</li>
+<li>切片はそのままにして、5つの係数をまとめて比率で変える。各係数に (1 + δ) を掛け、δ は −0.10 から +0.10 まで 0.01 刻みの21個の値を使う。</li>
+<li>x軸を δ、y軸を MSE として、下げる側（δ &lt; 0）と上げる側（δ &gt; 0）を一つのグラフに描く。学習 MSE と評価 MSE を二本の線で重ね、δ = 0 を示す。</li>
+</ol>
+<div class="math">\[w_j(\delta) = (1 + \delta)\, w_j, \qquad \delta = -0.10, -0.09, \ldots, +0.10\]</div>
+<p>係数を比率で変える理由がある。標準化した特徴の係数は数十〜数百 g の単位なので、0.01 をそのまま足し引きすると MSE はほとんど変わらない。そのため 0.01 刻みを係数の1%刻みとした。</p>
+<p>レポートで答える問い</p>
+<ul>
+<li>学習 MSE 曲線の底はなぜ δ = 0 に来るのか？</li>
+<li>評価 MSE 曲線の底は δ = 0 からずれることがある。その理由は何か？</li>
+<li>曲線が U 字型（2次曲線）になる理由を MSE の式で説明せよ。</li>
+</ul>
+<h3>3. 勾配降下法: 学習率・バッチ・エポック</h3>
+<p>勾配降下法は NumPy で直接実装する。コストは MSE で、重みと切片は0から出発する。一回修正するたびに、下の勾配をミニバッチ B 個で計算し、学習率 η だけ下る。</p>
+<div class="math">\[\frac{\partial J}{\partial \mathbf{w}} = -\frac{2}{B}\sum_{i \in \text{batch}} \left(y_i - \hat{y}_i\right)\mathbf{x}_i, \qquad \frac{\partial J}{\partial b} = -\frac{2}{B}\sum_{i \in \text{batch}} \left(y_i - \hat{y}_i\right)\]</div>
+<div class="math">\[\mathbf{w} \leftarrow \mathbf{w} - \eta \frac{\partial J}{\partial \mathbf{w}}, \qquad b \leftarrow b - \eta \frac{\partial J}{\partial b}\]</div>
+<h4>3-1. 学習率</h4>
+<p>バッチは学習データ全体、エポックは200に固定し、学習率だけを変える。5つの値は小さい幅から大きい幅へ 0.001, 0.01, 0.05, 0.1, 0.5 を使う。他の値を選んでもよいが、5つのうち一つは発散する値であること。</p>
+<ul>
+<li>5つの学習曲線を一つのグラフに描く。y軸は学習 MSE で、値の幅が大きければ対数軸を使う。</li>
+<li>LinearRegression の学習 MSE を横の破線で引く。</li>
+</ul>
+<h4>3-2. バッチサイズ</h4>
+<p>学習率は0.01、エポックは100に固定し、バッチサイズを1（確率的勾配降下法）、32（ミニバッチ）、全体（バッチ勾配降下法）に変える。毎エポックで random_state=50 により順序をシャッフルする。</p>
+<ul>
+<li>同じ結果を二つの x 軸で描く。(ア) x軸 = エポック、(イ) x軸 = 反復回数（重みを修正した回数）。</li>
+</ul>
+<h4>3-3. エポック</h4>
+<p>3-1 と 3-2 の曲線で、MSE がそれ以上減らなくなるエポックを見つけて書く。そのエポックで得た係数を、2番の LinearRegression の係数と表で並べて比べる。</p>
+<p>レポートで答える問い</p>
+<ul>
+<li>学習曲線の x 軸は何か？ エポックと反復回数の違いを説明し、二つの値が等しくなる場合を書く。さらに、1エポックあたりの反復回数を学習データ数とバッチサイズで表す。</li>
+<li>発散した学習率は、なぜ発散したのか？</li>
+<li>バッチが小さいほど曲線がなぜギザギザになるのか？ バッチが小さいと、どんな点が有利か？</li>
+<li>勾配降下法で得た係数が LinearRegression の係数と同じになる、または異なる理由は何か？</li>
+</ul>
+<h3>4. 特徴工学と3次元コスト曲面</h3>
+<p>コスト曲面を3次元で描くには、動く係数が二つ必要です（x軸 w1、y軸 w2、z軸 MSE）。そこで特徴工学によりモデルを二つの特徴に絞り、特徴の尺度を変えたときに曲面がどう変わるかを見ます。</p>
+<ol>
+<li>二つの特徴だけを使うモデル <code>Weight = b + w1·x1 + w2·x2</code> を作る。</li>
+<li>特徴量から平均を引いておく(中心化)と、最適な切片は常に重みの平均になる。したがって b を学習データの重みの平均に固定し、w1、w2だけを動かす。</li>
+<li>以下の三つの場合それぞれについて、(ア) 3次元曲面、(イ) 等高線図を描く。両方の図に、勾配降下法が (0, 0) から出発して通った経路を点と線で重ね、LinearRegression で求めた最適点を星印で示す。</li>
+<li>学習率は場合ごとに発散しない値を選び、その値を書く。バッチは学習データ全体にする。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>場合</th>
+<th>二つの特徴</th>
+<th>特徴の処理</th>
+<th>見せたいこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Length3, Height</td>
+<td>中心化のみ（単位 cm のまま）</td>
+<td>尺度が違うときの曲面と経路</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Length3, Height</td>
+<td>標準化</td>
+<td>標準化が曲面と経路をどう変えるか</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Length1, Length3</td>
+<td>標準化</td>
+<td>互いにほぼ同じ二つの特徴（多重共線性）の曲面</td>
+</tr>
+</tbody>
+</table>
+<p>レポートで答える問い</p>
+<ul>
+<li>最適点は曲面のどこにあり、その点での傾きはいくらか？ 勾配降下法が到達した点は LinearRegression の解と同じか？</li>
+<li>線形回帰の MSE 曲面には最低点がいくつあるか？ その理由を曲面の形（下に凸の器）で説明せよ。</li>
+<li>A と B で等高線の形（細長い楕円か円か）と経路（ジグザグか直線か）はどう違うか？ 到達までにかかったエポック数も比べよ。</li>
+<li>C の底はどんな形か？ 二つの特徴の相関係数を求め、底が長く平らだと係数がなぜ不安定になるのか説明せよ。</li>
+</ul>
+<h3>5. 課題1の提出物</h3>
+<p>提出物は Colab ノートの共有リンクと回答文書の二つです。</p>
+<h4>1) Colab ノートの共有リンク</h4>
+<ul>
+<li>☐ 開始コードに続けて、課題1の2〜4番を作成したノート。</li>
+<li>☐ 「ランタイム → すべて実行」で最初から最後まで再実行し、出力が残った状態で保存した。random_state=50 なので、再実行しても同じ結果になるはず。</li>
+<li>☐ 共有設定を「リンクを知っている全員 — 閲覧者」に変えた。</li>
+<li>☐ <strong>共有の確認（必須）:</strong> ログインしていないブラウザ（シークレットウィンドウ）でリンクを開き、ノートと出力が見えることを直接確認した。開けないリンクは採点できない。</li>
+</ul>
+<h4>2) 回答文書</h4>
+<p>形式は自由。マークダウン（.md）、HTML、HWPX、DOCX のいずれかで出す。ファイル形式は問わない。文書の一番上に 1) の Colab 共有リンクを書く。</p>
+<ul>
+<li>☐ グラフ（ノートで描いた図を画像にして貼る）<ul>
+<li>2番: MSE と δ の関係グラフ1つ</li>
+<li>3-1番: 学習率ごとの学習曲線1つ</li>
+<li>3-2番: バッチごとの学習曲線2つ（エポック軸、反復回数軸）</li>
+<li>4番: 場合 A・B・C それぞれ 3次元曲面と等高線の図各1つ</li>
+</ul>
+</li>
+<li>☐ 2番の回帰式、3-3番の係数比較表</li>
+<li>☐ 各段階の「レポートで答える問い」の答え: 問いごとに2〜4文</li>
+</ul>
+<h2>課題2. 提案書 — 特許で見る勾配降下法</h2>
+<p>課題1と同じ技術（線形回帰、勾配降下法、学習率・バッチ・エポック）が実際の特許でどんな問題をどう解いたかを分析し、それをもとに自分の発明の特許出願明細書の草案を書く。コードは書かない。</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1部</td>
+<td>関連特許2〜3件の分析</td>
+<td>2ページ以内</td>
+</tr>
+<tr>
+<td>2部</td>
+<td>提供された図1〜3の解釈</td>
+<td>1ページ以内</td>
+</tr>
+<tr>
+<td>3部</td>
+<td>特許出願明細書の草案 + 先行特許の対比表</td>
+<td>分量制限なし（3ページ制限から除外）</td>
+</tr>
+</tbody>
+</table>
+<h3>1. 第1部 — 関連特許の分析</h3>
+<p>KIPRIS（<a target="_blank" rel="noopener" href="https://www.kipris.or.kr">www.kipris.or.kr</a>）で関連特許を探し、2〜3件を分析する。そのうち1件以上は学習率・バッチ・エポック・コスト関数を扱う特許、1件以上は魚の重さ・大きさの推定のように計測値から重さを予測する特許を選ぶ。</p>
+<ul>
+<li>検索語の例: 魚体重推定、魚類形質測定、学習率調整、適応的学習率、バッチサイズ、早期終了、損失関数</li>
+<li>特許ごとに下の表を一つ埋める。Google Patents で探してもよいが、出願番号は必ず書くこと。出願番号のない特許は分析として認めない。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>書く内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本情報</td>
+<td>出願番号、出願人、発明の名称、出願日、登録の有無</td>
+</tr>
+<tr>
+<td>解決しようとした課題</td>
+<td>その発明が出る前に何が問題だったか</td>
+</tr>
+<tr>
+<td>解決手段</td>
+<td>請求項1を自分の言葉で2〜3文に書き換える</td>
+</tr>
+<tr>
+<td>効果</td>
+<td>その結果、何がよくなったか</td>
+</tr>
+<tr>
+<td>課題1との関連</td>
+<td>コスト関数、学習率、バッチ、エポック、特徴のどれに当たり、どう使われたか</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 第2部 — 図の解釈</h3>
+<p>以下の図1〜3は、課題1と同じデータ・同じ分割（random_state=50）で計算した実際の結果です。図を見て4つの質問にそれぞれ3〜5文で答えてください。</p>
+<figure><img src="w15_figures/fig1_cost_surface_3d.png" alt="図1. Length3・Heightを標準化したモデルの3次元コスト曲面と勾配降下の経路" loading="lazy"></figure>
+<figure><img src="w15_figures/fig2_contours_abc.png" alt="図2. 場合A・B・Cの等高線と勾配降下の経路" loading="lazy"></figure>
+<figure><img src="w15_figures/fig3_learning_curves.png" alt="図3. 学習率5通りの学習曲線" loading="lazy"></figure>
+<ol>
+<li>図1で最適点は曲面のどこにあり、その点での傾きはいくらか？勾配降下法がたどり着いた点と最適点は同じか？</li>
+<li>図2のAとBは同じ2つの特性（Length3、Height）ですが、発散しない学習率が標準化前は0.00354、標準化後は0.264で、約75倍の差があります。等高線の形と結びつけてその理由を説明してください。</li>
+<li>図2のCは100エポックを過ぎても最適点に届きませんでした。2つの特性（Length1、Length3）の相関係数0.99と谷の形を結びつけて説明してください。</li>
+<li>図3で学習率0.5はなぜ発散し、0.001は200エポック後もなぜまだ下がり続けているのですか？この図のx軸は何ですか？</li>
+</ol>
+<h3>3. 第3部 — 特許出願明細書の草案</h3>
+<p>第1部で分析した特許を先行技術とし、それより改良された自分の発明の明細書草案を書いてください。以下の項目をこの順序で備えます。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>書く内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>発明の名称</td>
+<td>何をする装置・方法かがわかるように</td>
+</tr>
+<tr>
+<td>技術分野</td>
+<td>一文で</td>
+</tr>
+<tr>
+<td>背景技術</td>
+<td>第1部の先行特許を出願番号とともに引用し、残っている問題を書く</td>
+</tr>
+<tr>
+<td>解決しようとした課題</td>
+<td>先行特許が解けなかった問題</td>
+</tr>
+<tr>
+<td>課題の解決手段</td>
+<td>構成要素と処理ステップ</td>
+</tr>
+<tr>
+<td>発明の効果</td>
+<td>何がどれだけ改善されるか</td>
+</tr>
+<tr>
+<td>図面の簡単な説明</td>
+<td>図面1枚以上（手描き・写真も可）</td>
+</tr>
+<tr>
+<td>特許請求の範囲</td>
+<td>独立項1個、従属項2〜3個</td>
+</tr>
+<tr>
+<td>先行特許との対比表</td>
+<td>先行特許と自分の発明を構成要素ごとに比較した表</td>
+</tr>
+</tbody>
+</table>
+<p>特許になる発明の条件も守ります。勾配降下法や学習率のような計算方法そのものは特許になりにくいです。特許庁はコンピュータ関連発明について、プログラムの情報処理がハードウェアを用いて具体的に実現されることを求めます。そのため、カメラ・センサ・サーバのような具体的な装置と組み合わせて書いてください。請求項は、方法（処理ステップ）、装置（機能要素）、プログラムを記録した媒体のいずれかの形で書きます。</p>
+<h3>4. 守るべきこと</h3>
+<ul>
+<li>AIは資料調査とアイデア構想までにとどめます。文章・表・図面は自分で書き、描きます。</li>
+<li>特許の文をそのまま写さないでください。どうしても引用する場合は、かぎ括弧と出願番号を付けます。</li>
+<li>提出物をGitHubやブログなどの公開場所に載せないでください。公開されると自分のアイデアの新規性が失われるおそれがあります。</li>
+</ul>
+<h3>5. 課題2の提出物</h3>
+<ul>
+<li>☐ 提案書1ファイル（Markdown・HTML・HWPX・DOCXのいずれでも可、ファイル形式は問いません）：第1部と第2部を合わせて3ページ以内、第3部はその後ろに付けます。</li>
+<li>☐ 第1部：特許2〜3件、件ごとに分析表1つと出願番号</li>
+<li>☐ 第2部：質問4つへの答え</li>
+<li>☐ 第3部：明細書草案の9項目、請求項（独立項1個＋従属項2〜3個）、図面1枚以上、先行特許との対比表</li>
+</ul></main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}]})"></script>
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w15_final_gd_assignment", "nodes": [{"id": "lab:concept/epoch", "type": "Concept", "label": {"ko": "에포크", "en": "epoch", "ja": "エポック"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "훈련 데이터 전체를 한 번 다 보기."}}, {"id": "lab:concept/learning-rate", "type": "Term", "label": {"ko": "학습률", "en": "Learning rate", "ja": "学習率"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 나무의 예측을 반영하는 배수."}}, {"id": "lab:metric/mse", "type": "Concept", "label": {"ko": "MSE", "en": "mean squared error"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "평균 제곱 오차. 큰 오차에 민감."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:method/standardization", "type": "Method", "label": {"ko": "표준화", "en": "standardization", "ja": "標準化"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다."}}, {"id": "lab:concept/batch-size", "type": "Concept", "label": {"ko": "배치 크기", "en": "batch size", "ja": "バッチサイズ"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "기울기를 계산할 때 보는 데이터 수."}}, {"id": "lab:concept/random-state", "type": "Concept", "label": {"ko": "random_state (시작 번호)", "en": "random seed (random_state)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다."}}, {"id": "lab:concept/feature-engineering", "type": "Concept", "label": {"ko": "특성공학(PolynomialFeatures)", "en": "feature engineering"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원시 데이터에서 모델이 더 잘 배우도록 특성을 새로 만들거나 바꾸는 과정."}}, {"id": "lab:dataset/fish-market", "type": "Dataset", "label": {"ko": "Fish Market(도미 35·빙어 14)", "en": "Fish Market (bream 35, smelt 14)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "도미와 빙어의 길이(cm)·무게(g) 실측값. 교안 실습 데이터."}}, {"id": "lab:concept/weight", "type": "Concept", "label": {"ko": "가중치", "en": "Weight", "ja": "重み"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "dl", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "문항마다 다르게 주는 무게."}}, {"id": "lab:concept/baseline", "type": "Concept", "label": {"ko": "기준 모델", "en": "Baseline model"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "큰 모델과 비교할 단순한 출발 모델 (TF-IDF + 로지스틱 회귀)"}}, {"id": "lab:concept/contour-line", "type": "Concept", "label": {"ko": "등고선", "en": "Contour line"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "높이(목표 값)가 같은 점을 이은 선."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/learning-curve", "type": "Concept", "label": {"ko": "학습 곡선", "en": "Learning curve"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습 장 수 2·4·8·16·600에서 정확도 0.695·0.820·0.850·1.000·1.000."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient", "type": "Topic", "label": {"ko": "그래디언트(∇)", "en": "Gradient (nabla)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/generalization", "type": "Topic", "label": {"ko": "일반화·과적합", "en": "Generalization and overfitting"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/epoch", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:metric/mse", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/standardization", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/batch-size", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/random-state", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/feature-engineering", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:dataset/fish-market", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/weight", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/contour-line", "p": "lab:broader", "o": "lab:topic/gradient", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-curve", "p": "lab:broader", "o": "lab:topic/generalization", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:hasPart", "o": "lab:concept/learning-rate", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:metric/mse", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/learning-rate", "p": "lab:prerequisiteOf", "o": "lab:concept/batch-size", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/batch-size", "p": "lab:prerequisiteOf", "o": "lab:concept/epoch", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:concept/epoch"},{"@id":"lab:concept/learning-rate"},{"@id":"lab:metric/mse"},{"@id":"lab:method/gradient-descent"},{"@id":"lab:term/google-colab"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/epoch","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에포크","@language":"ko"},{"@value":"epoch","@language":"en"}],"skos:definition":[{"@value":"훈련 데이터 전체를 한 번 다 보기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/learning-rate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"학습률","@language":"ko"},{"@value":"Learning rate","@language":"en"}],"skos:definition":[{"@value":"새 나무의 예측을 반영하는 배수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}],"lab:prerequisiteOf":[{"@id":"lab:concept/batch-size"}]},{"@id":"lab:metric/mse","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"MSE","@language":"ko"},{"@value":"mean squared error","@language":"en"}],"skos:definition":[{"@value":"평균 제곱 오차. 큰 오차에 민감.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:hasPart":[{"@id":"lab:concept/learning-rate"}],"lab:relatedTo":[{"@id":"lab:metric/mse"}],"skos:related":[{"@id":"lab:metric/mse"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:method/standardization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"표준화","@language":"ko"},{"@value":"standardization","@language":"en"}],"skos:definition":[{"@value":"길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:concept/batch-size","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배치 크기","@language":"ko"},{"@value":"batch size","@language":"en"}],"skos:definition":[{"@value":"기울기를 계산할 때 보는 데이터 수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}],"lab:prerequisiteOf":[{"@id":"lab:concept/epoch"}]},{"@id":"lab:concept/random-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"random_state (시작 번호)","@language":"ko"},{"@value":"random seed (random_state)","@language":"en"}],"skos:definition":[{"@value":"무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/feature-engineering","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특성공학(PolynomialFeatures)","@language":"ko"},{"@value":"feature engineering","@language":"en"}],"skos:definition":[{"@value":"원시 데이터에서 모델이 더 잘 배우도록 특성을 새로 만들거나 바꾸는 과정.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:dataset/fish-market","@type":["lab:Dataset","schema:Dataset"],"skos:prefLabel":[{"@value":"Fish Market(도미 35·빙어 14)","@language":"ko"},{"@value":"Fish Market (bream 35, smelt 14)","@language":"en"}],"skos:definition":[{"@value":"도미와 빙어의 길이(cm)·무게(g) 실측값. 교안 실습 데이터.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/weight","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치","@language":"ko"},{"@value":"Weight","@language":"en"}],"skos:definition":[{"@value":"문항마다 다르게 주는 무게.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:concept/baseline","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준 모델","@language":"ko"},{"@value":"Baseline model","@language":"en"}],"skos:definition":[{"@value":"큰 모델과 비교할 단순한 출발 모델 (TF-IDF + 로지스틱 회귀)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/contour-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"등고선","@language":"ko"},{"@value":"Contour line","@language":"en"}],"skos:definition":[{"@value":"높이(목표 값)가 같은 점을 이은 선.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient"}],"skos:broader":[{"@id":"lab:topic/gradient"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/learning-curve","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"학습 곡선","@language":"ko"},{"@value":"Learning curve","@language":"en"}],"skos:definition":[{"@value":"학습 장 수 2·4·8·16·600에서 정확도 0.695·0.820·0.850·1.000·1.000.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/generalization"}],"skos:broader":[{"@id":"lab:topic/generalization"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/gradient","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래디언트(∇)","@language":"ko"},{"@value":"Gradient (nabla)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/generalization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"일반화·과적합","@language":"ko"},{"@value":"Generalization and overfitting","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第15週 期末課題 — 勾配降下法で魚の重さを予測する · 課題案内", "number": "08", "series": "機械学習プロジェクト AI ソフトウェア研究所 — 15階建て講義の解説", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/epoch", "lab:concept/learning-rate", "lab:metric/mse", "lab:method/gradient-descent", "lab:term/google-colab"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_assignment.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["ja"], "translationOf": "w15_final_gd_assignment.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w07_midterm_travel_insurance_claim.html", "en": "w07_midterm_travel_insurance_claim.en.html", "zh": "w07_midterm_travel_insurance_claim.zh.html", "ja": "w07_midterm_travel_insurance_claim.ja.html", "uz": "w07_midterm_travel_insurance_claim.uz.html", "ru": "w07_midterm_travel_insurance_claim.ru.html", "vi": "w07_midterm_travel_insurance_claim.vi.html"}, "cur": "uz", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayohat sug'urtasi da'vo (Claim) bashorati · topshiriq yo'riqnomasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F3;
+  --paper-2:#E3E9EB;
+  --paper-3:#D8E0E3;
+  --ink:#131C24;
+  --ink-2:#41525C;
+  --ink-3:#6C7C85;
+  --petrol:#1D3B45;
+  --petrol-2:#2C5563;
+  --rule:#B6C4CA;
+  --rule-soft:#CBD6DA;
+  --carbon:#C21E56;
+  --carbon-soft:rgba(194,30,86,.09);
+
+  --disp:'Gowun Batang', 'Nanum Myeongjo', serif;
+  --body:'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono:'IBM Plex Mono', 'D2Coding', monospace;
+
+  --pad:clamp(20px,4.5vw,64px);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.75;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  background-image:
+    linear-gradient(rgba(29,59,69,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,59,69,.035) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-0.02em;line-height:1.28;margin:0;}
+p{margin:0 0 1em;}
+a{color:var(--petrol-2);text-underline-offset:3px;}
+code,kbd,samp{font-family:var(--mono);font-size:.92em;}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+section{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--rule);}
+section:first-of-type{border-top:none;}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--petrol);
+  color:#E9F0F2;
+  position:relative;
+  overflow:hidden;
+  border-bottom:3px solid var(--carbon);
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(34px,6vw,66px);padding-bottom:clamp(34px,6vw,62px);}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:clamp(28px,4vw,56px);align-items:start;}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:#8FB3BE;margin:0 0 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.eyebrow::after{content:"";height:1px;background:#4A7382;flex:1;min-width:24px;}
+.hero h1{
+  font-size:clamp(29px,4.6vw,51px);
+  color:#fff;margin:0 0 18px;line-height:1.24;
+}
+.hero h1 .l2{display:block;}
+.hero h1 em{font-style:normal;color:#F2A8C2;}
+.hero .lede{
+  font-size:clamp(15px,1.6vw,18px);color:#BFD3D9;max-width:56ch;font-weight:300;margin-bottom:28px;
+}
+.facts{list-style:none;margin:0;padding:0;font-size:14.5px;}
+.facts li{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px dotted #4A7382;}
+.facts li:last-child{border-bottom:none;}
+.facts .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8FB3BE;flex:0 0 108px;padding-top:3px;}
+.facts .v{color:#EAF2F4;font-weight:500;}
+.facts .v strong{color:#fff;}
+.facts .v .note{display:block;font-weight:300;font-size:13px;color:#9EBBC4;font-family:var(--body);}
+
+/* stamp */
+.stamp{
+  margin-top:26px;display:inline-block;
+  border:2.5px solid #F2A8C2;color:#F2A8C2;
+  padding:9px 16px 10px;border-radius:3px;
+  font-family:var(--mono);letter-spacing:.06em;
+  transform:rotate(-1.6deg);
+  box-shadow:inset 0 0 0 1px rgba(242,168,194,.35);
+  line-height:1.35;
+}
+.stamp .st-top{font-size:10.5px;letter-spacing:.26em;display:block;text-transform:uppercase;}
+.stamp .st-date{font-size:19px;font-weight:600;display:block;}
+
+/* imbalance panel */
+.imb{
+  background:rgba(255,255,255,.055);
+  border:1px solid #4A7382;
+  padding:20px 20px 18px;
+  border-radius:2px;
+}
+.imb .imb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB3BE;margin:0 0 14px;}
+.dots{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin-bottom:16px;}
+.dot{aspect-ratio:1;border-radius:1px;background:#5B8593;}
+.dot.claim{background:#F2A8C2;}
+.imb .imb-num{font-family:var(--mono);font-size:clamp(30px,4.4vw,42px);font-weight:600;color:#fff;line-height:1;margin:0;}
+.imb .imb-sub{font-size:13px;color:#BFD3D9;font-weight:300;margin:8px 0 0;}
+.imb .imb-sub b{font-family:var(--mono);font-weight:500;color:#fff;}
+
+/* ---------- ticker ---------- */
+.ticker{
+  background:var(--carbon);color:#fff;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker .wrap{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;text-align:center;}
+.ticker span{opacity:.95;}
+.ticker span::before{content:"✕";margin-right:8px;opacity:.6;font-size:10px;}
+
+/* ---------- section head ---------- */
+.sec-head{margin-bottom:34px;}
+.sec-no{
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--carbon);
+  text-transform:uppercase;display:block;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(23px,3.1vw,34px);}
+.sec-head .desc{color:var(--ink-2);max-width:68ch;margin-top:12px;font-size:15.5px;}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto;margin:0 0 8px;border:1px solid var(--rule);background:#fff;}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px;}
+caption{
+  caption-side:top;text-align:left;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  padding:11px 14px 9px;background:var(--paper-2);border-bottom:1px solid var(--rule);
+}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top;}
+thead th{background:var(--paper-2);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:nth-child(even){background:rgba(29,59,69,.022);}
+td.num,th.num{font-family:var(--mono);text-align:right;}
+.mono{font-family:var(--mono);font-size:.94em;}
+.tbl-note{font-size:13.5px;color:var(--ink-3);margin:10px 0 0;}
+
+/* ---------- clauses ---------- */
+.clause{
+  display:grid;grid-template-columns:74px 1fr;gap:clamp(16px,3vw,34px);
+  padding:clamp(24px,3.4vw,38px) 0;border-top:1px solid var(--rule);
+}
+.clause:first-of-type{border-top:none;padding-top:0;}
+.clause .spine{
+  font-family:var(--mono);text-align:center;
+  border-right:1px solid var(--rule);padding-right:clamp(8px,1.5vw,16px);
+}
+.clause .spine .no{font-size:26px;font-weight:600;color:var(--carbon);display:block;line-height:1;}
+.clause .spine .lab{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);display:block;margin-top:7px;}
+.clause h3{font-size:clamp(19px,2.3vw,25px);margin-bottom:14px;}
+.clause .body{max-width:74ch;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  border:1px solid var(--petrol-2);color:var(--petrol);
+  padding:3px 9px;border-radius:99px;background:rgba(29,59,69,.05);
+}
+.chip.ban{border-color:var(--carbon);color:var(--carbon);background:var(--carbon-soft);}
+.field{list-style:none;margin:0;padding:0;}
+.field li{position:relative;padding:9px 0 9px 27px;border-bottom:1px dotted var(--rule);font-size:15px;}
+.field li:last-child{border-bottom:none;}
+.field li::before{content:"□";position:absolute;left:1px;top:8px;font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--carbon);}
+
+/* callout */
+.callout{
+  border-left:3px solid var(--carbon);background:var(--carbon-soft);
+  padding:16px 20px;margin:22px 0 0;font-size:14.5px;color:#5C1029;
+}
+.callout .ct{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--carbon);}
+.callout ul{margin:0;padding-left:18px;}
+.callout li{margin:4px 0;}
+
+/* ---------- code ---------- */
+.code-block{margin:0 0 18px;border:1px solid var(--rule);background:#101A21;border-radius:2px;overflow:hidden;}
+.code-block .cb-head{
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  padding:9px 14px;background:#16242C;border-bottom:1px solid #2B3D47;
+}
+.code-block .cb-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#7FA3AE;}
+.code-block pre{
+  margin:0;padding:16px 16px 18px;overflow-x:auto;
+  font-family:var(--mono);font-size:13px;line-height:1.72;color:#DCE7EA;
+  background:#101A21;
+}
+.code-block pre .c{color:#6F8B95;}
+.code-block pre .s{color:#F2A8C2;}
+.code-block pre .k{color:#9BD1C4;font-weight:500;}
+.copy{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  background:transparent;color:#7FA3AE;border:1px solid #35505C;
+  padding:4px 10px;border-radius:2px;cursor:pointer;transition:.15s;
+}
+.copy:hover{color:#fff;border-color:#8FB3BE;background:#22343D;}
+.copy:focus-visible{outline:2px solid #F2A8C2;outline-offset:2px;}
+.copy.done{color:#9BD1C4;border-color:#9BD1C4;}
+
+/* prompt block variant */
+.prompt-block pre{max-height:none;white-space:pre-wrap;word-break:break-word;}
+
+/* ---------- checklist ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 34px;}
+.check{
+  display:flex;gap:12px;align-items:flex-start;padding:11px 0;
+  border-bottom:1px dotted var(--rule);cursor:pointer;font-size:15px;user-select:none;
+}
+.check input{appearance:none;flex:0 0 17px;width:17px;height:17px;margin-top:5px;
+  border:1.5px solid var(--petrol-2);background:#fff;cursor:pointer;position:relative;}
+.check input:checked{background:var(--carbon);border-color:var(--carbon);}
+.check input:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:12px;line-height:14px;text-align:center;font-family:var(--mono);}
+.check input:focus-visible{outline:2px solid var(--carbon);outline-offset:2px;}
+.check span{transition:.15s;}
+.check input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--rule);}
+
+/* ---------- submit panel ---------- */
+.submit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.submit > div{background:#fff;padding:22px 20px;}
+.submit .st-lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:9px;}
+.submit .st-val{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.35;}
+.submit .st-sub{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.6;}
+.submit .hot .st-val{color:var(--carbon);}
+
+/* placeholder */
+.ph{
+  font-family:var(--mono);font-size:.88em;background:rgba(194,30,86,.08);
+  border:1px dashed var(--carbon);color:#8C1740;padding:1px 7px;border-radius:2px;
+  white-space:nowrap;
+}
+
+/* entrance — hero only, so body content is never JS-gated */
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.hero-grid > *{animation:rise .7s cubic-bezier(.2,.7,.3,1) both;}
+.hero-grid > *:nth-child(2){animation-delay:.12s;}
+.ticker .wrap{animation:rise .7s cubic-bezier(.2,.7,.3,1) .24s both;}
+
+footer{background:var(--petrol);color:#9EBBC4;padding:38px 0;font-size:13.5px;border-top:3px solid var(--carbon);}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+footer .mono{color:#DCE7EA;}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;}
+  .clause{grid-template-columns:52px 1fr;gap:16px;}
+  .clause .spine .no{font-size:20px;}
+  .facts .k{flex:0 0 84px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-grid > *,.ticker .wrap{animation:none;}
+  .dot{opacity:1;transform:none;}
+}
+@media print{
+  body{background:#fff;background-image:none;font-size:11.5pt;}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .hero::after{display:none;}
+  .hero h1,.hero .lede,.facts .v,.imb .imb-num{color:#000;}
+  .eyebrow,.facts .k,.imb .imb-cap{color:#555;}
+  .ticker{background:#eee;color:#000;}
+  .stamp{border-color:#000;color:#000;}
+  .dot{opacity:1;transform:none;background:#bbb;}
+  .dot.claim{background:#000;}
+  .hero-grid > *,.ticker .wrap{animation:none;}
+  section{break-inside:avoid;padding:22px 0;}
+  .clause{break-inside:avoid;}
+  footer{background:#fff;color:#000;}
+}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Sayohat sug'urtasi da'vo (Claim) bashorati · topshiriq yo'riqnomasi">
+<meta name="dc.title" content="Sayohat sug'urtasi da'vo (Claim) bashorati · topshiriq yo'riqnomasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Mashinali oʻqitish loyihasi AI dasturiy taʼminot tadqiqot markazi — 15 qavatli dars sharhi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w07_midterm_travel_insurance_claim.html"><link rel="alternate" hreflang="en" href="w07_midterm_travel_insurance_claim.en.html"><link rel="alternate" hreflang="zh-CN" href="w07_midterm_travel_insurance_claim.zh.html"><link rel="alternate" hreflang="ja" href="w07_midterm_travel_insurance_claim.ja.html"><link rel="alternate" hreflang="uz" href="w07_midterm_travel_insurance_claim.uz.html"><link rel="alternate" hreflang="ru" href="w07_midterm_travel_insurance_claim.ru.html"><link rel="alternate" hreflang="vi" href="w07_midterm_travel_insurance_claim.vi.html"><link rel="alternate" hreflang="x-default" href="w07_midterm_travel_insurance_claim.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Mashinali o'qitish loyihasi · topshiriq yo'riqnomasi</p>
+        <h1>Sayohat sug'urtasi <span class="l2"><em>da'vosi (Claim)</em> bashorati</span></h1>
+        <p class="lede">
+          63 326 ta yozuvda da'vo 927 ta. Har 67 ta da'vo qilmagan mijozga 1 ta da'vo qilgan mijoz to'g'ri keladigan keskin muvozanatsiz ma'lumotda tasnif modeli quriladi va bu modelni mustaqil HTML sifatida eksport qilish mumkinligi ham tekshiriladi.
+        </p>
+
+        <ul class="facts">
+          <li><span class="k">Fan</span><span class="v"><span class="ph">Fan nomini kiriting</span> <span class="note">Mas'ul o'qituvchi · guruh ham ko'rsatilsin</span></span></li>
+          <li><span class="k">Topshirish joyi</span><span class="v"><strong>Kiberkampus</strong> — topshiriq banneri<span class="note">Banner ochilishi: 2026.10.18 (yakshanba) kutilmoqda</span></span></li>
+          <li><span class="k">Muddat</span><span class="v"><strong>2026.10.31 (shanba) 23:59</strong> gacha<span class="note">Muddatdan keyin topshirilganlar hisobga olinmaydi</span></span></li>
+          <li><span class="k">Ball</span><span class="v"><span class="ph">Ball kiriting</span> <span class="note">Savollar bo'yicha ball jadvali e'londa</span></span></li>
+          <li><span class="k">Asosiy cheklov</span><span class="v">Ma'lumotni kengaytirish taqiqlanadi · 5-Fold kross-validatsiya majburiy<span class="note">Muvozanatsizlik faqat sinf og'irliklari va chegara sozlash bilan hal qilinadi</span></span></li>
+        </ul>
+
+        <div class="stamp">
+          <span class="st-top">Deadline</span>
+          <span class="st-date">2026.10.31 23:59</span>
+        </div>
+      </div>
+
+      <aside class="imb" aria-label="Sinf muvozanatsizligi vizualizatsiyasi">
+        <p class="imb-cap">Class imbalance</p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <p class="imb-num">1.46%</p>
+        <p class="imb-sub">Jami <b>63 326</b> tadan da'vo <b>927</b> ta.<br>Quyidagi panjardagi <b>68 ta nuqta</b> shu nisbatni aynan aks ettiradi — rangli nuqta har bir da'vo qilgan mijoz.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="wrap">
+    <span>SMOTE · oversampling taqiqlanadi</span>
+    <span>StratifiedKFold(n_splits=5)</span>
+    <span>Chegara faqat o'qitish ma'lumoti bilan</span>
+    <span>Faqat Accuracy bilan hisobot taqiqlanadi</span>
+    <span>Muddat 2026.10.31</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 00 데이터 개요 -->
+  <section id="data">
+    <div class="sec-head rv">
+      <span class="sec-no">00 — Data</span>
+      <h2>Ma'lumot umumiy ko'rinishi</h2>
+      <p class="desc">Quyidagi ko'rsatkichlar ma'lumot uchun. <strong>Topshiriqni boshlashdan oldin albatta o'z kodingiz chiqargan natija bilan qayta tekshiring</strong> va hisobotda o'zingiz tasdiqlagan qiymatlarni yozing.</p>
+    </div>
+
+    <div class="tbl-scroll rv">
+      <table>
+        <caption>Dataset summary</caption>
+        <tbody>
+          <tr><th scope="row">Maʼlumot</th><td>Sayohat sug'urtasi sotuvi va da'volari ma'lumoti (Travel Insurance)</td></tr>
+          <tr><th scope="row">Yuklash URL</th><td class="mono" style="word-break:break-all;">https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv</td></tr>
+          <tr><th scope="row">Oʻlcham</th><td><span class="mono">63 326</span> qator × <span class="mono">11</span> ustun</td></tr>
+          <tr><th scope="row">Bog'liq o'zgaruvchi</th><td><span class="mono">Claim</span> — <span class="mono">Yes</span> (sug'urta da'vosi) / <span class="mono">No</span> (da'vo yo'q)</td></tr>
+          <tr><th scope="row">Sinf taqsimoti</th><td>Da'vo yo'q <span class="mono">62 399</span> ta (98.54%) / da'vo <span class="mono">927</span> ta (<strong style="color:var(--carbon)">1.46%</strong>) → taxminan <strong>1 : 67</strong></td></tr>
+          <tr><th scope="row">Yetishmaydigan qiymatlar</th><td><span class="mono">Gender</span> <strong>71.23%</strong> (45 107 ta) — qolgan 10 ta ustunda yetishmaydigan qiymat yo'q</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-scroll rv">
+      <table>
+        <caption>Column dictionary</caption>
+        <thead><tr><th scope="col">Ustunlar</th><th scope="col">Tushuntirish</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Agency</td><td>str, sug'urta sotuvchisi</td></tr>
+          <tr><td class="mono">Agency Type</td><td>str, sotuvchi turi</td></tr>
+          <tr><td class="mono">Distribution Channel</td><td>str, sotuv kanali</td></tr>
+          <tr><td class="mono">Product Name</td><td>str, sotiladigan mahsulot turi</td></tr>
+          <tr><td class="mono">Duration</td><td>str, sug'urta muddati</td></tr>
+          <tr><td class="mono">Destination</td><td>str, sayohat davlati</td></tr>
+          <tr><td class="mono">Net Sales</td><td>int, sof marja</td></tr>
+          <tr><td class="mono">Commision (in value)</td><td>float, komissiya</td></tr>
+          <tr><td class="mono">Gender</td><td>str, jinsi</td></tr>
+          <tr><td class="mono">Age</td><td>int, yosh</td></tr>
+          <tr><td class="mono">Claim</td><td>Sug'urta da'vosi <strong>— bog'liq o'zgaruvchi</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 01~05 문제 -->
+  <section id="tasks">
+    <div class="sec-head rv">
+      <span class="sec-no">01 — 05 · Requirements</span>
+      <h2>Topshiriq savollari (5 ta)</h2>
+      <p class="desc">Har bir savol <strong>kod natijasi</strong> va <strong>yozma javob</strong>ni birga talab qiladi. Yozma javobda dalillarni jadval va raqamlar bilan keltiring.</p>
+    </div>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">01</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>Ma'lumotni kengaytirmasdan 5-Fold Validation bo'yicha aniqlikni hisoblash</h3>
+        <div class="chips">
+          <span class="chip ban">Kengaytirish taqiqlanadi</span>
+          <span class="chip">StratifiedKFold = 5</span>
+          <span class="chip">Kamida 2 ta model</span>
+        </div>
+        <ul class="field">
+          <li>Ma'lumotni kengaytirish (SMOTE, ADASYN, oversampling, sintetik ma'lumot yaratish va h.k.) <strong>umuman ishlatilmaydi</strong> — faqat asl ma'lumot ishlatiladi.</li>
+          <li>Natijalar <strong>5-Fold kross-validatsiya</strong> bo'yicha hisoblanadi. Faqat bir marta holdout natijasini topshirish ball kamaytiradi.</li>
+          <li>Kamida 2 ta tasnif modeli uchun <strong>har bir Fold bo'yicha 5 ta ball + o'rtacha ± standart og'ish</strong> jadvalda topshiriladi.</li>
+          <li>Accuracy <strong>dan tashqari</strong> Precision, Recall, F1 va ROC-AUC ham hisoblanadi.</li>
+          <li>Bu ma'lumotda <strong>faqat Accuracy bilan hisobot berish nima uchun xavfli</strong> ekanini raqamli dalil bilan yozing.</li>
+          <li>Muvozanatsizlikni "kengaytirmasdan" hal qilish uchun qanday usullar qo'llanganini aniq ko'rsating va asosini bayon qiling.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">02</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>Haqiqatan sug'urta da'vosi qilgan odamlar bo'yicha bashorat qilinganda aniqlik</h3>
+        <div class="chips">
+          <span class="chip">Shartli aniqlik</span>
+          <span class="chip">Ikki guruhni solishtirish</span>
+        </div>
+        <ul class="field">
+          <li>Haqiqiy <span class="mono">Claim = Yes</span> mijozlar <strong>faqat</strong> uchun model bashorat aniqligi hisoblanadi.</li>
+          <li>Xuddi shunday <span class="mono">Claim = No</span> mijozlar <strong>faqat</strong> uchun ham aniqlik hisoblanib, <strong>ikki qiymat yonma-yon solishtiriladi</strong>.</li>
+          <li>Ikki qiymat har biri qaysi <strong>shartli ehtimollik</strong> ekanini aniq ta'riflang va ularning 1-savoldagi umumiy aniqlik bilan bog'liqligini yozing.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">03</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>2-savol natijasidagi muammolarni aniqlash va yaxshilash takliflari</h3>
+        <div class="chips">
+          <span class="chip">Kamida 3 ta muammo</span>
+          <span class="chip">1:1 mos kelish</span>
+        </div>
+        <ul class="field">
+          <li>2-savol natijasini to'g'ridan-to'g'ri "model samaradorligi" sifatida hisobot qilganda <strong>kamida 3 ta muammo</strong>ni ko'rsating.</li>
+          <li>Har bir muammoga <strong>1:1 mos keladigan yaxshilash taklifi</strong>ni bering.</li>
+          <li>Har bir taklif (a) nima o'zgartirilishi, (b) nima uchun muammoni hal qilishi, (c) yaxshilashdan keyin <strong>qaysi ko'rsatkich bilan tekshirilishini</strong> o'z ichiga olishi kerak.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">04</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>Mustaqil HTML sifatida tarqatilganda 2-savol modelini shu holicha qo'llash mumkinmi</h3>
+        <div class="chips">
+          <span class="chip">Avval xulosa</span>
+          <span class="chip">Kamida 2 ta muqobil</span>
+        </div>
+        <ul class="field">
+          <li>O'qitilgan modelni tashqi serversiz <strong>yagona HTML fayl</strong>da ishlatmoqchi bo'lganda, 2-savol modelini joylashtirish muhitida <strong>shu holicha</strong> qo'llash mumkinmi — avval <strong>xulosani</strong> ayting va asosini ko'rsating.</li>
+          <li>O'qitish paytidagi ma'lumot taqsimoti va joylashtirish paytidagi kirish taqsimoti qanday farq qilishini va bu bashoratga qanday ta'sir qilishini yozing.</li>
+          <li>Brauzerda xulosa chiqarish uchun birga nima eksport qilinishi kerakligini (model og'irliklari, qayta ishlash qoidalari, kodlash lug'ati, chegara va h.k.) tartiblang.</li>
+          <li>Yechimni <strong>kamida 2 ta muqobil</strong> bilan taklif qiling, har birining afzallik va kamchiliklarini va tavsiya etilgan variantni bayon qiling.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">05</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>O'xshash holatlarni topish va ularning sababi hamda yechim strategiyasini yozish</h3>
+        <div class="chips">
+          <span class="chip">Kamida 2 ta holat</span>
+          <span class="chip">Manba ko'rsatish shart</span>
+        </div>
+        <ul class="field">
+          <li>Haqiqiy sanoat va ilmiy sohada <strong>sinflar nomutanosibligi + kam uchraydigan hodisalarni aniqlash</strong> tuzilishiga ega kamida 2 ta misol toping (firibgarlikni aniqlash, shubhali operatsiyalar, tibbiy tashxis, uskunalar nosozligi, mijozlarning ketishini bashorat qilish va boshqalar).</li>
+          <li>Har bir holat uchun (a) qisqacha mazmuni va <strong>manbasi</strong>, (b) bu ma'lumot bilan tuzilma jihatidan o'xshash joylari, (c) nima uchun bunday muammo paydo bo'lishi, (d) amaliyotda qo'llaniladigan yechim strategiyasini yozing.</li>
+          <li>Oxirida bu topshiriq ma'lumotiga qo'llash mumkin bo'lgan <strong>yechim strategiyalarini ustuvorlik bo'yicha 3 tadan ko'p bo'lmagan</strong> qilib jamlang.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 제공 코드 -->
+  <section id="skeleton">
+    <div class="sec-head rv">
+      <span class="sec-no">06 — Provided</span>
+      <h2>Berilgan kod (qayta ishlashgacha)</h2>
+      <p class="desc">
+        Javob kodi olib tashlangan — <strong>faqat ma'lumotni yuklashgacha</strong> berilgan. <span class="mono"># 2. Ma'lumotni qayta ishlash</span> izohidan pastini o'zingiz yozing.
+      </p>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">1. Ma'lumotni yuklash</span><button class="copy" type="button" data-copy="cb1">Copy</button></div>
+<pre id="cb1"><span class="c"># =========================================================</span>
+<span class="c"># 1. Ma'lumotni yuklash</span>
+<span class="c"># =========================================================</span>
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">import</span> warnings
+warnings.filterwarnings(<span class="s">'ignore'</span>)</pre>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">load · rename</span><button class="copy" type="button" data-copy="cb2">Copy</button></div>
+<pre id="cb2">travel_insurance = pd.read_csv(<span class="s">"https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv"</span>)
+
+travel_insurance.head()
+
+travel_insurance.rename(columns={
+    <span class="s">'Agency Type'</span>:<span class="s">'Agency_Type'</span>,
+    <span class="s">'Distribution Channel'</span>:<span class="s">'Distribution_Channel'</span>,
+    <span class="s">'Product Name'</span>:<span class="s">'Product_Name'</span>,
+    <span class="s">'Net Sales'</span>:<span class="s">'Net_Sales'</span>,
+    <span class="s">'Commision (in value)'</span>:<span class="s">'Commision_in_value'</span>
+}, inplace=<span class="k">True</span>)</pre>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">2. Ma'lumotni qayta ishlash — bu yerdan boshlab o'zingiz yozing</span><button class="copy" type="button" data-copy="cb3">Copy</button></div>
+<pre id="cb3"><span class="c"># =========================================================</span>
+<span class="c"># 2. Ma'lumotni qayta ishlash  ← ★ bu yerdan boshlab o'zingiz yozing ★</span>
+<span class="c"># =========================================================</span>
+<span class="c"># (yozish yo'riqnomasi)</span>
+<span class="c">#  - Avval ma'lumot hajmi / turi / yetishmaydigan qiymatlar holatini tekshiring</span>
+<span class="c">#  - Yetishmaydigan qiymatlarni qayta ishlash "usuli" va "asosi"ni o'zingiz hal qiling (o'chirish / to'ldirish / alohida toifa sifatida qoldirish)</span>
+<span class="c">#  - Chetga chiqqan qiymatlarni aniqlash mezoni (IQR va h.k.) va amaliy choralar mezonini ajrating</span>
+<span class="c">#  - Barcha choralardan oldin/keyin ni jadval va grafik bilan solishtiring</span></pre>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">Olib tashlangan javob qismi</span>
+      Asl daftarda quyidagilar javob hisoblanadi — shuning uchun olib tashlandi: qayta ishlash qarorlari va amaliy qiymatlar, EDA kodi, kodlash, standartlashtirish va sinf og'irliklarini hisoblash, 5 ta modelni o'qitish kodi va xususiyat vizualizatsiyasi, samaradorlik jadvali, yakuniy model va chegarani qidirish, kumulyativ foyda egri chizig'i, xulosa. Hammasini o'zingiz yozishingiz kerak.
+    </div>
+
+    <div class="tbl-scroll rv" style="margin-top:28px;">
+      <table>
+        <caption>Daftar mundarijasi — to'ldirilishi kerak bo'lgan qismlar</caption>
+        <thead><tr><th scope="col">Bo'lim</th><th scope="col">Mazmun</th><th scope="col">Holat</th></tr></thead>
+        <tbody>
+          <tr><td>1. Ma'lumotni yuklash</td><td>Yuklash · ustun nomlarini tartibga keltirish</td><td class="mono">Berilgan</td></tr>
+          <tr><td>2. Ma'lumotni qayta ishlash</td><td>Yetishmaydigan qiymatlar, chetga chiqqanlarni aniqlash</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>3. Tadqiqiy ma'lumot tahlili (EDA)</td><td>Toifaviy chastotalar, bog'liq o'zgaruvchi taqsimoti, uzluksiz taqsimot, korrelyatsiya</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>4. Yetishmaydigan qiymatlar · chetga chiqqanlarni tuzatish</td><td>Qayta ishlash usulini tanlash va amalda tuzatish, oldin/keyin solishtirish, natija xulosasi</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>5. Modellashtirishga ma'lumot tayyorlash</td><td>Toifaviy kodlash, o'qitish/sinov bo'linishi, standartlashtirish, muvozanatsizlikka javob</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>6. Modellar bo'yicha o'qitish va xususiyatlar vizualizatsiyasi</td><td>Har bir model uchun qaror chegarasi · koeffitsiyentlar · muhimlik kabi xususiyatlarni tekshirish</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>7. Modellar samaradorligini taqqoslash</td><td>Ko'rsatkichlar jadvali, chalkashlik matritsasi, ROC / PR egri chiziqlarini solishtirish</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>8. Yakuniy model va joylashtirishni ko'rib chiqish</td><td>Yakuniy modelni tanlash, chegarani belgilash, HTML ga ko'chirishni ko'rib chiqish</td><td class="mono">O'zingiz yozing</td></tr>
+          <tr><td>Xulosa</td><td>1–5 savollarga javoblarni jamlash</td><td class="mono">O'zingiz yozing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 프롬프트 -->
+  <section id="prompt">
+    <div class="sec-head rv">
+      <span class="sec-no">07 — Prompt</span>
+      <h2>Kodni to'ldirish uchun so'rov</h2>
+      <p class="desc">
+        Nusxalab AI ga qo'ysangiz, daftarni to'ldirib berishi mumkin. <strong>Qavs ichidagi qiymatlarni o'z muhitingizga moslab</strong> ishlating.
+      </p>
+    </div>
+
+    <div class="code-block prompt-block rv">
+      <div class="cb-head"><span class="cb-title">notebook completion prompt</span><button class="copy" type="button" data-copy="pr1">Copy</button></div>
+<pre id="pr1">Siz Python mashinaviy oʻqitish amaliyotini qoʻllab-quvvatlovchi oʻqituvchisiz. Quyidagi "berilgan kod"dagi uzilgan daftarni `2. Maʼlumotlarni qayta ishlash` boʻlimidan `Xulosa` boʻlimigacha davom ettirib toʻldiring.
+
+[Rol va maqsad]
+- Men "Sayohatchi sugʻurta tovoni (Claim) bashorati" tasnif vazifasi ustida ishlayapman.
+- Yakuniy natija Jupyter daftarining katakli koddir; har bir katakda oʻzbekcha izoh boʻlsin.
+- Men javobni tayyor holda emas, tushunib qayta ishga tushira oladigan kod bilan olishni xohlayman. Shuning uchun har bosqichda (1) nega bu ishlov berilyapti, (2) qanday mezon bilan qiymat tanlandi, deb izohlang.
+
+[Ish muhiti]
+- Python 3, pandas, numpy, scikit-learn, matplotlib, seaborn
+- pandas 2.x uchun yozing (matnli ustunli DataFrame'da .corr() ishlatilganda numeric_only=True kerak)
+- Daftarning boshida matplotlib/seaborn uchun kirill/lotin harf shriftini sozlash kodi boʻlsin
+- Tasodifiylikni tuzatish: barchasida random_state=42
+
+[Maʼlumot]
+- Yuklash: pd.read_csv("https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv")
+- Ustun nomlarini oʻzgartirish: 'Agency Type'->Agency_Type, 'Distribution Channel'->Distribution_Channel,
+  'Product Name'->Product_Name, 'Net Sales'->Net_Sales, 'Commision (in value)'->Commision_in_value
+- Maqsadli oʻzgaruvchi: Claim (Yes/No), bogʻliq boʻlmagan oʻzgaruvchilar: qolgan 10 ustun
+- Xususiyat: sugʻurta tovoni (Yes) ulushi 1–2% darajasida, ekstremal nomutanosib maʼlumot; Gender ustunida taxminan 70% yetishmaydi
+- Maʼlumotning haqiqiy raqamlari (qatorlar soni, tovon ulushi, yetishmaslik ulushi, anomaliya soni) hech qachon taxmin qilib yozilmasin; ularni albatta bajarilgan kod chiqishi bilan tekshirib, shu qiymatlardan foydalaning.
+
+[Qat'iy cheklovlar]
+1. Maʼlumotni koʻpaytirish taqiqlanadi: SMOTE, ADASYN, RandomOverSampler, sun'iy maʼlumot yaratish, oddiy nusxalash bilan oversampling — hech biri ishlatilmasin.
+   Nomutanosiblik faqat "sinf ogʻirligi (class_weight='balanced')" va "chegara (threshold) sozlash" bilan hal qilinsin.
+2. 5 qismli kesishgan tekshiruv: StratifiedKFold(n_splits=5, shuffle=True, random_state=42) ishlatilsin, har bir Fold ballari 5 ta va oʻrtacha±standart chetlanish albatta chiqarilsin.
+3. Maʼlumot sizib chiqishi taqiqlanadi: masshtablovchi, kodlovchi va shunga oʻxshashlar faqat oʻquv maʼlumotiga fit qilinsin, tekshiruv/sinov maʼlumotiga faqat transform qoʻllansin.
+4. Chegara faqat oʻquv maʼlumotining kesishgan tekshiruv ehtimollari bilan belgilansin. Sinov maʼlumoti chegarani tanlashda ishlatilmasin.
+5. Yetishmayotgan qiymatlar asossiz oʻchirilmasin. Oʻchirish/toʻldirish/alohida toifada saqlashdan qaysi biri tanlanganini va sababini jadvalda qoldiring.
+6. Anomaliyalar IQR kabi mexanik mezon bilan ommaviy oʻchirilmasin: "biznes jihatdan mumkin boʻlmagan qiymat" va "haqiqatda boʻlishi mumkin boʻlgan ekstremal qiymat"ni ajratib, mezonni koʻrsating.
+7. Faqat aniqlik (Accuracy) bilan natijani hisobot qilmang. Recall, Precision, F1, ROC-AUC birga koʻrsatilsin.
+
+[Tuziladigan daftar tarkibi]
+2. Maʼlumotlarni qayta ishlash
+   - 2-1 yetishmayotgan qiymatlar holatini tekshirish (soni/ulushi jadvali, vizualizatsiya)
+   - 2-2 anomaliyalarni aniqlash (IQR boʻyicha soni + biznes qoidalari boʻyicha soni)
+   - Ishlov usulini tanlashdan oldin, yetishmayotganlik oʻzi maqsadli oʻzgaruvchi bilan bogʻliqmi, kesishma jadvali bilan tekshiring
+3. Tadqiqiy maʼlumot tahlili (EDA)
+   - Toifali oʻzgaruvchilar boʻyicha chastota tahlili, maqsadli oʻzgaruvchi (Claim) taqsimoti, uzluksiz oʻzgaruvchilar taqsimoti, sonli oʻzgaruvchilar korrelyatsiya issiqlik xaritasi
+4. Yetishmayotgan qiymatlar va anomaliyalarni tuzatish
+   - 4-1 yetishmayotganlikni qayta tekshirish, 4-2 ishlov usulini tanlash (asos bilan), 4-3 aniqlash mezonlarini jamlash,
+   - 4-4 haqiqiy tuzatish kodi (tuzatishdan oldingi maʼlumot alohida saqlansin), 4-5 oldin/keyin xulosa statistika va quti grafigi solishtirish,
+   - Oxirida "nima va qancha oʻzgartirildi" jadvali (oʻchirilgan qatorlar soni aniq koʻrsatilsin)
+5. Modelлаш uchun maʼlumot tayyorlash
+   - Toifali oʻzgaruvchilarni kodlash (kardinalligi katta oʻzgaruvchilar uchun eng koʻp uchragan N ta + "BOSHQA (OTHER)" usulini koʻrib chiqing)
+   - Oʻquv/sinov ajratish (stratify=y), oʻquv maʼlumoti asosida masshtablash
+   - Sinf ogʻirliklarini oʻzingiz hisoblang va qiymati hamda maʼnosini (notoʻgʻri tasnif jarimasi) chiqaring
+6. Modellarni oʻqitish va xususiyatlarni vizualizatsiya qilish
+   - Turli oilalardan kamida 5 ta tasnif modeli oʻqitilsin (masofaga asoslangan kamida 1 ta; chiziqli/ehtimolli kamida 1 ta; daraxt oilasidan kamida 1 ta)
+   - Har bir model uchun "faqat shu modelga xos" xususiyatni koʻrsatuvchi vizualizatsiyadan kamida 2 tasi boʻlsin
+     (masalan: giperparametrlarga qarab qaror chegarasi oʻzgarishi, koeffitsientlar/toq nisbatlar, muhimlik oʻzgaruvchilari, haddan tashqari moslashish egri chizigʻi)
+   - Barcha modellarning chalkashlik matritsasini chiqaring
+7. Model samaradorligini solishtirish
+   - 5 tadan ortiq model uchun Accuracy/Precision/Recall/F1/ROC-AUC solishtirish jadvali va ustunli diagramma
+   - Chalkashlik matritsalarini yonma-yon solishtirish, ROC egri chizigʻi va Precision-Recall egri chizigʻini solishtirish
+   - Har bir model uchun "haqiqiy tovon soʻragan mijozlardan nechtasini topdi va nechtasini oʻtkazib yubordi" degan hisobni chiqaring
+8. Yakuniy model va joylashtirishni koʻrib chiqish
+   - Bitta yakuniy modelni tanlang va tanlash sababini (koʻrsatkichlar bilan) yozing
+   - Oʻquv maʼlumoti 5 qismli kesishgan tekshiruv ehtimollari yordamida Recall maqsadini qanoatlantiradigan chegarani tanlang,
+     va asosiy chegara 0.5 hamda sozlangan chegara natijalarini chalkashlik matritsasi bilan solishtiring
+   - Kumulyativ foyda (Cumulative Gains) egri chizigʻi va "ehtimol boʻyicha yuqori N kishini tekshirsak, nechta tovon soʻrovchini topamiz" jadvali tuzilsin
+   - Quyidagi 5 ta savolga javobni kod/jadval/matn bilan jamlang
+
+[5 ta savol — daftarda albatta javob bering]
+Savol1) Maʼlumotni koʻpaytirmasdan 5 qismli kesishgan tekshiruv boʻyicha aniqlikni hisoblang (modellar boʻyicha Fold ballari + oʻrtacha±standart chetlanish),
+       faqat Accuracy qaralsa nega xavfli ekanini raqamli dalil bilan koʻrsating
+Savol2) Faqat haqiqiy tovon soʻragan (Claim=Yes) mijozlar boʻyicha va faqat tovon soʻramagan (Claim=No) mijozlar boʻyicha aniqlikni alohida hisoblang va solishtiring, har bir qiymat qanday shartli ehtimol ekanini aniqlang
+Savol3) 2-savol natijasini samaradorlik sifatida koʻrsatganda yuzaga keladigan 3 ta yoki undan ortiq muammo + har biriga mos yaxshilash choralari
+       (nimani oʻzgartirish / nega hal boʻladi / qaysi koʻrsatkich bilan tekshirish — hammasi kiritilsin)
+Savol4) Bu modelni tashqi serversiz yagona HTML faylga koʻchirganda, 2-savolda olingan modelni oʻzgartirmasdan qoʻllash mumkinmi:
+       xulosa va dalil, oʻqitish va joylashtirish vaqtidagi maʼlumot taqsimoti farqi, brauzerda xulosa chiqarish uchun birga eksport qilinishi kerak boʻlgan elementlar
+       (vaznlar, oldindan ishlov qoidalari, kodlash lugʻati, chegara va h.k.), hamda kamida 2 ta muqobil yechim va tavsiya etilgan variant
+Savol5) Sinf nomutanosibligi + kam uchraydigan hodisani aniqlash tuzilmasiga ega kamida 2 ta oʻxshash holat (firibgarlikni aniqlash, tibbiy tashxis,
+       uskuna nosozligini bashorat qilish va h.k.) toping, holat xulosasi, manba, asosiy maʼlumot bilan oʻxshash jihatlari, yuzaga kelish sabablari va yechim strategiyasini yozing,
+       va bu vazifaga qoʻllanadigan yechim strategiyasini 3 tadan oshmagan ustuvorlik tartibida jamlang
+
+[Chiqish formati]
+- Kodlarni katakma-katak kod bloklari koʻrinishida bering, har bir kod bloki ostida "bu katak nima qiladi"ni 1–2 qatorda tushuntiring
+- Jadvallar pandas DataFrame sifatida chiqarilsin, toki qiymatlarni oʻzingiz tekshira olasiz
+- Vizualizatsiyada sarlavha, oʻq nomlari va legenda albatta boʻlsin
+- Oxirida Xulosa boʻlimi tuzilsin, unda 1–5 savollarning javoblari alohida kichik sarlavhalar bilan jamlansin
+- Raqamlarni misol uchun toʻldirmang. Bajarilmagan natijalarni oʻylab topish mumkin emas; siz bajarib olgan natijani toʻldirishingiz uchun boʻsh jadval shaklida bering
+- Noaniq jihatlar (masalan, qaysi chegara optimal ekanligi) kod bilan izlanadigan qilib yozilsin, qiymatni qat'iy belgilamang.</pre>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">Foydalanish maslahatlari</span>
+      <ul>
+        <li><strong>Hammasini bir marta olmang.</strong> “Avval faqat 2–4-boʻlimlarni yozib ber” → oʻzingiz ishga tushiring → “5–6-boʻlimni yoz” tartibida boʻlib oling, xatolarni erta topasiz.</li>
+        <li><strong>Ishga tushirish natijasini qaytaring.</strong> AI oʻylab topgan raqamlar aralashmasligi uchun har bir bosqich jadvalining chiqishini qoʻshib bering va “bu natijaga asoslanib keyingi bosqichni yoz” deb soʻrang.</li>
+        <li><strong>4- va 5-savollar kod emas, matnli javob.</strong> Qoralamani albatta oʻz tilingizda qayta yozing va keltirgan holatlarga manba havolasini qoldiring.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section id="check">
+    <div class="sec-head rv">
+      <span class="sec-no">08 — Self check</span>
+      <h2>Topshirishdan oldingi tekshiruv roʻyxati</h2>
+      <p class="desc">Topshirishdan oldin bandlarni bosib, birma-bir tekshiring. Belgilash holati saqlanmaydi.</p>
+    </div>
+    <div class="check-grid rv" id="checklist">
+      <label class="check"><input type="checkbox"><span>Maʼlumot faktlari (qatorlar soni, tovon ulushi, yetishmaslik ulushi) <strong>oʻz kodingiz chiqishi</strong> bilan tekshirildi</span></label>
+      <label class="check"><input type="checkbox"><span>5-Fold kross-validatsiya <strong>Fold boʻyicha 5 ta ball + oʻrtacha ± standart chetlanish</strong> bilan topshirildi</span></label>
+      <label class="check"><input type="checkbox"><span>Maʼlumotni koʻpaytirish <strong>ishlatilmadi</strong> (SMOTE · oversampling turidagi kod yoʻq)</span></label>
+      <label class="check"><input type="checkbox"><span>Faqat tovon soʻragan / faqat tovon soʻramagan mijozlar boʻyicha aniqlik alohida hisoblandi va taʼrifi koʻrsatildi</span></label>
+      <label class="check"><input type="checkbox"><span>3-savolda muammolar va yaxshilash choralari <strong>1:1 mos</strong> tarzda jamlangan</span></label>
+      <label class="check"><input type="checkbox"><span>4-savolda “aynan shundayligicha qoʻllash mumkinmi” degan <strong>xulosa</strong> avval aytilgan</span></label>
+      <label class="check"><input type="checkbox"><span>5-savoldagi holatlarga <strong>manba</strong> koʻrsatilgan</span></label>
+      <label class="check"><input type="checkbox"><span>Chegara va oldindan ishlov qoidalari <strong>sinov maʼlumotiga qaramasdan</strong> belgilangan (sizish yoʻq)</span></label>
+      <label class="check"><input type="checkbox"><span>Hisobotdagi barcha raqamlar daftar ishga tushirish natijasiga mos</span></label>
+      <label class="check"><input type="checkbox"><span>Daftar <strong>boshidan oxirigacha qayta ishga tushirildi</strong>, xatosiz tugashi tasdiqlandi</span></label>
+    </div>
+  </section>
+
+  <!-- 제출 안내 -->
+  <section id="submit">
+    <div class="sec-head rv">
+      <span class="sec-no">09 — Submission</span>
+      <h2>Topshirish boʻyicha koʻrsatma</h2>
+      <p class="desc">Topshirish faqat Kiber kampus vazifa topshirish bannerи orqali qabul qilinadi. Banner <strong>2026.10.18 (yakshanba)</strong> da ochilishi rejalashtirilgan.</p>
+    </div>
+
+    <div class="submit rv">
+      <div>
+        <span class="st-lab">Banner ochilishi</span>
+        <span class="st-val">2026.10.18 (yakshanba)</span>
+        <p class="st-sub">Kiber kampus → vazifa topshirish banneri ochilishi rejalashtirilgan<br>Ochilishidan oldin topshirib boʻlmaydi.</p>
+      </div>
+      <div class="hot">
+        <span class="st-lab">Topshirish muddati</span>
+        <span class="st-val">2026.10.31 (shanba) 23:59</span>
+        <p class="st-sub">Muddatdan keyin topshirilgan ishlar hisobga olinmaydi.<br>Muddat oxirida server gavjum boʻlishi mumkin, oldindan topshiring.</p>
+      </div>
+      <div>
+        <span class="st-lab">Topshirish joyi</span>
+        <span class="st-val">Kiber kampus</span>
+        <p class="st-sub">Faqat vazifa topshirish banneri orqali onlayn topshirish qabul qilinadi.<br>Elektron pochta va messenjer orqali topshirish qabul qilinmaydi.</p>
+      </div>
+    </div>
+
+    <div class="tbl-scroll rv" style="margin-top:28px;">
+      <table>
+        <caption>Topshiriqlar · yozuv qoidalari</caption>
+        <thead><tr><th scope="col">Koʻrsatkich</th><th scope="col">Mazmun</th><th scope="col">Tekshirish</th></tr></thead>
+        <tbody>
+          <tr><td>Topshirish fayllari</td><td><span class="ph">Topshiriqlar roʻyxatini kiriting</span> — daftar fayli (.ipynb) kiritilgan-kiritilmaganligi, hisobot fayli kiritilgan-kiritilmaganligi</td><td class="mono">Tekshirish kerak</td></tr>
+          <tr><td>Fayl nomlash qoidasi</td><td><span class="ph">Fayl nomlash qoidasini kiriting</span></td><td class="mono">Tekshirish kerak</td></tr>
+          <tr><td>Savollar boʻyicha ball</td><td><span class="ph">Ball jadvalini kiriting</span></td><td class="mono">Tekshirish kerak</td></tr>
+          <tr><td>Hajm cheklovi</td><td><span class="ph">Hajm · sahifa cheklovini kiriting</span></td><td class="mono">Tekshirish kerak</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">Jadvaldagi <span class="ph">pushti belgi</span> oʻqituvchi aniqlab toʻldirishi kerak boʻlgan bandlardir.</p>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">Eslatmalar</span>
+      <ul>
+        <li>Banner ochilganidan (10.18) muddat tugagunga qadar (10.31) 2 hafta davomida topshirish mumkin. Ochilgan kuni tiqilib qolmaslik uchun oldindan topshiring.</li>
+        <li>Topshirgandan keyin <strong>topshirildi belgisi</strong> va biriktirilgan fayllar toʻgʻri yuklanganini albatta tekshiring.</li>
+        <li>Daftarni topshirishdan oldin <strong>barcha katakchalarni boshidan qayta ishga tushiring</strong> va xatosiz holda saqlang. Ishga tushirish natijalari saqlanmagan daftar ball ayirilishiga olib kelishi mumkin.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w07_midterm_travel_insurance_claim", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "uz": "Aniqlik"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:concept/threshold", "type": "Concept", "label": {"ko": "임계값", "en": "decision threshold"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#dots", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "확률이 이 값을 넘으면 양성으로 부르는 기준."}}, {"id": "lab:concept/data-augmentation", "type": "Concept", "label": {"ko": "데이터 증강", "en": "Data augmentation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다."}}, {"id": "lab:concept/deployment", "type": "Concept", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cross-validation", "type": "Method", "label": {"ko": "교차검증", "en": "Cross-validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다섯 조각으로 다섯 번 재기"}}, {"id": "lab:term/outlier", "type": "Term", "label": {"ko": "이상치", "en": "outlier"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다른 값들에서 멀리 떨어진 값. 오타일 수도, 실제 사건일 수도 있다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "uz": "Holat"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O‘rtacha"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation", "uz": "Standart og‘ish"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/confusion-matrix", "type": "Concept", "label": {"ko": "혼동 행렬", "en": "Confusion matrix"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-augmentation", "type": "Topic", "label": {"ko": "데이터 증강", "en": "Data augmentation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deployment", "type": "Topic", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cross-validation", "type": "Topic", "label": {"ko": "교차검증", "en": "Cross-validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "uz": "tarqalish"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/confusion-matrix", "type": "Topic", "label": {"ko": "혼동 행렬", "en": "Confusion matrix"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/data-augmentation", "p": "lab:broader", "o": "lab:topic/data-augmentation", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/deployment", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/cross-validation", "p": "lab:broader", "o": "lab:topic/cross-validation", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:term/outlier", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/confusion-matrix", "p": "lab:broader", "o": "lab:topic/confusion-matrix", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#tasks", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/threshold", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#dots", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"여행자 보험금 청구(Claim) 예측 · 과제 안내","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:concept/threshold"},{"@id":"lab:concept/data-augmentation"},{"@id":"lab:concept/deployment"},{"@id":"lab:concept/cross-validation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}],"lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:concept/threshold","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"임계값","@language":"ko"},{"@value":"decision threshold","@language":"en"}],"skos:definition":[{"@value":"확률이 이 값을 넘으면 양성으로 부르는 기준.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#dots","lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:concept/data-augmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"skos:definition":[{"@value":"원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/data-augmentation"}],"skos:broader":[{"@id":"lab:topic/data-augmentation"}]},{"@id":"lab:concept/deployment","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/deployment"}],"skos:broader":[{"@id":"lab:topic/deployment"}]},{"@id":"lab:concept/cross-validation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"skos:definition":[{"@value":"다섯 조각으로 다섯 번 재기","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/cross-validation"}],"skos:broader":[{"@id":"lab:topic/cross-validation"}]},{"@id":"lab:term/outlier","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"이상치","@language":"ko"},{"@value":"outlier","@language":"en"}],"skos:definition":[{"@value":"다른 값들에서 멀리 떨어진 값. 오타일 수도, 실제 사건일 수도 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/confusion-matrix","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"skos:definition":[{"@value":"정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/confusion-matrix"}],"skos:broader":[{"@id":"lab:topic/confusion-matrix"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/data-augmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/deployment","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/cross-validation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/confusion-matrix","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Sayohat sug'urtasi da'vo (Claim) bashorati · topshiriq yo'riqnomasi", "number": "05", "series": "Mashinali oʻqitish loyihasi AI dasturiy taʼminot tadqiqot markazi — 15 qavatli dars sharhi", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:concept/threshold", "lab:concept/data-augmentation", "lab:concept/deployment", "lab:concept/cross-validation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w07_midterm_travel_insurance_claim.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "여행자 보험금 청구(Claim) 예측 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["uz"], "translationOf": "w07_midterm_travel_insurance_claim.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <span>Sayohatchi sugʻurta tovoni (Claim) bashorati · mashinaviy oʻqitish loyihasi vazifasi haqida</span>
+    <span class="mono">Topshirish muddati 2026.10.31 23:59 · Kiber kampus</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- imbalance grid: 67 non-claims + 1 claim ----
+  var grid = document.getElementById('dots');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (grid) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 68; i++) {
+      var d = document.createElement('span');
+      d.className = 'dot' + (i === 61 ? ' claim' : '');
+      frag.appendChild(d);
+    }
+    grid.appendChild(frag);
+    var dots = grid.querySelectorAll('.dot');
+    if (reduce) {
+      dots.forEach(function(el){ el.style.opacity = 1; el.style.transform = 'none'; });
+    } else {
+      dots.forEach(function(el){ el.style.opacity = '0'; el.style.transform = 'scale(.5)'; });
+      dots.forEach(function(el, idx){
+        setTimeout(function(){
+          el.style.transition = 'opacity .45s ease, transform .45s cubic-bezier(.2,.7,.3,1)';
+          el.style.opacity = 1;
+          el.style.transform = 'none';
+        }, 260 + idx * 16);
+      });
+    }
+  }
+
+  // ---- copy buttons ----
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = document.getElementById(btn.getAttribute('data-copy'));
+      if (!pre) return;
+      var text = pre.innerText;
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) { /* 클립보드 접근이 막힌 환경 */ }
+    document.body.removeChild(ta);
+  }
+
+  // ---- checklist ----
+  document.querySelectorAll('#checklist .check').forEach(function(lbl){
+    var box = lbl.querySelector('input');
+    box.addEventListener('change', function(){
+      lbl.style.opacity = box.checked ? '.62' : '1';
+    });
+  });
+})();
+</script>
+
+<!-- lab-kg:script -->
+<script src="../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

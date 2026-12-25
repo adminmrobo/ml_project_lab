@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w14_lstm_perceptron_slides.html", "en": "w14_lstm_perceptron_slides.en.html", "zh": "w14_lstm_perceptron_slides.zh.html", "ja": "w14_lstm_perceptron_slides.ja.html", "uz": "w14_lstm_perceptron_slides.uz.html", "ru": "w14_lstm_perceptron_slides.ru.html", "vi": "w14_lstm_perceptron_slides.vi.html"}, "cur": "en", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the past twelve months tell us next month? — time-series models and the perceptron · Machine Learning Project, Week 14</title>
+<meta name="description" content="Machine Learning Project Week 14 lecture slides, 47 slides — time-series baselines, window regression, RNN, LSTM, GRU on 144 months of airline passengers, plus stock moving averages, limits of rule-based approaches starting from muffin vs. poodle, animal memory, feature extraction, the perceptron and its advantages. By Ahn Sangsun (CEO, M-Robo Inc.)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16212b;--mut:#5b6874;--rule:#d5dbe2;--panel:#f6f8fa;
+--acc:#0b7a86;--acc-d:#075862;--acc-s:#e6f2f3;--acc-s2:#f3f9fa;
+--amb:#a35c00;--amb-b:#e0a24a;--amb-s:#fdf3e1;
+--red:#c93030;--red-s:#fcebea;--blue:#1e55c8;--blue-s:#e6eefb;--pur:#9b3fb5;--pur-s:#f6ecfa;--grn:#13733a;--grn-s:#e7f5ec;
+--serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font-family:var(--sans);overflow:hidden;word-break:keep-all}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:40px 64px 54px;background:#fff;display:none;flex-direction:column}
+.slide.on{display:flex}
+/* 머리 */
+.kick{font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.02em;margin:0 0 14px}
+.chip{position:absolute;top:34px;right:56px;font-size:13.5px;font-weight:700;color:var(--acc-d);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:5px 13px}
+.chip.p{color:var(--amb);border-color:var(--amb-b)}
+h1,h2,h3{margin:0;line-height:1.28}
+h1{font-family:var(--serif);font-weight:900;font-size:54px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:900;font-size:36px;letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--acc)}h1 em.a,h2 em.a{color:var(--amb)}
+.sub{font-style:italic;color:var(--mut);font-size:18px;margin:14px 0 0;line-height:1.5}
+h3{font-size:19px;color:var(--acc-d);margin-bottom:6px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;margin-top:18px;min-height:0}
+.body.top{justify-content:flex-start;margin-top:26px}
+/* 상자 */
+.grid{display:grid;gap:20px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g32{grid-template-columns:3fr 2fr}.g23{grid-template-columns:2fr 3fr}
+.box{background:var(--acc-s);border-radius:8px;padding:16px 20px;font-size:17px;line-height:1.55}
+.box p{margin:4px 0}.box b{color:var(--acc-d)}
+.box.out{background:var(--acc-s2);border:1.5px solid #d3e6e8}
+.box.amb{background:var(--amb-s);border:1.5px solid var(--amb-b)}.box.amb h3,.box.amb b{color:var(--amb)}
+.box.dark{background:var(--acc);color:#fff}.box.dark h3,.box.dark b{color:#fff}
+.box.red{background:var(--red-s);border:1.5px solid #ecb3b3}.box.red h3{color:var(--red)}
+.box.blue{background:var(--blue-s);border:1.5px solid #b8cbf3}.box.blue h3{color:var(--blue)}
+.lab{font-size:13.5px;font-weight:700;color:var(--acc-d);margin-bottom:4px;display:block}.box.amb .lab{color:var(--amb)}.box.dark .lab{color:#cfe9ec}
+.stat{font-family:var(--serif);font-weight:900;font-size:34px;color:var(--acc);line-height:1.1}.stat.a{color:var(--amb)}.stat small{font-size:18px}
+.warn{background:var(--amb-s);border-radius:8px;padding:13px 20px;font-size:16.5px;line-height:1.5}.warn::before{content:"⚠ ";color:var(--amb);font-weight:700}
+.warn b{color:var(--amb)}
+.term{border:1.5px solid var(--rule);border-radius:8px;padding:11px 18px;font-size:15.5px;line-height:1.55;background:#fff}.term .lab{color:var(--acc)}
+.hl{background:var(--acc);color:#fff;border-radius:8px;padding:14px 20px;font-size:17px;line-height:1.5}.hl b{color:#ffe2b0}
+.note{font-size:14.5px;color:var(--mut);line-height:1.5}
+.flow{display:flex;align-items:stretch;gap:0}.flow .box{flex:1}.arr{flex:0 0 64px;display:flex;align-items:center;justify-content:center;color:var(--amb);font-size:30px;font-weight:700}
+/* 표 */
+.tbl{border-collapse:collapse;width:100%;font-size:16.5px}
+.tbl th{background:var(--acc);color:#fff;text-align:left;padding:9px 12px;font-weight:700}
+.tbl td{border-bottom:1px solid var(--rule);padding:8px 12px}.tbl tr:nth-child(even) td{background:var(--acc-s2)}
+.tbl code,.mono{font-family:var(--mono);font-weight:600;font-size:.95em}
+.tbl td.win{color:var(--acc);font-weight:700}.tbl td.lose{color:var(--red);font-weight:700}
+/* 수식 · 코드 */
+.formula{font-family:"Cambria Math","STIX Two Math",serif;font-size:25px;background:var(--acc-s2);border-left:5px solid var(--acc);padding:12px 20px;border-radius:0 8px 8px 0}
+pre.code{margin:0;background:#12232a;color:#e3f1f2;border-radius:8px;padding:16px 20px;font-family:var(--mono);font-size:15.5px;line-height:1.6;white-space:pre-wrap}
+pre.code i{color:#8fb7bc;font-style:normal}
+/* 목록 */
+.steps{display:flex;flex-direction:column;gap:12px}.step{display:flex;align-items:center;gap:14px;background:var(--acc-s);border-radius:8px;padding:13px 18px;font-size:18px}
+.step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step.on{background:var(--acc);color:#fff}.step.on .n{background:var(--amb-b);color:#fff}
+.pts{margin:4px 0;padding-left:22px;font-size:17.5px;line-height:1.65}
+/* 퀴즈 */
+.qz{display:flex;flex-direction:column;gap:12px}.qz .opt{display:flex;gap:16px;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:13px 18px;font-size:18.5px;background:#fff}
+.qz .opt .k{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--acc);width:30px}
+.qz .opt.ans{border-color:var(--acc);background:var(--acc-s)}.qz .opt.ans .k::after{content:" ✓";font-size:18px}
+.qz.hide .opt.ans{border-color:var(--rule);background:#fff}.qz.hide .opt.ans .k::after{content:""}
+.reveal{font:inherit;font-size:14px;border:1.5px solid var(--acc);color:var(--acc-d);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;align-self:flex-start}
+/* 표지 · 부 표지 */
+.cover{justify-content:center;padding:56px 72px}
+.cover .art{position:absolute;right:64px;top:70px;width:470px}
+.cover .stats{display:grid;grid-template-columns:repeat(3,190px);gap:16px;margin-top:34px}
+.cover .stats .box{padding:14px 18px}
+.part{justify-content:center}
+.part .blob{position:absolute;right:-60px;top:-80px;width:430px;height:430px;border-radius:50%;background:var(--acc-s)}
+.part .art{position:absolute;right:70px;top:150px;width:330px}
+.part .pno{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--acc);margin-bottom:16px}
+.part h1{font-size:50px;max-width:640px}
+.part .steps{width:600px;margin-top:40px}.part .tag{margin-top:20px;color:var(--amb);font-weight:700;font-size:16px}
+/* 대화 */
+.say{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.5}
+.say .who{flex:0 0 auto;font-size:13px;font-weight:700;color:#fff;border-radius:999px;padding:3px 11px;margin-top:2px}
+.w-doc{background:#7a3fd6}.w-robo{background:#0b7a86}.w-fly{background:#c93030}.w-haru{background:#c42a6e}
+.chart svg,.dia svg{display:block;width:100%;height:auto}
+.chart text,.dia text{font-family:var(--sans)}
+.golinks{position:absolute;right:64px;bottom:46px;display:flex;gap:8px;z-index:2}.golinks a{font-size:13px;font-weight:700;color:var(--acc-d);background:#fff;border:1.5px solid var(--acc);border-radius:999px;padding:4px 12px;text-decoration:none}.golinks a:hover{background:var(--acc);color:#fff}.golinks a::after{content:" ↗"}
+.part .golinks{left:64px;right:auto;bottom:70px}
+.slide:has(.golinks):not(.part) .body{margin-bottom:34px}
+.tbl.cmp td{padding:6px 12px}
+.sfoot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:12.5px;color:#93a0ab}
+/* 넘기기 장치 */
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--acc);z-index:9;transition:width .2s}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:9;display:flex;gap:6px;opacity:.35;transition:opacity .2s}#nav:hover,#nav:focus-within{opacity:1}
+#nav button{font:inherit;font-size:13px;border:1px solid #cbd5e1;background:rgba(255,255,255,.92);border-radius:8px;padding:5px 10px;cursor:pointer}
+.notes{display:none}
+#notes-panel{display:none;position:fixed;left:0;right:0;bottom:0;background:#0f2b30;color:#f3fafa;font-size:16px;line-height:1.55;padding:12px 20px 16px;z-index:8}.show-notes #notes-panel{display:block}#notes-panel b{color:#ffcf7a}
+#ov{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:20;overflow:auto;padding:24px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-content:start}.ov #ov{display:grid}
+#ov button{font:inherit;text-align:left;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px;cursor:pointer;font-size:14px}#ov b{display:block;color:var(--acc)}
+@media print{html,body{overflow:visible;height:auto}#deck{position:static;transform:none!important;width:auto;height:auto}.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}#bar,#nav,#notes-panel,#ov,.reveal{display:none!important}.qz.hide .opt.ans{border-color:var(--acc);background:var(--acc-s)}@page{size:1280px 720px;margin:0}}
+</style><!-- lab-kg:head -->
+<meta name="citation_title" content="Can the past twelve months tell us next month? — time-series models and the perceptron · Machine Learning Project, Week 14">
+<meta name="dc.title" content="Can the past twelve months tell us next month? — time-series models and the perceptron · Machine Learning Project, Week 14">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machine Learning Project AI Software Lab — Floor-by-floor commentary on the 15-floor course">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w14_lstm_perceptron_slides.html"><link rel="alternate" hreflang="en" href="w14_lstm_perceptron_slides.en.html"><link rel="alternate" hreflang="zh-CN" href="w14_lstm_perceptron_slides.zh.html"><link rel="alternate" hreflang="ja" href="w14_lstm_perceptron_slides.ja.html"><link rel="alternate" hreflang="uz" href="w14_lstm_perceptron_slides.uz.html"><link rel="alternate" hreflang="ru" href="w14_lstm_perceptron_slides.ru.html"><link rel="alternate" hreflang="vi" href="w14_lstm_perceptron_slides.vi.html"><link rel="alternate" hreflang="x-default" href="w14_lstm_perceptron_slides.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body><div id="bar"></div>
+<main id="deck" aria-live="polite">
+
+<!-- ===================== 1. 표지 ===================== -->
+<section class="slide cover" data-part="0" data-title="표지">
+  <div class="kick">Machine Learning Project · Week 14 · Deep learning models: LSTM and sequence data processing</div>
+  <h1>Can the past twelve months<br><em>tell us next month</em>?</h1>
+  <p class="sub">Predict the next value from ordered data, then restart from the smallest unit of a neural network.</p>
+  <div class="stats">
+    <div class="box"><div class="stat">144<small>months</small></div><p class="note">Airline passengers 1949–1960 — time-series practice data</p></div>
+    <div class="box"><div class="stat">18.5</div><p class="note">Test RMSE of 12-month window linear regression (thousand people)</p></div>
+    <div class="box amb"><div class="stat a">48.8</div><p class="note">Same-setting LSTM — deep learning doesn't always win</p></div>
+  </div>
+  <div class="term" style="width:620px;margin-top:22px"><span class="lab">Term</span><b>Time series</b> — values stacked in time order. The order itself is information, so shuffling changes the problem.</div>
+  <div class="art"><svg viewBox="0 0 470 330" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="40" width="380" height="250" rx="16" fill="#f3f9fa"/><path d="M40 86h380"/><path d="M110 24v34M350 24v34"/><g stroke-width="1.6" stroke="#9fc9ce"><path d="M103 86v204M166 86v204M229 86v204M292 86v204M355 86v204M40 140h380M40 194h380M40 248h380"/></g><path d="M58 262 C 80 250, 88 214, 110 236 S 140 230, 158 206 S 190 214, 206 186 S 238 196, 254 160 S 288 172, 304 132 S 338 146, 352 104" stroke-width="4"/></g><circle cx="384" cy="96" r="12" fill="#e0a24a" stroke="#a35c00" stroke-width="3"/><text x="372" y="138" font-size="22" font-weight="700" fill="#a35c00">?</text><text x="62" y="72" font-size="17" font-weight="700" fill="#0b7a86">1949 → 1960</text></svg></div>
+  <p class="note" style="margin-top:20px">Kookmin University, Graduate School of Software Convergence, Artificial Intelligence major, “Machine Learning Project” · By Ahn Sangsun (CEO, M-Robo Inc.)</p>
+  <div class="notes">Week 14 has two parts. The first is time series (window regression, LSTM); the second is the perceptron, the smallest unit of a neural network, and its advantages. All numbers are values actually run in the lab notes on pages 14F and 13F.</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-part="0" data-title="배경">
+  <div class="kick">Background</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Airplane seats must be prepared <em>in advance</em></h2>
+  <p class="sub">You must predict next month's passenger count to assign aircraft, crew, and seats.</p>
+  <div class="body">
+    <div class="box" style="padding:22px 24px">Airlines set <b>flight count and seats</b> based on next month's passengers. Set too low and you lose customers; set too high and empty seats become cost.</div>
+    <div class="grid g3">
+      <div class="box out"><span class="lab">What's done now</span>Staff estimate by feel, looking at the same time last year and the last few months.</div>
+      <div class="box out"><span class="lab">Where the problem starts</span>Each staff member looks at a different period, and there's no record of how far off they were.</div>
+      <div class="box amb"><span class="lab">Today's goal</span>Predict next month from past values, and measure how far off it is in numbers.</div>
+    </div>
+    <div class="warn">The practice data is the classic airline passenger dataset from Box &amp; Jenkins (1949–1960, public copy). It is for teaching the principles of demand forecasting and is not an actual airline operating standard.</div>
+  </div>
+  <div class="notes">“The same time last year and the last few months” — that human feel is today's model. The goal is to turn that feel into numbers (windows, weights).</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-part="0" data-title="오늘의 흐름">
+  <div class="kick">Today's flow</div><span class="chip">🤖 AI · prep</span>
+  <h2>First handle <em>time</em>, then return to <em>a single neuron</em></h2>
+  <p class="sub">Time-series models use “when” information; the perceptron shows what all neural networks are built from.</p>
+  <div class="body">
+    <div class="flow">
+      <div class="box out" style="padding:20px 22px"><h3>① Time-series models</h3><p>Baseline → window regression → RNN → LSTM · GRU</p><p class="note">Predict next value from past values · Parts 1 and 2</p></div>
+      <div class="arr">→</div>
+      <div class="box dark" style="padding:20px 22px"><h3>② Neural network models — the perceptron</h3><p>Muffin vs. poodle → limits of rules → animal memory → feature extraction → the perceptron and its advantages</p><p style="font-size:14.5px;color:#cfe9ec">Weighing features without writing rules · Part 3</p></div>
+    </div>
+    <div class="box amb"><b>Today's link</b> — a moving average is a <b>rule</b> where a person fixes the weights; window regression is <b>a single neuron</b> whose weights the data decides. In Part 3 we ask the same question with images: how do people and animals tell muffin from poodle, which rules can't?</div>
+  </div>
+  <div class="notes">Order matters. Look at time series first; carry the result (the simple model's win) into the perceptron, and its “advantage” comes naturally.</div>
+</section>
+
+<!-- ===================== PART 1 ===================== -->
+<section class="slide part" data-part="1" data-title="1부 표지">
+  <div class="blob"></div>
+  <div class="art"><svg viewBox="0 0 330 300" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 260h290M20 260V30"/><path d="M30 230 l22 -18 l22 10 l22 -30 l22 8 l22 -34 l22 12 l22 -40 l22 14 l22 -46 l22 16" stroke-width="4"/><rect x="138" y="98" width="110" height="150" rx="10" stroke="#a35c00" stroke-dasharray="7 6" fill="rgba(253,243,225,.6)"/></g><text x="150" y="122" font-size="16" font-weight="700" fill="#a35c00">12-month window</text><circle cx="274" cy="96" r="9" fill="#e0a24a"/></svg></div>
+  <div class="pno">PART 1</div>
+  <h1>Order is information —<br>measure the baseline first</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>Look at the shape of the series (trend · seasonality) and stock moving averages</div>
+    <div class="step"><span class="n">2</span>Split without shuffling — the test is the last segment</div>
+    <div class="step on"><span class="n">3</span>Measure naive · seasonal naive · window regression on the same test</div>
+  </div>
+  <div class="tag">A complex model only matters if it beats a simple baseline.</div>
+  <div class="notes">Don't reveal Part 1's conclusion in advance; let students find 12 themselves in the window-size experiment.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-part="1" data-title="시계열이란">
+  <div class="kick">Reading the time series</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Data where the row order <em>must not change</em></h2>
+  <p class="sub">The data so far (fish, insurance, phishing) had the same problem even when rows were shuffled. Time series is different.</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box"><h3>Demand · sales</h3><p>Monthly passenger counts, weekly sales, daily power use.</p><p class="note">“How much next month?”</p></div>
+      <div class="box"><h3>Sensors · equipment</h3><p>Vibration, temperature, current logged every second.</p><p class="note">“Will it fail soon?”</p></div>
+      <div class="box"><h3>Text · speech</h3><p>Words and sounds are also ordered sequences.</p><p class="note">“What's the next word?”</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">So far (tabular data)</span>One row = one case. Rows were treated as independent, so they were shuffled and split into train and test.</div>
+      <div class="box amb"><span class="lab">This time (time series)</span>One row = one time point. Earlier rows are clues for later ones. Shuffling would mean <b>predicting the past from the future</b>.</div>
+    </div>
+    <div class="term"><span class="lab">Term</span><b>Sequence</b> — a list of ordered values. A time series is the case where the time intervals are constant. The “sequence data processing” in the Week 14 plan title is this.</div>
+  </div>
+  <div class="notes">Student prompt: Was there any data from last semester where shuffling would have been wrong? (No → that's why today is new)</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-part="1" data-title="데이터 보기">
+  <div class="kick">Looking at the data</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Twelve columns, <em>144 rows</em> — yet there's a pattern</h2>
+  <p class="sub">airline_passengers.csv · monthly international passengers (thousands) from January 1949 to December 1960.</p>
+  <div class="body top">
+    <div class="grid g23">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <table class="tbl"><tr><th>Columns</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td><code>Month</code></td><td>Year-month</td><td>1949-01</td></tr>
+          <tr><td><code>Passengers</code></td><td>Passengers that month (thousands)</td><td>112</td></tr></table>
+        <div class="box"><span class="lab">Look first</span>① It grows every year (<b>trend</b>)<br>② It peaks every summer (<b>seasonality</b>)<br>③ The swings grow as passengers increase</div>
+        <div class="box amb"><span class="lab">Yellow segment</span>The last 24 months (1959–1960) are set aside for testing.</div>
+      </div>
+      <div class="chart" data-chart="series"></div>
+    </div>
+  </div>
+  <div class="notes">③ (swings grow) connects to why LSTM lost later and to the log-transform discussion. For now, just confirm it by eye.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-part="1" data-title="계절성">
+  <div class="kick">Reading the graph</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Overlaying twelve years reveals a <em>12-month cycle</em></h2>
+  <p class="sub">One line = one year. The darker, the more recent. Every year peaks in July–August and dips in November.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="season"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">Trend</span>The whole set of lines rises each year. Average about 127 in 1949, about 476 in 1960 (thousands).</div>
+        <div class="box"><span class="lab">Seasonality</span>Same months look alike. So <b>the same time last year</b> is a strong clue.</div>
+        <div class="box amb"><span class="lab">Question</span>To predict next month, how many past months must you look at for “the same time last year” to be included?</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">Don't state the answer (12); confirm it in the experiment on slide 14.</div>
+</section>
+
+<!-- 8a -->
+<section class="slide" data-part="1" data-title="주가 이동평균선">
+  <div class="kick">Reference · stock moving averages</div><span class="chip">🤖 AI · commentary</span>
+  <h2>The <em>20-day and 60-day lines</em> on a stock chart are also time-series models</h2>
+  <p class="sub">Amazon closing prices (2017-11 to 2019-05). A moving average = the line averaging the last L days' closes with equal weights.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="amzn"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula" style="font-size:21px">MA<sub>20</sub>(t) = (y(t) + … + y(t−19)) / 20</div>
+        <div class="box"><span class="lab">What it does</span>Erases daily swings and keeps only the <b>trend</b>. The longer the window (60 days), the smoother and the more delayed.</div>
+        <div class="box out"><span class="lab">Golden cross · death cross</span>When a short line crosses above a long line it's called a golden cross; crossing below is a death cross. As in April 17, 2018 (death) → May 3 (golden), they can <b>reverse within about two weeks</b>.</div>
+        <div class="warn">A moving average is a summary of the past, so it always lags. Educational example; not investment advice.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">Data: Revolution3/portfolio_data.csv (AMZN) from the adminmrobo/fintech_data_analysis repository. Crosses in this range: death 2018-04-17, golden 2018-05-03, death 2018-10-16, golden 2019-01-25. The moving average is a bridge that turns the term “lookback window” into something students already know.</div>
+</section>
+
+<!-- 8b -->
+<section class="slide" data-part="1" data-title="이동평균과 창">
+  <div class="kick">Moving average → window regression</div><span class="chip p">🙋 People · judgment</span>
+  <h2>A 12-month moving average shows the trend, but <em class="a">can't predict next month</em></h2>
+  <p class="sub">Drawing a 12-month moving average (centered) on airline passengers erases the seasonality and keeps only the trend.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="ma12"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">A tool for seeing trend</span>Set the window equal to the period (12) and the summer peak and winter trough cancel each other out.</div>
+        <div class="box amb"><span class="lab">Using it for prediction?</span>Predicting next month from the past 12-month average gives test RMSE <b>74.3</b>, worse than naive (51.8). Because it trusted all twelve months equally at <b>1/12 each</b>.</div>
+        <div class="hl">Then — make the <b>weight differ</b> by month, and have <b>the data decide</b> that weight. → window regression (slides 12–15)</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">74.3 is recomputed from this repository's data (last 24 months, each month predicted by the previous 12-month average). A moving average = a window regression with weights fixed at 1/L. In Part 3 we meet it again as 'fixed weights (rules) vs learned weights (training)'.</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-part="1" data-title="섞으면 안 된다">
+  <div class="kick">Data check</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Before any model, if <em class="a">how you split</em> is wrong, it's over</h2>
+  <p class="sub">The test must imitate 'a future that hasn't arrived yet'.</p>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box red"><h3>✗ Shuffle and split 80 : 20</h3><div class="dia"><svg viewBox="0 0 500 60"><g id="mix"></g></svg></div><p>You end up training on July 1960 and predicting July 1958. The score gets inflated.</p></div>
+      <div class="box"><h3>✓ Last 24 months as the test</h3><div class="dia"><svg viewBox="0 0 500 60"><g id="cut"></g></svg></div><p>Train on 120 months, then predict the following 24. Same conditions as real operation.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">Trap ② Normalization leakage</span>If the min/max used for scaling to 0–1 are taken from the whole dataset, the model knows the test segment's maximum in advance. <b>Compute the scaling only on the training segment.</b></div>
+      <div class="box out"><span class="lab">Trap ③ One test run is luck</span>With only one test segment, luck mixes in. In practice, the test segment is slid one month at a time and run many times (time-ordered cross-validation).</div>
+    </div>
+  </div>
+  <div class="notes">Both leaks — shuffling and normalization — come back as-is in the 'AI judgment corner' on slide 27.</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-part="1" data-title="기준선">
+  <div class="kick">Baseline</div><span class="chip">🤖 AI · prediction</span>
+  <h2><em>Score</em> the laziest predictions first</h2>
+  <p class="sub">Two methods that need no training. A model that can't beat these has no reason to exist.</p>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box out" style="padding:20px 24px"><h3>Naive — same as last month</h3><div class="formula">ŷ(t) = y(t−1)</div><p style="margin-top:10px">It follows the trend half a beat late, and the season shifts by one month.</p><div class="stat" style="margin-top:6px">51.8 <small>RMSE (thousand)</small></div></div>
+      <div class="box out" style="padding:20px 24px"><h3>Seasonal naive — same as last year's month</h3><div class="formula">ŷ(t) = y(t−12)</div><p style="margin-top:10px">The season is right, but it always underestimates by the amount added over the year.</p><div class="stat" style="margin-top:6px">50.0 <small>RMSE (thousand)</small></div></div>
+    </div>
+    <div class="term"><span class="lab">Term</span><b>RMSE</b> — square the errors, average them, then take the square root. Same units as the original values, so you read it as “on average off by about 50,000 people.”</div>
+    <div class="warn">Each looks at only one thing: naive looks at <b>trend</b>, seasonal naive at <b>season</b>. The method that looks at both is the next slide's “window.”</div>
+  </div>
+  <div class="notes">Check: recomputed on this repository's data, naive 51.78, seasonal naive 49.99.</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-part="1" data-title="창(lookback)">
+  <div class="kick">Making windows</div><span class="chip">🤖 AI · prep</span>
+  <h2>Turn the past <em>L months</em> into a row, and next month into the answer</h2>
+  <p class="sub">Converting a series into a table of 'L inputs → 1 answer' lets us use the regression we've already learned as is.</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 250" id="win"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">Window size L</span>The number of past values looked at when predicting the next one.</div>
+      <div class="box"><span class="lab">Slide by one month</span>Sliding the window one month at a time makes one row each time. 144 months with L = 12 gives 132 rows.</div>
+      <div class="box amb"><span class="lab">The next part is familiar</span>L input columns, 1 answer column — you can feed it to linear regression or a neural network alike.</div>
+    </div>
+  </div>
+  <div class="notes">One line of code: X = np.array([s[i:i+L] for i in range(len(s)-L)]); y = s[L:]. We look at the formula in the next slide.</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-part="1" data-title="창 회귀의 식">
+  <div class="kick">Looking at the formula</div><span class="chip">🤖 AI · commentary</span>
+  <h2>The same shape as a high-school <em>recurrence</em></h2>
+  <p class="sub">It builds the next term from previous terms. But the coefficients are set by the data, not by a person.</p>
+  <div class="body">
+    <div class="formula" style="font-size:28px">ŷ(t) = b + w₁·y(t−1) + w₂·y(t−2) + … + w<sub>L</sub>·y(t−L)</div>
+    <div class="grid g2">
+      <table class="tbl"><tr><th>Formula piece</th><th>Meaning</th></tr>
+        <tr><td>y(t)</td><td>passenger count in month t</td></tr><tr><td>L</td><td>Window size — how many past months to look at</td></tr>
+        <tr><td>w₁ … w<sub>L</sub></td><td>Weights — how much to trust each month</td></tr><tr><td>b</td><td>Intercept — baseline</td></tr></table>
+      <div class="box amb" style="padding:20px 24px"><span class="lab">A number example</span><p>Window 2, w₁ = 0.7, w₂ = 0.3, b = 0.<br>If last month was 400 and the one before was 380,</p><p style="font-size:22px;font-weight:700;margin-top:10px">0.7×400 + 0.3×380 = 280 + 114 = <span style="color:var(--amb)">394</span></p><p class="note">Next-month prediction: 394 (thousand people)</p></div>
+    </div>
+    <div class="say"><span class="who w-haru">Assistant Haru</span><span>Multiply by the weights and add up… it looks just like the weighted sum z = w·x + b of a 13-layer perceptron!</span></div>
+  </div>
+  <div class="notes">Haru's line is a set-up for Part 3. A window linear regression = a single neuron with no threshold (activation).</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-part="1" data-title="창 크기 실험">
+  <div class="kick">Experiment · window size</div><span class="chip">🤖 AI · prediction</span>
+  <h2>Error bends when the window goes from <em class="a">11 to 12</em></h2>
+  <p class="sub">We trained linear regression with window sizes 1–24 and measured RMSE on the same last 24 months (recomputed from this repository's data).</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="byL"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">L = 1</span><div class="stat">51.7</div><p>Just last month — nearly the same as naive</p></div>
+        <div class="box"><span class="lab">L = 11 → 12</span><div class="stat">23.4 → 18.5</div><p>The moment the same time last year enters the window</p></div>
+        <div class="box amb"><span class="lab">Increase more?</span>Even going up to 24 gives 16.0. No big gain, just fewer training cases.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">Values: L=9 38.7, 10 37.4, 11 23.4, 12 18.5, 13 18.8, 24 16.0. The message: knowing the period matters more than model size.</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-part="1" data-title="가중치 읽기">
+  <div class="kick">Reading the graph</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Weights tell you <em>“what it trusted”</em></h2>
+  <p class="sub">The 12 weights learned by the 12-month window linear regression. Each bar = how much to trust the value from that many months ago.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="coef"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">The two biggest bars</span><b>12 months ago (0.534)</b> and <b>last month (0.510)</b>. Like the 'same time last year and the recent past' that people judged by feel.</div>
+        <div class="box out"><span class="lab">The months in between</span>+ and − alternate. The pattern cancels out overlapping information, so you shouldn't read each one in isolation.</div>
+        <div class="box amb"><span class="lab">Worth remembering</span>With only 13 weights (12 + intercept), the rule is <b>visible</b>. We use this again in 'Advantages of the perceptron' in Part 3.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">The intercept recomputed on this data is b ≈ 13.8. Being able to read the weights is itself a big advantage of simple models.</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-part="1" data-title="예측 비교">
+  <div class="kick">See result</div><span class="chip">🤖 AI · prediction</span>
+  <h2>Last 24 months — the lines drawn by <em>three methods</em></h2>
+  <p class="sub">The black line is actual; the yellow segment is the test. Only window regression follows both trend and season.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="test"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <table class="tbl"><tr><th>Method</th><th>Test RMSE</th></tr><tr><td>Naive</td><td>51.8</td></tr><tr><td>Seasonal naive</td><td>50.0</td></tr><tr><td>12-month window linear regression</td><td class="win">18.5</td></tr></table>
+        <div class="box"><span class="lab">In business terms</span>“On average off by about 18,000 people” — this becomes the basis for setting the seat-planning buffer.</div>
+        <div class="warn">This score is measured on a single test segment. Using a different year as the test could give a different result.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">The baseline table is the first page of the report. In the next part, LSTM goes into this table.</div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-part="1" data-title="확인 퀴즈 1">
+  <div class="kick">Check quiz · 30 sec</div><span class="chip p">🙋 People · judgment</span>
+  <h2>How do you correctly split a time series<br>into <em>training and test</em> sets?</h2>
+  <div class="body">
+    <div class="qz hide">
+      <div class="opt"><span class="k">A</span>Shuffle randomly and split 80 : 20</div>
+      <div class="opt ans"><span class="k">B</span>Keep the last segment as the test</div>
+      <div class="opt"><span class="k">C</span>Even months for training, odd months for testing</div>
+      <div class="opt"><span class="k">D</span>Use the months with the largest values as the test</div>
+    </div>
+    <button class="reveal">Show answer</button>
+    <div class="warn">C is also a form of shuffling. Training on July and September lets you peek at August from both sides. The test must always come after training.</div>
+  </div>
+  <div class="notes">Answer B. Shown via the “Show answer” button.</div>
+</section>
+
+<!-- ===================== PART 2 ===================== -->
+<section class="slide part" data-part="2" data-title="2부 표지">
+  <div class="blob"></div>
+  <div class="art"><svg viewBox="0 0 330 300" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="50" width="180" height="210" rx="10" fill="#f3f9fa"/><path d="M40 90h180"/><path d="M62 70h0M84 70h0M106 70h0M128 70h0M150 70h0M172 70h0M194 70h0" stroke-width="8"/><g stroke="#9fc9ce" stroke-width="2"><path d="M64 128h132M64 158h132M64 188h96M64 218h120"/></g><g transform="rotate(-28 255 210)"><rect x="220" y="185" width="80" height="44" rx="8" fill="#fdf3e1" stroke="#a35c00"/><path d="M248 185v44" stroke="#a35c00"/></g></g></svg></div>
+  <div class="pno">PART 2</div>
+  <h1>Attach memory —<br>RNN · LSTM · GRU</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>RNN — pass the memory of the previous step to the next step</div>
+    <div class="step"><span class="n">2</span>LSTM — a memo pad (cell memory) and an eraser (forget gate)</div>
+    <div class="step on"><span class="n">3</span>Measure on the same test — did deep learning win?</div>
+  </div>
+  <div class="tag">Window: people decide how long a view to look at; LSTM learns on its own how long to remember.</div>
+  <div class="notes">Limit of window regression: anything beyond the window (before 13 months ago) is invisible. Why we need a memory device.</div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-part="2" data-title="RNN">
+  <div class="kick">Recurrent neural network</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Reuse the same neuron <em>at every step</em></h2>
+  <p class="sub">Each time an RNN reads a month's value, it rewrites its 'running summary (h)' and passes it to the next month.</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 240" id="rnn"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">Input x(t)</span>This month's passenger count, one value.</div>
+      <div class="box"><span class="lab">Memory h(t)</span>The summary up to the previous step. h(t) = tanh(W·x(t) + U·h(t−1) + b)</div>
+      <div class="box amb"><span class="lab">Key point</span>Every step uses <b>the same weights W, U</b>. It reads sequences of any length with the same model.</div>
+    </div>
+  </div>
+  <div class="notes">tanh(W·x + U·h + b) — this is also a neuron: a weighted sum with an activation function applied. We connect it again in Part 3.</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-part="2" data-title="기억이 사라진다">
+  <div class="kick">Limitation</div><span class="chip p">🙋 People · judgment</span>
+  <h2>If it's overwritten every step, <em class="a">the beginning disappears within a few steps</em></h2>
+  <p class="sub">A simple RNN recomputes the whole memory each time. Signals from the distant past shrink as they're multiplied repeatedly.</p>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box out" style="padding:20px 24px"><h3>Telephone game</h3><p>After twelve people pass a message, almost nothing of the first person's words remains. In a simple RNN, the signal of 'the same month last year' fades like this.</p></div>
+      <div class="box out" style="padding:20px 24px"><h3>Learning gets stuck too</h3><p>When passing error backward, the same multiplication is applied in reverse. Weights from far-back steps hardly get updated.</p></div>
+    </div>
+    <div class="term"><span class="lab">Term</span><b>Vanishing gradient</b> — the error signal, passed backward through many steps, keeps being multiplied by numbers below 1 until it approaches zero (Bengio et al., 1994).</div>
+    <div class="hl">The idea of the fix — don't overwrite; keep a <b>separate memo pad</b> that you carry around. Erase only when needed. → LSTM</div>
+  </div>
+  <div class="notes">Number sense: multiply 0.5 by itself ten times and you get 0.001. This is the same calculation as the forget-gate graph on slide 23.</div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-part="2" data-title="LSTM 구조">
+  <div class="kick">LSTM</div><span class="chip">🤖 AI · commentary</span>
+  <h2>One memo pad and <em>three gatekeepers</em></h2>
+  <p class="sub">LSTM (Long Short-Term Memory) carries a separate cell memory c, and three gates decide, in 0–1, how much to erase, write, and take out.</p>
+  <div class="body">
+    <div class="grid g32">
+      <div class="dia"><svg viewBox="0 0 700 330" id="lstm"></svg></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">Forget gate f</span>How much of the old memo to keep — the eraser</div>
+        <div class="box"><span class="lab">Input gate i</span>How much of the new content g to write — the pen</div>
+        <div class="box"><span class="lab">Output gate o</span>How much of the memo to take out for use — the window</div>
+        <div class="box amb"><span class="lab">Cell memory c</span>The horizontal line on top. Only multiplication and addition pass through it, so the signal survives a long time.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">Hochreiter &amp; Schmidhuber (1997). You can also picture the top horizontal line (cell memory) as a 'conveyor belt'.</div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-part="2" data-title="게이트의 식">
+  <div class="kick">Looking at the formula</div><span class="chip">🤖 AI · commentary</span>
+  <h2>The formula is two lines — <em>erase, add, and take out</em></h2>
+  <p class="sub">Gate values are recomputed each step from the input and the past memory; the way they're computed (the weights) is learned.</p>
+  <div class="body">
+    <div class="formula" style="font-size:28px">c(t) = f·c(t−1) + i·g(t) &nbsp;&nbsp;·&nbsp;&nbsp; h(t) = o·tanh(c(t))</div>
+    <table class="tbl"><tr><th>Formula piece</th><th>How to read it</th><th>Meaning</th><th>Range of values</th></tr>
+      <tr><td>c(t)</td><td>cell memory</td><td>contents of the notepad at step t</td><td>Unbounded</td></tr>
+      <tr><td>f</td><td>forget gate</td><td>Ratio of previous memory to keep</td><td>0 ~ 1</td></tr>
+      <tr><td>i · g(t)</td><td>input gate × new content</td><td>how much is newly written this time</td><td>0 ~ 1 × −1 ~ 1</td></tr>
+      <tr><td>o</td><td>output gate</td><td>how much of the note to use</td><td>0 ~ 1</td></tr>
+      <tr><td>h(t)</td><td>Output (hidden state)</td><td>Value passed to the next step and prediction</td><td>−1 ~ 1</td></tr></table>
+    <div class="warn">h(t) is confined to <b>−1 to 1</b> through tanh. This fact is the key to 'why LSTM lost' on slide 26.</div>
+  </div>
+  <div class="notes">Why f, i, o are 0–1: they are weighted sums with a sigmoid applied. Slide 43 of Part 3 links it: "one gate = one perceptron."</div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-part="2" data-title="잊음 게이트">
+  <div class="kick">Experiment · forget gate</div><span class="chip">🤖 AI · prediction</span>
+  <h2>The forget gate is a <em>geometric sequence with ratio f</em></h2>
+  <p class="sub">Memory remaining when, starting from c = 1 with no new input, f is multiplied in each step (result from the 14F lab notes).</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="decay"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tbl"><tr><th>f</th><th>5 steps</th><th>10 steps</th><th>30 steps</th></tr>
+          <tr><td>0.5</td><td>0.031</td><td>0.001</td><td>0.000</td></tr><tr><td>0.9</td><td>0.590</td><td>0.349</td><td>0.042</td></tr><tr><td>0.99</td><td>0.951</td><td>0.904</td><td class="win">0.740</td></tr></table>
+        <div class="box"><span class="lab">Half-life</span>With f = 0.9, it halves in about 6.6 steps. The closer f is to 1, the longer it remembers.</div>
+        <div class="box amb"><span class="lab">In business terms</span>f decides “how many months back the model reflects,” and LSTM learns f from the data.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">In a real LSTM, f is not a fixed value but is recomputed from the input at each step. The graph is a simplified model for understanding.</div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-part="2" data-title="GRU와 코드">
+  <div class="kick">Practice · code</div><span class="chip">🤖 AI · prep</span>
+  <h2>In PyTorch it's <em>one line</em>, and the sibling GRU is one line too</h2>
+  <p class="sub">12-month window, normalization computed on the training segment only, hidden size 32, 300 epochs. The code is short; what matters is the question each line asks.</p>
+  <div class="body">
+    <pre class="code">lo, hi = s[:-24].min(), s[:-24].max()     <i># normalization baseline uses only the training span</i>
+z = (s - lo) / (hi - lo)
+X = np.stack([z[i:i+12] for i in range(len(z)-12)])[..., None]; y = z[12:]
+rnn = nn.LSTM(1, 32, batch_first=True)    <i># 1 input (passenger count), memory size 32  ← swap to nn.GRU for a GRU</i>
+out = nn.Linear(32, 1)                    <i># memory from the last step → one next-month value</i>
+h, _ = rnn(X);  pred = out(h[:, -1])       <i># predict from h after reading 12 steps</i></pre>
+    <div class="grid g2">
+      <div class="box"><span class="lab">GRU</span>A sibling of LSTM that reduces gates to two (update · reset) and merges cell memory with output (Cho et al., 2014). Lighter.</div>
+      <div class="box amb"><span class="lab">Things for a human to check</span>① Did you avoid shuffling? ② Is the normalization baseline the training span? ③ Did you compare against baselines on the same test span?</div>
+    </div>
+  </div>
+  <div class="notes">Full code is in the 'Python lab notes' experiment 2 on page 14F. torch.manual_seed(42), Adam lr=0.01.</div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-part="2" data-title="결과">
+  <div class="kick">Reading the results</div><span class="chip">🤖 AI · prediction</span>
+  <h2>On the same test, <em class="a">the simplest model</em> won</h2>
+  <p class="sub">Airline passengers, 144 months · last 24 months as test · RMSE (thousand, lower is better). Values actually run in the 14F lab notes.</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="results"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">Window 12-month linear regression</span><div class="stat">18.5</div><p>13 weights</p></div>
+        <div class="box amb"><span class="lab">LSTM (hidden 32)</span><div class="stat a">48.8</div><p>About 4,500 weights · close to naive (51.8)</p></div>
+        <div class="box out"><span class="lab">GRU (same settings)</span><div class="stat">25.2</div><p>Better than LSTM, but short of linear regression</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">LSTM parameters: 4×32×(1+32) + 2×4×32 = 4,480, output layer 33 → 4,513. Linear regression has 13.</div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-part="2" data-title="LSTM이 진 이유">
+  <div class="kick">Important distinction</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Not because LSTM is bad, but <em>the conditions didn't fit</em></h2>
+  <p class="sub">This conclusion holds only for this data and these settings. Knowing the causes means we can fix them.</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box out"><h3>① The future beyond the training range</h3><p>If the test segment's maximum is normalized using the training maximum, it reaches <b>1.29</b>. A size never seen during training.</p></div>
+      <div class="box out"><h3>② The ceiling of tanh</h3><p>The hidden state is confined to −1 to 1, so it can't follow a rising trend to the end and gets pressed down.</p></div>
+      <div class="box out"><h3>③ 132 rows of data</h3><p>It fits about 4,500 weights from 132 cases. Memorizing is easy; generalizing is hard.</p></div>
+    </div>
+    <div class="hl">How to fix it: <b>differencing</b> (predicting the change from the previous value) or a <b>log transform</b> can remove the trend first, which may change the ranking. Running and checking these yourself is this week's lab.</div>
+    <div class="say"><span class="who w-fly">Fruit Fly Researcher</span><span>Measuring against a baseline first is today's takeaway. A complex model only matters if it beats the baseline.</span></div>
+  </div>
+  <div class="notes">1.29 = (test max − train min)/(train max − train min), recomputed with this repo's data.</div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-part="2" data-title="AI 판단 코너">
+  <div class="kick">AI verdict corner</div><span class="chip p">🙋 People · judgment</span>
+  <h2>An LSTM report written by AI: <em class="a">what looks wrong?</em></h2>
+  <p class="sub">Suppose the following was produced by a generative AI. Look for problems first, then check the answer.</p>
+  <div class="body">
+    <div class="box out" style="font-family:var(--mono);font-size:17px;padding:20px 24px">MinMaxScaler().fit_transform(all passenger counts) → train_test_split(shuffle=True) → LSTM training → test RMSE <b style="color:var(--red)">9.8</b>, "very good"</div>
+    <div class="grid g3">
+      <div class="box red"><h3>Leak 1: scaling</h3><p>The scaling was fit on the full series, including the test period. The model effectively knows the future maximum.</p></div>
+      <div class="box red"><h3>Leak 2: shuffling</h3><p>The data was shuffled before splitting, so future months ended up in training.</p></div>
+      <div class="box amb"><h3>No comparison</h3><p>With no baselines (naive 51.8, linear 18.5), there is no basis for calling it 'very good'.</p></div>
+    </div>
+    <div class="say"><span class="who w-doc">Doctor</span><span>Hold out the last 24 months and fit the scaler on the training part only, and you get about 48.8. The better a number looks, the more you should suspect it.</span></div>
+  </div>
+  <div class="notes">Give students one minute to find the problems. The two traps from Chapter 10 are both in there.</div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-part="2" data-title="팀 대항전">
+  <div class="kick">Team showdown</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Next-month passenger forecast: <em>windowed linear regression</em> vs <em class="a">LSTM</em></h2>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box red" style="padding:20px 24px"><h3>Verification team · Fruit Fly Researcher's group</h3><p>"144 months is little data. A simple windowed linear regression should be more stable."</p><div class="stat" style="color:var(--red)">18.5</div></div>
+      <div class="box blue" style="padding:20px 24px"><h3>Development team · AbaBot's group</h3><p>"The LSTM has long memory, so it wins automatically! It's deep learning!"</p><div class="stat" style="color:var(--blue)">48.8 <small>(GRU 25.2)</small></div></div>
+    </div>
+    <div class="hl"><b>The Doctor's verdict: the validation team wins.</b> On the same test period, windowed linear regression scored 18.5 and the LSTM 48.8. This conclusion holds only for this data and these settings (scaling, epochs).</div>
+    <div class="say"><span class="who w-robo">AbaBot</span><span>I didn't expect the LSTM to lose… so what do neural networks actually learn?</span></div>
+  </div>
+  <div class="notes">With AbaBot's last line, we move on to Part 3 (the perceptron).</div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-part="2" data-title="확인 퀴즈 2">
+  <div class="kick">Check quiz · 30 sec</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Why does an LSTM<br><em>remember the distant past</em> better than a simple RNN?</h2>
+  <div class="body">
+    <div class="qz hide">
+      <div class="opt"><span class="k">A</span>It has more layers</div>
+      <div class="opt ans"><span class="k">B</span>A gated memory cell doesn't overwrite it every step</div>
+      <div class="opt"><span class="k">C</span>Its learning rate is large</div>
+      <div class="opt"><span class="k">D</span>It shuffles the data during training</div>
+    </div>
+    <button class="reveal">Show answer</button>
+    <div class="warn">The memory cell chains through a forget gate that is <b>multiplied</b> in, so if f is close to 1, the signal survives for a long time.</div>
+  </div>
+  <div class="notes">Answer: B.</div>
+</section>
+
+<!-- ===================== PART 3 ===================== -->
+<section class="slide part" data-part="3" data-title="3부 표지">
+  <div class="blob"></div>
+  <div class="art"><svg viewBox="0 0 330 300" id="p3art" aria-hidden="true"></svg></div>
+  <div class="pno">PART 3</div>
+  <h1>Rules can't solve it —<br>neurons that learn features</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>Muffin vs. poodle — where rule bases break down</div>
+    <div class="step"><span class="n">2</span>People remember by features, not by rules</div>
+    <div class="step on"><span class="n">3</span>A neuron that weighs features — the perceptron and its advantages</div>
+  </div>
+  <div class="tag">People can't say 'why it's a poodle,' yet they recognize it in a second.</div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" target="_blank" rel="noopener">Fruit Fly Special home</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html" target="_blank" rel="noopener">Special 1 · Exploring the fruit fly brain</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html" target="_blank" rel="noopener">Special 4 · Neuralink and animal brains</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html" target="_blank" rel="noopener">A machine that learns to see</a></div>
+  <div class="notes">Reference: ahnboat.xyz "Deep Learning A to Z · Fruit Fly Special" Part 1 (exploring the fruit fly brain — rules vs. learning, the mushroom body, the visual pathway) and Part 4 (Neuralink and animal brains — they jump when something approaches).</div>
+</section>
+
+<!-- P3-1 -->
+<section class="slide" data-part="3" data-title="머핀 vs 푸들">
+  <div class="kick">One question</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Muffin or <em class="a">poodle</em>? — in three seconds</h2>
+  <p class="sub">Brown, round, three black dots. The surface features are nearly identical. (A newly drawn illustration for explanation.)</p>
+  <div class="body top">
+    <div class="dia"><svg viewBox="0 0 1150 330" id="mp-grid"></svg></div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <button class="reveal" id="mp-btn">Show answer</button>
+      <div class="warn" style="flex:1">You probably got it right almost every time. But when asked to write down <b>"how did you know?"</b> as rules, you get stuck. That is the starting point of today's Part 3.</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s1" target="_blank" rel="noopener">A machine that learns to see · just pick out the dogs</a></div>
+  <div class="notes">It's the same idea as the well-known 'dog vs. muffin' photo puzzle. No photos are used; these were drawn fresh. Have students raise their hands to guess first, then ask them to write in one line how they knew.</div>
+</section>
+
+<!-- P3-2 -->
+<section class="slide" data-part="3" data-title="규칙으로 써 보기">
+  <div class="kick">Rule base</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Write one rule and <em class="a">one counterexample</em> appears</h2>
+  <p class="sub">Try writing "how did you know" as if statements. Every time you fix a rule, a different photo gets it wrong.</p>
+  <div class="body">
+    <table class="tbl"><tr><th style="width:44%">Rules tried</th><th>Photos that break them</th></tr>
+      <tr><td><code>brown and round and 3 black dots → poodle</code></td><td>A muffin with three blueberries</td></tr>
+      <tr><td><code>three dots in an inverted triangle → poodle</code></td><td>A muffin with blueberries that happen to form an inverted triangle · a poodle turning its head</td></tr>
+      <tr><td><code>eyes closed (1 dot) → muffin</code></td><td>A dozing poodle</td></tr>
+      <tr><td><code>curly fur → poodle</code></td><td>How do you write 'curly' as pixel numbers? · a muffin with a coarse texture</td></tr>
+      <tr><td><code>dark brown color → muffin</code></td><td>A chocolate poodle · a white poodle · a photo taken in shade</td></tr></table>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">Strength of rule bases</span>Rules are visible, so they're easy to understand, and when they apply, they're certain.</div>
+      <div class="box amb"><span class="lab">Limits of rule bases</span>You must know every case in advance. Each change in lighting, angle, or breed requires someone to edit the rules by hand, and the rules keep growing without end.</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#rule" target="_blank" rel="noopener">Special 1 · Rules vs. learning</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-1_rulebase.html#s8" target="_blank" rel="noopener">A clockwork machine · three limits of rules</a></div>
+  <div class="notes">The same conclusion as the 'Rule base' box in Fruit Fly Special 1: "helpless in situations the rules don't cover." Collecting rules from students and finding counterexamples on the spot works very well.</div>
+</section>
+
+<!-- P3-3 -->
+<section class="slide" data-part="3" data-title="사람은 규칙으로 기억하지 않는다">
+  <div class="kick">Changing the question</div><span class="chip p">🙋 People · judgment</span>
+  <h2>People don't see, taste, or hear <em>by rules</em></h2>
+  <p class="sub">Almost none of the recognition we do every day can be written as rules.</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box" style="padding:20px 22px"><h3>👁 Images</h3><p>You pick out your mom's face in a crowd in 0.5 seconds.</p><p class="note">No one knows a rule like "if the eyes are this many cm apart, it's Mom."</p></div>
+      <div class="box" style="padding:20px 22px"><h3>👅 Taste</h3><p>One spoonful and you know "our family's kimchi."</p><p class="note">You don't remember it as a salt percentage or an acidity level.</p></div>
+      <div class="box" style="padding:20px 22px"><h3>👂 Sound</h3><p>Your friend is recognized from the first word of a phone call, "hello."</p><p class="note">No one has memorized a frequency rule for a voice.</p></div>
+    </div>
+    <div class="hl">Instead, we learn <b>combinations of features</b> from countless experiences: the texture of fur, the placement of eyes and nose, the balance of salt and sourness, the pitch and tremble of a voice. And experience decides <b>how much weight</b> to give each combination.</div>
+    <div class="term"><span class="lab">Polanyi's paradox</span><b>"We know more than we can tell."</b> (Polanyi, 1966) — among thousands of people you find your friend's face instantly, yet you can't write down how. That is the wall rule-based AI hit. So we change the question: <b>how does an animal brain remember?</b></div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#map" target="_blank" rel="noopener">Special 1 · Senses → nerves → brain</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s1" target="_blank" rel="noopener">A machine that learns to see · features you can't put into words</a></div>
+  <div class="notes">Ask students: explain the taste of what you ate yesterday as a 'rule.' If you can't, yet you recognize the same taste next time — that is learning.</div>
+</section>
+
+<!-- P3-4 -->
+<section class="slide" data-part="3" data-title="동물의 기억 ① 냄새">
+  <div class="kick">How animals remember ① · the fruit fly's smell</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Smells are split by <em>combinations</em>, and memory is kept at the <em class="a">last connection</em></h2>
+  <p class="sub">A fruit fly doesn't memorize smell names. It spreads the responses of receptor neurons into combined features, and when it experiences an outcome, it changes the strength of the connections.</p>
+  <div class="body">
+    <div class="flow">
+      <div class="box"><span class="lab">Antenna · about 50 types</span><b>Olfactory receptor neurons</b><p class="note">Each smell molecule switches on different kinds and strengths → raw input</p></div><div class="arr">→</div>
+      <div class="box"><span class="lab">Antennal lobe</span><b>Gather into glomeruli</b><p class="note">Same-type signals are gathered and balanced in strength → preprocessing</p></div><div class="arr">→</div>
+      <div class="box"><span class="lab">Mushroom body · about 2,000</span><b>Kenyon cells</b><p class="note">Each cell picks a few glomeruli and responds to <b>its own combination of smells</b> → features</p></div><div class="arr">→</div>
+      <div class="box amb"><span class="lab">Output neuron</span><b>Approach or avoid</b><p class="note">The features are gathered and judged → output</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">Where is the memory?</span>When it tastes sugar or gets an electric shock, <b>dopamine</b> signals arrive and change the strength of the 'Kenyon cell → output neuron' connections. There is no rule sentence anywhere; the <b>connection strengths (weights)</b> are the memory.</div>
+      <div class="box"><span class="lab">Moving this to a neural network</span>Input → a wide feature layer → output. If you spread out many features, adjusting only the final weights can solve surprisingly hard distinctions (Special 1 experiment).</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv3" target="_blank" rel="noopener">Special 1 · ③ The mushroom body circuit</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#brain" target="_blank" rel="noopener">Special 1 · 3D brain</a></div>
+  <div class="notes">Fruit Fly Special 1: the connections into Kenyon cells are set almost at random and left unchanged, and dopamine adjusts only the final connections. The same idea as random features / extreme learning machines in machine learning. Whether dopamine computes 'outcome minus expectation' is still under research.</div>
+</section>
+
+<!-- P3-5 -->
+<section class="slide" data-part="3" data-title="동물의 기억 ② 보기">
+  <div class="kick">How animals remember ② · the fruit fly's eye</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Along the visual path, features become <em>more complex with each layer</em></h2>
+  <p class="sub">When a swatter approaches, a fruit fly takes off in an instant. Along the way, the signal is converted into more useful features at each layer.</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 230" id="eye-path"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">Lower-layer features</span>Brightness, brightening · darkening — for muffin vs. poodle, <b>edges and contrast</b></div>
+      <div class="box"><span class="lab">Middle-layer features</span>Direction of motion — for muffin vs. poodle, <b>curl of fur, texture of bread</b></div>
+      <div class="box amb"><span class="lab">Upper-layer features</span>"Spreading in all directions = approaching" — for muffin vs. poodle, <b>placement of eyes and nose, cup shape</b></div>
+    </div>
+    <div class="note">This is exactly the structure of a convolutional neural network (CNN): pixels → edges → patterns → parts → judgment. In the Neuralink crow experiment as well, some neurons in association areas moved in line with the animal's 'saw it / didn't see it' judgments.</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv4" target="_blank" rel="noopener">Special 1 · ④ The visual pathway</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html#lv2" target="_blank" rel="noopener">Special 4 · ② The crow and YOLO</a></div>
+  <div class="notes">Fruit Fly Special 1 ④ multiple layers: compound eye → lamina (brightening · darkening) → medulla · lobula (T4·T5, direction of motion) → lobula LPLC2 (motion spreading in all directions = approaching) → giant fibers → takeoff. Each ommatidium is about 800 per eye (= pixels).</div>
+</section>
+
+<!-- P3-6 -->
+<section class="slide" data-part="3" data-title="특징 추출">
+  <div class="kick">Feature extraction</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Raw data → <em>features</em> → judgment</h2>
+  <p class="sub">Half of machine learning is deciding 'what to look at,' that is, choosing features. There are three ways to divide the work, depending on who builds the features.</p>
+  <div class="body">
+    <table class="tbl cmp"><tr><th></th><th>① Rule base</th><th>② Human-picked features + learning</th><th>③ Learn features too (neural network)</th></tr>
+      <tr><td><b>Who builds the features</b></td><td>Humans</td><td>Humans</td><td class="win">From data, by itself</td></tr>
+      <tr><td><b>Who writes the judgment rule</b></td><td>Humans (if statements)</td><td class="win">Learning (weights)</td><td class="win">Learning (weights)</td></tr>
+      <tr><td><b>What the input looks like</b></td><td>Numbers picked by humans</td><td>Numbers measured by humans</td><td class="win">Pixels · sound as is</td></tr>
+      <tr><td><b>Today's example</b></td><td>Muffin vs. poodle if statements, moving average (weight fixed at 1/12)</td><td>Windowed 12-month regression (the past 12 months = features), fish 'height/length'</td><td>CNN for muffin vs. poodle, LSTM memory</td></tr>
+      <tr><td><b>Where it works well</b></td><td>When the cases are few and clear</td><td>When data is scarce and the features are known</td><td>When rules can't be written, as with images, sound, or text</td></tr>
+      <tr><td><b>Cost</b></td><td>Humans must fix every exception</td><td>Bad features mean it's over</td><td>Labeled answers · heavy computation, hard to explain</td></tr></table>
+    <div class="term"><span class="lab">Term</span><b>Feature</b> — a useful number extracted from raw values for making a judgment. A fish's 'plumpness (height/length),' a time series' 'value from the same month last year,' and a photo's 'edges' are all features.</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#arch" target="_blank" rel="noopener">Special 1 · Lab (fruit fly learning machine)</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-2_machine_learning.html" target="_blank" rel="noopener">A scale that adjusts its own calibration</a></div>
+  <div class="notes">The windowed regression from Part 1 was also feature extraction: from 144 values it built 12 features, 'the past 12 months.' And the neuron that weighs those features is the one in the next section.</div>
+</section>
+
+<!-- P3-7 -->
+<section class="slide" data-part="3" data-title="퍼셉트론">
+  <div class="kick">Perceptron</div><span class="chip">🤖 AI · commentary</span>
+  <h2>A neuron that <em>weighs</em> features</h2>
+  <p class="sub">The fruit fly's jump circuit: it multiplies the features from the previous layer (speed of growth · darkness · sideways motion) by weights, adds them up, and jumps if the total crosses a threshold.</p>
+  <div class="body">
+    <div class="grid g32">
+      <div class="dia"><svg viewBox="0 0 700 300" id="perc"></svg></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula">Output = threshold(w·x + b)</div>
+        <div class="box"><span class="lab">Input x = features</span>Not raw pixels, but useful numbers extracted by the layer before</div>
+        <div class="box"><span class="lab">Weights w = memory</span>Synaptic strength — how much to trust each feature. These numbers change, instead of rules.</div>
+        <div class="box amb"><span class="lab">Compared with a moving average</span>A moving average <b>fixes</b> its weights at 1/12; the perceptron <b>learns</b> them.</div>
+      </div>
+    </div>
+    <div class="note">Rosenblatt's perceptron (1958). Neuralink article ① 'jumps when something approaches.' The real fruit fly circuit is more complex; the figure is an explanatory model.</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html#lv1" target="_blank" rel="noopener">Special 4 · ① Jumps when something approaches</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv1" target="_blank" rel="noopener">Special 1 · ① Super simple</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s2" target="_blank" rel="noopener">A machine that learns to see · perceptron</a></div>
+  <div class="notes">Numeric example (illustrative): weights growth 1.0 · darkness 0.4 · sideways motion −0.8, b = −0.7. An approaching swatter (0.9, 0.8, 0.1) → z = 0.44 > 0 → jumps. A bird passing sideways (0.3, 0.9, 0.9) → z = −0.76 → stays still. If the sideways weight is changed to +0.8, the bird gives z = 0.68 → a false alarm.</div>
+</section>
+
+<!-- P3-8 -->
+<section class="slide" data-part="3" data-title="학습 규칙">
+  <div class="kick">Learning rule</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Weights aren't set by humans — they're <em>adjusted only when wrong</em></h2>
+  <p class="sub">Look at one example at a time and repeatedly nudge the line in the direction that fixes a wrong judgment. Like the fruit fly's dopamine, connections change as outcomes are experienced.</p>
+  <div class="body">
+    <div class="formula" style="font-size:27px">If wrong (y·z ≤ 0): &nbsp; w ← w + η·y·x, &nbsp; b ← b + η·y</div>
+    <div class="grid g2">
+      <table class="tbl"><tr><th>Formula piece</th><th>Meaning</th></tr><tr><td>y</td><td>Correct sign — bream +1, smelt −1</td></tr><tr><td>x</td><td>Features (length, weight) standardized values</td></tr><tr><td>η</td><td>Learning rate — step size per update (0.1)</td></tr><tr><td>y·z ≤ 0</td><td>Only update when the prediction is wrong</td></tr></table>
+      <div class="box amb" style="padding:18px 22px"><span class="lab">Once by hand (13F)</span><p>Starting with w = (0, 0), b = 0, for bream x = (1.2, 0.8)<br>z = 0 → wrong → w = (0.12, 0.08), b = 0.1</p><p style="font-size:20px;font-weight:700;margin-top:8px">Checking again: z = 0.144 + 0.064 + 0.1 = <span style="color:var(--amb)">0.308 &gt; 0</span> → correct</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">With a rule base</span>Every time it's wrong, <b>a human</b> edits the if statements.</div>
+      <div class="box"><span class="lab">With a perceptron</span>Every time it's wrong, it <b>itself</b> nudges the weights a little. The rules arise inside the weights automatically.</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv2" target="_blank" rel="noopener">Special 1 · ② Simple (fixing by error)</a></div>
+  <div class="notes">This rule is the simplest form of gradient descent from Week 15.</div>
+</section>
+
+<!-- P3-9 -->
+<section class="slide" data-part="3" data-title="특징이 답을 바꾼다">
+  <div class="kick">Experiment · same neuron, different features</div><span class="chip">🤖 AI · prediction</span>
+  <h2>Even with the same neuron, <em>the features</em> change the answer</h2>
+  <p class="sub">Fish Market, two features: length and weight. Learning rate 0.1, 20 passes. These are the results of running the rule above as is.</p>
+  <div class="body top">
+    <div class="grid g2">
+      <div><div class="chart" data-chart="easy"></div><p class="note" style="margin:6px 0 0"><b style="color:var(--acc)">Bream vs. smelt, 49 fish — 100%</b> · length and weight alone separate them cleanly.</p></div>
+      <div><div class="chart" data-chart="hard"></div><p class="note" style="margin:6px 0 0"><b style="color:var(--amb)">Perch vs. roach, 76 fish — 73.7%</b> · the same as guessing 'perch' for everything. Even with more epochs, it stays the same.</p></div>
+    </div>
+    <div class="hl">The cure was not practice but <b>features</b>. Adding a single 'plumpness = height/length' feature raised the neural network from 0.737 to <b>0.842</b> (13F, 5-fold cross-validation on unseen fish).</div>
+  </div>
+  <div class="notes">The same goes for muffin vs. poodle. With the features 'brown, round, three dots,' no neuron can separate them. Features like the texture of fur or the placement of eyes and nose are needed. If the perceptron is at the level of guessing, that is a sign that 'the features are insufficient.'</div>
+</section>
+
+<!-- P3-10 -->
+<section class="slide" data-part="3" data-title="층이 특징을 만든다">
+  <div class="kick">Stacking layers</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Stack neurons, and features <em>are built on their own</em></h2>
+  <p class="sub">Even XOR, which a single line can't separate, is solved with two neurons. Adding more layers builds features layer by layer, just like the fruit fly's eye.</p>
+  <div class="body top">
+    <div class="grid g2">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="dia"><svg viewBox="0 0 520 250" id="xor"></svg></div>
+        <table class="tbl"><tr><th>Model</th><th>XOR accuracy</th></tr><tr><td>Perceptron (a single line)</td><td class="lose">0.5</td></tr><tr><td>Neural network with 4 hidden units</td><td class="win">1.0</td></tr></table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">Muffin vs. poodle, again</span>A convolutional neural network learns features layer by layer from thousands of photos, without anyone writing the rules.</div>
+        <div class="flow" style="gap:0"><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>Layer 1</b><br>edges · contrast</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>Layer 2</b><br>curly fur · bread texture</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>Layer 3</b><br>eyes · nose · cup</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box amb" style="padding:10px 12px;font-size:14.5px"><b>Output</b><br>poodle / muffin</div></div>
+        <div class="warn">Photos that confuse people also confuse the model. So instead of writing more rules, you <b>collect more of the confusing examples</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv4" target="_blank" rel="noopener">Special 1 · ④ Multiple layers</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s3" target="_blank" rel="noopener">A machine that learns to see · XOR</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s4" target="_blank" rel="noopener">Backpropagation</a></div>
+  <div class="notes">Perceptron → multilayer perceptron (MLP) → convolutional (CNN). And if you attach 'memory' to neurons, you get the RNNs and LSTMs of Part 2. The per-layer feature names are simplifications to aid understanding.</div>
+</section>
+
+<!-- P3-10b -->
+<section class="slide" data-part="3" data-title="기계가 만든 특징">
+  <div class="kick">A machine that learns to see · features the machine built on its own</div><span class="chip">🤖 AI · prediction</span>
+  <h2>No one <em>told it</em> to look for horizontal strokes</h2>
+  <p class="sub">We trained a network with 16 hidden neurons on 1,797 handwritten 8×8 digits, using only the 64 pixels, then plotted the weights of 8 first-layer neurons (rerun values).</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="dia"><svg viewBox="0 0 740 330" id="dg"></svg></div>
+        <p class="note" style="margin:0">Teal = "ink here switches it on," orange = "ink here switches it off." Each neuron became a small detector for the position of a particular stroke or a blank.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tbl"><tr><th>Model (test accuracy)</th><th></th></tr><tr><td>Logistic regression (no layers)</td><td>96.9%</td></tr><tr><td>16 hidden units</td><td>96.7%</td></tr><tr><td>64 → 32 hidden units</td><td class="win">97.6%</td></tr></table>
+        <div class="box amb"><span class="lab">Why the difference is small</span>Clean 8×8 digits already have pixels that are good features. The same lesson as Part 1 — <b>if a small model is enough, use a small model</b>.</div>
+        <div class="box"><span class="lab">Where the gap opens · 2012</span>Real photos with varied backgrounds and lighting. AlexNet (about 1.2 million photos + GPUs) had a <b>15.3%</b> error rate; the runner-up had 26.2%.</div>
+      </div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s5" target="_blank" rel="noopener">A machine that learns to see · features the machine made</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s7" target="_blank" rel="noopener">2012</a></div>
+  <div class="notes">Source: Example 3 of "A machine that learns to see" (scikit-learn load_digits, test_size 0.25, random_state 0), rerun in this repo's environment to confirm the same values (96.9 · 96.7 · 97.6). In large photo networks, visualization research has shown that early layers respond to lines and edges, middle layers to patterns and parts, and later layers to object pieces (Zeiler &amp; Fergus, 2014). AlexNet: Krizhevsky, Sutskever &amp; Hinton (2012).</div>
+</section>
+
+<!-- P3-11 -->
+<section class="slide" data-part="3" data-title="퍼셉트론의 이점">
+  <div class="kick">Key takeaways · starting from the perceptron</div><span class="chip p">🙋 People · judgment</span>
+  <h2>The <em>six advantages</em> of working with a single neuron</h2>
+  <p class="sub">More flexible than rule-based approaches and cheaper and more transparent than large neural networks. Knowing its limit (a single straight line) makes it the best starting point.</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box"><h3>① No rules need to be written</h3><p>Give it examples and answers, and the weights tune themselves. Even when exceptions appear, no one has to edit the if-statements.</p></div>
+      <div class="box"><h3>② Lightweight</h3><p>Multiply, add, threshold. Weights = number of features + 1. With a 12-month window that is <b>13</b> (an LSTM has about 4,500).</p></div>
+      <div class="box"><h3>③ Readable</h3><p>The weights are the learned rule. "0.534 for 12 months ago, 0.510 for last month" — no separate explanation is needed.</p></div>
+      <div class="box"><h3>④ Convergence is guaranteed</h3><p>If the data can be split by a straight line, it makes finitely many updates and then always stops (Novikoff, 1962).</p></div>
+      <div class="box"><h3>⑤ Diagnoses the features</h3><p>If the perceptron performs at guessing level, that is the signal that "these features are not enough." Instead of more epochs, change the <b>features or the layers</b>.</p></div>
+      <div class="box amb"><h3>⑥ The building block of every neural network</h3><p>Multilayer networks and CNNs are perceptrons stacked together, and LSTM gates are also groups of perceptrons. Learn one, and the rest become readable.</p></div>
+    </div>
+    <div class="warn">The price: it solves only problems separable by <b>one straight line (or plane) over the given features</b>. To create features on its own you need layers, and to remember order you need structures like the LSTM.</div>
+  </div>
+  <div class="notes">The answer to today's core question ("What are the advantages of using a perceptron?"). ① is supported by the rule failure on muffin vs. poodle, ②③ by the Part 1 results, ④⑤ by the fish experiment, and ⑥ by the next chapter.</div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-part="3" data-title="LSTM 안의 퍼셉트론">
+  <div class="kick">Advantage ⑥ in detail</div><span class="chip">🤖 AI · commentary</span>
+  <h2>Open an LSTM and you find <em>four groups of perceptrons</em></h2>
+  <p class="sub">One gate = a neuron that takes the past memory and the current input, computes a weighted sum, and applies a sigmoid. Instead of a threshold it outputs a smooth value between 0 and 1.</p>
+  <div class="body">
+    <div class="grid g2">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="formula" style="font-size:22px">f = σ(W<sub>f</sub>·[h(t−1), x(t)] + b<sub>f</sub>) &nbsp;forget</div>
+        <div class="formula" style="font-size:22px">i = σ(W<sub>i</sub>·[h(t−1), x(t)] + b<sub>i</sub>) &nbsp;input</div>
+        <div class="formula" style="font-size:22px">o = σ(W<sub>o</sub>·[h(t−1), x(t)] + b<sub>o</sub>) &nbsp;output</div>
+        <div class="formula" style="font-size:22px">g = tanh(W<sub>g</sub>·[h(t−1), x(t)] + b<sub>g</sub>) &nbsp;new content</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tbl"><tr><th>Model</th><th>Structure</th><th>Number of weights</th></tr>
+          <tr><td>Perceptron · window 12</td><td>1 neuron</td><td class="win">13</td></tr>
+          <tr><td>12-month window linear regression</td><td>1 neuron without a threshold</td><td class="win">13</td></tr>
+          <tr><td>LSTM(1, 32) + output</td><td>4 gates × 32 neurons</td><td class="lose">4,513</td></tr></table>
+        <div class="box amb"><span class="lab">So the Part 1 winner is</span>the 12-month window linear regression = <b>a single neuron</b> with the threshold removed. On this data, one neuron beat a bundle of 128 neurons.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">σ (sigmoid) is the smooth version of the threshold function. 4,513 = 4×32×33 + 2×4×32 (PyTorch uses two bias sets) + 33 for the output layer.</div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-part="3" data-title="언제 무엇을">
+  <div class="kick">Summary of comparisons</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Start small, and <em>scale up only when stuck</em></h2>
+  <p class="sub">Four approaches compared on the same questions. The data decides the answer.</p>
+  <div class="body">
+    <table class="tbl"><tr><th>Question</th><th>Rule-based · moving average</th><th>Perceptron · window linear regression</th><th>Multilayer network · CNN</th><th>LSTM · GRU</th></tr>
+      <tr><td>What it draws</td><td>A boundary set by humans</td><td>One straight line (plane)</td><td>Curved boundaries</td><td>A curve + memory of order</td></tr>
+      <tr><td>Number of weights (today's example)</td><td>0 (fixed 1/12)</td><td class="win">13</td><td>Hundreds to thousands</td><td>About 4,500</td></tr>
+      <tr><td>Can the rule be read?</td><td class="win">Readable as is</td><td class="win">Readable at once</td><td>Hard</td><td>Hard</td></tr>
+      <tr><td>Data needed</td><td>None (human knowledge instead)</td><td class="win">A little is enough</td><td>Lots</td><td>Lots (long sequences)</td></tr>
+      <tr><td>What it does well</td><td>Few, clear-cut cases</td><td>Baselines, problems separable by a line</td><td>XOR, muffin vs. poodle</td><td>Long dependencies, text · speech</td></tr>
+      <tr><td>Today's airline passengers</td><td>74.3</td><td class="win">18.5</td><td>—</td><td>48.8 · 25.2</td></tr></table>
+    <div class="hl">Order of work — <b>① baseline</b> (naive) → <b>② one neuron</b> (window linear regression · perceptron) → <b>③ if stuck</b>, add features, layers, or memory. The first page of a report is always this comparison table.</div>
+  </div>
+  <div class="notes">Today long sequences are mostly handled by transformers, but this order (baseline → small model → large model) still holds.</div>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-part="4" data-title="실습">
+  <div class="kick">Practice · LAB</div><span class="chip">🧪 Run the notebook</span>
+  <h2>Run the <em>small models first</em> on the same test segment</h2>
+  <p class="sub">Paste the code from pages 14F and 13F into a new Colab notebook, and it reads the data from GitHub directly.</p>
+  <div class="body">
+    <div class="grid g4">
+      <div class="box"><div class="stat">1</div><b>Baseline</b><p class="note">Naive · seasonal naive RMSE</p></div>
+      <div class="box"><div class="stat">2</div><b>Window regression</b><p class="note">Try windows 1, 12, 13; draw the weight bars</p></div>
+      <div class="box"><div class="stat">3</div><b>LSTM · GRU</b><p class="note">Add a log transform or differencing and measure again</p></div>
+      <div class="box amb"><div class="stat a">4</div><b>Perceptron</b><p class="note">Easy pair · hard pair, epochs 1–20</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">Ask a generative AI like this</span><span style="font-size:15.5px">"Write a PyTorch LSTM that predicts next month's passengers from airline_passengers.csv. Hold out the last 24 months as the test set, set the normalization from the training segment only, and compare with naive · seasonal naive using RMSE."</span></div>
+      <div class="box amb"><span class="lab">What a person checks in AI code</span>① Did it avoid shuffling? &nbsp;② Did it avoid normalizing with test-segment values? &nbsp;③ Does it really beat the baseline? &nbsp;④ Did it compare the perceptron score with 'always guess the majority'?</div>
+    </div>
+    <div class="note">Data: https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/airline_passengers.csv · fish_market_full.csv</div>
+  </div>
+  <div class="notes">📋 Deliverable: one table of test RMSE by method + one line comparing perceptron accuracy and guessing on the easy and hard pairs.</div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-part="4" data-title="다음으로">
+  <div class="kick">Next</div><span class="chip p">🙋 People · judgment</span>
+  <h2>Correct in proportion to the error — the 'how much' is set by <em>gradient descent</em></h2>
+  <p class="sub">The perceptron moved by η when it was wrong. In week 15 we decide how far to move by following the slope of the error.</p>
+  <div class="body">
+    <div class="flow">
+      <div class="box out" style="padding:20px 22px"><h3>Today (14F)</h3><p>Moving average · window regression · LSTM<br>Rules vs. features · the advantages of the perceptron</p></div>
+      <div class="arr">→</div>
+      <div class="box dark" style="padding:20px 22px"><h3>Next (15F) final assignment</h3><p>Predict fish weight by gradient descent<br>Learning rate × batch × epochs on 3D coordinates</p></div>
+    </div>
+    <div class="box amb"><span class="lab">The link</span>The perceptron's w ← w + η·y·x is the simplest form of gradient descent: one step in the direction that reduces the loss. A large learning rate η oscillates, a small one is slow — in week 15 we draw this directly.</div>
+  </div>
+  <div class="notes">Final assignment guide: materials/w15_final_gd_assignment.md, starter code notebooks/w15_final_gd_starter.ipynb.</div>
+</section>
+
+<!-- 45 -->
+<section class="slide" data-part="4" data-title="마무리">
+  <div class="kick">Wrap-up of week 14</div>
+  <h2>A test that respects order, a model that beats the baseline,<br>and neurons that learn <em>features instead of rules</em></h2>
+  <div class="body">
+    <div class="box out" style="font-size:17px;text-align:center">Moving average → final-segment test → baseline → window regression → LSTM · GRU → muffin vs. poodle → limits of rules → animal memory → feature extraction → perceptron and its advantages</div>
+    <div class="grid g3">
+      <div class="box"><h3>Part 1 · order</h3><p>Don't shuffle, and normalize only with the training segment. The window must capture the period (12).</p></div>
+      <div class="box"><h3>Part 2 · memory</h3><p>An LSTM remembers long-term with a cell memory and three gates. Even so, it only matters if it beats the baseline.</p></div>
+      <div class="box amb"><h3>Part 3 · features and neurons</h3><p>Animals and people remember through features, not rules. The perceptron is the smallest unit that weighs those features.</p></div>
+    </div>
+    <div class="hl" style="text-align:center;font-family:var(--serif);font-size:22px">"A complex model matters only when it beats the baseline."</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" target="_blank" rel="noopener">Fruit fly special home</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html" target="_blank" rel="noopener">Special 1</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/" target="_blank" rel="noopener">Neuralink and animal brains</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html" target="_blank" rel="noopener">Special 4 main</a><a href="https://adminmrobo.github.io/ml_project_lab/floors/f14_lstm_sequence.html" target="_blank" rel="noopener">14F page</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html" target="_blank" rel="noopener">The machine that learns to see</a></div>
+  <div class="notes">References: Hyndman &amp; Athanasopoulos (2021) FPP3; Box &amp; Jenkins (1976); Hochreiter &amp; Schmidhuber (1997); Bengio et al. (1994); Cho et al. (2014); Rosenblatt (1958); Novikoff (1962); Minsky &amp; Papert (1969); Polanyi (1966); Rumelhart et al. (1986); Krizhevsky et al. (2012); Zeiler &amp; Fergus (2014); Dorkenwald et al. (2024). Ahn Sangsun, "How a flowchart's rule base became an LLM reasoning model," Part 1, Chapters 1–3. Stock prices: adminmrobo/fintech_data_analysis (AMZN).</div>
+</section>
+
+</main>
+<div id="nav"><button id="prev" aria-label="Previous">◀</button><button id="obtn">List (O)</button><button id="nbtn">Notes (N)</button><button id="next" aria-label="Next">▶</button></div>
+<div id="notes-panel"><b>Speaker notes</b> <span id="notes-body"></span></div>
+<div id="ov"></div>
+<script>window.__D={"series":[112.0,118.0,132.0,129.0,121.0,135.0,148.0,148.0,136.0,119.0,104.0,118.0,115.0,126.0,141.0,135.0,125.0,149.0,170.0,170.0,158.0,133.0,114.0,140.0,145.0,150.0,178.0,163.0,172.0,178.0,199.0,199.0,184.0,162.0,146.0,166.0,171.0,180.0,193.0,181.0,183.0,218.0,230.0,242.0,209.0,191.0,172.0,194.0,196.0,196.0,236.0,235.0,229.0,243.0,264.0,272.0,237.0,211.0,180.0,201.0,204.0,188.0,235.0,227.0,234.0,264.0,302.0,293.0,259.0,229.0,203.0,229.0,242.0,233.0,267.0,269.0,270.0,315.0,364.0,347.0,312.0,274.0,237.0,278.0,284.0,277.0,317.0,313.0,318.0,374.0,413.0,405.0,355.0,306.0,271.0,306.0,315.0,301.0,356.0,348.0,355.0,422.0,465.0,467.0,404.0,347.0,305.0,336.0,340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0,432.0],"naive":[337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0],"snaive":[340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0],"lin12":[372.8,344.4,381.9,375.8,410.3,472.9,533.8,555.9,460.6,402.1,338.6,374.7,398.3,390.0,419.7,414.3,477.6,508.4,609.5,602.0,526.8,436.8,412.2,414.0],"byL":{"1":51.7,"2":48.6,"3":47.5,"4":46.8,"5":46.1,"6":46.1,"7":44.8,"8":44.5,"9":38.7,"10":37.4,"11":23.4,"12":18.5,"13":18.8,"14":17.6,"15":17.6,"16":18.0,"17":18.0,"18":17.9,"19":17.3,"20":17.5,"21":17.4,"22":16.3,"23":16.0,"24":16.0},"easy":{"X":[[-0.163,-0.624],[-0.074,-0.476],[-0.055,-0.322],[0.192,-0.251],[0.192,-0.045],[0.261,0.017],[0.261,0.171],[0.29,-0.168],[0.29,0.017],[0.36,0.171],[0.389,0.094],[0.389,0.171],[0.438,0.171],[0.488,-0.322],[0.488,0.479],[0.488,0.479],[0.586,0.787],[0.586,0.787],[0.636,0.51],[0.636,0.633],[0.685,0.402],[0.685,0.741],[0.734,0.54],[0.784,0.725],[0.784,0.787],[0.784,0.864],[0.784,0.848],[0.882,0.83],[0.882,1.249],[0.981,1.71],[1.129,1.464],[1.129,1.572],[1.228,1.479],[1.376,1.633],[1.376,1.556],[-1.702,-1.348],[-1.633,-1.346],[-1.623,-1.347],[-1.584,-1.339],[-1.564,-1.338],[-1.554,-1.342],[-1.505,-1.338],[-1.505,-1.338],[-1.485,-1.338],[-1.465,-1.331],[-1.446,-1.327],[-1.386,-1.331],[-1.258,-1.308],[-1.189,-1.307]],"y":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"w":[0.08177158485061693,0.10868977114642522],"b":0.2},"hard":{"X":[[-1.489,-0.892],[-0.994,-0.8],[-0.921,-0.772],[-0.8,-0.743],[-0.776,-0.639],[-0.715,-1.019],[-0.679,-0.67],[-0.655,-0.639],[-0.534,-0.544],[-0.534,-0.56],[-0.473,-0.512],[-0.473,-0.575],[-0.473,-0.512],[-0.292,-0.483],[-0.365,-0.509],[-0.353,-0.385],[-0.147,-0.449],[-0.05,-0.1],[0.071,-0.157],[0.639,0.216],[-2.179,-1.0],[-1.538,-0.917],[-1.381,-0.892],[-1.235,-0.856],[-1.09,-0.797],[-1.018,-0.702],[-0.933,-0.772],[-0.897,-0.765],[-0.824,-0.75],[-0.776,-0.75],[-0.655,-0.67],[-0.655,-0.655],[-0.655,-0.623],[-0.619,-0.607],[-0.534,-0.639],[-0.534,-0.639],[-0.534,-0.607],[-0.534,-0.591],[-0.534,-0.67],[-0.473,-0.607],[-0.473,-0.544],[-0.449,-0.56],[-0.413,-0.544],[-0.353,-0.48],[-0.292,-0.306],[-0.292,-0.56],[-0.219,-0.423],[-0.171,-0.449],[-0.099,-0.395],[0.01,-0.328],[0.107,-0.069],[0.131,-0.195],[0.131,-0.179],[0.131,-0.227],[0.192,-0.227],[0.276,-0.069],[0.434,-0.005],[0.772,0.609],[0.978,0.742],[1.038,1.642],[1.22,1.151],[1.159,1.198],[1.28,1.198],[1.28,1.167],[1.522,1.832],[1.522,1.04],[1.522,1.578],[1.643,1.673],[1.643,1.832],[1.643,2.196],[1.643,1.578],[1.885,2.465],[2.006,2.148],[2.006,2.465],[2.067,2.148],[2.127,2.148]],"y":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"w":[-0.41781155817058113,0.4160651432503289],"b":0.30000000000000004},"amzn":{"d":["2017-11-01","2017-11-02","2017-11-03","2017-11-06","2017-11-07","2017-11-08","2017-11-09","2017-11-10","2017-11-13","2017-11-14","2017-11-15","2017-11-16","2017-11-17","2017-11-20","2017-11-21","2017-11-22","2017-11-24","2017-11-27","2017-11-28","2017-11-29","2017-11-30","2017-12-01","2017-12-04","2017-12-05","2017-12-06","2017-12-07","2017-12-08","2017-12-11","2017-12-12","2017-12-13","2017-12-14","2017-12-15","2017-12-18","2017-12-19","2017-12-20","2017-12-21","2017-12-22","2017-12-26","2017-12-27","2017-12-28","2017-12-29","2018-01-02","2018-01-03","2018-01-04","2018-01-05","2018-01-08","2018-01-09","2018-01-10","2018-01-11","2018-01-12","2018-01-16","2018-01-17","2018-01-18","2018-01-19","2018-01-22","2018-01-23","2018-01-24","2018-01-25","2018-01-26","2018-01-29","2018-01-30","2018-01-31","2018-02-01","2018-02-02","2018-02-05","2018-02-06","2018-02-07","2018-02-08","2018-02-09","2018-02-12","2018-02-13","2018-02-14","2018-02-15","2018-02-16","2018-02-20","2018-02-21","2018-02-22","2018-02-23","2018-02-26","2018-02-27","2018-02-28","2018-03-01","2018-03-02","2018-03-05","2018-03-06","2018-03-07","2018-03-08","2018-03-09","2018-03-12","2018-03-13","2018-03-14","2018-03-15","2018-03-16","2018-03-19","2018-03-20","2018-03-21","2018-03-22","2018-03-23","2018-03-26","2018-03-27","2018-03-28","2018-03-29","2018-04-02","2018-04-03","2018-04-04","2018-04-05","2018-04-06","2018-04-09","2018-04-10","2018-04-11","2018-04-12","2018-04-13","2018-04-16","2018-04-17","2018-04-18","2018-04-19","2018-04-20","2018-04-23","2018-04-24","2018-04-25","2018-04-26","2018-04-27","2018-04-30","2018-05-01","2018-05-02","2018-05-03","2018-05-04","2018-05-07","2018-05-08","2018-05-09","2018-05-10","2018-05-11","2018-05-14","2018-05-15","2018-05-16","2018-05-17","2018-05-18","2018-05-21","2018-05-22","2018-05-23","2018-05-24","2018-05-25","2018-05-29","2018-05-30","2018-05-31","2018-06-01","2018-06-04","2018-06-05","2018-06-06","2018-06-07","2018-06-08","2018-06-11","2018-06-12","2018-06-13","2018-06-14","2018-06-15","2018-06-18","2018-06-19","2018-06-20","2018-06-21","2018-06-22","2018-06-25","2018-06-26","2018-06-27","2018-06-28","2018-06-29","2018-07-02","2018-07-03","2018-07-05","2018-07-06","2018-07-09","2018-07-10","2018-07-11","2018-07-12","2018-07-13","2018-07-16","2018-07-17","2018-07-18","2018-07-19","2018-07-20","2018-07-23","2018-07-24","2018-07-25","2018-07-26","2018-07-27","2018-07-30","2018-07-31","2018-08-01","2018-08-02","2018-08-03","2018-08-06","2018-08-07","2018-08-08","2018-08-09","2018-08-10","2018-08-13","2018-08-14","2018-08-15","2018-08-16","2018-08-17","2018-08-20","2018-08-21","2018-08-22","2018-08-23","2018-08-24","2018-08-27","2018-08-28","2018-08-29","2018-08-30","2018-08-31","2018-09-04","2018-09-05","2018-09-06","2018-09-07","2018-09-10","2018-09-11","2018-09-12","2018-09-13","2018-09-14","2018-09-17","2018-09-18","2018-09-19","2018-09-20","2018-09-21","2018-09-24","2018-09-25","2018-09-26","2018-09-27","2018-09-28","2018-10-01","2018-10-02","2018-10-03","2018-10-04","2018-10-05","2018-10-08","2018-10-09","2018-10-10","2018-10-11","2018-10-12","2018-10-15","2018-10-16","2018-10-17","2018-10-18","2018-10-19","2018-10-22","2018-10-23","2018-10-24","2018-10-25","2018-10-26","2018-10-29","2018-10-30","2018-10-31","2018-11-01","2018-11-02","2018-11-05","2018-11-06","2018-11-07","2018-11-08","2018-11-09","2018-11-12","2018-11-13","2018-11-14","2018-11-15","2018-11-16","2018-11-19","2018-11-20","2018-11-21","2018-11-23","2018-11-26","2018-11-27","2018-11-28","2018-11-29","2018-11-30","2018-12-03","2018-12-04","2018-12-06","2018-12-07","2018-12-10","2018-12-11","2018-12-12","2018-12-13","2018-12-14","2018-12-17","2018-12-18","2018-12-19","2018-12-20","2018-12-21","2018-12-24","2018-12-26","2018-12-27","2018-12-28","2018-12-31","2019-01-02","2019-01-03","2019-01-04","2019-01-07","2019-01-08","2019-01-09","2019-01-10","2019-01-11","2019-01-14","2019-01-15","2019-01-16","2019-01-17","2019-01-18","2019-01-22","2019-01-23","2019-01-24","2019-01-25","2019-01-28","2019-01-29","2019-01-30","2019-01-31","2019-02-01","2019-02-04","2019-02-05","2019-02-06","2019-02-07","2019-02-08","2019-02-11","2019-02-12","2019-02-13","2019-02-14","2019-02-15","2019-02-19","2019-02-20","2019-02-21","2019-02-22","2019-02-25","2019-02-26","2019-02-27","2019-02-28","2019-03-01","2019-03-04","2019-03-05","2019-03-06","2019-03-07","2019-03-08","2019-03-11","2019-03-12","2019-03-13","2019-03-14","2019-03-15","2019-03-18","2019-03-19","2019-03-20","2019-03-21","2019-03-22","2019-03-25","2019-03-26","2019-03-27","2019-03-28","2019-03-29","2019-04-01","2019-04-02","2019-04-03","2019-04-04","2019-04-05","2019-04-08","2019-04-09","2019-04-10","2019-04-11","2019-04-12","2019-04-15","2019-04-16","2019-04-17","2019-04-18","2019-04-22","2019-04-23","2019-04-24","2019-04-25","2019-04-26","2019-04-29","2019-04-30","2019-05-01","2019-05-02","2019-05-03","2019-05-06","2019-05-07","2019-05-08","2019-05-09","2019-05-10","2019-05-13","2019-05-14"],"p":[1103.7,1094.2,1111.6,1120.7,1123.2,1132.9,1129.1,1125.3,1129.2,1136.8,1126.7,1137.3,1129.9,1126.3,1139.5,1156.2,1186.0,1195.8,1193.6,1161.3,1176.8,1162.3,1133.9,1141.6,1152.3,1159.8,1162.0,1168.9,1165.1,1164.1,1174.3,1179.1,1190.6,1187.4,1177.6,1174.8,1168.4,1176.8,1182.3,1186.1,1169.5,1189.0,1204.2,1209.6,1229.1,1246.9,1252.7,1254.3,1276.7,1305.2,1304.9,1295.0,1293.3,1294.6,1327.3,1362.5,1357.5,1377.9,1402.1,1417.7,1437.8,1450.9,1390.0,1429.9,1390.0,1442.8,1416.8,1350.5,1339.6,1386.2,1414.5,1451.1,1461.8,1448.7,1468.3,1482.9,1485.3,1500.0,1521.9,1512.0,1512.4,1493.4,1500.2,1523.6,1537.6,1545.0,1551.9,1578.9,1598.4,1588.2,1591.0,1582.3,1571.7,1544.9,1586.5,1581.9,1544.9,1495.6,1555.9,1497.1,1431.4,1447.3,1372.0,1392.1,1410.6,1451.8,1405.2,1406.1,1436.2,1427.1,1448.5,1430.8,1441.5,1503.8,1527.8,1556.9,1527.5,1517.9,1460.1,1460.2,1518.0,1572.6,1566.1,1582.3,1569.7,1572.1,1580.9,1600.1,1592.4,1608.0,1609.1,1602.9,1601.5,1576.1,1587.3,1581.8,1574.4,1585.5,1581.4,1601.9,1603.1,1610.2,1612.9,1624.9,1629.6,1641.5,1665.3,1696.3,1695.8,1689.3,1684.0,1689.1,1698.8,1704.9,1723.9,1716.0,1723.8,1734.8,1750.1,1730.2,1715.7,1663.2,1691.1,1660.5,1701.4,1699.8,1713.8,1694.0,1699.7,1710.6,1739.0,1743.1,1755.0,1796.6,1813.0,1822.5,1843.9,1842.9,1813.0,1813.7,1802.0,1829.2,1863.6,1808.0,1817.3,1779.2,1777.4,1797.2,1834.3,1823.3,1847.8,1862.5,1886.5,1898.5,1886.3,1896.2,1919.7,1882.6,1886.5,1882.2,1876.7,1883.4,1904.9,1902.9,1905.4,1927.7,1932.8,1998.1,2002.4,2012.7,2039.5,1994.8,1958.3,1952.1,1939.0,1987.2,1990.0,1989.9,1970.2,1908.0,1941.1,1926.4,1944.3,1915.0,1934.4,1974.6,1974.8,2013.0,2003.0,2004.4,1971.3,1952.8,1909.4,1889.7,1864.4,1870.3,1755.2,1719.4,1788.6,1760.9,1820.0,1831.7,1770.7,1764.0,1789.3,1768.7,1664.2,1782.2,1642.8,1538.9,1530.4,1598.0,1665.5,1665.5,1627.8,1642.8,1755.5,1754.9,1712.4,1636.8,1631.2,1599.0,1619.4,1593.4,1512.3,1495.5,1516.7,1502.1,1581.3,1581.4,1677.8,1673.6,1690.2,1772.4,1668.4,1699.2,1629.1,1641.0,1643.2,1663.5,1658.4,1591.9,1520.9,1551.5,1495.1,1460.8,1377.4,1344.0,1470.9,1461.6,1478.0,1502.0,1539.1,1500.3,1575.4,1629.5,1656.6,1659.4,1656.2,1640.6,1617.2,1674.6,1683.8,1693.2,1696.2,1632.2,1640.0,1654.9,1670.6,1637.9,1593.9,1670.4,1718.7,1626.2,1633.3,1658.8,1640.3,1614.4,1588.2,1591.0,1638.0,1640.0,1622.7,1607.9,1627.6,1622.1,1619.4,1631.6,1633.0,1636.4,1641.1,1639.8,1671.7,1696.2,1692.4,1668.9,1625.9,1620.8,1670.6,1673.1,1690.8,1686.2,1712.4,1742.2,1761.8,1797.3,1819.3,1764.8,1774.3,1783.8,1765.7,1773.4,1780.8,1814.2,1814.0,1820.7,1818.9,1837.3,1849.9,1835.8,1847.3,1844.1,1843.1,1844.9,1863.0,1864.8,1861.7,1887.3,1923.8,1901.8,1902.2,1950.6,1938.4,1926.5,1911.5,1900.8,1962.5,1950.6,1921.0,1917.8,1899.9,1890.0,1822.7,1840.1],"m20":[1011.9,1017.6,1023.7,1030.1,1036.9,1043.8,1050.2,1056.4,1062.5,1068.9,1075.4,1082.9,1090.3,1098.3,1106.4,1115.6,1126.3,1131.0,1135.2,1138.0,1141.6,1145.0,1146.1,1147.2,1148.6,1150.0,1151.6,1153.8,1155.6,1157.0,1159.3,1161.4,1164.5,1167.5,1169.4,1170.4,1169.5,1168.5,1168.0,1169.2,1168.8,1170.2,1173.7,1177.1,1180.9,1185.3,1189.8,1194.1,1199.7,1206.7,1213.3,1219.0,1224.2,1229.5,1237.0,1246.4,1255.9,1265.9,1276.9,1288.5,1301.9,1315.0,1324.3,1335.3,1343.4,1353.2,1361.4,1366.2,1369.3,1373.4,1378.9,1386.7,1395.1,1402.8,1409.8,1415.9,1422.2,1428.3,1434.3,1439.1,1442.8,1444.9,1450.4,1455.1,1462.5,1467.6,1474.4,1485.8,1498.7,1508.8,1517.6,1524.2,1529.7,1534.5,1540.4,1545.4,1548.3,1548.1,1549.8,1549.1,1545.0,1542.7,1536.3,1529.7,1523.4,1518.7,1511.4,1502.7,1494.6,1486.6,1479.4,1471.9,1465.4,1463.3,1460.4,1459.1,1458.3,1459.4,1454.6,1452.7,1457.1,1463.3,1473.0,1482.5,1490.5,1496.5,1505.3,1515.0,1522.8,1531.9,1539.9,1548.5,1556.5,1560.1,1563.1,1564.3,1566.7,1570.0,1576.1,1583.2,1587.5,1589.3,1591.7,1593.8,1596.8,1600.3,1604.5,1609.3,1614.5,1618.5,1622.3,1626.6,1631.4,1637.9,1644.7,1651.4,1658.9,1666.4,1674.8,1681.2,1686.8,1689.5,1693.4,1695.2,1698.8,1701.7,1704.1,1704.0,1704.2,1705.3,1708.0,1710.7,1713.5,1718.1,1722.6,1727.9,1733.9,1739.3,1742.5,1746.6,1750.9,1759.2,1767.9,1775.2,1781.0,1785.0,1788.2,1793.4,1800.1,1805.7,1811.2,1817.1,1823.7,1828.8,1832.5,1836.1,1839.9,1841.9,1845.6,1849.0,1852.8,1855.5,1857.5,1862.3,1866.7,1874.1,1881.9,1891.9,1900.3,1909.8,1919.4,1926.0,1929.6,1932.3,1934.9,1939.4,1943.0,1948.3,1952.5,1953.8,1957.0,1959.2,1961.1,1961.7,1963.2,1965.5,1967.6,1968.4,1968.4,1968.0,1964.6,1962.5,1960.0,1956.9,1953.2,1947.3,1935.6,1922.1,1913.0,1905.6,1899.6,1894.9,1886.2,1878.6,1871.4,1861.1,1845.6,1834.0,1816.0,1792.7,1770.7,1752.9,1740.8,1729.5,1717.7,1706.3,1706.4,1708.1,1704.3,1698.1,1688.7,1677.0,1669.5,1660.9,1647.1,1633.4,1626.1,1612.1,1609.0,1611.1,1618.5,1622.2,1623.5,1628.8,1630.9,1633.7,1627.4,1621.7,1618.2,1619.5,1620.9,1620.5,1615.6,1613.5,1612.7,1610.9,1604.0,1596.1,1590.5,1584.5,1574.6,1566.0,1558.4,1544.8,1540.2,1536.7,1538.1,1539.0,1539.6,1538.5,1536.4,1540.6,1548.7,1555.8,1565.8,1574.4,1587.5,1603.1,1613.1,1621.9,1627.7,1636.1,1645.1,1651.4,1654.3,1655.7,1654.9,1652.7,1649.3,1646.8,1647.8,1646.1,1643.0,1638.8,1635.4,1634.8,1633.8,1632.6,1630.8,1630.7,1633.1,1631.5,1629.2,1632.7,1635.6,1636.1,1635.4,1635.7,1639.9,1644.0,1646.6,1648.9,1653.4,1660.1,1666.8,1675.6,1685.6,1692.2,1699.3,1706.7,1712.9,1719.6,1725.0,1730.9,1737.0,1744.6,1754.2,1765.1,1774.0,1782.2,1790.0,1797.9,1804.4,1809.6,1814.6,1818.0,1820.1,1826.2,1833.7,1839.6,1846.4,1855.3,1863.2,1868.8,1873.7,1877.7,1884.9,1890.5,1894.1,1898.2,1900.8,1903.1,1902.1,1901.8],"m60":[981.6,983.4,986.0,988.6,990.9,993.4,995.9,998.7,1001.5,1004.6,1007.2,1010.2,1013.2,1016.2,1019.4,1022.8,1026.4,1030.0,1033.6,1036.9,1040.3,1043.4,1046.2,1048.9,1051.7,1054.4,1057.2,1060.3,1063.5,1066.7,1070.0,1073.6,1077.5,1081.7,1085.7,1089.4,1092.9,1096.5,1100.2,1104.0,1107.4,1110.9,1114.5,1118.1,1122.2,1126.4,1130.6,1134.8,1139.3,1144.2,1149.3,1154.5,1159.6,1165.1,1171.0,1177.5,1183.9,1188.5,1193.3,1198.6,1204.1,1210.1,1214.7,1219.9,1224.3,1229.5,1234.3,1238.0,1241.5,1245.7,1250.5,1255.7,1261.2,1266.6,1272.1,1277.5,1282.5,1287.6,1293.1,1298.9,1304.5,1310.0,1316.1,1322.5,1328.9,1335.3,1341.8,1348.7,1355.9,1363.0,1369.9,1376.6,1383.0,1388.9,1395.8,1402.5,1408.8,1414.1,1420.4,1425.5,1429.9,1434.2,1437.0,1440.1,1443.1,1446.5,1449.0,1451.6,1454.2,1456.3,1458.6,1460.9,1463.4,1466.9,1470.2,1473.4,1476.3,1478.6,1479.6,1480.3,1481.6,1483.7,1486.6,1489.1,1492.1,1494.3,1497.0,1501.2,1505.4,1509.1,1512.3,1514.9,1517.2,1519.3,1521.3,1522.9,1524.4,1525.8,1526.8,1528.3,1529.8,1531.8,1533.7,1535.4,1536.9,1538.5,1540.4,1542.3,1544.0,1545.7,1547.2,1549.0,1551.1,1553.8,1556.1,1558.3,1561.3,1565.3,1568.5,1572.4,1577.1,1580.7,1586.0,1590.5,1595.4,1599.5,1604.6,1609.4,1613.8,1618.5,1623.4,1628.6,1633.8,1638.7,1643.5,1647.9,1653.2,1658.6,1664.5,1670.3,1675.1,1679.4,1684.3,1688.1,1692.2,1695.7,1698.9,1702.2,1706.2,1709.8,1713.8,1718.1,1722.9,1728.3,1733.2,1738.5,1744.2,1749.2,1754.3,1759.0,1763.5,1768.1,1772.9,1777.6,1782.2,1786.9,1791.4,1796.4,1801.5,1806.9,1812.8,1817.9,1822.3,1826.4,1830.0,1834.5,1838.9,1843.2,1846.9,1849.8,1853.6,1858.0,1862.2,1866.4,1870.3,1874.9,1879.2,1884.5,1889.6,1894.5,1898.4,1901.9,1904.4,1906.0,1906.8,1907.6,1906.2,1904.1,1903.7,1902.8,1903.1,1903.2,1901.6,1900.9,1900.4,1900.2,1898.4,1898.1,1894.9,1890.2,1884.9,1880.5,1876.8,1872.9,1868.6,1864.4,1861.6,1859.5,1856.6,1852.5,1848.4,1843.7,1838.9,1833.8,1827.2,1820.0,1813.1,1804.8,1797.8,1790.6,1784.6,1779.2,1774.8,1771.8,1767.3,1762.5,1756.4,1750.6,1745.2,1741.1,1736.4,1730.8,1723.8,1717.7,1710.4,1701.8,1691.9,1680.7,1671.8,1662.8,1654.6,1647.1,1640.9,1634.4,1629.6,1625.6,1623.9,1622.9,1620.7,1618.7,1615.3,1612.7,1611.3,1610.1,1608.5,1606.3,1605.9,1603.7,1604.2,1605.8,1606.9,1608.1,1609.0,1608.3,1608.4,1608.7,1606.8,1604.4,1602.4,1601.6,1601.7,1602.4,1602.5,1602.7,1604.6,1606.7,1608.4,1610.6,1611.5,1612.4,1611.8,1611.2,1610.9,1609.6,1610.0,1609.5,1609.5,1609.1,1609.6,1609.7,1610.3,1611.9,1615.0,1618.2,1622.7,1628.3,1635.6,1642.7,1647.7,1653.1,1657.9,1662.4,1666.4,1671.7,1675.6,1678.8,1681.5,1684.5,1687.7,1691.0,1694.8,1697.6,1700.3,1702.8,1705.6,1709.5,1713.2,1717.0,1721.3,1725.7,1730.8,1735.5,1739.1,1744.1,1748.8,1752.8,1758.2,1763.8,1769.3,1774.8,1779.1,1783.3,1786.6,1790.5]},"ma12":[null,null,null,null,null,null,126.7,126.9,127.6,128.3,128.8,129.2,130.3,132.2,134.0,135.8,137.0,137.8,139.7,142.2,144.2,147.2,149.6,153.5,155.9,158.3,160.8,162.9,165.3,168.0,170.2,172.3,174.8,176.1,177.6,178.5,181.8,184.4,188.0,190.1,192.5,194.7,197.0,199.1,200.4,204.0,208.5,212.3,214.4,217.2,219.8,222.1,223.8,224.4,225.0,225.7,225.0,224.9,224.2,224.7,226.4,229.6,231.3,233.2,234.7,236.6,238.9,242.1,245.8,248.5,252.0,255.0,259.2,264.4,268.9,273.3,277.1,279.9,284.0,287.5,291.2,295.3,299.0,303.0,307.9,312.0,316.8,320.4,323.1,325.9,328.2,330.8,332.8,336.1,339.0,342.1,346.1,350.4,355.6,359.7,363.1,365.9,368.4,370.5,371.9,372.4,372.4,373.1,374.2,376.3,379.5,379.5,380.5,380.9,381.0,382.7,384.7,388.3,392.3,397.1,400.2,404.9,409.4,414.3,418.3,422.7,428.3,433.1,437.2,438.2,443.7,448.0,453.2,459.4,463.3,467.1,471.6,473.9,476.2,null,null,null,null,null],"coef":[0.534,0.369,-0.279,0.299,-0.36,0.275,-0.279,0.323,-0.294,0.226,-0.297,0.51],"dg":{"filters":[[-0.0,0.63,0.31,0.46,0.88,0.55,0.9,0.08,-0.7,0.88,0.57,0.42,1.0,0.35,0.66,0.4,-0.5,-0.47,-0.92,-0.88,0.56,-0.35,-0.11,-0.18,-0.0,-0.62,-0.88,-0.45,0.84,-0.11,-0.89,-0.46,0.0,-0.5,-0.26,0.75,0.57,0.09,-0.15,-0.0,-0.04,-0.39,-0.38,0.1,-0.14,0.12,0.29,0.21,0.68,-0.27,0.14,0.29,0.36,0.43,0.66,-0.34,0.61,0.99,0.68,0.2,0.02,0.55,0.45,0.14],[-0.0,0.42,-0.04,-0.43,-0.45,-0.34,-0.94,-0.26,-0.16,0.13,-0.32,0.52,0.57,0.47,0.67,-0.57,0.01,0.49,0.02,-0.62,-0.85,-0.43,0.07,0.33,0.0,0.55,-1.0,0.13,0.47,-0.74,-0.28,-0.04,0.0,-0.25,-0.93,-0.77,0.44,-0.16,-0.36,-0.0,-0.0,-0.72,-0.74,-0.59,-0.86,0.53,-0.2,0.01,0.0,-0.67,0.05,-0.37,0.07,-0.15,0.52,-0.6,0.0,-0.79,-0.66,-0.53,-0.01,-0.61,-0.29,0.57],[0.0,-0.27,-0.1,-0.3,0.07,-0.57,-0.21,0.35,0.92,-0.38,0.49,0.33,0.24,0.68,-0.06,0.21,0.8,-0.18,0.37,-0.19,-0.51,0.59,0.4,0.35,-0.0,0.18,0.52,0.35,-0.83,0.22,0.55,-0.32,0.0,0.38,0.59,0.39,-0.06,0.25,0.21,0.0,0.5,0.54,1.0,0.94,0.34,0.26,-0.18,-0.4,-0.46,-0.15,0.56,-0.4,-0.48,-0.25,-0.59,-0.5,-0.58,0.08,-0.15,-0.07,-0.28,-0.59,-0.49,-0.63],[0.0,-0.08,-0.17,-0.04,0.01,0.01,-0.29,0.4,0.35,0.24,-0.07,-0.37,0.21,-0.1,-0.24,0.31,0.27,0.19,-0.14,0.23,0.73,0.61,0.71,0.45,0.0,-0.12,0.41,0.29,0.51,0.41,1.0,0.1,0.0,-0.42,0.37,0.2,0.6,0.44,0.35,-0.0,0.28,0.88,-0.15,0.45,0.35,-0.09,-0.03,-0.91,-0.35,0.72,-0.21,-0.06,-0.35,-0.53,-0.15,0.51,-0.37,-0.21,-0.37,-0.49,-0.18,-0.43,-0.71,-0.51],[-0.0,0.16,0.2,0.1,0.22,0.47,1.0,0.17,0.21,0.04,0.26,-0.07,-0.23,0.1,0.31,0.32,0.12,0.47,0.05,0.51,-0.12,0.5,-0.68,0.3,-0.0,0.65,0.71,0.6,0.29,0.27,0.39,0.04,0.0,-0.31,0.23,-0.02,-0.21,0.34,0.84,-0.0,0.12,-0.2,-0.28,-0.7,0.19,0.48,-0.21,-0.6,-0.67,0.2,-0.19,-0.47,0.09,-0.47,-0.07,0.48,-0.37,-0.25,0.07,0.11,-0.16,-0.07,-0.29,-0.42],[-0.0,0.23,0.05,-0.83,-0.81,-0.4,-0.0,-0.0,-0.1,0.89,0.54,0.13,-0.49,-0.36,0.06,0.0,-0.0,0.48,-0.67,-0.97,-0.05,-0.47,0.0,0.0,-0.0,-0.18,0.79,-0.46,-0.71,-0.48,-0.0,-0.0,0.0,-0.51,-0.41,0.67,0.19,-0.15,-0.72,-0.0,-0.0,0.53,-0.04,-0.28,0.54,0.58,0.76,-0.7,-0.0,-0.79,0.27,-1.0,-0.88,0.25,-0.12,-0.31,-0.0,-0.09,-0.86,0.46,-0.44,0.45,0.71,-0.07],[0.0,0.38,0.36,-0.46,0.08,0.83,0.29,0.09,0.09,-0.74,-0.32,0.12,-0.43,-0.04,-0.02,-0.21,-0.15,0.4,-0.06,0.26,-0.14,-0.88,-0.78,-0.02,0.0,0.45,0.26,0.59,0.78,-0.77,-1.0,0.39,0.0,0.16,0.69,0.5,0.36,0.23,-0.34,0.0,0.16,-0.45,-0.15,-0.03,0.38,0.79,0.32,-0.88,-0.35,-0.43,0.02,-0.45,0.01,0.66,0.14,-0.25,-0.62,0.33,0.02,0.22,0.31,0.36,-0.39,-0.04],[-0.0,-0.83,-0.06,0.05,-0.07,-0.26,-0.14,0.04,0.58,-0.21,0.1,-0.06,-0.45,0.25,0.02,-0.16,0.48,0.32,0.41,0.49,0.32,0.4,0.1,-0.17,-0.0,0.2,0.27,0.69,0.23,0.41,0.13,0.18,0.0,-0.85,0.01,0.6,-0.32,-0.13,-0.68,-0.0,0.0,-0.48,-0.29,-0.34,-0.08,-0.07,-0.38,-0.74,-0.23,0.38,-0.09,-0.52,-0.27,-0.01,-0.11,1.0,-0.19,-0.55,-0.11,0.31,0.23,0.17,0.07,-0.22]],"digits":[[[0.0,0.0,5.0,13.0,9.0,1.0,0.0,0.0],[0.0,0.0,13.0,15.0,10.0,15.0,5.0,0.0],[0.0,3.0,15.0,2.0,0.0,11.0,8.0,0.0],[0.0,4.0,12.0,0.0,0.0,8.0,8.0,0.0],[0.0,5.0,8.0,0.0,0.0,9.0,8.0,0.0],[0.0,4.0,11.0,0.0,1.0,12.0,7.0,0.0],[0.0,2.0,14.0,5.0,10.0,12.0,0.0,0.0],[0.0,0.0,6.0,13.0,10.0,0.0,0.0,0.0]],[[0.0,0.0,0.0,12.0,13.0,5.0,0.0,0.0],[0.0,0.0,0.0,11.0,16.0,9.0,0.0,0.0],[0.0,0.0,3.0,15.0,16.0,6.0,0.0,0.0],[0.0,7.0,15.0,16.0,16.0,2.0,0.0,0.0],[0.0,0.0,1.0,16.0,16.0,3.0,0.0,0.0],[0.0,0.0,1.0,16.0,16.0,6.0,0.0,0.0],[0.0,0.0,1.0,16.0,16.0,6.0,0.0,0.0],[0.0,0.0,0.0,11.0,16.0,10.0,0.0,0.0]],[[0.0,0.0,0.0,4.0,15.0,12.0,0.0,0.0],[0.0,0.0,3.0,16.0,15.0,14.0,0.0,0.0],[0.0,0.0,8.0,13.0,8.0,16.0,0.0,0.0],[0.0,0.0,1.0,6.0,15.0,11.0,0.0,0.0],[0.0,1.0,8.0,13.0,15.0,1.0,0.0,0.0],[0.0,9.0,16.0,16.0,5.0,0.0,0.0,0.0],[0.0,3.0,13.0,16.0,16.0,11.0,5.0,0.0],[0.0,0.0,0.0,3.0,11.0,16.0,9.0,0.0]],[[0.0,0.0,7.0,15.0,13.0,1.0,0.0,0.0],[0.0,8.0,13.0,6.0,15.0,4.0,0.0,0.0],[0.0,2.0,1.0,13.0,13.0,0.0,0.0,0.0],[0.0,0.0,2.0,15.0,11.0,1.0,0.0,0.0],[0.0,0.0,0.0,1.0,12.0,12.0,1.0,0.0],[0.0,0.0,0.0,0.0,1.0,10.0,8.0,0.0],[0.0,0.0,8.0,4.0,5.0,14.0,9.0,0.0],[0.0,0.0,7.0,13.0,13.0,9.0,0.0,0.0]],[[0.0,0.0,12.0,10.0,0.0,0.0,0.0,0.0],[0.0,0.0,14.0,16.0,16.0,14.0,0.0,0.0],[0.0,0.0,13.0,16.0,15.0,10.0,1.0,0.0],[0.0,0.0,11.0,16.0,16.0,7.0,0.0,0.0],[0.0,0.0,0.0,4.0,7.0,16.0,7.0,0.0],[0.0,0.0,0.0,0.0,4.0,16.0,9.0,0.0],[0.0,0.0,5.0,4.0,12.0,16.0,4.0,0.0],[0.0,0.0,9.0,16.0,16.0,10.0,0.0,0.0]],[[0.0,0.0,7.0,8.0,13.0,16.0,15.0,1.0],[0.0,0.0,7.0,7.0,4.0,11.0,12.0,0.0],[0.0,0.0,0.0,0.0,8.0,13.0,1.0,0.0],[0.0,4.0,8.0,8.0,15.0,15.0,6.0,0.0],[0.0,2.0,11.0,15.0,15.0,4.0,0.0,0.0],[0.0,0.0,0.0,16.0,5.0,0.0,0.0,0.0],[0.0,0.0,9.0,15.0,1.0,0.0,0.0,0.0],[0.0,0.0,13.0,5.0,0.0,0.0,0.0,0.0]]]}};</script>
+<script>
+(function(){
+var D=window.__D,$=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+var C={acc:'#0b7a86',accd:'#075862',accs:'#e6f2f3',amb:'#a35c00',ambb:'#e0a24a',ambs:'#fdf3e1',ink:'#16212b',mut:'#5b6874',rule:'#d5dbe2',red:'#c93030',blue:'#1e55c8',pur:'#9b3fb5'};
+function el(n,a,t){var s='<'+n;for(var k in a)s+=' '+k+'="'+a[k]+'"';return s+(t==null?'/>':'>'+t+'</'+n+'>')}
+function T(x,y,t,o){o=o||{};return el('text',{x:x,y:y,'font-size':o.fs||13,fill:o.c||C.mut,'text-anchor':o.a||'start','font-weight':o.w||400},t)}
+function frame(W,H,m,xr,yr){var X=function(v){return m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r)},Y=function(v){return H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b)};return{X:X,Y:Y}}
+function grid(f,W,H,m,yt,fmt){var s='';yt.forEach(function(v){var y=f.Y(v);s+=el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:'#e8edf1'})+T(m.l-8,y+4,fmt?fmt(v):v,{a:'end',fs:12})});s+=el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'});return s}
+function path(pts,f){return pts.map(function(p,i){return(i?'L':'M')+f.X(p[0]).toFixed(1)+' '+f.Y(p[1]).toFixed(1)}).join('')}
+function put(name,W,H,inner){var d=$('[data-chart="'+name+'"]');if(d)d.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img">'+inner+'</svg>'}
+function leg(x,y,items){var s='';items.forEach(function(it,i){var yy=y+i*20;s+=el('line',{x1:x,x2:x+22,y1:yy,y2:yy,stroke:it[1],'stroke-width':3,'stroke-dasharray':it[2]||''})+T(x+28,yy+4,it[0],{fs:12.5,c:C.ink})});return s}
+var S=D.series,N=S.length;
+/* 전체 시계열 */
+(function(){var W=760,H=420,m={l:50,r:16,t:16,b:40},f=frame(W,H,m,[0,N-1],[0,650]),s='';
+ s+=el('rect',{x:f.X(N-24),y:m.t,width:f.X(N-1)-f.X(N-24),height:H-m.t-m.b,fill:C.ambs});
+ s+=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ for(var yr=0;yr<12;yr++){var i=yr*12;s+=T(f.X(i),H-m.b+18,(1949+yr)+'',{fs:11.5,a:'start'})}
+ s+=el('path',{d:path(S.map(function(v,i){return[i,v]}),f),fill:'none',stroke:C.acc,'stroke-width':2.6});
+ s+=T(f.X(N-24)+6,m.t+18,'Test 24 months',{c:C.amb,w:700,fs:13});s+=T(m.l+6,m.t+14,'Passengers (thousands)',{fs:12});
+ put('series',W,H,s)})();
+/* 계절성 */
+(function(){var W=720,H=420,m={l:50,r:70,t:16,b:36},f=frame(W,H,m,[0,11],[0,650]),s=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ ['1','2','3','4','5','6','7','8','9','10','11','12'].forEach(function(t,i){s+=T(f.X(i),H-m.b+18,t+'Month',{a:'middle',fs:12})});
+ for(var y=0;y<12;y++){var pts=[];for(var k=0;k<12;k++)pts.push([k,S[y*12+k]]);var a=0.25+0.75*y/11;
+  s+=el('path',{d:path(pts,f),fill:'none',stroke:'rgba(11,122,134,'+a.toFixed(2)+')','stroke-width':y==11?3:2});
+  if(y%3==0||y==11)s+=T(f.X(11)+6,f.Y(pts[11][1])+4,(1949+y)+'',{fs:11.5,c:C.accd})}
+ s+=el('line',{x1:f.X(6.5),x2:f.X(6.5),y1:m.t,y2:H-m.b,stroke:C.ambb,'stroke-dasharray':'5 5'});s+=T(f.X(6.5)+6,m.t+14,'Peak in July–August',{c:C.amb,w:700});
+ put('season',W,H,s)})();
+/* 섞기 vs 자르기 */
+(function(){var a='',b='',r=[3,17,5,29,11,23,7,31,13,19,2,37,41,43],cols=48;for(var i=0;i<cols;i++){var x=4+i*10.2,t=(i*7+3)%5==0;a+=el('rect',{x:x,y:14,width:8.6,height:32,rx:2,fill:t?C.ambb:C.acc});b+=el('rect',{x:x,y:14,width:8.6,height:32,rx:2,fill:i>=40?C.ambb:C.acc})}
+ $('#mix').innerHTML=a;$('#cut').innerHTML=b})();
+/* 창 그림 */
+(function(){var s='',v=[112,118,132,129,121,135,148,148,136,119,104,118,115,126,141],x0=20,w=66,y=60;
+ v.forEach(function(n,i){var inW=i>=1&&i<13,isY=i==13;s+=el('rect',{x:x0+i*72,y:y,width:w,height:56,rx:6,fill:isY?C.ambs:(inW?C.accs:'#f6f8fa'),stroke:isY?C.ambb:(inW?C.acc:C.rule),'stroke-width':1.6})+T(x0+i*72+w/2,y+35,n,{a:'middle',fs:17,c:C.ink,w:700})});
+ s+=el('rect',{x:x0+72-6,y:y-12,width:12*72+0,height:80,rx:10,fill:'none',stroke:C.acc,'stroke-width':3,'stroke-dasharray':'8 6'});
+ s+=T(x0+72+12*36-6,y-20,'Input: last 12 months (window L = 12)',{a:'middle',fs:16,c:C.acc,w:700});
+ s+=T(x0+13*72+w/2,y-20,'Answer',{a:'middle',fs:16,c:C.amb,w:700});
+ s+=el('path',{d:'M'+(x0+72)+' 160 h'+(12*72-10),stroke:C.acc,'stroke-width':2,fill:'none'})+T(x0+72,185,'→ Shift one month and you get the next row: input [118 … 115], answer 126',{fs:15,c:C.mut});
+ s+=T(x0,220,'Passengers (thousands) from 1949-01 to 1950-03. The first 112 falls outside this row\'s window.',{fs:14,c:C.mut});
+ $('#win').innerHTML=s})();
+/* 창 크기별 RMSE */
+(function(){var W=740,H=420,m={l:50,r:20,t:20,b:44},f=frame(W,H,m,[1,24],[0,60]),s=grid(f,W,H,m,[0,10,20,30,40,50,60]),L=D.byL,pts=[];
+ for(var k=1;k<=24;k++){pts.push([k,L[k]]);s+=T(f.X(k),H-m.b+18,k,{a:'middle',fs:11.5})}
+ s+=el('line',{x1:m.l,x2:W-m.r,y1:f.Y(51.8),y2:f.Y(51.8),stroke:C.red,'stroke-dasharray':'6 5'})+T(W-m.r-4,f.Y(51.8)-6,'Naive 51.8',{a:'end',c:C.red,fs:12.5});
+ s+=el('line',{x1:m.l,x2:W-m.r,y1:f.Y(50),y2:f.Y(50),stroke:C.pur,'stroke-dasharray':'2 4'})+T(W-m.r-4,f.Y(50)+16,'Seasonal naive 50.0',{a:'end',c:C.pur,fs:12.5});
+ s+=el('rect',{x:f.X(11.5),y:m.t,width:f.X(12.5)-f.X(11.5),height:H-m.t-m.b,fill:C.ambs});
+ s+=el('path',{d:path(pts,f),fill:'none',stroke:C.acc,'stroke-width':3});
+ pts.forEach(function(p){s+=el('circle',{cx:f.X(p[0]),cy:f.Y(p[1]),r:p[0]==12?7:4,fill:p[0]==12?C.ambb:C.acc})});
+ s+=T(f.X(12)+10,f.Y(18.5)+24,'L = 12 → 18.5',{c:C.amb,w:700,fs:14});s+=T(W/2,H-6,'Window size L (how many past months to look at)',{a:'middle',fs:12.5});s+=T(m.l+6,m.t+12,'Test RMSE (thousands)',{fs:12});
+ put('byL',W,H,s)})();
+/* 가중치 막대 */
+(function(){var W=740,H=420,m={l:50,r:16,t:20,b:50},cf=D.coef,f=frame(W,H,m,[-0.5,11.5],[-0.4,0.6]),s=grid(f,W,H,m,[-0.4,-0.2,0,0.2,0.4,0.6],function(v){return v.toFixed(1)});
+ s+=el('line',{x1:m.l,x2:W-m.r,y1:f.Y(0),y2:f.Y(0),stroke:'#9aa6b1'});
+ cf.forEach(function(v,i){var lag=12-i,x=f.X(i)-20,big=(lag==12||lag==1);s+=el('rect',{x:x,y:Math.min(f.Y(v),f.Y(0)),width:40,height:Math.abs(f.Y(v)-f.Y(0)),rx:3,fill:big?C.ambb:(v>0?C.acc:'#9fc9ce')});
+  s+=T(f.X(i),H-m.b+18,lag+'months ago',{a:'middle',fs:11});if(big)s+=T(f.X(i),f.Y(v)-8,v.toFixed(3),{a:'middle',fs:13,c:C.amb,w:700})});
+ s+=T(W/2,H-6,'← Distant past                                       Recent past →',{a:'middle',fs:12.5});
+ put('coef',W,H,s)})();
+/* 시험 구간 */
+(function(){var W=740,H=440,m={l:50,r:16,t:48,b:40},a=N-36,f=frame(W,H,m,[a,N-1],[300,650]),s='';
+ s+=el('rect',{x:f.X(N-24),y:m.t,width:f.X(N-1)-f.X(N-24),height:H-m.t-m.b,fill:C.ambs});s+=grid(f,W,H,m,[300,400,500,600]);
+ var act=[];for(var i=a;i<N;i++)act.push([i,S[i]]);s+=el('path',{d:path(act,f),fill:'none',stroke:C.ink,'stroke-width':3});
+ function ln(arr,c,dash){var p=arr.map(function(v,k){return[N-24+k,v]});return el('path',{d:path(p,f),fill:'none',stroke:c,'stroke-width':2.4,'stroke-dasharray':dash||''})}
+ s+=ln(D.naive,C.red,'6 5')+ln(D.snaive,C.pur,'2 4')+ln(D.lin12,C.acc);
+ ['1958','1959','1960'].forEach(function(t,k){s+=T(f.X(a+k*12),H-m.b+18,t,{fs:12})});
+ [['Actual',C.ink],['12-month window linear regression',C.acc],['Naive',C.red,'6 5'],['Seasonal naive',C.pur,'2 4']].forEach(function(it,k){var x=m.l+[0,90,290,400][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3,'stroke-dasharray':it[2]||''})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ put('test',W,H,s)})();
+/* 결과 막대 */
+(function(){var W=740,H=400,m={l:190,r:60,t:16,b:30},rows=[['Naive',51.8,C.red],['Seasonal naive',50.0,C.pur],['LSTM',48.8,C.ambb],['GRU',25.2,'#9fc9ce'],['12-month window linear regression',18.5,C.acc]],bh=46,s='';
+ var sc=function(v){return m.l+v/60*(W-m.l-m.r)};[0,20,40,60].forEach(function(v){s+=el('line',{x1:sc(v),x2:sc(v),y1:m.t,y2:H-m.b,stroke:'#e8edf1'})+T(sc(v),H-m.b+18,v,{a:'middle',fs:12})});
+ rows.forEach(function(r,i){var y=m.t+14+i*(bh+22);s+=T(m.l-12,y+bh/2+5,r[0],{a:'end',fs:15,c:C.ink,w:r[0].indexOf('선형')>=0?700:400});s+=el('rect',{x:m.l,y:y,width:sc(r[1])-m.l,height:bh,rx:4,fill:r[2]});s+=T(sc(r[1])+8,y+bh/2+5,r[1].toFixed(1),{fs:15,c:C.ink,w:700})});
+ put('results',W,H,s)})();
+/* 잊음 게이트 */
+(function(){var W=740,H=420,m={l:50,r:20,t:20,b:44},f=frame(W,H,m,[0,30],[0,1]),s=grid(f,W,H,m,[0,0.25,0.5,0.75,1],function(v){return v.toFixed(2)}),cs=[[0.5,C.red],[0.9,C.acc],[0.99,C.ambb]];
+ [0,5,10,15,20,25,30].forEach(function(t){s+=T(f.X(t),H-m.b+18,t,{a:'middle',fs:12})});
+ cs.forEach(function(c){var p=[];for(var t=0;t<=30;t++)p.push([t,Math.pow(c[0],t)]);s+=el('path',{d:path(p,f),fill:'none',stroke:c[1],'stroke-width':3})});
+ s+=leg(W-200,m.t+20,[['f = 0.99',C.ambb],['f = 0.9',C.acc],['f = 0.5',C.red]]);s+=T(W/2,H-6,'Number of steps',{a:'middle',fs:12.5});s+=T(m.l+6,m.t+12,'Remaining memory c',{fs:12});
+ put('decay',W,H,s)})();
+/* 뉴런 수 (로그) */
+(function(){var W=740,H=400,m={l:200,r:30,t:16,b:40},rows=[['Fruit fly · whole brain',139255,C.acc],['Pig · neocortex',4.3e8,'#9fc9ce'],['Raven · pallium',1.2e9,'#9fc9ce'],['Human · whole brain',8.6e10,C.ambb]],bh=50,s='';
+ var lg=function(v){return m.l+(Math.log10(v)-4)/(11-4)*(W-m.l-m.r)};
+ [1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11].forEach(function(v,i){s+=el('line',{x1:lg(v),x2:lg(v),y1:m.t,y2:H-m.b,stroke:'#e8edf1'})+T(lg(v),H-m.b+18,'10^'+(4+i),{a:'middle',fs:11.5})});
+ var lab=['139,255','About 430 million','About 1.2 billion','About 86 billion'];
+ rows.forEach(function(r,i){var y=m.t+18+i*(bh+30);s+=T(m.l-12,y+bh/2+5,r[0],{a:'end',fs:15,c:C.ink});s+=el('rect',{x:lg(1e4),y:y,width:lg(r[1])-lg(1e4),height:bh,rx:4,fill:r[2]});s+=T(lg(r[1])-8,y+bh/2+5,lab[i],{a:'end',fs:14,c:i==0||i==3?'#fff':C.ink,w:700})});
+ s+=T(W/2+80,H-4,'Log scale · each bar counts a different range',{a:'middle',fs:12});
+ put('neurons',W,H,s)})();
+/* 퍼셉트론 산점도 */
+function scat(name,P,A,B,LX,LY){var W=740,H=420,m={l:50,r:20,t:20,b:44},xs=P.X.map(function(p){return p[0]}),ys=P.X.map(function(p){return p[1]}),
+ x0=Math.min.apply(null,xs)-0.4,x1=Math.max.apply(null,xs)+0.4,y0=Math.min.apply(null,ys)-0.4,y1=Math.max.apply(null,ys)+0.4,f=frame(W,H,m,[x0,x1],[y0,y1]),s='';
+ s+=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'#fbfcfd',stroke:'#e8edf1'});
+ var w=P.w,b=P.b;if(Math.abs(w[1])>1e-9){var ya=-(w[0]*x0+b)/w[1],yb=-(w[0]*x1+b)/w[1];s+='<clipPath id="cp'+name+'"><rect x="'+m.l+'" y="'+m.t+'" width="'+(W-m.l-m.r)+'" height="'+(H-m.t-m.b)+'"/></clipPath>'+el('line',{x1:f.X(x0),y1:f.Y(ya),x2:f.X(x1),y2:f.Y(yb),stroke:C.ink,'stroke-width':3,'clip-path':'url(#cp'+name+')'})}
+ P.X.forEach(function(p,i){var pos=P.y[i]==1;s+=el('circle',{cx:f.X(p[0]),cy:f.Y(p[1]),r:6.5,fill:pos?C.acc:C.ambb,'fill-opacity':.85,stroke:'#fff','stroke-width':1.2})});
+ s+=T(W/2,H-10,'Length (standardized)',{a:'middle',fs:12.5})+T(m.l+8,m.t+18,'Weight (standardized)',{fs:12.5});
+ s+=el('rect',{x:LX-16,y:LY-18,width:170,height:76,rx:6,fill:'#fff',stroke:'#e8edf1'})+el('circle',{cx:LX,cy:LY,r:6.5,fill:C.acc})+T(LX+12,LY+5,A,{fs:13,c:C.ink})+el('circle',{cx:LX,cy:LY+22,r:6.5,fill:C.ambb})+T(LX+12,LY+27,B,{fs:13,c:C.ink})+el('line',{x1:LX-8,x2:LX+8,y1:LY+44,y2:LY+44,stroke:C.ink,'stroke-width':3})+T(LX+12,LY+49,'Perceptron boundary',{fs:13,c:C.ink});
+ put(name,W,H,s)}
+scat('easy',D.easy,'Bream (+1) 35','Smelt (−1) 14',540,300);scat('hard',D.hard,'Perch (+1) 56','Roach (−1) 20',90,70);
+/* 은닉 뉴런 수 */
+(function(){var W=520,H=230,m={l:44,r:14,t:30,b:34},rows=[['1',65.6],['2 axes',83.8],['3',90.6],['5',96.3]],s='',bw=70;
+ var Y=function(v){return H-m.b-(v-50)/50*(H-m.t-m.b)};[50,75,100].forEach(function(v){s+=el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#e8edf1'})+T(m.l-6,Y(v)+4,v+'%',{a:'end',fs:11.5})});
+ rows.forEach(function(r,i){var x=m.l+30+i*112;s+=el('rect',{x:x,y:Y(r[1]),width:bw,height:Y(50)-Y(r[1]),rx:4,fill:i==3?C.ambb:C.acc});s+=T(x+bw/2,Y(r[1])-6,r[1]+'%',{a:'middle',fs:13,c:C.ink,w:700});s+=T(x+bw/2,H-m.b+18,'Neuron '+r[0],{a:'middle',fs:12.5})});
+ s+=T(m.l,16,'Two-circle data · training accuracy (13F dashboard, 1,500 rounds)',{fs:12.5,c:C.accd,w:700});put('hidden',W,H,s)})();
+/* RNN 펼친 그림 */
+(function(){var s='',xs=[150,400,650,900];
+ s+='<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7a86"/></marker><marker id="ah2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a35c00"/></marker></defs>';
+ var lab=['January','February','March','…  December'];xs.forEach(function(x,i){s+=el('rect',{x:x-60,y:80,width:120,height:70,rx:12,fill:C.accs,stroke:C.acc,'stroke-width':2.5})+T(x,122,'RNN',{a:'middle',fs:20,c:C.accd,w:700});
+  s+=el('line',{x1:x,x2:x,y1:215,y2:156,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#ah)'})+T(x,234,'x: '+lab[i],{a:'middle',fs:15,c:C.ink});
+  if(i<3){s+=el('line',{x1:x+62,x2:xs[i+1]-66,y1:115,y2:115,stroke:C.amb,'stroke-width':3,'marker-end':'url(#ah2)'})+T((x+xs[i+1])/2,103,'h'+(i+1),{a:'middle',fs:15,c:C.amb,w:700})}});
+ s+=el('line',{x1:960,x2:1040,y1:115,y2:115,stroke:C.acc,'stroke-width':3,'marker-end':'url(#ah)'})+el('rect',{x:1044,y:90,width:96,height:50,rx:10,fill:C.ambs,stroke:C.ambb,'stroke-width':2})+T(1092,121,'Next month',{a:'middle',fs:15,c:C.amb,w:700});
+ s+=T(150,46,'The same box (same weights) is used again at every step',{fs:15,c:C.mut});
+ $('#rnn').innerHTML=s})();
+/* LSTM 셀 */
+(function(){var s='<defs><marker id="a3" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12z" fill="#075862"/></marker></defs>';
+ s+=el('rect',{x:60,y:40,width:580,height:250,rx:22,fill:'#f3f9fa',stroke:C.acc,'stroke-width':2.5});
+ s+=el('line',{x1:10,x2:690,y1:80,y2:80,stroke:C.ambb,'stroke-width':6,'marker-end':'url(#a3)'})+T(16,68,'c(t−1)',{fs:15,c:C.amb,w:700})+T(684,68,'c(t)',{fs:15,c:C.amb,w:700,a:'end'});
+ function op(x,y,t){return el('circle',{cx:x,cy:y,r:18,fill:'#fff',stroke:C.accd,'stroke-width':2.5})+T(x,y+7,t,{a:'middle',fs:22,c:C.accd,w:700})}
+ function gate(x,y,t,c){return el('rect',{x:x-34,y:y-22,width:68,height:44,rx:8,fill:c||C.acc})+T(x,y+6,t,{a:'middle',fs:17,c:'#fff',w:700})}
+ s+=op(180,80,'×')+op(330,80,'+')+op(520,190,'×');
+ s+=gate(180,200,'f σ')+gate(290,200,'i σ')+gate(380,200,'g tanh',C.accd)+gate(470,250,'o σ');
+ s+=el('line',{x1:180,x2:180,y1:178,y2:100,stroke:C.accd,'stroke-width':2,'marker-end':'url(#a3)'});
+ s+=op(330,140,'×');s+=el('line',{x1:290,x2:316,y1:178,y2:154,stroke:C.accd,'stroke-width':2})+el('line',{x1:380,x2:344,y1:178,y2:154,stroke:C.accd,'stroke-width':2})+el('line',{x1:330,x2:330,y1:122,y2:100,stroke:C.accd,'stroke-width':2,'marker-end':'url(#a3)'});
+ s+=el('path',{d:'M560 80 V130',stroke:C.accd,'stroke-width':2,fill:'none'})+el('rect',{x:528,y:130,width:64,height:30,rx:6,fill:'#fff',stroke:C.accd,'stroke-width':2})+T(560,151,'tanh',{a:'middle',fs:14,c:C.accd,w:700})+el('line',{x1:552,x2:530,y1:160,y2:174,stroke:C.accd,'stroke-width':2});
+ s+=el('line',{x1:504,x2:520,y1:250,y2:208,stroke:C.accd,'stroke-width':2});
+ s+=el('path',{d:'M538 190 H690',stroke:C.accd,'stroke-width':3,fill:'none','marker-end':'url(#a3)'})+T(684,180,'h(t)',{a:'end',fs:15,c:C.accd,w:700});
+ s+=el('path',{d:'M10 312 H560',stroke:C.mut,'stroke-width':2,fill:'none'})+T(16,304,'h(t−1), x(t) → enters all four boxes',{fs:13.5,c:C.mut});
+ [180,290,380,470].forEach(function(x){s+=el('line',{x1:x,x2:x,y1:312,y2:x==470?272:222,stroke:C.mut,'stroke-width':1.6,'stroke-dasharray':'4 4'})});
+ s+=T(200,120,'Erase',{fs:13,c:C.amb})+T(350,120,'Write',{fs:13,c:C.amb})+T(548,226,'Read',{fs:13,c:C.amb});
+ $('#lstm').innerHTML=s})();
+/* 퍼셉트론 그림 */
+(function(){var s='<defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7a86"/></marker></defs>',ins=[['Darkness',60,'w₁'],['Speed of growth',150,'w₂'],['Sideways movement',240,'w₃']];
+ ins.forEach(function(r){s+=el('rect',{x:10,y:r[1]-24,width:150,height:48,rx:10,fill:C.accs,stroke:C.acc,'stroke-width':2})+T(85,r[1]+6,r[0],{a:'middle',fs:16,c:C.ink,w:700});
+  s+=el('line',{x1:162,x2:318,y1:r[1],y2:150,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#a4)'})+T(220,r[1]+(r[1]<150?2:r[1]>150?28:-8),r[2],{fs:16,c:C.amb,w:700})});
+ s+=el('circle',{cx:370,cy:150,r:52,fill:'#fff',stroke:C.acc,'stroke-width':3})+T(370,146,'Σ + b',{a:'middle',fs:20,c:C.accd,w:700})+T(370,170,'Weighted sum',{a:'middle',fs:13,c:C.mut});
+ s+=el('line',{x1:424,x2:470,y1:150,y2:150,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#a4)'});
+ s+=el('rect',{x:474,y:116,width:84,height:68,rx:10,fill:'#fff',stroke:C.acc,'stroke-width':2.5})+el('path',{d:'M486 168 H514 V132 H546',stroke:C.amb,'stroke-width':3,fill:'none'})+T(516,200,'Threshold',{a:'middle',fs:13,c:C.mut});
+ s+=el('line',{x1:560,x2:596,y1:150,y2:150,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#a4)'})+el('rect',{x:600,y:118,width:92,height:64,rx:10,fill:C.ambs,stroke:C.ambb,'stroke-width':2})+T(646,146,'1 jump',{a:'middle',fs:15,c:C.amb,w:700})+T(646,168,'0 stay still',{a:'middle',fs:13.5,c:C.mut});
+ s+=T(85,290,'Giant fiber',{a:'middle',fs:13,c:C.mut})+T(370,240,'Compound eye → looming-detecting neuron',{a:'middle',fs:13,c:C.mut})+T(646,215,'Leg → jump',{a:'middle',fs:13,c:C.mut});
+ $('#perc').innerHTML=s})();
+/* XOR */
+(function(){var s='',pts=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],X=function(v){return 60+v*150},Y=function(v){return 200-v*150};
+ s+=el('rect',{x:30,y:20,width:210,height:210,rx:10,fill:'#fbfcfd',stroke:'#e8edf1'})+T(135,244,'A straight line: wherever you draw it, one point is wrong',{a:'middle',fs:12.5});
+ s+=el('line',{x1:30,y1:150,x2:240,y2:60,stroke:C.red,'stroke-width':2.5,'stroke-dasharray':'6 5'});
+ pts.forEach(function(p){s+=el('circle',{cx:X(p[0]),cy:Y(p[1]),r:13,fill:p[2]?C.acc:C.ambb})+T(X(p[0]),Y(p[1])+5,p[2],{a:'middle',fs:13,c:'#fff',w:700})});
+ var o=270,Xb=function(v){return o+60+v*150};s+=el('rect',{x:o+30,y:20,width:210,height:210,rx:10,fill:'#fbfcfd',stroke:'#e8edf1'})+T(o+135,244,'Two neurons: a band-shaped fence',{a:'middle',fs:12.5});
+ s+=el('path',{d:'M'+(o+30)+' 130 L'+(o+150)+' 20 L'+(o+240)+' 20 L'+(o+240)+' 50 L'+(o+90)+' 230 L'+(o+30)+' 230 Z',fill:'rgba(11,122,134,.12)'});
+ s+=el('line',{x1:o+30,y1:130,x2:o+150,y2:20,stroke:C.acc,'stroke-width':2.5})+el('line',{x1:o+90,y1:230,x2:o+240,y2:50,stroke:C.acc,'stroke-width':2.5});
+ pts.forEach(function(p){s+=el('circle',{cx:Xb(p[0]),cy:Y(p[1]),r:13,fill:p[2]?C.acc:C.ambb})+T(Xb(p[0]),Y(p[1])+5,p[2],{a:'middle',fs:13,c:'#fff',w:700})});
+ $('#xor').innerHTML=s})();
+/* 퀴즈 */
+/* 아마존 이동평균 */
+(function(){var A=D.amzn;if(!A)return;var W=760,H=440,m={l:56,r:16,t:44,b:40},n=A.p.length,f=frame(W,H,m,[0,n-1],[1000,2100]),s=grid(f,W,H,m,[1000,1200,1400,1600,1800,2000]);
+ function ln(arr,c,w,dash){var p=[];arr.forEach(function(v,i){if(v!=null)p.push([i,v])});return el('path',{d:path(p,f),fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash||''})}
+ A.d.forEach(function(d,i){if(d.slice(8)<='03'&&(i==0||A.d[i-1].slice(5,7)!=d.slice(5,7))&&['01','04','07','10'].indexOf(d.slice(5,7))>=0)s+=T(f.X(i),H-m.b+18,d.slice(0,7),{a:'middle',fs:11.5})});
+ s+=ln(A.p,'#b8c3cc',1.6)+ln(A.m20,C.acc,2.8)+ln(A.m60,C.ambb,2.8);
+ [['2018-04-17','Dead'],['2018-05-03','Golden']].forEach(function(c,k){var i=A.d.indexOf(c[0]);if(i<0)return;s+=el('circle',{cx:f.X(i),cy:f.Y(A.m20[i]),r:7,fill:'none',stroke:k?C.grn:C.red,'stroke-width':2.5})+T(f.X(i)+(k?10:-10),f.Y(A.m20[i])+(k?28:-14),c[1],{a:k?'start':'end',fs:12.5,c:k?C.grn:C.red,w:700})});
+ [['Close price','#b8c3cc'],['20-day moving average',C.acc],['60-day moving average',C.ambb]].forEach(function(it,k){var x=m.l+[0,80,230][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ s+=T(W-m.r,23,'dollars',{a:'end',fs:12});put('amzn',W,H,s)})();
+/* 항공 12개월 이동평균 */
+(function(){var W=760,H=440,m={l:50,r:16,t:44,b:40},f=frame(W,H,m,[0,N-1],[0,650]),s=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ for(var yr=0;yr<12;yr++)s+=T(f.X(yr*12),H-m.b+18,(1949+yr)+'',{fs:11.5});
+ s+=el('path',{d:path(S.map(function(v,i){return[i,v]}),f),fill:'none',stroke:'#9fc9ce','stroke-width':2});
+ var p=[];D.ma12.forEach(function(v,i){if(v!=null)p.push([i,v])});s+=el('path',{d:path(p,f),fill:'none',stroke:C.amb,'stroke-width':3.5});
+ [['Monthly passengers','#9fc9ce'],['12-month moving average (centered)',C.amb]].forEach(function(it,k){var x=m.l+[0,140][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ put('ma12',W,H,s)})();
+/* 머핀 · 푸들 그림 */
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+function muffin(cx,cy,R,seed,col){var r=rnd(seed),s='',c=col||'#b9844f';
+ s+=el('path',{d:'M'+(cx-R*0.78)+' '+(cy+R*0.35)+' L'+(cx-R*0.62)+' '+(cy+R*1.05)+' L'+(cx+R*0.62)+' '+(cy+R*1.05)+' L'+(cx+R*0.78)+' '+(cy+R*0.35)+' Z',fill:'#d9c3a3',stroke:'#a8916f','stroke-width':2});
+ for(var k=-3;k<=3;k++)s+=el('line',{x1:cx+k*R*0.2,y1:cy+R*0.4,x2:cx+k*R*0.17,y2:cy+R*1.02,stroke:'#b9a27f','stroke-width':1.6});
+ s+=el('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.78,fill:c});
+ for(var i=0;i<16;i++){var a=r()*6.28,d=r()*R*0.85;s+=el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d*0.75,r:R*(0.05+r()*0.06),fill:'#d7a873','fill-opacity':.8})}
+ var b=[[-0.32,-0.12],[0.3,-0.16],[0.02+r()*0.1-0.05,0.3]];b.forEach(function(q){s+=el('circle',{cx:cx+q[0]*R+(r()-0.5)*R*0.12,cy:cy+q[1]*R,r:R*0.13,fill:'#2b2440'})+el('circle',{cx:cx+q[0]*R-R*0.04,cy:cy+q[1]*R-R*0.05,r:R*0.035,fill:'#8a83a8'})});return s}
+function poodle(cx,cy,R,seed,col){var r=rnd(seed),s='',c=col||'#b07a48',dk='#94643a';
+ s+=el('ellipse',{cx:cx-R*0.85,cy:cy+R*0.45,rx:R*0.32,ry:R*0.62,fill:dk})+el('ellipse',{cx:cx+R*0.85,cy:cy+R*0.45,rx:R*0.32,ry:R*0.62,fill:dk});
+ s+=el('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.86,fill:c});
+ for(var i=0;i<22;i++){var a=r()*6.28,d=R*(0.35+r()*0.6);s+=el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d*0.82,r:R*(0.1+r()*0.06),fill:'none',stroke:'#c8955f','stroke-width':2})}
+ s+=el('ellipse',{cx:cx,cy:cy+R*0.38,rx:R*0.42,ry:R*0.3,fill:'#c99a68'});
+ s+=el('circle',{cx:cx-R*0.3,cy:cy-R*0.1,r:R*0.12,fill:'#1d1a22'})+el('circle',{cx:cx+R*0.3,cy:cy-R*0.1,r:R*0.12,fill:'#1d1a22'})+el('circle',{cx:cx-R*0.27,cy:cy-R*0.14,r:R*0.035,fill:'#fff'})+el('circle',{cx:cx+R*0.33,cy:cy-R*0.14,r:R*0.035,fill:'#fff'});
+ s+=el('ellipse',{cx:cx,cy:cy+R*0.3,rx:R*0.15,ry:R*0.12,fill:'#1d1a22'});return s}
+(function(){var g=$('#mp-grid');if(!g)return;var kinds=['p','m','m','p','m','p','p','m'],cols=['#b07a48','#b9844f','#a87545','#9c6c40','#c08b55','#b98552','#a9784a','#ae7a47'],s='',lab='';
+ kinds.forEach(function(k,i){var x=78+i*142,y=150;s+=el('rect',{x:x-66,y:40,width:132,height:220,rx:12,fill:'#f6f1ea',stroke:'#e5dccf'});
+  s+=(k=='p'?poodle(x,y,50,i*7+3,cols[i]):muffin(x,y-6,52,i*11+5,cols[i]));s+=T(x,285,(i+1)+'',{a:'middle',fs:18,c:C.ink,w:700});
+  lab+=T(x,316,k=='p'?'Poodle':'Muffin',{a:'middle',fs:16,c:k=='p'?C.amb:C.acc,w:700})});
+ g.innerHTML=s+'<g id="mp-ans" style="display:none">'+lab+'</g>';
+ $('#mp-btn').addEventListener('click',function(){var a=$('#mp-ans'),on=a.style.display=='none';a.style.display=on?'':'none';this.textContent=on?'Hide answer':'Show answer'})})();
+(function(){var g=$('#p3art');if(!g)return;g.innerHTML=el('rect',{x:10,y:40,width:150,height:220,rx:14,fill:'#f6f1ea',stroke:'#e5dccf'})+muffin(85,140,55,5)+el('rect',{x:170,y:40,width:150,height:220,rx:14,fill:'#f6f1ea',stroke:'#e5dccf'})+poodle(245,140,52,3)+T(165,290,'?',{a:'middle',fs:34,c:C.amb,w:700})})();
+/* 초파리 시각 경로 */
+(function(){var g=$('#eye-path');if(!g)return;var st=[['Ommatidia','About 800 = pixels','Brightness'],['Lamina','Brighter · darker','Change in contrast'],['Medulla · lobula','T4 · T5 neurons','Direction of motion'],['Lobula LPLC2','Spreads in all directions','It\'s coming!'],['Compound eye → looming-detecting neuron','→ legs','Jump']],s='<defs><marker id="a5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#a35c00"/></marker></defs>';
+ st.forEach(function(t,i){var x=20+i*228,h=96+i*18,y=214-h;var last=i==4;s+=el('rect',{x:x,y:y,width:180,height:h,rx:10,fill:last?C.ambs:(i==0?'#f6f8fa':C.accs),stroke:last?C.ambb:C.acc,'stroke-width':2});
+  s+=T(x+90,y+26,t[0],{a:'middle',fs:16,c:C.ink,w:700})+T(x+90,y+48,t[1],{a:'middle',fs:13.5,c:C.mut})+T(x+90,y+h-14,(last?'Action: ':'Feature: ')+t[2],{a:'middle',fs:14,c:last?C.amb:C.accd,w:700});
+  if(i<4)s+=el('line',{x1:x+184,x2:x+224,y1:186,y2:186,stroke:C.amb,'stroke-width':3,'marker-end':'url(#a5)'})});
+ s+=T(20,24,'As signals pass through layers, raw input (brightness) turns into meaningful information (something is approaching)',{fs:14,c:C.mut});g.innerHTML=s})();
+
+/* 손글씨 필터 */
+(function(){var g=$('#dg');if(!g||!D.dg)return;var s='',cs=7;
+ s+=T(0,14,'Input: handwritten digit (raw pixels)',{fs:13,c:C.accd,w:700});
+ D.dg.digits.forEach(function(im,k){var x0=k*72,y0=24;im.forEach(function(row,r){row.forEach(function(v,c){s+=el('rect',{x:x0+c*cs,y:y0+r*cs,width:cs,height:cs,fill:'rgb('+Math.round(255-v*14)+','+Math.round(255-v*12)+','+Math.round(255-v*11)+')'})})})});
+ s+=T(0,118,'The first-layer neurons\' self-made filters (8 neurons)',{fs:13,c:C.accd,w:700});var fs=10.5;
+ D.dg.filters.forEach(function(fl,k){var x0=(k%4)*186,y0=128+Math.floor(k/4)*100;fl.forEach(function(v,i){var r=Math.floor(i/8),c=i%8,a=Math.min(1,Math.abs(v));s+=el('rect',{x:x0+c*fs,y:y0+r*fs,width:fs-0.6,height:fs-0.6,fill:v>=0?'rgba(11,122,134,'+a.toFixed(2)+')':'rgba(224,162,74,'+a.toFixed(2)+')'})});s+=T(x0+96,y0+48,'Neuron '+(k+1),{fs:12.5,c:C.mut})});
+ g.innerHTML=s})();
+$$('.reveal').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode.querySelector('.qz');q.classList.toggle('hide');b.textContent=q.classList.contains('hide')?'Show answer':'Hide answer'})});
+/* ===== 넘기기 ===== */
+var slides=$$('.slide'),NS=slides.length,cur=0,deck=$('#deck'),PN=['','Part 1 · ','Part 2 · ','Part 3 · ','Summary · '];
+slides.forEach(function(s,i){var p=+s.getAttribute('data-part');var f=document.createElement('div');f.className='sfoot';f.innerHTML='<span>Machine Learning Project, Week 14 · '+PN[p]+s.getAttribute('data-title')+'</span><span>'+(i+1)+' / '+NS+'</span>';s.appendChild(f)});
+function fit(){var sc=Math.min(window.innerWidth/1280,window.innerHeight/720);deck.style.transform='translate(-50%,-50%) scale('+sc+')'}
+function go(i,push){cur=Math.max(0,Math.min(NS-1,i));slides.forEach(function(s,k){s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',String(k!==cur))});
+ $('#bar').style.width=((cur+1)/NS*100)+'%';var nt=slides[cur].querySelector('.notes');$('#notes-body').textContent=nt?nt.textContent:'';
+ if(push!==false)history.replaceState(null,'','#'+(cur+1))}
+window.addEventListener('resize',fit);fit();
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(NS-1);else if(k==='n'||k==='N')document.body.classList.toggle('show-notes');else if(k==='o'||k==='O')toggleOv();else if(k==='Escape')document.body.classList.remove('ov')});
+$('#prev').addEventListener('click',function(){go(cur-1)});$('#next').addEventListener('click',function(){go(cur+1)});
+$('#nbtn').addEventListener('click',function(){document.body.classList.toggle('show-notes')});$('#obtn').addEventListener('click',toggleOv);
+var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null});
+function toggleOv(){var o=$('#ov');if(!o.children.length){slides.forEach(function(s,i){var a=document.createElement('button');a.innerHTML='<b>'+(i+1)+'</b>'+s.getAttribute('data-title');a.addEventListener('click',function(){go(i);document.body.classList.remove('ov')});o.appendChild(a)})}document.body.classList.toggle('ov')}
+window.addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(h)go(h-1,false)});
+var h0=parseInt(location.hash.slice(1),10);go(h0?h0-1:0,false);
+})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w14_lstm_perceptron_slides", "nodes": [{"id": "lab:method/lstm", "type": "Term", "label": {"ko": "LSTM", "en": "long short-term memory"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀 상태와 망각·입력·출력 게이트로 장기 기억을 지키는 RNN."}}, {"id": "lab:method/perceptron", "type": "Method", "label": {"ko": "퍼셉트론", "en": "Perceptron"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "neuro", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "여러 입력에 가중치를 곱해 더하고 편향을 더한 뒤 시그모이드로 0~1 확률로 바꾸는 뉴런 하나."}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/time-series", "type": "Concept", "label": {"ko": "시계열", "en": "time series"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "시간 순서대로 쌓인 측정값."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:method/rnn", "type": "Term", "label": {"ko": "RNN", "en": "recurrent neural network"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "순환 신경망. 이전 은닉 상태를 다음 시점에 넘기며 순서를 처리."}}, {"id": "lab:term/gate", "type": "Term", "label": {"ko": "게이트", "en": "gate"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정보를 얼마나 통과시킬지 0~1 사이로 정하는 문. LSTM·GRU가 기억을 고를 때 쓴다."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "neuro", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:method/seasonal-naive", "type": "Method", "label": {"ko": "계절 나이브(작년 같은 달)", "en": "seasonal naive"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작년 같은 달 값 + 최근 연간 증가분으로 예측하는 기준선."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:term/tanh", "type": "Term", "label": {"ko": "tanh", "en": "hyperbolic tangent"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값을 −1과 1 사이로 눌러 주는 함수. 후보 내용(g)과 은닉 상태에 쓴다."}}, {"id": "lab:method/lstm-gru", "type": "Method", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "neuro", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "게이트로 기억을 얼마나 지우고 쓰고 꺼낼지 정하는 순환 신경망. GRU는 게이트가 둘이라 LSTM보다 가볍다."}}, {"id": "lab:metric/rmse", "type": "Metric", "label": {"ko": "RMSE", "en": "Root mean squared error"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "평균 제곱근 오차. 목표와 같은 단위."}}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU (6-8)", "en": "GRU (6-8)"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다."}}, {"id": "lab:topic/lstm-gru", "type": "Topic", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/perceptron", "type": "Topic", "label": {"ko": "퍼셉트론", "en": "Perceptron"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/time-series", "type": "Topic", "label": {"ko": "시계열 예측", "en": "Time-series forecasting"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/trend-seasonality", "type": "Topic", "label": {"ko": "추세·계절", "en": "Trend and seasonality"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/llm-benchmarks", "type": "Topic", "label": {"ko": "벤치마크", "en": "Benchmarks"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}], "edges": [{"s": "lab:method/lstm", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/perceptron", "p": "lab:broader", "o": "lab:topic/perceptron", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/time-series", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/rnn", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/seasonal-naive", "p": "lab:broader", "o": "lab:topic/trend-seasonality", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:term/tanh", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/lstm-gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:metric/rmse", "p": "lab:broader", "o": "lab:topic/llm-benchmarks", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/lstm-gru", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/lstm", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/gru", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/lstm", "p": "lab:contrastsWith", "o": "lab:method/gru", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:term/gate", "p": "lab:partOf", "o": "lab:method/lstm", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:method/lstm"},{"@id":"lab:method/perceptron"},{"@id":"lab:term/baseline"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/time-series"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/lstm","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"long short-term memory","@language":"en"}],"skos:definition":[{"@value":"셀 상태와 망각·입력·출력 게이트로 장기 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:contrastsWith":[{"@id":"lab:method/gru"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}]},{"@id":"lab:method/perceptron","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"퍼셉트론","@language":"ko"},{"@value":"Perceptron","@language":"en"}],"skos:definition":[{"@value":"여러 입력에 가중치를 곱해 더하고 편향을 더한 뒤 시그모이드로 0~1 확률로 바꾸는 뉴런 하나.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/perceptron"}],"skos:broader":[{"@id":"lab:topic/perceptron"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/time-series","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시계열","@language":"ko"},{"@value":"time series","@language":"en"}],"skos:definition":[{"@value":"시간 순서대로 쌓인 측정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:method/rnn","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"RNN","@language":"ko"},{"@value":"recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"순환 신경망. 이전 은닉 상태를 다음 시점에 넘기며 순서를 처리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}],"lab:prerequisiteOf":[{"@id":"lab:method/lstm-gru"},{"@id":"lab:method/lstm"},{"@id":"lab:method/gru"}]},{"@id":"lab:term/gate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"gate","@language":"en"}],"skos:definition":[{"@value":"정보를 얼마나 통과시킬지 0~1 사이로 정하는 문. LSTM·GRU가 기억을 고를 때 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:partOf":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:method/seasonal-naive","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"계절 나이브(작년 같은 달)","@language":"ko"},{"@value":"seasonal naive","@language":"en"}],"skos:definition":[{"@value":"작년 같은 달 값 + 최근 연간 증가분으로 예측하는 기준선.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/trend-seasonality"}],"skos:broader":[{"@id":"lab:topic/trend-seasonality"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:term/tanh","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"tanh","@language":"ko"},{"@value":"hyperbolic tangent","@language":"en"}],"skos:definition":[{"@value":"값을 −1과 1 사이로 눌러 주는 함수. 후보 내용(g)과 은닉 상태에 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:method/lstm-gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"skos:definition":[{"@value":"게이트로 기억을 얼마나 지우고 쓰고 꺼낼지 정하는 순환 신경망. GRU는 게이트가 둘이라 LSTM보다 가볍다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}]},{"@id":"lab:metric/rmse","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"RMSE","@language":"ko"},{"@value":"Root mean squared error","@language":"en"}],"skos:definition":[{"@value":"평균 제곱근 오차. 목표와 같은 단위.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/llm-benchmarks"}],"skos:broader":[{"@id":"lab:topic/llm-benchmarks"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU (6-8)","@language":"ko"},{"@value":"GRU (6-8)","@language":"en"}],"skos:definition":[{"@value":"LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:topic/lstm-gru","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/perceptron","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼셉트론","@language":"ko"},{"@value":"Perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/time-series","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시계열 예측","@language":"ko"},{"@value":"Time-series forecasting","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/trend-seasonality","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"추세·계절","@language":"ko"},{"@value":"Trend and seasonality","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/llm-benchmarks","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벤치마크","@language":"ko"},{"@value":"Benchmarks","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Can the past twelve months tell us next month? — time-series models and the perceptron · Machine Learning Project, Week 14", "number": "07", "series": "Machine Learning Project AI Software Lab — Floor-by-floor commentary on the 15-floor course", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/lstm", "lab:method/perceptron", "lab:term/baseline", "lab:term/judgment", "lab:concept/time-series"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w14_lstm_perceptron_slides.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["en"], "translationOf": "w14_lstm_perceptron_slides.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

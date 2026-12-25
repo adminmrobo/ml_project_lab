@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w01_tensor_dashboard.html", "en": "w01_tensor_dashboard.en.html", "zh": "w01_tensor_dashboard.zh.html", "ja": "w01_tensor_dashboard.ja.html", "uz": "w01_tensor_dashboard.uz.html", "ru": "w01_tensor_dashboard.ru.html", "vi": "w01_tensor_dashboard.vi.html"}, "cur": "en", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ahn Sangsun">
+<meta name="description" content="An interactive dashboard for understanding tensor calculus and machine learning optimization through moving graphics. Created by Ahn Sangsun (www.ahnboat.xyz)">
+<title>Tensor Calculus and Machine Learning Optimization · Ahn Sangsun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101B2E;
+  --ink-2:#2C3E5C;
+  --ink-3:#5E718F;
+  --paper:#E8EDF4;
+  --panel:#FBFCFE;
+  --line:#D3DCE8;
+  --teal:#0E8B85;
+  --teal-soft:#DFF0EE;
+  --amber:#C4790E;
+  --amber-soft:#FBEBD2;
+  --violet:#6152B8;
+  --violet-soft:#E7E3F7;
+  --rose:#B4405E;
+  --grid:rgba(16,27,46,.09);
+  --shadow:0 1px 0 rgba(16,27,46,.06), 0 12px 28px -22px rgba(16,27,46,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:400; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.math{font-family:'IBM Plex Serif','Times New Roman','Nanum Myeongjo',Georgia,serif; font-style:italic; letter-spacing:.01em}
+.math .op{font-style:normal}
+code,.mono{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:.86em}
+
+/* ---------- credit bar ---------- */
+.credit{
+  position:sticky; top:0; z-index:30;
+  background:var(--ink); color:#B6C6DC;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:8px 20px; font-size:12.5px; line-height:1.5;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.credit .who{color:#F0F5FB; font-weight:500}
+.credit a{color:#7EDDD6; text-decoration:none; border-bottom:1px solid rgba(126,221,214,.35)}
+.credit a:hover{border-bottom-color:#7EDDD6}
+.credit .when{color:#7B8DA8; font-variant-numeric:tabular-nums}
+.credit .free{
+  margin-left:auto; color:#FFD9A0; display:flex; align-items:center; gap:7px;
+}
+.credit .free b{font-weight:600; color:#FFC46B}
+@media (max-width:640px){
+  .credit{font-size:11.5px; padding:7px 14px; gap:9px}
+  .credit .free{margin-left:0; width:100%}
+}
+
+/* ---------- layout ---------- */
+.shell{display:grid; grid-template-columns:214px minmax(0,1fr); gap:0; max-width:1400px; margin:0 auto}
+nav.rail{
+  position:sticky; top:37px; align-self:start; height:calc(100vh - 37px);
+  padding:28px 20px 24px; border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#F3F6FA,#E8EDF4);
+  display:flex; flex-direction:column; gap:22px;
+}
+.rail .brand{font-size:13px; line-height:1.4; font-weight:600; color:var(--ink)}
+.rail .brand span{display:block; font-weight:300; color:var(--ink-3); font-size:12px; margin-top:2px}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.rail a{
+  display:grid; grid-template-columns:20px 1fr; gap:9px; align-items:baseline;
+  text-decoration:none; color:var(--ink-2); font-size:13.5px; padding:7px 8px;
+  border-radius:6px; border-left:2px solid transparent;
+}
+.rail a b{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-weight:500; font-size:11px; color:var(--ink-3)}
+.rail a:hover{background:rgba(255,255,255,.7)}
+.rail a.on{background:#fff; border-left-color:var(--teal); color:var(--ink); font-weight:500; box-shadow:var(--shadow)}
+.rail a.on b{color:var(--teal)}
+.rail .foot{margin-top:auto; font-size:11.5px; color:var(--ink-3); line-height:1.5}
+.motion-btn{
+  margin-top:10px; font:inherit; font-size:12px; color:var(--ink-2); background:#fff;
+  border:1px solid var(--line); border-radius:6px; padding:6px 9px; cursor:pointer; width:100%; text-align:left;
+}
+.motion-btn:hover{border-color:var(--ink-3)}
+main{min-width:0; padding:0 0 90px}
+
+/* ---------- hero ---------- */
+header.hero{position:relative; padding:76px 44px 60px; border-bottom:1px solid var(--line); overflow:hidden}
+header.hero canvas{position:absolute; inset:0; width:100%; height:100%}
+header.hero .txt{position:relative}
+h1{
+  font-size:clamp(34px,4.6vw,58px); line-height:1.04; margin:0 0 14px;
+  font-weight:600; letter-spacing:-.025em; max-width:15ch;
+}
+.hero p{max-width:56ch; font-size:16.5px; color:var(--ink-2); margin:0 0 26px}
+.hero .keys{display:flex; flex-wrap:wrap; gap:8px}
+.hero .keys span{
+  background:rgba(251,252,254,.86); border:1px solid var(--line); border-radius:999px;
+  padding:5px 12px; font-size:12.5px; color:var(--ink-2); backdrop-filter:blur(2px);
+}
+
+/* ---------- sections ---------- */
+section{padding:60px 44px 10px; scroll-margin-top:48px}
+.sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:8px}
+.sec-head h2{font-size:26px; margin:0; font-weight:600; letter-spacing:-.015em}
+.sec-head .n{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:13px; color:var(--teal); font-weight:500}
+.lede{max-width:66ch; color:var(--ink-2); font-size:15.5px; margin:16px 0 30px}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow)}
+
+/* ---------- rank explorer ---------- */
+.rank-wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:0}
+.rank-stage{padding:26px 26px 20px; border-right:1px solid var(--line)}
+.rank-info{padding:26px}
+.rank-tabs{display:flex; gap:4px; flex-wrap:wrap; margin-bottom:20px}
+.rank-tabs button{
+  font:inherit; font-size:13px; padding:7px 13px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; color:var(--ink-2);
+}
+.rank-tabs button:hover{border-color:var(--ink-3)}
+.rank-tabs button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+#rankCanvas{width:100%; height:274px; display:block}
+.rank-info h3{margin:0 0 4px; font-size:20px; font-weight:600}
+.rank-info .sub{color:var(--ink-3); font-size:13px; margin:0 0 16px}
+.shape{
+  background:var(--ink); color:#DCE6F2; border-radius:7px; padding:11px 14px;
+  font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:12.5px; line-height:1.7; overflow-x:auto;
+}
+.shape .c{color:#6FD6CF}
+.rank-info dl{margin:18px 0 0; display:grid; grid-template-columns:auto 1fr; gap:9px 16px; font-size:14px}
+.rank-info dt{color:var(--ink-3); white-space:nowrap}
+.rank-info dd{margin:0}
+
+/* ---------- optimizer ---------- */
+.opt-grid{display:grid; grid-template-columns:minmax(0,1fr) 268px; gap:0}
+.opt-stage{padding:20px; border-right:1px solid var(--line)}
+.opt-side{padding:22px 20px; display:flex; flex-direction:column; gap:18px}
+#opt2d{width:100%; display:block; border-radius:6px; cursor:crosshair}
+.ctl label{display:block; font-size:12.5px; color:var(--ink-3); margin-bottom:6px}
+.ctl label b{color:var(--ink); font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-weight:500; font-size:12.5px}
+input[type=range]{width:100%; accent-color:var(--teal)}
+.seg{display:flex; gap:4px}
+.seg button{
+  flex:1; font:inherit; font-size:12.5px; padding:7px 4px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; border-radius:6px; color:var(--ink-2);
+}
+.seg button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+.legend{display:flex; flex-direction:column; gap:7px; font-size:13px}
+.legend div{display:flex; align-items:center; gap:8px}
+.legend i{width:18px; height:3px; border-radius:2px; display:inline-block}
+.legend small{color:var(--ink-3); font-size:11.5px; margin-left:auto; font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace}
+.hint{font-size:12.5px; color:var(--ink-3); line-height:1.55; border-top:1px solid var(--line); padding-top:14px}
+.btn{
+  font:inherit; font-size:13px; padding:8px 12px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+}
+.btn:hover{border-color:var(--ink-3)}
+
+.opt1d{display:grid; grid-template-columns:minmax(0,1fr) 268px; gap:0; margin-top:22px}
+#opt1d{width:100%; display:block}
+
+.note{
+  margin-top:22px; background:var(--amber-soft); border:1px solid #EBD2A8; border-radius:9px;
+  padding:16px 18px; font-size:14.5px; color:#6B4406; max-width:none;
+}
+.note b{font-weight:600}
+
+/* ---------- derivative cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:18px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+.card header{display:flex; align-items:center; gap:10px; padding:15px 18px 0}
+.card .badge{
+  width:24px; height:24px; border-radius:50%; display:grid; place-items:center; flex:none;
+  font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace; font-size:12px; font-weight:500; color:#fff;
+}
+.card h3{margin:0; font-size:16.5px; font-weight:600; letter-spacing:-.01em}
+.card .formula{padding:14px 18px 4px; font-size:22px}
+.card .gist{padding:0 18px 14px; font-size:13.5px; color:var(--ink-2); border-bottom:1px solid var(--line)}
+.card canvas{width:100%; height:190px; display:block; background:#fff}
+.card .ml{padding:15px 18px 18px; background:#F5F8FC; border-top:1px solid var(--line); flex:1}
+.card .ml h4{margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--teal)}
+.card .ml p{margin:0; font-size:13.5px; color:var(--ink-2)}
+.card .ml code{background:#fff; border:1px solid var(--line); border-radius:4px; padding:1px 5px}
+.readout{
+  position:relative; margin:0; padding:7px 18px; font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'D2Coding','Courier New',monospace;
+  font-size:11.5px; color:var(--ink-3); background:#fff; border-top:1px solid var(--line);
+  display:flex; justify-content:space-between; gap:10px;
+}
+.readout b{color:var(--ink); font-weight:500}
+
+.closer{
+  margin:44px 44px 0; padding:26px 28px; border-radius:10px; background:var(--ink); color:#DCE6F2;
+}
+.closer h3{margin:0 0 10px; font-size:19px; color:#fff; font-weight:600}
+.closer p{margin:0 0 14px; font-size:14.5px; max-width:74ch; color:#B6C6DC}
+.closer table{width:100%; border-collapse:collapse; font-size:13.5px}
+.closer th,.closer td{text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid rgba(255,255,255,.12); vertical-align:top}
+.closer th{color:#7EDDD6; font-weight:500; white-space:nowrap; width:1%}
+.closer td{color:#C9D7E8}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  nav.rail{position:static; height:auto; flex-direction:row; align-items:center; flex-wrap:wrap; gap:12px; border-right:0; border-bottom:1px solid var(--line); padding:14px 18px}
+  .rail ol{flex-direction:row; flex-wrap:wrap}
+  .rail .foot,.rail .brand span{display:none}
+  .motion-btn{width:auto; margin:0}
+  header.hero{padding:48px 20px 40px}
+  section{padding:44px 20px 10px}
+  .rank-wrap,.opt-grid,.opt1d{grid-template-columns:1fr}
+  .rank-stage,.opt-stage{border-right:0; border-bottom:1px solid var(--line)}
+  .closer{margin:34px 20px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Tensor Calculus and Machine Learning Optimization · Ahn Sangsun">
+<meta name="dc.title" content="Tensor Calculus and Machine Learning Optimization · Ahn Sangsun">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machine Learning Project AI Software Lab — Floor-by-floor commentary on the 15-floor course">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w01_tensor_dashboard.html"><link rel="alternate" hreflang="en" href="w01_tensor_dashboard.en.html"><link rel="alternate" hreflang="zh-CN" href="w01_tensor_dashboard.zh.html"><link rel="alternate" hreflang="ja" href="w01_tensor_dashboard.ja.html"><link rel="alternate" hreflang="uz" href="w01_tensor_dashboard.uz.html"><link rel="alternate" hreflang="ru" href="w01_tensor_dashboard.ru.html"><link rel="alternate" hreflang="vi" href="w01_tensor_dashboard.vi.html"><link rel="alternate" hreflang="x-default" href="w01_tensor_dashboard.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<div class="credit">
+  <span class="who">Ahn Sangsun</span>
+  <a href="https://www.ahnboat.xyz" target="_blank" rel="noopener">www.ahnboat.xyz</a>
+  <span class="when">2026.09.05</span>
+  <span class="free"><b>Free to redistribute</b> — learn it, then share it with others</span>
+</div>
+
+<div class="shell">
+<nav class="rail">
+  <div class="brand">Tensor Calculus and<br>Machine Learning Optimization<span>A dashboard you understand by playing with it</span></div>
+  <ol>
+    <li><a href="#s1" class="on"><b>01</b><span>Scalars · vectors · tensors</span></a></li>
+    <li><a href="#s2"><b>02</b><span>Optimization by dimension</span></a></li>
+    <li><a href="#s3"><b>03</b><span>Six tensor derivatives</span></a></li>
+  </ol>
+  <button class="motion-btn" id="motionToggle" aria-pressed="false">Stop motion</button>
+  <div class="foot">All graphs are real computed results.<br>Drag the sliders and click the canvases yourself.</div>
+</nav>
+
+<main>
+<header class="hero">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="txt">
+    <h1>How tensors change, and the direction learning moves in</h1>
+    <p>In machine learning, learning is essentially the continual calculation of "in which direction, and by how much, must these many blocks of numbers change?" The language for that calculation is tensor calculus. Here, instead of memorizing formulas, you get a feel for it through moving pictures.</p>
+    <div class="keys">
+      <span>Why partial derivatives alone aren't enough</span>
+      <span>How many dimensions is the loss landscape?</span>
+      <span>What does Adam correct?</span>
+      <span>Differentiating along a flow</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SECTION 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="n">01</span><h2>Scalars, Vectors, Tensors</h2></div>
+  <p class="lede">These three are not different kinds but <b>ranks of the same thing</b>. What matters is the <b>number of axes</b> needed to lay out the numbers. Zero axes is a scalar, one axis is a vector, and two or more axes is what we usually call a tensor. Press the ranks below to see where each shape is used in real machine learning.</p>
+
+  <div class="panel rank-wrap">
+    <div class="rank-stage">
+      <div class="rank-tabs" id="rankTabs">
+        <button data-r="0" aria-pressed="true">Rank 0 · Scalar</button>
+        <button data-r="1" aria-pressed="false">Rank 1 · Vector</button>
+        <button data-r="2" aria-pressed="false">Rank 2 · Matrix</button>
+        <button data-r="3" aria-pressed="false">Rank 3</button>
+        <button data-r="4" aria-pressed="false">Rank 4</button>
+      </div>
+      <canvas id="rankCanvas"></canvas>
+    </div>
+    <div class="rank-info">
+      <h3 id="rankTitle"></h3>
+      <p class="sub" id="rankSub"></p>
+      <div class="shape" id="rankShape"></div>
+      <dl>
+        <dt>Number of axes</dt><dd id="rankAxes"></dd>
+        <dt>Typical example</dt><dd id="rankUse"></dd>
+        <dt>Why it's needed</dt><dd id="rankWhy"></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>A common misconception.</b> The "tensor" in deep learning frameworks is closer to a <span class="mono">multidimensional array</span>.
+    In mathematics, a tensor has one extra condition — <b>it transforms so that its meaning is preserved when the coordinate system changes</b>.
+    That difference is exactly where section 3 separates partial derivatives from covariant derivatives.
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="n">02</span><h2>Optimization by Dimension</h2></div>
+  <p class="lede">What a learning algorithm does is simple: it goes downhill to the lowest point on a <b>landscape</b> defined by the loss. In one dimension you only need to pick a learning rate; from two dimensions on, <b>direction</b> becomes the problem; and at millions of dimensions, our intuition breaks down. Let's go in order.</p>
+
+  <div class="panel opt1d">
+    <div class="opt-stage">
+      <canvas id="opt1d" height="260"></canvas>
+    </div>
+    <div class="opt-side">
+      <div class="ctl">
+        <label>Learning rate <b id="lr1Val">0.60</b></label>
+        <input type="range" id="lr1" min="0.02" max="2.30" step="0.02" value="0.60">
+      </div>
+      <div class="seg" id="land1">
+        <button data-l="0" aria-pressed="true">Smooth bowl</button>
+        <button data-l="1" aria-pressed="false">Bumpy</button>
+      </div>
+      <button class="btn" id="reset1">Place the ball again</button>
+      <div class="hint" id="hint1">Raise the learning rate past 2.0. On the same terrain, the ball bounces away and diverges. You can see at once what a "step that's too big" means.</div>
+    </div>
+  </div>
+
+  <div class="panel opt-grid" style="margin-top:22px">
+    <div class="opt-stage">
+      <canvas id="opt2d" height="420"></canvas>
+    </div>
+    <div class="opt-side">
+      <div class="seg" id="land2">
+        <button data-l="0" aria-pressed="true">Narrow long valley</button>
+        <button data-l="1" aria-pressed="false">Saddle point</button>
+      </div>
+      <div class="ctl">
+        <label>Learning rate <b id="lr2Val">0.060</b></label>
+        <input type="range" id="lr2" min="0.005" max="0.30" step="0.005" value="0.06">
+      </div>
+      <div class="legend">
+        <div><i style="background:#B4405E"></i>Plain gradient descent <small id="stSGD">–</small></div>
+        <div><i style="background:#C4790E"></i>Momentum 0.9 <small id="stMOM">–</small></div>
+        <div><i style="background:#0E8B85"></i>Adam <small id="stADAM">–</small></div>
+      </div>
+      <button class="btn" id="reset2">Start over</button>
+      <div class="hint">Click on the graph and all three algorithms start from that point at the same time. The numbers beside show the loss so far.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>This is where dimensions come in.</b> The reason plain gradient descent oscillates left and right on the valley terrain is that one axis is steep while the other is gentle. The learning rate is a single value, but each axis needs a different step size.
+    Adam <b>automatically sets a different step size for each axis</b>, easing this problem.
+    In real neural networks there are not one or two such axes but hundreds of millions.
+  </div>
+
+  <div class="note" style="background:var(--violet-soft); border-color:#CFC7EC; color:#3B307A">
+    <b>고차원에서 무너지는 직관.</b> 우리는 “최솟값에 갇힌다”고 걱정하지만, 차원이 높아지면 어떤 점이 진짜 극소점이 되려면
+    <b>모든 축</b>에서 위로 휘어야 합니다. 축이 100만 개면 그럴 확률은 사실상 0이죠.
+    그래서 고차원 손실 지형은 함정투성이가 아니라 <b>안장점 천지</b>이고, 학습이 멈춘 것처럼 보이는 구간 대부분은
+    갇힌 게 아니라 <b>완만한 고원을 지나는 중</b>입니다.
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="n">03</span><h2>Six Tensor Derivatives, and Their Place in Machine Learning</h2></div>
+  <p class="lede">Move each of the six from the original chart one at a time. Each card is read in the order <b>formula → one-line intuition → moving picture → machine learning example</b>. Click a canvas to toggle play and pause.</p>
+
+  <div class="cards">
+
+    <article class="card" data-acc="#C4790E">
+      <header><span class="badge" style="background:#C4790E">1</span><h3>Partial derivative</h3></header>
+      <div class="formula math">∂<sub>k</sub> T<sup>ij</sup></div>
+      <p class="gist">Hold just one component and ask "how much does the value change if I push a little in this direction?" It is the simplest and most common. However, <b>on a bent coordinate system the result is not a tensor</b>.</p>
+      <canvas class="mini" id="cv1"></canvas>
+      <p class="readout"><span id="ro1">–</span><b id="ro1b">–</b></p>
+      <div class="ml">
+        <h4>In machine learning</h4>
+        <p>The <code>∂L/∂w</code> computed by backpropagation is exactly this. It tells how the loss changes when one weight is nudged slightly, obtained for all weights at once. This is the reality behind a single <code>loss.backward()</code> line.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#0E8B85">
+      <header><span class="badge" style="background:#0E8B85">2</span><h3>Covariant derivative</h3></header>
+      <div class="formula math">∇<sub>k</sub>V<sup>i</sup> = ∂<sub>k</sub>V<sup>i</sup> + Γ<sup>i</sup><sub>kj</sub>V<sup>j</sup></div>
+      <p class="gist">On a bent coordinate system, the rulers themselves turn from place to place. So if you look only at component changes, you might wrongly think "the vector changed." The connection term Γ <b>subtracts the amount the ruler has turned</b>.</p>
+      <canvas class="mini" id="cv2"></canvas>
+      <p class="readout"><span id="ro2">–</span><b id="ro2b">–</b></p>
+      <div class="ml">
+        <h4>In machine learning</h4>
+        <p>Natural gradient and Riemannian optimization. When the parameter space is not flat (for example, the space of probability distributions), the ordinary gradient's direction shifts depending on the choice of coordinates. The direction corrected by the Fisher information matrix corresponds to the ∇ here. K-FAC and TRPO in policy optimization share this idea.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#0E8B85">
+      <header><span class="badge" style="background:#0E8B85">3</span><h3>Directional derivative</h3></header>
+      <div class="formula math">∇<sub>u</sub>T = u<sup>k</sup>∇<sub>k</sub>T</div>
+      <p class="gist">You don't need to look in all directions — you just slice out <b>one line in a direction u that you choose</b>. It's like cutting the landscape with a knife and looking at the cross-section.</p>
+      <canvas class="mini" id="cv3"></canvas>
+      <p class="readout"><span id="ro3">–</span><b id="ro3b">–</b></p>
+      <div class="ml">
+        <h4>In machine learning</h4>
+        <p>The JVP of forward-mode automatic differentiation is exactly the directional derivative. You get the response in just one direction cheaply, without building the full Jacobian. Measuring how sharp the loss landscape is (sharpness), the SAM optimizer, and Hessian-vector products all rest on this computation.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#6152B8">
+      <header><span class="badge" style="background:#6152B8">4</span><h3>Lie derivative</h3></header>
+      <div class="formula math">ℒ<sub>X</sub>V = [X, V]</div>
+      <p class="gist">It is the change measured while <b>drifting along a flow</b>, not along fixed axes. The value is the <b>difference</b> between the result of following X and then V, and the result in the reverse order.</p>
+      <canvas class="mini" id="cv4"></canvas>
+      <p class="readout"><span id="ro4">–</span><b id="ro4b">–</b></p>
+      <div class="ml">
+        <h4>In machine learning</h4>
+        <p>Neural ODEs and continuous normalizing flows carry data along a vector field. In equivariant neural networks, the condition "rotate then process = process then rotate" is the same as saying the Lie derivative is zero. It is the language for building symmetry into a model.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#1F4E9C">
+      <header><span class="badge" style="background:#1F4E9C">5</span><h3>Exterior derivative</h3></header>
+      <div class="formula math">d : Ω<sup>p</sup> → Ω<sup>p+1</sup> <span style="color:var(--ink-3)">,</span> d<sup>2</sup> = 0</div>
+      <p class="gist">You measure the quantity that accumulates as you go once around a small loop, and convert it into a value <b>per unit area</b>. The key property is that applying it twice always gives zero.</p>
+      <canvas class="mini" id="cv5"></canvas>
+      <p class="readout"><span id="ro5">–</span><b id="ro5b">–</b></p>
+      <div class="ml">
+        <h4>In machine learning</h4>
+        <p><span class="math">d<sup>2</sup>=0</span> means "a gradient field has no rotation." It is used to check whether a learned vector field is the gradient of some function, and models like Hamiltonian neural networks that enforce energy conservation structurally are designed around this property.</p>
+      </div>
+    </article>
+
+    <article class="card" data-acc="#1F4E9C">
+      <header><span class="badge" style="background:#1F4E9C">6</span><h3>Divergence</h3></header>
+      <div class="formula math">(<span class="op">div</span> T)<sup>j</sup> = ∇<sub>i</sub>T<sup>ij</sup></div>
+      <p class="gist">It summarizes, as a single number, <b>how much is leaking out and how much is converging</b> at a point. It is an operation that folds away one derivative index.</p>
+      <canvas class="mini" id="cv6"></canvas>
+      <p class="readout"><span id="ro6">–</span><b id="ro6b">–</b></p>
+      <div class="ml">
+        <h4>In machine learning</h4>
+        <p>In normalizing flows, the divergence determines how much the probability density swells or shrinks. FFJORD greatly reduces computation by estimating the trace of the divergence instead of the log-Jacobian determinant. Score-based learning in diffusion models also rests on the same continuity equation.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="closer">
+  <h3>In one sentence</h3>
+  <p>Covariant derivatives keep meaning intact even when the coordinate system changes. The other five are all variations on "what do we measure change against?"</p>
+  <table>
+    <tr><th>Reference: axes</th><td>Partial derivative — one component at a time, cheapest and most common</td></tr>
+    <tr><th>Reference: a bent space</th><td>Covariant derivative — subtracts how much the ruler turned, leaving only the true change</td></tr>
+    <tr><th>Reference: one direction</th><td>Directional derivative — a cross-section made by slicing the landscape along a line</td></tr>
+    <tr><th>Reference: a flow</th><td>Lie derivative — change measured while drifting, the language of symmetry</td></tr>
+    <tr><th>Reference: a loop</th><td>Exterior derivative — what accumulates around a loop, zero when applied twice</td></tr>
+    <tr><th>Reference: a volume</th><td>Divergence — how much leaks out, the accounting of density change</td></tr>
+  </table>
+  <p style="margin:20px 0 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.12); font-size:13px; color:#7B8DA8">
+    Created by <span style="color:#DCE6F2">Ahn Sangsun</span> ·
+    <a href="https://www.ahnboat.xyz" target="_blank" rel="noopener" style="color:#7EDDD6; text-decoration:none">www.ahnboat.xyz</a> ·
+    2026.09.05 · <span style="color:#FFC46B">Use it freely, and share it freely.</span>
+  </p>
+</div>
+</main>
+</div>
+
+<script>
+"use strict";
+const C = {ink:'#101B2E', ink2:'#2C3E5C', ink3:'#5E718F', line:'#D3DCE8',
+           teal:'#0E8B85', amber:'#C4790E', violet:'#6152B8', rose:'#B4405E', blue:'#1F4E9C'};
+let MOTION = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fit(cv, hCss){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const w = cv.clientWidth || cv.parentElement.clientWidth;
+  const h = hCss || cv.clientHeight || 200;
+  const W = Math.round(w*dpr), H = Math.round(h*dpr);
+  const g = cv.getContext('2d');
+  if(cv.width!==W || cv.height!==H){
+    cv.width=W; cv.height=H; cv.style.height=h+'px';
+  }
+  g.setTransform(dpr,0,0,dpr,0,0);
+  return {g, w, h};
+}
+function arrow(g,x1,y1,x2,y2,col,lw,head){
+  lw = lw||2; head = head||7;
+  const a = Math.atan2(y2-y1,x2-x1);
+  g.strokeStyle=col; g.fillStyle=col; g.lineWidth=lw; g.lineCap='round';
+  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-Math.cos(a)*head*.6, y2-Math.sin(a)*head*.6); g.stroke();
+  g.beginPath(); g.moveTo(x2,y2);
+  g.lineTo(x2-Math.cos(a-.4)*head, y2-Math.sin(a-.4)*head);
+  g.lineTo(x2-Math.cos(a+.4)*head, y2-Math.sin(a+.4)*head);
+  g.closePath(); g.fill();
+}
+function label(g,t,x,y,col,size,align){
+  g.fillStyle=col||C.ink3; g.font=(size||11)+"px 'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  g.textAlign=align||'left'; g.textBaseline='middle'; g.fillText(t,x,y);
+}
+
+/* ============ HERO ============ */
+(function(){
+  const cv = document.getElementById('heroCv'); let g,w,h,t=0;
+  function size(){ const r = fit(cv, cv.parentElement.clientHeight); g=r.g; w=r.w; h=r.h; }
+  const warp = (x,y)=>[x + 16*Math.sin(y/90 + t*.25), y + 12*Math.sin(x/110 - t*.2)];
+  function draw(){
+    size(); g.clearRect(0,0,w,h);
+    g.strokeStyle='rgba(16,27,46,.075)'; g.lineWidth=1;
+    for(let x=-40; x<w+60; x+=46){ g.beginPath();
+      for(let y=-40; y<h+60; y+=10){ const p=warp(x,y); y===-40?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]); } g.stroke(); }
+    for(let y=-40; y<h+60; y+=46){ g.beginPath();
+      for(let x=-40; x<w+60; x+=10){ const p=warp(x,y); x===-40?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]); } g.stroke(); }
+    // travelling vector, parallel transported along a curve
+    const N=5;
+    for(let i=0;i<N;i++){
+      const s=(t*.09 + i/N)%1, cx=w*(.08+.86*s), cy=h*(.62+.2*Math.sin(s*3.4));
+      const p=warp(cx,cy); const ang = -0.9 + s*2.4;
+      const L=30+10*Math.sin(s*6);
+      g.globalAlpha=.16+.24*Math.sin(Math.PI*s);
+      arrow(g,p[0],p[1],p[0]+Math.cos(ang)*L,p[1]+Math.sin(ang)*L,C.teal,2.2,7);
+      g.globalAlpha=1;
+    }
+    t += MOTION?0.02:0;
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',size); draw();
+})();
+
+/* ============ 1. RANK EXPLORER ============ */
+(function(){
+  const DATA = [
+    {t:'Scalar', s:'A single number with no axes', axes:'0 axes',
+     shape:'loss = torch.tensor(<span class="c">2.3147</span>)\ntorch.Size([])',
+     use:'Loss value, learning rate, accuracy, temperature parameter',
+     why:'To compare which option is better, you must compress the whole model\'s performance into a single number.'},
+    {t:'Vector', s:'Numbers lined up in one direction', axes:'1',
+     shape:'emb = model.encode("cat")\ntorch.Size([<span class="c">768</span>])',
+     use:'Word and sentence embeddings, gradients, feature vectors',
+     why:'Meaning can be handled as direction and distance. Similar meanings sit in nearby directions.'},
+    {t:'Matrix (rank-2 tensor)', s:'Rows and columns, two axes', axes:'2 axes',
+     shape:'W = layer.weight\ntorch.Size([<span class="c">3072</span>, <span class="c">768</span>])',
+     use:'Linear layer weights, attention scores, covariance',
+     why:'The entire "rule that moves 768-dimensional input to 3072 dimensions" is contained in this one block.'},
+    {t:'3-axis tensor', s:'Batch × length × features', axes:'3',
+     shape:'x = tokenizer(batch)\ntorch.Size([<span class="c">32</span>, <span class="c">128</span>, <span class="c">768</span>])',
+     use:'Hidden states of a batch of sentences, batches of time series',
+     why:'32 sentences of 128 tokens each, with 768 numbers per token. To compute it all at once, you need three axes.'},
+    {t:'4-axis tensor', s:'Batch × channel × height × width', axes:'4 axes',
+     shape:'imgs = next(loader)\ntorch.Size([<span class="c">32</span>, <span class="c">3</span>, <span class="c">224</span>, <span class="c">224</span>])',
+     use:'Image batches, convolution filters, multi-head attention',
+     why:'A single image is already three axes (color, vertical, horizontal). Bundling several together naturally makes four.'}
+  ];
+  let cur=0, ph=0;
+  const cv=document.getElementById('rankCanvas');
+  const tabs=document.getElementById('rankTabs');
+  function info(){
+    const d=DATA[cur];
+    rankTitle.textContent=d.t; rankSub.textContent=d.s;
+    rankShape.innerHTML=d.shape.replace(/\n/g,'<br>');
+    rankAxes.textContent=d.axes; rankUse.textContent=d.use; rankWhy.textContent=d.why;
+  }
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    cur=+b.dataset.r; ph=0;
+    [...tabs.children].forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    info();
+  });
+  function cell(g,x,y,s,v,alpha){
+    const t=Math.max(0,Math.min(1,v));
+    g.fillStyle=`rgba(14,139,133,${(.12+.7*t)*(alpha===undefined?1:alpha)})`;
+    g.fillRect(x,y,s,s);
+    g.strokeStyle='rgba(16,27,46,.16)'; g.lineWidth=.7; g.strokeRect(x+.5,y+.5,s-1,s-1);
+  }
+  function draw(){
+    const r=fit(cv,274), g=r.g, w=r.w, h=r.h;
+    g.clearRect(0,0,w,h);
+    const cx=w/2, cy=h/2;
+    const P=(i,j)=>Math.sin(i*.7+j*.5+ph*.6)*.5+.5;
+    if(cur===0){
+      const s=64; cell(g,cx-s/2,cy-s/2-8,s,P(0,0));
+      label(g,'One value',cx,cy+46,C.ink3,12,'center');
+    } else if(cur===1){
+      const n=12,s=22, x0=cx-n*s/2;
+      for(let i=0;i<n;i++) cell(g,x0+i*s,cy-s/2-10,s,P(i,0));
+      arrow(g,x0,cy+34,x0+n*s,cy+34,C.ink3,1.5,6);
+      label(g,'768 components in a line',cx,cy+52,C.ink3,12,'center');
+    } else if(cur===2){
+      const n=12,m=8,s=22, x0=cx-n*s/2, y0=cy-m*s/2-8;
+      for(let i=0;i<n;i++) for(let j=0;j<m;j++) cell(g,x0+i*s,y0+j*s,s,P(i,j));
+      label(g,'Row × column',cx,y0+m*s+22,C.ink3,12,'center');
+    } else {
+      const layers = cur===3?4:6, n=9,m=6,s=17, dx=13, dy=-11;
+      const x0=cx-n*s/2-layers*dx/2, y0=cy-m*s/2-layers*dy/2-6;
+      for(let k=layers-1;k>=0;k--){
+        const a = .35+.65*(k===0?1:(1-k/layers)*.7);
+        for(let i=0;i<n;i++) for(let j=0;j<m;j++)
+          cell(g,x0+k*dx+i*s, y0+k*dy+j*s, s, P(i+k,j-k), a);
+      }
+      label(g, cur===3?'The same shape stacked as many times as the batch':'Channels stacked, and that stacked again into the batch',
+            cx, h-16, C.ink3, 12,'center');
+    }
+    if(MOTION) ph+=.03;
+    requestAnimationFrame(draw);
+  }
+  info(); window.addEventListener('resize',()=>{}); draw();
+})();
+
+/* ============ 2A. 1-D OPTIMIZER ============ */
+(function(){
+  const cv=document.getElementById('opt1d');
+  let lr=0.6, land=0, x=2.6, hist=[], tick=0, diverged=false;
+  const f  = v => land===0 ? .5*v*v : .5*v*v + .9*Math.sin(3*v);
+  const df = v => land===0 ? v      : v + 2.7*Math.cos(3*v);
+  function reset(){ x = land===0? 2.6 : 2.9; hist=[x]; diverged=false; }
+  lr1.addEventListener('input',()=>{ lr=+lr1.value; lr1Val.textContent=lr.toFixed(2); reset();
+    hint1.textContent = lr>2 ? 'The learning rate has now exceeded 2. Each step overshoots the target, the amplitude grows, and eventually it diverges.'
+      : lr<0.1 ? 'Steps that are too small. It converges, but impossibly slowly. A common cause of "why isn\'t the loss going down" in real training.'
+      : 'A moderate learning rate. It descends smoothly to the bottom.'; });
+  land1.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return;
+    land=+b.dataset.l; [...land1.children].forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false')); reset(); });
+  reset1.addEventListener('click',reset);
+  reset();
+  function draw(){
+    const r=fit(cv,260), g=r.g, w=r.w, h=r.h;
+    g.clearRect(0,0,w,h);
+    const pad=34, X=v=>pad+(v+3.4)/6.8*(w-pad*2), Y=v=>h-pad-(v/9)*(h-pad*1.6);
+    g.strokeStyle='rgba(16,27,46,.07)';
+    for(let i=-3;i<=3;i++){ g.beginPath(); g.moveTo(X(i),12); g.lineTo(X(i),h-pad); g.stroke(); }
+    g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(pad,Y(0)); g.lineTo(w-pad,Y(0)); g.stroke();
+    g.beginPath(); g.strokeStyle=C.ink2; g.lineWidth=2;
+    for(let i=0;i<=260;i++){ const v=-3.4+6.8*i/260, px=X(v), py=Y(f(v)); i?g.lineTo(px,py):g.moveTo(px,py); }
+    g.stroke();
+    for(let i=1;i<hist.length;i++){
+      const a=i/hist.length;
+      g.globalAlpha=.15+.55*a; g.strokeStyle=C.rose; g.lineWidth=1.4;
+      g.beginPath(); g.moveTo(X(hist[i-1]),Y(f(hist[i-1]))); g.lineTo(X(hist[i]),Y(f(hist[i]))); g.stroke();
+      g.globalAlpha=1;
+      g.fillStyle=C.rose; g.globalAlpha=.25+.5*a;
+      g.beginPath(); g.arc(X(hist[i]),Y(f(hist[i])),2.4,0,7); g.fill(); g.globalAlpha=1;
+    }
+    if(!diverged){
+      const px=X(x), py=Y(f(x));
+      const gr=df(x), L=Math.max(-46,Math.min(46,-gr*22));
+      arrow(g,px,py,px+L,py,C.amber,2,6);
+      g.fillStyle='#fff'; g.strokeStyle=C.rose; g.lineWidth=2.4;
+      g.beginPath(); g.arc(px,py,7,0,7); g.fill(); g.stroke();
+      label(g,'−∇L direction',px+L+(L>0?7:-7),py-14,C.amber,11,L>0?'left':'right');
+    } else {
+      label(g,'It diverged. The value flew off to infinity.',w/2,h/2-20,C.rose,14,'center');
+    }
+    label(g,'Parameter w',w-pad,h-14,C.ink3,11.5,'right');
+    label(g,'Loss L',pad,18,C.ink3,11.5,'left');
+    if(MOTION && !diverged){
+      tick++;
+      if(tick%7===0){ x = x - lr*df(x); hist.push(x); if(hist.length>60) hist.shift();
+        if(Math.abs(x)>3.35){ diverged=true; } }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============ 2B. 2-D OPTIMIZER ============ */
+(function(){
+  const cv=document.getElementById('opt2d');
+  let land=0, lr=0.06, start={x:-2.3,y:1.5}, runners=[], img=null, imgKey='';
+  const F = {
+    0:{ f:(x,y)=>0.06*x*x + 1.6*y*y, g:(x,y)=>[0.12*x, 3.2*y], sx:-2.5, sy:1.35, R:3 },
+    1:{ f:(x,y)=>0.35*x*x - 0.30*y*y + 0.05*y*y*y*y,
+        g:(x,y)=>[0.70*x, -0.60*y + 0.20*y*y*y], sx:-0.15, sy:0.06, R:3 }
+  };
+  const OPTS=[
+    {name:'sgd', col:C.rose, el:()=>stSGD},
+    {name:'mom', col:C.amber, el:()=>stMOM},
+    {name:'adam',col:C.teal, el:()=>stADAM}
+  ];
+  function reset(){
+    const s=F[land];
+    runners = OPTS.map(o=>({...o, x:start.x, y:start.y, vx:0, vy:0, mx:0,my:0, sx2:0,sy2:0, t:0, path:[[start.x,start.y]]}));
+  }
+  function setLand(l){ land=l; const s=F[l]; start={x:s.sx,y:s.sy}; img=null; reset(); }
+  land2.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return;
+    [...land2.children].forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false')); setLand(+b.dataset.l); });
+  lr2.addEventListener('input',()=>{ lr=+lr2.value; lr2Val.textContent=lr.toFixed(3); reset(); });
+  reset2.addEventListener('click',reset);
+  cv.addEventListener('click',ev=>{
+    const r=cv.getBoundingClientRect(), R=F[land].R;
+    start={ x:(ev.clientX-r.left)/r.width*2*R-R, y:R-(ev.clientY-r.top)/r.height*2*R };
+    reset();
+  });
+  setLand(0);
+
+  function contours(g,w,h){
+    const key=land+'|'+w+'|'+h;
+    if(img && imgKey===key){ g.drawImage(img,0,0,w,h); return; }
+    const R=F[land].R, f=F[land].f;
+    const off=document.createElement('canvas'); off.width=w; off.height=h;
+    const og=off.getContext('2d');
+    const d=og.createImageData(w,h);
+    for(let py=0;py<h;py++) for(let px=0;px<w;px++){
+      const x=px/w*2*R-R, y=R-py/h*2*R, v=f(x,y);
+      const band = Math.abs(Math.sin(Math.sign(v)*Math.pow(Math.abs(v),.55)*5.2));
+      const dep = Math.min(1, Math.pow(Math.abs(v),.5)/2.6);
+      const shade = 1-.30*dep;
+      let rr=232*shade+18, gg=238*shade+16, bb=246*shade+9;
+      const edge = 1-Math.pow(band,.34);
+      rr-=edge*58; gg-=edge*46; bb-=edge*24;
+      if(v<0){ rr-=10; bb+=6; }
+      const i=(py*w+px)*4; d.data[i]=rr; d.data[i+1]=gg; d.data[i+2]=bb; d.data[i+3]=255;
+    }
+    og.putImageData(d,0,0);
+    img=off; imgKey=key; g.drawImage(off,0,0,w,h);
+  }
+  function step(r){
+    const gg=F[land].g(r.x,r.y); let dx=gg[0], dy=gg[1];
+    const cap=v=>Math.max(-40,Math.min(40,v));
+    dx=cap(dx); dy=cap(dy);
+    if(r.name==='sgd'){ r.x-=lr*dx; r.y-=lr*dy; }
+    else if(r.name==='mom'){ r.vx=.9*r.vx-lr*dx; r.vy=.9*r.vy-lr*dy; r.x+=r.vx; r.y+=r.vy; }
+    else{
+      r.t++; const b1=.9,b2=.999,eps=1e-8, a=lr*3;
+      r.mx=b1*r.mx+(1-b1)*dx; r.my=b1*r.my+(1-b1)*dy;
+      r.sx2=b2*r.sx2+(1-b2)*dx*dx; r.sy2=b2*r.sy2+(1-b2)*dy*dy;
+      const mhx=r.mx/(1-Math.pow(b1,r.t)), mhy=r.my/(1-Math.pow(b1,r.t));
+      const vhx=r.sx2/(1-Math.pow(b2,r.t)), vhy=r.sy2/(1-Math.pow(b2,r.t));
+      r.x-=a*mhx/(Math.sqrt(vhx)+eps); r.y-=a*mhy/(Math.sqrt(vhy)+eps);
+    }
+    const R=F[land].R*1.35;
+    r.x=Math.max(-R,Math.min(R,r.x)); r.y=Math.max(-R,Math.min(R,r.y));
+    r.path.push([r.x,r.y]); if(r.path.length>420) r.path.shift();
+  }
+  let tick=0;
+  function draw(){
+    const r0=fit(cv,420), g=r0.g, w=r0.w, h=r0.h;
+    contours(g,Math.round(w),Math.round(h));
+    const R=F[land].R, PX=x=>(x+R)/(2*R)*w, PY=y=>(R-y)/(2*R)*h;
+    if(land===1){ g.fillStyle='rgba(97,82,184,.9)'; g.beginPath(); g.arc(PX(0),PY(0),4,0,7); g.fill();
+      label(g,'Saddle point',PX(0)+9,PY(0)-11,'#4B3E93',11.5); }
+    else { g.fillStyle='rgba(14,139,133,.9)'; g.beginPath(); g.arc(PX(0),PY(0),4,0,7); g.fill();
+      label(g,'Minimum',PX(0)+9,PY(0)-11,C.teal,11.5); }
+    runners.forEach(r=>{
+      g.strokeStyle=r.col; g.lineWidth=1.9; g.lineJoin='round'; g.beginPath();
+      r.path.forEach((p,i)=> i?g.lineTo(PX(p[0]),PY(p[1])):g.moveTo(PX(p[0]),PY(p[1])));
+      g.stroke();
+      g.fillStyle='#fff'; g.strokeStyle=r.col; g.lineWidth=2.4;
+      g.beginPath(); g.arc(PX(r.x),PY(r.y),5,0,7); g.fill(); g.stroke();
+      r.el().textContent = 'L = '+F[land].f(r.x,r.y).toFixed(4);
+    });
+    g.fillStyle='rgba(16,27,46,.55)'; g.beginPath(); g.arc(PX(start.x),PY(start.y),3.5,0,7); g.fill();
+    label(g,'Start',PX(start.x)+8,PY(start.y)+12,'rgba(16,27,46,.6)',11);
+    if(MOTION){ tick++; if(tick%2===0) runners.forEach(step); }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============ 3. SIX MINI VISUALS ============ */
+const minis=[];
+function mini(id, roId, roBId, drawFn){
+  const cv=document.getElementById(id);
+  const o={cv, t:0, run:true, ro:document.getElementById(roId), rob:document.getElementById(roBId), drawFn, vis:true};
+  cv.style.cursor='pointer';
+  cv.addEventListener('click',()=>{ o.run=!o.run; });
+  new IntersectionObserver(es=>{ es.forEach(e=> o.vis=e.isIntersecting); },{threshold:.15}).observe(cv);
+  minis.push(o); return o;
+}
+function loopMinis(){
+  minis.forEach(o=>{
+    const r=fit(o.cv,190); r.g.clearRect(0,0,r.w,r.h);
+    o.drawFn(r.g,r.w,r.h,o.t,o);
+    if(o.run && o.vis && MOTION) o.t+=0.016;
+  });
+  requestAnimationFrame(loopMinis);
+}
+
+/* --- 1. partial derivative: weight grid, one cell wiggled --- */
+mini('cv1','ro1','ro1b',(g,w,h,t,o)=>{
+  const n=5,m=4,s=Math.min(26,(w-150)/n), x0=26, y0=h/2-m*s/2;
+  const k=Math.floor(t*.6)%(n*m), ki=k%n, kj=Math.floor(k/n);
+  const wig=Math.sin(t*7)*.5;
+  let sens=0;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const base=Math.sin(i*1.3+j*.9)*.5+.5;
+    const hot=(i===ki&&j===kj);
+    const v=hot? base+wig*.5 : base;
+    g.fillStyle=`rgba(196,121,14,${.10+.62*Math.max(0,Math.min(1,v))})`;
+    g.fillRect(x0+i*s,y0+j*s,s-2,s-2);
+    if(hot){ g.strokeStyle=C.ink; g.lineWidth=2; g.strokeRect(x0+i*s-1.5,y0+j*s-1.5,s+1,s+1); sens=Math.cos(i*1.3+j*.9); }
+  }
+  label(g,'Weight matrix W',x0,y0-16,C.ink3,11.5);
+  const bx=x0+n*s+38, by=h/2;
+  label(g,'Loss L',bx,by-52,C.ink3,11.5);
+  g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(bx,by+34); g.lineTo(bx+92,by+34); g.stroke();
+  const dL=wig*sens;
+  g.fillStyle=C.rose; const bh=Math.abs(dL)*54;
+  g.fillRect(bx+30, by+34-(dL>0?bh:0), 30, bh);
+  arrow(g,x0+ki*s+s/2, y0+kj*s+s+6, bx+40, by+34-(dL>0?bh:0)-8, 'rgba(16,27,46,.28)',1.4,5);
+  label(g,'ΔL',bx+45,by+34+16,C.ink3,11,'center');
+  o.ro.textContent='∂L / ∂w['+kj+']['+ki+']';
+  o.rob.textContent=(dL>=0?'+':'')+dL.toFixed(3);
+});
+
+/* --- 2. covariant derivative: transport on polar grid --- */
+mini('cv2','ro2','ro2b',(g,w,h,t,o)=>{
+  const cx=w*.42, cy=h*.56, R=Math.min(h*.40, w*.24);
+  g.strokeStyle='rgba(16,27,46,.10)'; g.lineWidth=1;
+  for(let k=1;k<=4;k++){ g.beginPath(); g.arc(cx,cy,R*k/3.4,0,7); g.stroke(); }
+  for(let a=0;a<12;a++){ const A=a*Math.PI/6; g.beginPath(); g.moveTo(cx,cy);
+    g.lineTo(cx+Math.cos(A)*R*1.18, cy+Math.sin(A)*R*1.18); g.stroke(); }
+  const th=(t*.55)%(Math.PI*2);
+  const px=cx+Math.cos(th)*R, py=cy+Math.sin(th)*R;
+  const L=34;
+  // true parallel transport: fixed direction in flat embedding
+  arrow(g,px,py,px+L,py-4,C.teal,2.4,8);
+  // naive: components carried along, rotates with the basis
+  arrow(g,px,py,px+Math.cos(th)*L, py+Math.sin(th)*L, C.amber,2.2,8);
+  g.setLineDash([3,3]); g.strokeStyle='rgba(16,27,46,.22)'; g.lineWidth=1;
+  g.beginPath(); g.arc(cx,cy,R,0,th); g.stroke(); g.setLineDash([]);
+  g.fillStyle=C.ink; g.beginPath(); g.arc(px,py,3.2,0,7); g.fill();
+  const bx=w-14;
+  label(g,'Vector corrected by ∇ (does not change)',bx,20,C.teal,11.5,'right');
+  label(g,'Vector moving only the ∂ components (spins in place)',bx,38,C.amber,11.5,'right');
+  const err=Math.abs(th*180/Math.PI);
+  o.ro.textContent='Angle by which the basis has rotated';
+  o.rob.textContent=err.toFixed(0)+'° ← the amount Γ subtracts';
+});
+
+/* --- 3. directional derivative: contour + slice profile --- */
+mini('cv3','ro3','ro3b',(g,w,h,t,o)=>{
+  const S=Math.min(h-24, w*.44), cx=S/2+14, cy=h/2, R=2.2;
+  const f=(x,y)=>0.5*x*x+1.9*y*y+0.5*x*y;
+  for(let k=1;k<=5;k++){
+    g.strokeStyle=`rgba(16,27,46,${.06+k*.03})`; g.lineWidth=1; g.beginPath();
+    for(let a=0;a<=64;a++){ const A=a/64*Math.PI*2;
+      let r=.05, lv=k*.55;
+      for(let it=0; it<44; it++){ const v=f(Math.cos(A)*r,Math.sin(A)*r); if(v<lv) r+=.05; else break; }
+      const px=cx+Math.cos(A)*r/R*(S/2), py=cy-Math.sin(A)*r/R*(S/2);
+      a?g.lineTo(px,py):g.moveTo(px,py);
+    } g.closePath(); g.stroke();
+  }
+  const th=t*.5, ux=Math.cos(th), uy=Math.sin(th);
+  arrow(g,cx,cy,cx+ux*S*.44, cy-uy*S*.44, C.teal,2.4,8);
+  label(g,'direction u',cx+ux*S*.5, cy-uy*S*.5, C.teal,11.5, ux>0?'left':'right');
+  // slice profile
+  const px0=S+40, pw=w-px0-16, py0=h-30;
+  g.strokeStyle=C.line; g.beginPath(); g.moveTo(px0,py0); g.lineTo(px0+pw,py0); g.stroke();
+  g.strokeStyle=C.ink2; g.lineWidth=2; g.beginPath();
+  for(let i=0;i<=60;i++){ const s=-1.6+3.2*i/60, v=f(ux*s,uy*s);
+    const X=px0+(s+1.6)/3.2*pw, Y=py0-v*11;
+    i?g.lineTo(X,Y):g.moveTo(X,Y); }
+  g.stroke();
+  label(g,'Section cut along direction u',px0,20,C.ink3,11.5);
+  const curv=f(ux,uy)*2;
+  o.ro.textContent='Degree of bending in this direction';
+  o.rob.textContent=curv.toFixed(2)+(curv>3.2?'  (sharp)':'  (gentle)');
+});
+
+/* --- 4. Lie derivative: commutator square doesn't close --- */
+mini('cv4','ro4','ro4b',(g,w,h,t,o)=>{
+  const X=(x,y)=>[0.9, 0.55*x];      // vector field X
+  const Y=(x,y)=>[-0.35*y+0.15, 0.85]; // vector field Y
+  const cx=w*.42, cy=h*.62, S=Math.min(w*.26,h*.34);
+  const P=(x,y)=>[cx+x*S, cy-y*S];
+  g.strokeStyle='rgba(97,82,184,.20)'; g.lineWidth=1;
+  for(let i=-1;i<=3;i++) for(let j=-1;j<=2;j++){
+    const x=i*.55, y=j*.55, v=X(x,y), p=P(x,y);
+    arrow(g,p[0],p[1],p[0]+v[0]*20,p[1]-v[1]*20,'rgba(97,82,184,.30)',1.2,4);
+  }
+  const e=Math.min(1,(t*.5)%2.4)*0.9;
+  function flow(fld,p,dt){ let [x,y]=p; const n=14; for(let i=0;i<n;i++){ const v=fld(x,y); x+=v[0]*dt/n; y+=v[1]*dt/n; } return [x,y]; }
+  const O=[0,0];
+  const a1=flow(X,O,e), a2=flow(Y,a1,e);
+  const b1=flow(Y,O,e), b2=flow(X,b1,e);
+  function path(p,q,col,dash){
+    const A=P(p[0],p[1]), B=P(q[0],q[1]);
+    g.setLineDash(dash?[4,3]:[]); arrow(g,A[0],A[1],B[0],B[1],col,2.2,7); g.setLineDash([]);
+  }
+  path(O,a1,C.violet,false); path(a1,a2,C.violet,false);
+  path(O,b1,C.teal,true); path(b1,b2,C.teal,true);
+  const A=P(a2[0],a2[1]), B=P(b2[0],b2[1]);
+  g.strokeStyle=C.rose; g.lineWidth=2.6; g.beginPath(); g.moveTo(A[0],A[1]); g.lineTo(B[0],B[1]); g.stroke();
+  g.fillStyle=C.ink; g.beginPath(); g.arc(P(0,0)[0],P(0,0)[1],3,0,7); g.fill();
+  label(g,'X first → Y',w-14,20,C.violet,11.5,'right');
+  label(g,'Y first → X',w-14,38,C.teal,11.5,'right');
+  label(g,'Gap that opens = [X,V]',w-14,56,C.rose,11.5,'right');
+  const gap=Math.hypot(a2[0]-b2[0],a2[1]-b2[1]);
+  o.ro.textContent='Mismatch when the order is swapped';
+  o.rob.textContent=gap.toFixed(3);
+});
+
+/* --- 5. exterior derivative: loop circulation -> 2-form --- */
+mini('cv5','ro5','ro5b',(g,w,h,t,o)=>{
+  const rot=Math.sin(t*.45);   // curl strength; passes through 0
+  const V=(x,y)=>[ -rot*y + .35, rot*x + .12 ];
+  const cx=w*.40, cy=h/2, S=Math.min(w*.28,h*.36);
+  for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++){
+    const x=i*.5,y=j*.5,v=V(x,y), px=cx+x*S, py=cy-y*S;
+    arrow(g,px,py,px+v[0]*22,py-v[1]*22,'rgba(31,78,156,.32)',1.2,4);
+  }
+  const r=S*.52;
+  g.strokeStyle=C.blue; g.lineWidth=2.2; g.setLineDash([5,4]);
+  g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke(); g.setLineDash([]);
+  const a=(t*1.6)%(Math.PI*2)*(rot>=0?1:-1);
+  const hx=cx+Math.cos(a)*r, hy=cy-Math.sin(a)*r;
+  const tang=[-Math.sin(a)*(rot>=0?1:-1), -Math.cos(a)*(rot>=0?1:-1)];
+  arrow(g,hx,hy,hx+tang[0]*20,hy+tang[1]*20,C.blue,2.4,8);
+  label(g,'One circuit of a small loop',cx,cy+r+20,C.ink3,11.5,'center');
+  const gx=w-92, gy=h/2;
+  g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.moveTo(gx-6,gy); g.lineTo(gx+66,gy); g.stroke();
+  g.fillStyle=rot>=0?C.blue:C.amber;
+  g.fillRect(gx+22, gy-(rot>0?Math.abs(rot)*44:0), 22, Math.abs(rot)*44);
+  label(g,'dω (amount of rotation)',gx+30,22,C.ink3,11,'center');
+  label(g, Math.abs(rot)<.05?'No rotation → gradient field':'', gx+30, h-16, C.teal,11,'center');
+  o.ro.textContent='Amount accumulated around one loop ÷ area';
+  o.rob.textContent=(rot*2).toFixed(3);
+});
+
+/* --- 6. divergence: particle cloud expanding / contracting --- */
+const div6 = mini('cv6','ro6','ro6b',(g,w,h,t,o)=>{
+  if(!o.pts){ o.pts=[]; for(let i=0;i<170;i++){ const a=Math.random()*7, r=Math.sqrt(Math.random())*.55;
+    o.pts.push([Math.cos(a)*r, Math.sin(a)*r]); } }
+  const d=Math.sin(t*.5)*0.9;
+  const cx=w/2, cy=h/2, S=Math.min(w*.30,h*.42);
+  const V=(x,y)=>[ d*x*0.6 + 0.12*Math.sin(y*2), d*y*0.6 ];
+  for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++){
+    const x=i*.62,y=j*.62,v=V(x,y), px=cx+x*S, py=cy-y*S;
+    arrow(g,px,py,px+v[0]*30,py-v[1]*30, d>0?'rgba(31,78,156,.30)':'rgba(180,64,94,.28)',1.2,4);
+  }
+  g.strokeStyle='rgba(16,27,46,.28)'; g.setLineDash([4,4]); g.lineWidth=1.4;
+  g.beginPath(); g.arc(cx,cy,S*.55,0,7); g.stroke(); g.setLineDash([]);
+  label(g,'Ω',cx+S*.55+12,cy-S*.4,C.ink3,12);
+  if(o.run && o.vis && MOTION){
+    o.pts.forEach(p=>{ const v=V(p[0],p[1]); p[0]+=v[0]*.02; p[1]+=v[1]*.02;
+      const r=Math.hypot(p[0],p[1]); if(r>1.25||r<0.02){ const a=Math.random()*7, rr=Math.sqrt(Math.random())*.5;
+        p[0]=Math.cos(a)*rr; p[1]=Math.sin(a)*rr; } });
+  }
+  g.fillStyle=d>0?'rgba(31,78,156,.62)':'rgba(180,64,94,.6)';
+  o.pts.forEach(p=>{ g.beginPath(); g.arc(cx+p[0]*S, cy-p[1]*S, 1.7,0,7); g.fill(); });
+  label(g, d>0?'Spreading — density decreases':'Gathering — density increases', w-14, 20, d>0?C.blue:C.rose,11.5,'right');
+  o.ro.textContent='div V (rate of volume change)';
+  o.rob.textContent=(d*1.2>=0?'+':'')+(d*1.2).toFixed(3);
+});
+
+loopMinis();
+
+/* ============ nav + motion ============ */
+const links=[...document.querySelectorAll('.rail a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ const i=secs.indexOf(e.target);
+    links.forEach((l,k)=>l.classList.toggle('on',k===i)); } });
+},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+
+const mt=document.getElementById('motionToggle');
+mt.addEventListener('click',()=>{ MOTION=!MOTION;
+  mt.textContent = MOTION?'Stop motion':'Resume motion';
+  mt.setAttribute('aria-pressed', MOTION?'false':'true'); });
+if(!MOTION){ mt.textContent='Resume motion'; mt.setAttribute('aria-pressed','true'); }
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w01_tensor_dashboard", "nodes": [{"id": "lab:concept/derivative", "type": "Concept", "label": {"ko": "미분", "en": "Derivative"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다."}}, {"id": "lab:concept/machine-learning", "type": "Concept", "label": {"ko": "기계 학습", "en": "machine learning"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터에서 규칙을 배워 새 데이터를 다루는 방법."}}, {"id": "lab:concept/feature-vector", "type": "Concept", "label": {"ko": "벡터", "en": "vector"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "캐릭터의 속성을 축별 값으로 나타내는 묶음이며, 헤어 어레인지는 그중 네 번째 축이다."}}, {"id": "lab:concept/covariant-derivative", "type": "Concept", "label": {"ko": "공변미분", "en": "Covariant derivative"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자(성분) 변화에서 눈금이 돈 몫을 빼고 남은 진짜 변화. ∇ = ∂ + Γ."}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/partial-derivative", "type": "Concept", "label": {"ko": "편미분", "en": "Partial derivative"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 방향으로만 조금 움직였을 때 성분 숫자가 바뀐 양."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/coordinate-system", "type": "Concept", "label": {"ko": "좌표계", "en": "Coordinate system"}, "page": "materials__w01_tensor_dashboard", "anchor": "#rankShape", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리를 숫자로 적는 약속: 기준점·방향·눈금."}}, {"id": "lab:concept/learning-rate", "type": "Term", "label": {"ko": "학습률", "en": "Learning rate"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 나무의 예측을 반영하는 배수."}}, {"id": "lab:concept/saddle-point", "type": "Concept", "label": {"ko": "안장점", "en": "Saddle point"}, "page": "materials__w01_tensor_dashboard", "anchor": "#land2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "기울기가 0이지만 한 방향으로는 최저, 다른 방향으로는 최고인 곳."}}, {"id": "lab:method/adam", "type": "Method", "label": {"ko": "Adam", "en": "Adam optimizer"}, "page": "materials__w01_tensor_dashboard", "anchor": "#land2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "걸음 크기를 기울기의 크기에 맞춰 알아서 조절하는 경사 하강법."}}, {"id": "lab:term/gradient-term", "type": "Term", "label": {"ko": "그래디언트", "en": "gradient term"}, "page": "materials__w01_tensor_dashboard", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "높이 지도에서 가장 가파르게 오르는 방향과 가파름을 나타내는 화살표."}}, {"id": "lab:concept/deployment", "type": "Concept", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/unconstrained-optimization", "type": "Topic", "label": {"ko": "제약 없는 최적화(1·2계 조건)", "en": "Unconstrained optimization (first- and second-order conditions)"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/gradient", "type": "Topic", "label": {"ko": "그래디언트(∇)", "en": "Gradient (nabla)"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/deployment", "type": "Topic", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w01_tensor_dashboard", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/machine-learning", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/feature-vector", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/covariant-derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/partial-derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/coordinate-system", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#rankShape", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/saddle-point", "p": "lab:broader", "o": "lab:topic/unconstrained-optimization", "anchor": "#land2", "confidence": "medium"}, {"s": "lab:method/adam", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#land2", "confidence": "medium"}, {"s": "lab:term/gradient-term", "p": "lab:broader", "o": "lab:topic/gradient", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/deployment", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:prerequisiteOf", "o": "lab:method/adam", "anchor": "#s2", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/partial-derivative", "p": "lab:prerequisiteOf", "o": "lab:concept/covariant-derivative", "anchor": "#s3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/derivative", "p": "lab:prerequisiteOf", "o": "lab:concept/optimization", "anchor": "#s3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/derivative", "p": "lab:prerequisiteOf", "o": "lab:concept/partial-derivative", "anchor": "#s3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"텐서 미분과 기계학습 최적화 · 안상선","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:concept/derivative"},{"@id":"lab:concept/machine-learning"},{"@id":"lab:concept/feature-vector"},{"@id":"lab:concept/covariant-derivative"},{"@id":"lab:concept/optimization"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"미분","@language":"ko"},{"@value":"Derivative","@language":"en"}],"skos:definition":[{"@value":"곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:prerequisiteOf":[{"@id":"lab:concept/optimization"},{"@id":"lab:concept/partial-derivative"}]},{"@id":"lab:concept/machine-learning","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기계 학습","@language":"ko"},{"@value":"machine learning","@language":"en"}],"skos:definition":[{"@value":"데이터에서 규칙을 배워 새 데이터를 다루는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:concept/feature-vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"vector","@language":"en"}],"skos:definition":[{"@value":"캐릭터의 속성을 축별 값으로 나타내는 묶음이며, 헤어 어레인지는 그중 네 번째 축이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:concept/covariant-derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"공변미분","@language":"ko"},{"@value":"Covariant derivative","@language":"en"}],"skos:definition":[{"@value":"숫자(성분) 변화에서 눈금이 돈 몫을 빼고 남은 진짜 변화. ∇ = ∂ + Γ.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/partial-derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"편미분","@language":"ko"},{"@value":"Partial derivative","@language":"en"}],"skos:definition":[{"@value":"한 방향으로만 조금 움직였을 때 성분 숫자가 바뀐 양.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:prerequisiteOf":[{"@id":"lab:concept/covariant-derivative"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/coordinate-system","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate system","@language":"en"}],"skos:definition":[{"@value":"자리를 숫자로 적는 약속: 기준점·방향·눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#rankShape","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/learning-rate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"학습률","@language":"ko"},{"@value":"Learning rate","@language":"en"}],"skos:definition":[{"@value":"새 나무의 예측을 반영하는 배수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:prerequisiteOf":[{"@id":"lab:method/adam"}]},{"@id":"lab:concept/saddle-point","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"안장점","@language":"ko"},{"@value":"Saddle point","@language":"en"}],"skos:definition":[{"@value":"기울기가 0이지만 한 방향으로는 최저, 다른 방향으로는 최고인 곳.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#land2","lab:broader":[{"@id":"lab:topic/unconstrained-optimization"}],"skos:broader":[{"@id":"lab:topic/unconstrained-optimization"}]},{"@id":"lab:method/adam","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"Adam","@language":"ko"},{"@value":"Adam optimizer","@language":"en"}],"skos:definition":[{"@value":"걸음 크기를 기울기의 크기에 맞춰 알아서 조절하는 경사 하강법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#land2","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}]},{"@id":"lab:term/gradient-term","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"그래디언트","@language":"ko"},{"@value":"gradient term","@language":"en"}],"skos:definition":[{"@value":"높이 지도에서 가장 가파르게 오르는 방향과 가파름을 나타내는 화살표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/gradient"}],"skos:broader":[{"@id":"lab:topic/gradient"}]},{"@id":"lab:concept/deployment","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/deployment"}],"skos:broader":[{"@id":"lab:topic/deployment"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/unconstrained-optimization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"제약 없는 최적화(1·2계 조건)","@language":"ko"},{"@value":"Unconstrained optimization (first- and second-order conditions)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/gradient","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래디언트(∇)","@language":"ko"},{"@value":"Gradient (nabla)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/deployment","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w01_tensor_dashboard","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Tensor Calculus and Machine Learning Optimization · Ahn Sangsun", "number": "02", "series": "Machine Learning Project AI Software Lab — Floor-by-floor commentary on the 15-floor course", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/derivative", "lab:concept/machine-learning", "lab:concept/feature-vector", "lab:concept/covariant-derivative", "lab:concept/optimization"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w01_tensor_dashboard.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 텐서 미분과 기계학습 최적화 · 안상선. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "텐서 미분과 기계학습 최적화 · 안상선", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 텐서 미분과 기계학습 최적화 · 안상선. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["en"], "translationOf": "w01_tensor_dashboard.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

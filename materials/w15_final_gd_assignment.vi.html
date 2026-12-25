@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+  <html lang="vi"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w15_final_gd_assignment.html", "en": "w15_final_gd_assignment.en.html", "zh": "w15_final_gd_assignment.zh.html", "ja": "w15_final_gd_assignment.ja.html", "uz": "w15_final_gd_assignment.uz.html", "ru": "w15_final_gd_assignment.ru.html", "vi": "w15_final_gd_assignment.vi.html"}, "cur": "vi", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập cuối kỳ tuần 15 — đoán cân nặng cá bằng hạ gradient (chọn một)</title>
+  <meta name="description" content="Hướng dẫn bài tập cuối kỳ tuần 15 môn Máy học dự án, Đại học Kookmin — chọn 1 trong 2: Bài 1 thực hành hạ gradient (Colab) hoặc Bài 2 đề xuất sáng chế. Dữ liệu Fish Market tăng cường, Cost = MSE, random_state = 50.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+  body{margin:0;background:#fff;color:#16212b;font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;font-size:16px}
+  .top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e8ee;padding:10px 20px;font-size:14px;z-index:5}
+  .top a{color:#0b7a86;text-decoration:none;margin-right:16px;font-weight:600}
+  main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 6px}h2{font-size:23px;margin:46px 0 12px;padding-top:12px;border-top:2px solid #16212b}
+  h3{font-size:19px;margin:32px 0 10px;color:#0b5560}h4{font-size:16.5px;margin:22px 0 8px}
+  h1+p{color:#5b6874;font-size:14px}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}th,td{border:1px solid #d5dbe2;padding:8px 10px;vertical-align:top;text-align:left}th{background:#f4f7f9}
+  code{background:#f1f4f7;padding:1px 5px;border-radius:4px;font-size:.92em}
+  .math{overflow-x:auto;margin:14px 0;padding:10px;background:#fafbfc;border:1px solid #eef2f6;border-radius:8px}
+  figure{margin:18px 0 6px}figure img{max-width:100%;border:1px solid #e3e8ee;border-radius:8px}
+  figure+p{font-size:14px;color:#41525c}
+  a{color:#0b7a86}li{margin:3px 0}
+  </style><!-- lab-kg:head -->
+<meta name="citation_title" content="Bài tập cuối kỳ tuần 15 — đoán cân nặng cá bằng hạ gradient (chọn một)">
+<meta name="dc.title" content="Bài tập cuối kỳ tuần 15 — đoán cân nặng cá bằng hạ gradient (chọn một)">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Viện nghiên cứu phần mềm AI Dự án học máy — Giải thích bài giảng theo 15 tầng">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w15_final_gd_assignment.html"><link rel="alternate" hreflang="en" href="w15_final_gd_assignment.en.html"><link rel="alternate" hreflang="zh-CN" href="w15_final_gd_assignment.zh.html"><link rel="alternate" hreflang="ja" href="w15_final_gd_assignment.ja.html"><link rel="alternate" hreflang="uz" href="w15_final_gd_assignment.uz.html"><link rel="alternate" hreflang="ru" href="w15_final_gd_assignment.ru.html"><link rel="alternate" hreflang="vi" href="w15_final_gd_assignment.vi.html"><link rel="alternate" hreflang="x-default" href="w15_final_gd_assignment.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+  <nav class="top"><a href="../index.html">← Viện nghiên cứu Máy học dự án</a><a href="../floors/f15_final_gd_linear_regression.html">Giải thích tầng 15</a><a href="w15_final_gd_assignment.html">Hướng dẫn bài tập</a><a href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb" target="_blank" rel="noopener">Mã khởi đầu (Colab)</a></nav>
+  <main><h1>Bài tập cuối kỳ tuần 15 — Đoán cân nặng cá bằng hạ gradient (chọn 1)</h1>
+<p>2026-12-12 · Ahn Sangsun (Giám đốc điều hành M-Robo)</p>
+<p><a target="_blank" rel="noopener" href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<h2>Dù nộp cả hai bài, chỉ một bài được chấm. Hạn nộp và điểm theo thông báo của môn học.</h2>
+<p>Lấy chủ đề mô hình hồi quy tuyến tính dự đoán cân nặng từ dữ liệu cá đã tăng cường, <strong>chọn một</strong> trong hai bài dưới đây để nộp. Bài 1 thực hành hạ gradient bằng code trực tiếp; Bài 2 phân tích cách cùng kỹ thuật này được dùng trong sáng chế thực tế, rồi viết bản nháp đề xuất và đơn sáng chế. Cả hai bài đều phải giải thích được tốc độ học, batch, epoch và điểm tối ưu trên mặt chi phí.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bài 1. Thuật toán</th>
+<th>Bài 2. Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dành cho sinh viên</td>
+<td>Sinh viên có thể chạy·sửa code Python</td>
+<td>Sinh viên khó viết code</td>
+</tr>
+<tr>
+<td>Việc cần làm</td>
+<td>Tiếp tục từ mã khởi đầu Colab đã cung cấp, thực hiện thí nghiệm hồi quy tuyến tính và hạ gradient rồi vẽ mặt chi phí 3 chiều</td>
+<td>Tìm bằng sáng chế liên quan trên KIPRIS, phân tích, diễn giải hình đã cung cấp, rồi viết bản thảo bản mô tả đăng ký sáng chế</td>
+</tr>
+<tr>
+<td>Sản phẩm nộp</td>
+<td>Link chia sẻ Colab + tài liệu đáp án</td>
+<td>Đề xuất (tối đa 3 trang) + bản thảo bản mô tả</td>
+</tr>
+<tr>
+<td>Định dạng tài liệu</td>
+<td>Tự do: Markdown, HTML, HWPX, DOCX</td>
+<td>Tự do: Markdown, HTML, HWPX, DOCX</td>
+</tr>
+<tr>
+<td>Định dạng file</td>
+<td>Không liên quan</td>
+<td>Không liên quan</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu nộp cả hai bài thì chỉ chấm một bài. Hạn nộp và điểm theo thông báo của môn học.</p>
+<h2>Điều kiện chung</h2>
+<p>Hàm chi phí (Cost)</p>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Điều kiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dữ liệu</td>
+<td>Kho môn học <code>data/fish_market_x10.csv</code> — 159 con Kaggle Fish Market được tăng cường 10 lần giữ trung bình và phương sai theo loài, thành 1.590 dòng (sau khi làm sạch còn 1.554 con)</td>
+</tr>
+<tr>
+<td>Mô hình</td>
+<td>Hồi quy tuyến tính (đối tượng dự đoán: cân nặng <code>weight_g</code>, đặc trưng: 3 chiều dài, chiều cao, bề rộng)</td>
+</tr>
+<tr>
+<td>Chia học:kiểm tra</td>
+<td>MSE (khi báo cáo có thể ghi thêm RMSE theo đơn vị g để dễ diễn giải)</td>
+</tr>
+<tr>
+<td>random_state</td>
+<td>50 — dùng chung để chia dữ liệu, xáo trộn mini-batch và khởi tạo trọng số</td>
+</tr>
+<tr>
+<td>Chuẩn hóa bằng StandardScaler fit trên tập học (thí nghiệm so sánh 4 của bài 1 là ngoại lệ)</td>
+<td>8:2, các dòng tăng cường từ cùng một gốc (<code>seed_id</code>) chỉ nằm một phía</td>
+</tr>
+<tr>
+<td>Xây mô hình hồi quy tuyến tính từ mã khởi đầu đã cung cấp, học lại bằng hạ gradient, kiểm tra vai trò của tốc độ học, batch và epoch, rồi biểu diễn quá trình đó trên bề mặt chi phí 3 chiều.</td>
+<td>1. Chuẩn bị dữ liệu (mã khởi đầu đã cung cấp)</td>
+</tr>
+</tbody>
+</table>
+<p>Từ đọc dữ liệu đến chia học/kiểm tra đã có sẵn trong mã khởi đầu Colab. Sinh viên lưu mã khởi đầu thành bản sao trong Google Drive của mình, chạy từ trên xuống, rồi làm tiếp từ mục 2 (mô hình cơ sở) bên dưới.</p>
+<div class="math">\[J(\mathbf{w}, b) = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat{y}_i\right)^2, \qquad \hat{y}_i = b + \mathbf{w}^{\top}\mathbf{x}_i\]</div>
+<h2>Bài 1. Thuật toán — Thực hành hạ gradient (Colab)</h2>
+<p>Tiếp tục từ mã khởi đầu đã cung cấp để xây mô hình hồi quy tuyến tính, huấn luyện lại bằng hạ gradient và kiểm tra vai trò của tốc độ học, batch và epoch, rồi biểu diễn quá trình đó trên mặt chi phí 3 chiều.</p>
+<h3>Bước</h3>
+<p>Mã khởi đầu làm gì</p>
+<p>Mở mã khởi đầu: <a target="_blank" rel="noopener" href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb">Mở trên Colab</a> · <a target="_blank" rel="noopener" href="https://github.com/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb">Xem trên GitHub</a>. Sau khi mở, chọn "Tệp → Lưu bản sao vào Drive" và làm việc trên bản sao của mình.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Mã khởi đầu làm gì</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Làm sạch</td>
+<td>Dữ liệu tăng cường từ phòng nghiên cứu ahnboat.xyz <a target="_blank" rel="noopener" href="https://github.com/adminmrobo/Fish_Market_Data_Machine_Learning">Học máy dễ dàng với Fish Market Data</a>. Đọc <code>data/fish_market_x10.csv</code> đã commit trong kho môn học (ml_project_lab) qua địa chỉ raw</td>
+<td>1.590 dòng (159 con Kaggle Fish Market tăng 10 lần, giữ trung bình và phương sai theo loài)</td>
+</tr>
+<tr>
+<td>Định nghĩa biến</td>
+<td>Loại các dòng trùng hoàn toàn với dòng có cân nặng 0</td>
+<td>1.554 con</td>
+</tr>
+<tr>
+<td>Định nghĩa biến</td>
+<td>Biến mục tiêu y = <code>weight_g</code>(g), đặc trưng X = <code>length1_cm</code>, <code>length2_cm</code>, <code>length3_cm</code>, <code>height_cm</code>, <code>width_cm</code> (không dùng <code>species</code>, <code>source</code>)</td>
+<td>X 1,554×5</td>
+</tr>
+<tr>
+<td>Phân chia</td>
+<td>GroupShuffleSplit theo <code>seed_id</code> (nhóm dữ liệu tăng cường từ cùng gốc), test_size=0.2, random_state=50</td>
+<td>Học 1.241 dòng, kiểm tra 313 dòng, không có nhóm chung nào</td>
+</tr>
+</tbody>
+</table>
+<p>Các biến dùng tiếp trong bài là <code>X_train</code>, <code>X_test</code>, <code>y_train</code>, <code>y_test</code>, <code>FEATURES</code>, <code>RANDOM_STATE</code>. Nếu các dòng từ cùng gốc bị tách vào cả học và kiểm tra, MSE kiểm tra sẽ đẹp hơn thực tế, nên không thay đổi cách chia.</p>
+<h3>2. Mô hình chuẩn và thí nghiệm dịch chuyển hệ số</h3>
+<p>Ghi MSE trên dữ liệu học và MSE trên dữ liệu kiểm tra cùng nhau.</p>
+<ol>
+<li>Huấn luyện LinearRegression trên dữ liệu học đã chuẩn hóa.</li>
+<li>In phương trình hồi quy gồm hệ số chặn và năm hệ số. Dạng là <code>Weight = b + w1·Length1 + w2·Length2 + w3·Length3 + w4·Height + w5·Width</code>, mỗi đặc trưng là giá trị đã chuẩn hóa.</li>
+<li>Ghi MSE của tập học và MSE của tập kiểm tra cùng nhau.</li>
+<li>Giữ nguyên hệ số chặn và đổi cả năm hệ số theo tỉ lệ cùng lúc. Nhân mỗi hệ số với (1 + δ), δ lấy 21 giá trị từ −0,10 đến +0,10 cách nhau 0,01.</li>
+<li>Vẽ trên cùng một đồ thị: trục x là δ, trục y là MSE, cả phía giảm (δ &lt; 0) và phía tăng (δ &gt; 0). Vẽ MSE học và MSE kiểm tra thành hai đường chồng nhau, đánh dấu δ = 0.</li>
+</ol>
+<div class="math">\[w_j(\delta) = (1 + \delta)\, w_j, \qquad \delta = -0.10, -0.09, \ldots, +0.10\]</div>
+<p>Lý do đổi hệ số theo tỉ lệ: hệ số của đặc trưng đã chuẩn hóa có cỡ hàng chục đến hàng trăm g, nên cộng hay trừ 0,01 trực tiếp hầu như không làm MSE thay đổi. Vì vậy chọn bước 0,01 tương ứng 1% của mỗi hệ số.</p>
+<p>Giải thích bằng công thức MSE vì sao đường cong có dạng chữ U (đường bậc hai).</p>
+<ul>
+<li>3. Hạ gradient: tốc độ học, batch, epoch</li>
+<li>Hạ gradient được cài đặt trực tiếp bằng NumPy. Hàm chi phí là MSE, trọng số và chặn bắt đầu từ 0. Mỗi lần cập nhật, tính gradient dưới đây trên B mẫu mini-batch, rồi đi xuống một đoạn η.</li>
+<li>3-1. Tốc độ học</li>
+</ul>
+<h3>3. Hạ gradient: tốc độ học, batch, epoch</h3>
+<p>Vẽ năm đường học trên cùng một đồ thị. Trục y là MSE học; nếu độ lệch giá trị lớn thì dùng trục log.</p>
+<div class="math">\[\frac{\partial J}{\partial \mathbf{w}} = -\frac{2}{B}\sum_{i \in \text{batch}} \left(y_i - \hat{y}_i\right)\mathbf{x}_i, \qquad \frac{\partial J}{\partial b} = -\frac{2}{B}\sum_{i \in \text{batch}} \left(y_i - \hat{y}_i\right)\]</div>
+<div class="math">\[\mathbf{w} \leftarrow \mathbf{w} - \eta \frac{\partial J}{\partial \mathbf{w}}, \qquad b \leftarrow b - \eta \frac{\partial J}{\partial b}\]</div>
+<h4>Vẽ đường nằm ngang nét đứt là MSE học của LinearRegression.</h4>
+<p>Cố định batch là toàn bộ dữ liệu học và epoch là 200, chỉ đổi tốc độ học. Năm giá trị là 0,001, 0,01, 0,05, 0,1, 0,5 từ bước nhỏ đến lớn. Có thể chọn giá trị khác, nhưng trong năm giá trị phải có ít nhất một giá trị làm phân kỳ.</p>
+<ul>
+<li>Vẽ năm đường cong học trên cùng một đồ thị. Trục y là MSE học; nếu khoảng giá trị quá rộng thì dùng trục log.</li>
+<li>Vẽ cùng một kết quả theo hai trục x. (a) trục x = epoch, (b) trục x = số vòng lặp (số lần sửa trọng số).</li>
+</ul>
+<h4>3-3. Epoch</h4>
+<p>Cố định tốc độ học là 0,01 và epoch là 100, đổi kích thước batch thành 1 (SGD ngẫu nhiên), 32 (mini-batch) và toàn bộ (batch gradient descent). Mỗi epoch xáo trộn thứ tự với random_state=50.</p>
+<ul>
+<li>Trục x của đường cong học là gì? Giải thích khác nhau giữa epoch và số vòng lặp, ghi điều kiện để hai giá trị này bằng nhau. Đồng thời biểu diễn số vòng lặp trên mỗi epoch bằng số dữ liệu học và kích thước batch.</li>
+</ul>
+<h4>Vì sao tốc độ học bị phân kỳ lại phân kỳ?</h4>
+<p>Vì sao đường cong với batch nhỏ lại dao động? Batch nhỏ có điểm nào có lợi?</p>
+<p>Giải thích bằng công thức MSE vì sao đường cong có dạng chữ U (đường bậc hai).</p>
+<ul>
+<li>Vì sao hệ số thu được bằng hạ gradient lại giống hoặc khác với hệ số của LinearRegression?</li>
+<li>4. Kỹ thuật đặc trưng và bề mặt chi phí 3 chiều</li>
+<li>Để vẽ bề mặt chi phí 3 chiều, cần hai hệ số chuyển động (trục x w1, trục y w2, trục z MSE). Vì vậy dùng kỹ thuật đặc trưng để rút mô hình xuống còn hai đặc trưng, rồi xem bề mặt thay đổi thế nào khi đổi thang đo của đặc trưng.</li>
+<li>Vì sao hệ số thu được bằng hạ gradient giống hoặc khác với hệ số của LinearRegression?</li>
+</ul>
+<h3>Nếu trừ trung bình đặc trưng (căn giữa), chặn tối ưu luôn bằng trung bình cân nặng. Do đó cố định b bằng trung bình cân nặng dữ liệu học và chỉ cho w1, w2 chuyển động.</h3>
+<p>Với ba trường hợp dưới đây, vẽ (a) bề mặt 3 chiều, (b) biểu đồ đường đồng mức. Trên cả hai hình, chồng đường đi của hạ gradient xuất phát từ (0, 0) bằng chấm và đường, đánh dấu điểm tối ưu bằng LinearRegression bằng dấu sao.</p>
+<ol>
+<li>Tạo mô hình chỉ dùng hai đặc trưng <code>Weight = b + w1·x1 + w2·x2</code>.</li>
+<li>Nếu trừ đi trung bình khỏi các đặc trưng (chuẩn hóa tâm), thì hệ số chặn tối ưu luôn bằng trung bình của cân nặng. Vì vậy ta cố định b bằng trung bình cân nặng trong dữ liệu học và chỉ cập nhật w1, w2.</li>
+<li>Hai đặc trưng</li>
+<li>Xử lý đặc trưng</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Điều muốn cho thấy</th>
+<th>Chỉ căn giữa (cm gốc)</th>
+<th>Bề mặt và đường đi khi thang đo khác nhau</th>
+<th>Chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Length3, Height</td>
+<td>Chuẩn hóa thay đổi bề mặt và đường đi thế nào</td>
+<td>Hai đặc trưng gần như giống nhau (đa cộng tuyến)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Length3, Height</td>
+<td>Bề mặt của hai đặc trưng gần như giống nhau</td>
+<td>Điểm tối ưu nằm ở đâu trên bề mặt, độ dốc tại đó là bao nhiêu? Điểm mà hạ gradient đến có trùng với nghiệm của LinearRegression không?</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Length1, Length3</td>
+<td>Bề mặt của hai đặc trưng gần như giống nhau</td>
+<td>Bề mặt MSE của hồi quy tuyến tính có mấy điểm cực tiểu? Giải thích bằng hình dạng của bề mặt (một cái bát lồi xuống).</td>
+</tr>
+</tbody>
+</table>
+<p>Giải thích bằng công thức MSE vì sao đường cong có dạng chữ U (đường bậc hai).</p>
+<ul>
+<li>So sánh hình dạng đường đồng mức (elip dài hoặc tròn) và đường đi (zigzag hoặc thẳng) giữa A và B. So sánh cả số epoch để tới đích.</li>
+<li>Đáy của C có hình dạng gì? Tính tương quan giữa hai đặc trưng và giải thích vì sao khi đáy dài và phẳng thì hệ số trở nên không ổn định.</li>
+<li>5. Sản phẩm nộp của bài 1</li>
+<li>Sản phẩm nộp gồm hai thứ: liên kết chia sẻ notebook Colab và tài liệu đáp án.</li>
+</ul>
+<h3>1) Liên kết chia sẻ notebook Colab</h3>
+<p>☐ Notebook hoàn thành mục 2~4 của bài 1 tiếp theo mã khởi đầu.</p>
+<h4>1) Link chia sẻ notebook Colab</h4>
+<ul>
+<li>☐ Đã đổi cài đặt chia sẻ thành "Bất kỳ ai có liên kết — Người xem".</li>
+<li>☐ Đã "Runtime → Run all" để chạy lại từ đầu đến cuối, rồi lưu khi đầu ra còn hiển thị. Vì random_state=50 nên chạy lại phải ra cùng kết quả.</li>
+<li>2) Tài liệu đáp án</li>
+<li>☐ <strong>Xác nhận chia sẻ (bắt buộc):</strong> Đã tự mở link trong trình duyệt chưa đăng nhập (cửa sổ ẩn danh) để xác nhận notebook và đầu ra hiển thị. Link không mở được thì không thể chấm.</li>
+</ul>
+<h4>☐ Đồ thị (chèn ảnh các hình đã vẽ trong notebook)</h4>
+<p>Bài 2: đồ thị quan hệ giữa MSE và δ, 1 hình</p>
+<ul>
+<li>Bài 3-1: đường học theo tốc độ học, 1 hình<ul>
+<li>Bài 3-2: đường học theo batch, 2 hình (trục epoch, trục số vòng lặp)</li>
+<li>Bài 4: mỗi trường hợp A·B·C một bề mặt 3 chiều và một biểu đồ đường đồng mức</li>
+<li>☐ Phương trình hồi quy của mục 2, bảng so sánh hệ số của mục 3-3</li>
+<li>☐ Đáp án cho "câu hỏi phải trả lời trong báo cáo" của từng bước: 2~4 câu mỗi câu hỏi</li>
+</ul>
+</li>
+<li>Phân tích cách cùng kỹ thuật với bài 1 (hồi quy tuyến tính, hạ gradient, tốc độ học·batch·epoch) được dùng trong sáng chế thực tế để giải bài toán gì, rồi dựa trên đó viết bản nháp bản mô tả sáng chế cho phát minh của mình. Không cần viết code.</li>
+<li>Phần</li>
+</ul>
+<h2>Bài 2. Đề xuất — Hạ gradient qua bằng sáng chế</h2>
+<p>Khối lượng</p>
+<table>
+<thead>
+<tr>
+<th>Phân tích 2~3 sáng chế liên quan</th>
+<th>Nội dung</th>
+<th>Tối đa 2 trang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phần 1</td>
+<td>Giải thích hình 1~3 được cấp</td>
+<td>Tối đa 1 trang</td>
+</tr>
+<tr>
+<td>Phần 2</td>
+<td>Bản nháp bản mô tả sáng chế + bảng đối chiếu sáng chế trước</td>
+<td>Không giới hạn (không tính vào giới hạn 3 trang)</td>
+</tr>
+<tr>
+<td>Phần 3</td>
+<td>1. Phần 1 — Phân tích sáng chế liên quan</td>
+<td>Không giới hạn độ dài (không tính vào giới hạn 3 trang)</td>
+</tr>
+</tbody>
+</table>
+<h3>Từ khóa ví dụ: ước lượng trọng lượng cá, đo đặc điểm cá, điều chỉnh tốc độ học, tốc độ học thích ứng, kích thước batch, dừng sớm, hàm mất mát</h3>
+<p>Tìm trên KIPRIS(<a target="_blank" rel="noopener" href="https://www.kipris.or.kr">www.kipris.or.kr</a>) và phân tích 2~3 sáng chế liên quan. Ít nhất 1 cái phải đề cập tốc độ học·batch·epoch·hàm chi phí, ít nhất 1 cái dự đoán cân nặng hoặc kích thước cá từ giá trị đo được.</p>
+<ul>
+<li>Nội dung cần ghi</li>
+<li>Thông tin cơ bản</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Số đơn, người nộp, tên sáng chế, ngày nộp, tình trạng đăng ký</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vấn đề cần giải quyết</td>
+<td>Trước khi phát minh ra thì vấn đề là gì</td>
+</tr>
+<tr>
+<td>Phương tiện giải quyết</td>
+<td>Viết lại yêu cầu 1 bằng 2~3 câu theo cách của bạn</td>
+</tr>
+<tr>
+<td>Hiệu quả</td>
+<td>Kết quả thì được cải thiện gì</td>
+</tr>
+<tr>
+<td>Liên kết với bài 1</td>
+<td>Thuộc về hàm chi phí, tốc độ học, batch, epoch hay đặc trưng nào và được dùng ra sao</td>
+</tr>
+<tr>
+<td>2. Phần 2 — Giải thích hình</td>
+<td>Tương ứng với hàm chi phí, tốc độ học, batch, epoch hay đặc trưng nào và được dùng ra sao</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Phần 2 — Giải thích hình</h3>
+<p>Các hình 1–3 bên dưới được tính từ cùng dữ liệu và cùng cách chia (random_state=50) như bài 1. Hãy xem hình và trả lời bốn câu hỏi, mỗi câu 3–5 câu.</p>
+<figure><img src="w15_figures/fig1_cost_surface_3d.png" alt="Hình 1. Mặt chi phí 3 chiều của mô hình chuẩn hóa Length3 và Height cùng đường đi của hạ gradient" loading="lazy"></figure>
+<figure><img src="w15_figures/fig2_contours_abc.png" alt="Hình 2. Đường đồng mức của trường hợp A, B, C và đường đi của hạ gradient" loading="lazy"></figure>
+<figure><img src="w15_figures/fig3_learning_curves.png" alt="Hình 3. Đường cong học ứng với 5 giá trị tốc độ học" loading="lazy"></figure>
+<ol>
+<li>Trong hình 1, điểm tối ưu nằm ở đâu trên mặt, và độ dốc tại điểm đó là bao nhiêu? Điểm mà hạ gradient đến có trùng với điểm tối ưu không?</li>
+<li>Hình 2, A và B dùng cùng hai đặc trưng (Length3, Height), nhưng tốc độ học không phân kỳ là 0.00354 trước khi chuẩn hóa và 0.264 sau khi chuẩn hóa, chênh nhau khoảng 75 lần. Hãy giải thích lý do bằng cách liên hệ với hình dạng đường đồng mức.</li>
+<li>Hình 2, C dù đã chạy 100 epoch vẫn chưa tới được điểm tối ưu. Hãy liên hệ hệ số tương quan 0.99 của hai đặc trưng (Length1, Length3) với hình dạng của đáy thung lũng để giải thích.</li>
+<li>Trong hình 3, vì sao tốc độ học 0.5 phân kỳ, còn 0.001 sau 200 epoch vẫn đang tiếp tục giảm? Trục x của hình này là gì?</li>
+</ol>
+<h3>3. Phần 3 — Bản nháp bản mô tả sáng chế</h3>
+<p>Lấy bằng sáng chế đã phân tích ở phần 1 làm công nghệ đối chứng, hãy viết bản nháp bản mô tả cho sáng chế của bạn, tốt hơn nó. Hãy có đủ các mục sau theo đúng thứ tự.</p>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Số đơn, người nộp, tên sáng chế, ngày nộp, tình trạng đăng ký</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tên sáng chế</td>
+<td>nêu rõ đây là thiết bị hay phương pháp làm việc gì</td>
+</tr>
+<tr>
+<td>Lĩnh vực kỹ thuật</td>
+<td>một câu</td>
+</tr>
+<tr>
+<td>Công nghệ nền</td>
+<td>trích dẫn bằng sáng chế đối chứng ở phần 1 kèm số đơn, và nêu vấn đề còn lại</td>
+</tr>
+<tr>
+<td>Phương tiện giải quyết</td>
+<td>Vấn đề mà bằng sáng chế đối chứng chưa giải quyết được</td>
+</tr>
+<tr>
+<td>Phương tiện giải quyết vấn đề</td>
+<td>Các thành phần cấu thành và các bước xử lý</td>
+</tr>
+<tr>
+<td>Hiệu quả của sáng chế</td>
+<td>Cải thiện được gì và bao nhiêu</td>
+</tr>
+<tr>
+<td>Mô tả ngắn gọn các hình vẽ</td>
+<td>Từ 1 hình vẽ trở lên (hình vẽ tay hoặc ảnh chụp cũng được)</td>
+</tr>
+<tr>
+<td>Yêu cầu bảo hộ</td>
+<td>1 điểm độc lập, 2–3 điểm phụ thuộc</td>
+</tr>
+<tr>
+<td>Bảng đối chiếu với bằng sáng chế đối chứng</td>
+<td>Bảng so sánh bằng sáng chế đối chứng và sáng chế của bạn theo từng thành phần</td>
+</tr>
+</tbody>
+</table>
+<p>Đồng thời giữ điều kiện để sáng chế được cấp bằng. Bản thân phương pháp tính toán như hạ gradient hay tốc độ học khó được cấp bằng. Cơ quan sáng chế yêu cầu với sáng chế liên quan máy tính rằng việc xử lý thông tin của chương trình được hiện thực cụ thể trên phần cứng. Vì vậy hãy gắn với các thiết bị cụ thể như camera, cảm biến, máy chủ. Yêu cầu bảo hộ viết dưới một trong các dạng: phương pháp (các bước xử lý), thiết bị (các phần tử chức năng), hoặc môi trường lưu chương trình.</p>
+<h3>4. Những điều cần tuân thủ</h3>
+<ul>
+<li>AI chỉ hỗ trợ tìm tài liệu và gợi ý ý tưởng. Văn bản, bảng và hình vẽ do chính bạn viết và vẽ.</li>
+<li>Không sao chép nguyên văn câu chữ của bằng sáng chế. Khi buộc phải trích dẫn, hãy đặt trong ngoặc kép và ghi số đơn.</li>
+<li>Không đăng bài nộp lên nơi công khai như GitHub hay blog. Nếu bị công bố, tính mới của ý tưởng có thể mất.</li>
+</ul>
+<h3>5. Bài nộp bài tập 2</h3>
+<ul>
+<li>☐ Một tệp đề xuất (markdown, HTML, HWPX hoặc DOCX tùy chọn, định dạng bất kỳ): phần 1 và phần 2 gộp không quá 3 trang, phần 3 đặt sau.</li>
+<li>☐ Phần 1: 2–3 bằng sáng chế, mỗi cái có một bảng phân tích và số đơn</li>
+<li>☐ Phần 2: đáp án cho bốn câu hỏi</li>
+<li>☐ Phần 3: bản nháp bản mô tả 9 mục, yêu cầu bảo hộ (1 điểm độc lập + 2–3 điểm phụ thuộc), từ 1 hình vẽ trở lên, bảng đối chiếu với bằng sáng chế đối chứng</li>
+</ul></main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}]})"></script>
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w15_final_gd_assignment", "nodes": [{"id": "lab:concept/epoch", "type": "Concept", "label": {"ko": "에포크", "en": "epoch", "vi": "Epoch"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "훈련 데이터 전체를 한 번 다 보기."}}, {"id": "lab:concept/learning-rate", "type": "Term", "label": {"ko": "학습률", "en": "Learning rate", "vi": "Tốc độ học"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 나무의 예측을 반영하는 배수."}}, {"id": "lab:metric/mse", "type": "Concept", "label": {"ko": "MSE", "en": "mean squared error"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "평균 제곱 오차. 큰 오차에 민감."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:method/standardization", "type": "Method", "label": {"ko": "표준화", "en": "standardization", "vi": "Bề mặt của hai đặc trưng gần như giống nhau"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다."}}, {"id": "lab:concept/batch-size", "type": "Concept", "label": {"ko": "배치 크기", "en": "batch size", "vi": "Kích thước batch"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "기울기를 계산할 때 보는 데이터 수."}}, {"id": "lab:concept/random-state", "type": "Concept", "label": {"ko": "random_state (시작 번호)", "en": "random seed (random_state)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다."}}, {"id": "lab:concept/feature-engineering", "type": "Concept", "label": {"ko": "특성공학(PolynomialFeatures)", "en": "feature engineering"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원시 데이터에서 모델이 더 잘 배우도록 특성을 새로 만들거나 바꾸는 과정."}}, {"id": "lab:dataset/fish-market", "type": "Dataset", "label": {"ko": "Fish Market(도미 35·빙어 14)", "en": "Fish Market (bream 35, smelt 14)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "도미와 빙어의 길이(cm)·무게(g) 실측값. 교안 실습 데이터."}}, {"id": "lab:concept/weight", "type": "Concept", "label": {"ko": "가중치", "en": "Weight", "vi": "Trọng số"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "dl", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "문항마다 다르게 주는 무게."}}, {"id": "lab:concept/baseline", "type": "Concept", "label": {"ko": "기준 모델", "en": "Baseline model"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "큰 모델과 비교할 단순한 출발 모델 (TF-IDF + 로지스틱 회귀)"}}, {"id": "lab:concept/contour-line", "type": "Concept", "label": {"ko": "등고선", "en": "Contour line"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "높이(목표 값)가 같은 점을 이은 선."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/learning-curve", "type": "Concept", "label": {"ko": "학습 곡선", "en": "Learning curve"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습 장 수 2·4·8·16·600에서 정확도 0.695·0.820·0.850·1.000·1.000."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient", "type": "Topic", "label": {"ko": "그래디언트(∇)", "en": "Gradient (nabla)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/generalization", "type": "Topic", "label": {"ko": "일반화·과적합", "en": "Generalization and overfitting"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/epoch", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:metric/mse", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/standardization", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/batch-size", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/random-state", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/feature-engineering", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:dataset/fish-market", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/weight", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/contour-line", "p": "lab:broader", "o": "lab:topic/gradient", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-curve", "p": "lab:broader", "o": "lab:topic/generalization", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:hasPart", "o": "lab:concept/learning-rate", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:metric/mse", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/learning-rate", "p": "lab:prerequisiteOf", "o": "lab:concept/batch-size", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/batch-size", "p": "lab:prerequisiteOf", "o": "lab:concept/epoch", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:concept/epoch"},{"@id":"lab:concept/learning-rate"},{"@id":"lab:metric/mse"},{"@id":"lab:method/gradient-descent"},{"@id":"lab:term/google-colab"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/epoch","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에포크","@language":"ko"},{"@value":"epoch","@language":"en"}],"skos:definition":[{"@value":"훈련 데이터 전체를 한 번 다 보기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/learning-rate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"학습률","@language":"ko"},{"@value":"Learning rate","@language":"en"}],"skos:definition":[{"@value":"새 나무의 예측을 반영하는 배수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}],"lab:prerequisiteOf":[{"@id":"lab:concept/batch-size"}]},{"@id":"lab:metric/mse","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"MSE","@language":"ko"},{"@value":"mean squared error","@language":"en"}],"skos:definition":[{"@value":"평균 제곱 오차. 큰 오차에 민감.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:hasPart":[{"@id":"lab:concept/learning-rate"}],"lab:relatedTo":[{"@id":"lab:metric/mse"}],"skos:related":[{"@id":"lab:metric/mse"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:method/standardization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"표준화","@language":"ko"},{"@value":"standardization","@language":"en"}],"skos:definition":[{"@value":"길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:concept/batch-size","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배치 크기","@language":"ko"},{"@value":"batch size","@language":"en"}],"skos:definition":[{"@value":"기울기를 계산할 때 보는 데이터 수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}],"lab:prerequisiteOf":[{"@id":"lab:concept/epoch"}]},{"@id":"lab:concept/random-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"random_state (시작 번호)","@language":"ko"},{"@value":"random seed (random_state)","@language":"en"}],"skos:definition":[{"@value":"무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/feature-engineering","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특성공학(PolynomialFeatures)","@language":"ko"},{"@value":"feature engineering","@language":"en"}],"skos:definition":[{"@value":"원시 데이터에서 모델이 더 잘 배우도록 특성을 새로 만들거나 바꾸는 과정.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:dataset/fish-market","@type":["lab:Dataset","schema:Dataset"],"skos:prefLabel":[{"@value":"Fish Market(도미 35·빙어 14)","@language":"ko"},{"@value":"Fish Market (bream 35, smelt 14)","@language":"en"}],"skos:definition":[{"@value":"도미와 빙어의 길이(cm)·무게(g) 실측값. 교안 실습 데이터.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/weight","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치","@language":"ko"},{"@value":"Weight","@language":"en"}],"skos:definition":[{"@value":"문항마다 다르게 주는 무게.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:concept/baseline","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준 모델","@language":"ko"},{"@value":"Baseline model","@language":"en"}],"skos:definition":[{"@value":"큰 모델과 비교할 단순한 출발 모델 (TF-IDF + 로지스틱 회귀)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/contour-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"등고선","@language":"ko"},{"@value":"Contour line","@language":"en"}],"skos:definition":[{"@value":"높이(목표 값)가 같은 점을 이은 선.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient"}],"skos:broader":[{"@id":"lab:topic/gradient"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/learning-curve","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"학습 곡선","@language":"ko"},{"@value":"Learning curve","@language":"en"}],"skos:definition":[{"@value":"학습 장 수 2·4·8·16·600에서 정확도 0.695·0.820·0.850·1.000·1.000.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/generalization"}],"skos:broader":[{"@id":"lab:topic/generalization"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/gradient","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래디언트(∇)","@language":"ko"},{"@value":"Gradient (nabla)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/generalization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"일반화·과적합","@language":"ko"},{"@value":"Generalization and overfitting","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài tập cuối kỳ tuần 15 — đoán cân nặng cá bằng hạ gradient (chọn một)", "number": "08", "series": "Viện nghiên cứu phần mềm AI Dự án học máy — Giải thích bài giảng theo 15 tầng", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/epoch", "lab:concept/learning-rate", "lab:metric/mse", "lab:method/gradient-descent", "lab:term/google-colab"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_assignment.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["vi"], "translationOf": "w15_final_gd_assignment.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

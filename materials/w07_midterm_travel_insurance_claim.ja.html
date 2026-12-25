@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w07_midterm_travel_insurance_claim.html", "en": "w07_midterm_travel_insurance_claim.en.html", "zh": "w07_midterm_travel_insurance_claim.zh.html", "ja": "w07_midterm_travel_insurance_claim.ja.html", "uz": "w07_midterm_travel_insurance_claim.uz.html", "ru": "w07_midterm_travel_insurance_claim.ru.html", "vi": "w07_midterm_travel_insurance_claim.vi.html"}, "cur": "ja", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅行者保険の保険金請求(Claim)予測 · 課題のご案内</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F3;
+  --paper-2:#E3E9EB;
+  --paper-3:#D8E0E3;
+  --ink:#131C24;
+  --ink-2:#41525C;
+  --ink-3:#6C7C85;
+  --petrol:#1D3B45;
+  --petrol-2:#2C5563;
+  --rule:#B6C4CA;
+  --rule-soft:#CBD6DA;
+  --carbon:#C21E56;
+  --carbon-soft:rgba(194,30,86,.09);
+
+  --disp:'Gowun Batang', 'Nanum Myeongjo', serif;
+  --body:'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono:'IBM Plex Mono', 'D2Coding', monospace;
+
+  --pad:clamp(20px,4.5vw,64px);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.75;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  background-image:
+    linear-gradient(rgba(29,59,69,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,59,69,.035) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-0.02em;line-height:1.28;margin:0;}
+p{margin:0 0 1em;}
+a{color:var(--petrol-2);text-underline-offset:3px;}
+code,kbd,samp{font-family:var(--mono);font-size:.92em;}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+section{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--rule);}
+section:first-of-type{border-top:none;}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--petrol);
+  color:#E9F0F2;
+  position:relative;
+  overflow:hidden;
+  border-bottom:3px solid var(--carbon);
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(34px,6vw,66px);padding-bottom:clamp(34px,6vw,62px);}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:clamp(28px,4vw,56px);align-items:start;}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:#8FB3BE;margin:0 0 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.eyebrow::after{content:"";height:1px;background:#4A7382;flex:1;min-width:24px;}
+.hero h1{
+  font-size:clamp(29px,4.6vw,51px);
+  color:#fff;margin:0 0 18px;line-height:1.24;
+}
+.hero h1 .l2{display:block;}
+.hero h1 em{font-style:normal;color:#F2A8C2;}
+.hero .lede{
+  font-size:clamp(15px,1.6vw,18px);color:#BFD3D9;max-width:56ch;font-weight:300;margin-bottom:28px;
+}
+.facts{list-style:none;margin:0;padding:0;font-size:14.5px;}
+.facts li{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px dotted #4A7382;}
+.facts li:last-child{border-bottom:none;}
+.facts .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8FB3BE;flex:0 0 108px;padding-top:3px;}
+.facts .v{color:#EAF2F4;font-weight:500;}
+.facts .v strong{color:#fff;}
+.facts .v .note{display:block;font-weight:300;font-size:13px;color:#9EBBC4;font-family:var(--body);}
+
+/* stamp */
+.stamp{
+  margin-top:26px;display:inline-block;
+  border:2.5px solid #F2A8C2;color:#F2A8C2;
+  padding:9px 16px 10px;border-radius:3px;
+  font-family:var(--mono);letter-spacing:.06em;
+  transform:rotate(-1.6deg);
+  box-shadow:inset 0 0 0 1px rgba(242,168,194,.35);
+  line-height:1.35;
+}
+.stamp .st-top{font-size:10.5px;letter-spacing:.26em;display:block;text-transform:uppercase;}
+.stamp .st-date{font-size:19px;font-weight:600;display:block;}
+
+/* imbalance panel */
+.imb{
+  background:rgba(255,255,255,.055);
+  border:1px solid #4A7382;
+  padding:20px 20px 18px;
+  border-radius:2px;
+}
+.imb .imb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB3BE;margin:0 0 14px;}
+.dots{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin-bottom:16px;}
+.dot{aspect-ratio:1;border-radius:1px;background:#5B8593;}
+.dot.claim{background:#F2A8C2;}
+.imb .imb-num{font-family:var(--mono);font-size:clamp(30px,4.4vw,42px);font-weight:600;color:#fff;line-height:1;margin:0;}
+.imb .imb-sub{font-size:13px;color:#BFD3D9;font-weight:300;margin:8px 0 0;}
+.imb .imb-sub b{font-family:var(--mono);font-weight:500;color:#fff;}
+
+/* ---------- ticker ---------- */
+.ticker{
+  background:var(--carbon);color:#fff;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker .wrap{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;text-align:center;}
+.ticker span{opacity:.95;}
+.ticker span::before{content:"✕";margin-right:8px;opacity:.6;font-size:10px;}
+
+/* ---------- section head ---------- */
+.sec-head{margin-bottom:34px;}
+.sec-no{
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--carbon);
+  text-transform:uppercase;display:block;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(23px,3.1vw,34px);}
+.sec-head .desc{color:var(--ink-2);max-width:68ch;margin-top:12px;font-size:15.5px;}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto;margin:0 0 8px;border:1px solid var(--rule);background:#fff;}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px;}
+caption{
+  caption-side:top;text-align:left;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  padding:11px 14px 9px;background:var(--paper-2);border-bottom:1px solid var(--rule);
+}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top;}
+thead th{background:var(--paper-2);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:nth-child(even){background:rgba(29,59,69,.022);}
+td.num,th.num{font-family:var(--mono);text-align:right;}
+.mono{font-family:var(--mono);font-size:.94em;}
+.tbl-note{font-size:13.5px;color:var(--ink-3);margin:10px 0 0;}
+
+/* ---------- clauses ---------- */
+.clause{
+  display:grid;grid-template-columns:74px 1fr;gap:clamp(16px,3vw,34px);
+  padding:clamp(24px,3.4vw,38px) 0;border-top:1px solid var(--rule);
+}
+.clause:first-of-type{border-top:none;padding-top:0;}
+.clause .spine{
+  font-family:var(--mono);text-align:center;
+  border-right:1px solid var(--rule);padding-right:clamp(8px,1.5vw,16px);
+}
+.clause .spine .no{font-size:26px;font-weight:600;color:var(--carbon);display:block;line-height:1;}
+.clause .spine .lab{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);display:block;margin-top:7px;}
+.clause h3{font-size:clamp(19px,2.3vw,25px);margin-bottom:14px;}
+.clause .body{max-width:74ch;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  border:1px solid var(--petrol-2);color:var(--petrol);
+  padding:3px 9px;border-radius:99px;background:rgba(29,59,69,.05);
+}
+.chip.ban{border-color:var(--carbon);color:var(--carbon);background:var(--carbon-soft);}
+.field{list-style:none;margin:0;padding:0;}
+.field li{position:relative;padding:9px 0 9px 27px;border-bottom:1px dotted var(--rule);font-size:15px;}
+.field li:last-child{border-bottom:none;}
+.field li::before{content:"□";position:absolute;left:1px;top:8px;font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--carbon);}
+
+/* callout */
+.callout{
+  border-left:3px solid var(--carbon);background:var(--carbon-soft);
+  padding:16px 20px;margin:22px 0 0;font-size:14.5px;color:#5C1029;
+}
+.callout .ct{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--carbon);}
+.callout ul{margin:0;padding-left:18px;}
+.callout li{margin:4px 0;}
+
+/* ---------- code ---------- */
+.code-block{margin:0 0 18px;border:1px solid var(--rule);background:#101A21;border-radius:2px;overflow:hidden;}
+.code-block .cb-head{
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  padding:9px 14px;background:#16242C;border-bottom:1px solid #2B3D47;
+}
+.code-block .cb-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#7FA3AE;}
+.code-block pre{
+  margin:0;padding:16px 16px 18px;overflow-x:auto;
+  font-family:var(--mono);font-size:13px;line-height:1.72;color:#DCE7EA;
+  background:#101A21;
+}
+.code-block pre .c{color:#6F8B95;}
+.code-block pre .s{color:#F2A8C2;}
+.code-block pre .k{color:#9BD1C4;font-weight:500;}
+.copy{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  background:transparent;color:#7FA3AE;border:1px solid #35505C;
+  padding:4px 10px;border-radius:2px;cursor:pointer;transition:.15s;
+}
+.copy:hover{color:#fff;border-color:#8FB3BE;background:#22343D;}
+.copy:focus-visible{outline:2px solid #F2A8C2;outline-offset:2px;}
+.copy.done{color:#9BD1C4;border-color:#9BD1C4;}
+
+/* prompt block variant */
+.prompt-block pre{max-height:none;white-space:pre-wrap;word-break:break-word;}
+
+/* ---------- checklist ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 34px;}
+.check{
+  display:flex;gap:12px;align-items:flex-start;padding:11px 0;
+  border-bottom:1px dotted var(--rule);cursor:pointer;font-size:15px;user-select:none;
+}
+.check input{appearance:none;flex:0 0 17px;width:17px;height:17px;margin-top:5px;
+  border:1.5px solid var(--petrol-2);background:#fff;cursor:pointer;position:relative;}
+.check input:checked{background:var(--carbon);border-color:var(--carbon);}
+.check input:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:12px;line-height:14px;text-align:center;font-family:var(--mono);}
+.check input:focus-visible{outline:2px solid var(--carbon);outline-offset:2px;}
+.check span{transition:.15s;}
+.check input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--rule);}
+
+/* ---------- submit panel ---------- */
+.submit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.submit > div{background:#fff;padding:22px 20px;}
+.submit .st-lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:9px;}
+.submit .st-val{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.35;}
+.submit .st-sub{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.6;}
+.submit .hot .st-val{color:var(--carbon);}
+
+/* placeholder */
+.ph{
+  font-family:var(--mono);font-size:.88em;background:rgba(194,30,86,.08);
+  border:1px dashed var(--carbon);color:#8C1740;padding:1px 7px;border-radius:2px;
+  white-space:nowrap;
+}
+
+/* entrance — hero only, so body content is never JS-gated */
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.hero-grid > *{animation:rise .7s cubic-bezier(.2,.7,.3,1) both;}
+.hero-grid > *:nth-child(2){animation-delay:.12s;}
+.ticker .wrap{animation:rise .7s cubic-bezier(.2,.7,.3,1) .24s both;}
+
+footer{background:var(--petrol);color:#9EBBC4;padding:38px 0;font-size:13.5px;border-top:3px solid var(--carbon);}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+footer .mono{color:#DCE7EA;}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;}
+  .clause{grid-template-columns:52px 1fr;gap:16px;}
+  .clause .spine .no{font-size:20px;}
+  .facts .k{flex:0 0 84px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-grid > *,.ticker .wrap{animation:none;}
+  .dot{opacity:1;transform:none;}
+}
+@media print{
+  body{background:#fff;background-image:none;font-size:11.5pt;}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000;}
+  .hero::after{display:none;}
+  .hero h1,.hero .lede,.facts .v,.imb .imb-num{color:#000;}
+  .eyebrow,.facts .k,.imb .imb-cap{color:#555;}
+  .ticker{background:#eee;color:#000;}
+  .stamp{border-color:#000;color:#000;}
+  .dot{opacity:1;transform:none;background:#bbb;}
+  .dot.claim{background:#000;}
+  .hero-grid > *,.ticker .wrap{animation:none;}
+  section{break-inside:avoid;padding:22px 0;}
+  .clause{break-inside:avoid;}
+  footer{background:#fff;color:#000;}
+}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="旅行者保険の保険金請求(Claim)予測 · 課題のご案内">
+<meta name="dc.title" content="旅行者保険の保険金請求(Claim)予測 · 課題のご案内">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="機械学習プロジェクト AI ソフトウェア研究所 — 15階建て講義の解説">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w07_midterm_travel_insurance_claim.html"><link rel="alternate" hreflang="en" href="w07_midterm_travel_insurance_claim.en.html"><link rel="alternate" hreflang="zh-CN" href="w07_midterm_travel_insurance_claim.zh.html"><link rel="alternate" hreflang="ja" href="w07_midterm_travel_insurance_claim.ja.html"><link rel="alternate" hreflang="uz" href="w07_midterm_travel_insurance_claim.uz.html"><link rel="alternate" hreflang="ru" href="w07_midterm_travel_insurance_claim.ru.html"><link rel="alternate" hreflang="vi" href="w07_midterm_travel_insurance_claim.vi.html"><link rel="alternate" hreflang="x-default" href="w07_midterm_travel_insurance_claim.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Machine Learning Project · 課題のご案内</p>
+        <h1>旅行者保険の <span class="l2"><em>請求(Claim)</em> 予測</span></h1>
+        <p class="lede">
+          63,326件のうち請求は927件。未請求67件ごとに請求1件という極端な不均衡データで分類モデルを作り、そのモデルを独立した HTML に書き出せるかまで検討します。
+        </p>
+
+        <ul class="facts">
+          <li><span class="k">科目</span><span class="v"><span class="ph">科目名を入力</span> <span class="note">担当教員・クラスも併記</span></span></li>
+          <li><span class="k">提出先</span><span class="v"><strong>サイバーキャンパス</strong> — 課題提出バナー<span class="note">バナー開設: 2026.10.18(日) 予定</span></span></li>
+          <li><span class="k">締切</span><span class="v"><strong>2026.10.31(土) 23:59</strong> まで<span class="note">締切後の提出は反映されません</span></span></li>
+          <li><span class="k">配点</span><span class="v"><span class="ph">配点を入力</span> <span class="note">設問ごとの配点表は公知を確認</span></span></li>
+          <li><span class="k">主な制約</span><span class="v">データ拡張禁止 · 5-Fold 交差検証必須<span class="note">不均衡はクラス重みと閾値調整でのみ扱います</span></span></li>
+        </ul>
+
+        <div class="stamp">
+          <span class="st-top">Deadline</span>
+          <span class="st-date">2026.10.31 23:59</span>
+        </div>
+      </div>
+
+      <aside class="imb" aria-label="クラス不均衡の可視化">
+        <p class="imb-cap">Class imbalance</p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <p class="imb-num">1.46%</p>
+        <p class="imb-sub">全体 <b>63,326</b>件のうち請求 <b>927</b>件。<br>下の格子 <b>68個の点</b>はその比率をそのまま写したものです — 色のついた点1つが請求した顧客です。</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="wrap">
+    <span>SMOTE · オーバーサンプリング禁止</span>
+    <span>StratifiedKFold(n_splits=5)</span>
+    <span>閾値は学習データだけで決める</span>
+    <span>Accuracy だけで報告しない</span>
+    <span>締切 2026.10.31</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 00 데이터 개요 -->
+  <section id="data">
+    <div class="sec-head rv">
+      <span class="sec-no">00 — Data</span>
+      <h2>データの概要</h2>
+      <p class="desc">以下の数値は参考値です。<strong>課題に着手する前に、必ずご自身のコードの出力で再確認</strong>し、レポートには直接確認した値を書いてください。</p>
+    </div>
+
+    <div class="tbl-scroll rv">
+      <table>
+        <caption>Dataset summary</caption>
+        <tbody>
+          <tr><th scope="row">データ</th><td>旅行者保険の販売・請求データ (Travel Insurance)</td></tr>
+          <tr><th scope="row">読み込み URL</th><td class="mono" style="word-break:break-all;">https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv</td></tr>
+          <tr><th scope="row">大きさ</th><td><span class="mono">63,326</span>行 × <span class="mono">11</span>列</td></tr>
+          <tr><th scope="row">目的変数</th><td><span class="mono">Claim</span> — <span class="mono">Yes</span>(保険金請求) / <span class="mono">No</span>(未請求)</td></tr>
+          <tr><th scope="row">クラスの分布</th><td>未請求 <span class="mono">62,399</span>件(98.54%) / 請求 <span class="mono">927</span>件(<strong style="color:var(--carbon)">1.46%</strong>) → 約 <strong>1 : 67</strong></td></tr>
+          <tr><th scope="row">欠損</th><td><span class="mono">Gender</span> <strong>71.23%</strong>(45,107件) — 残り10列は欠損なし</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-scroll rv">
+      <table>
+        <caption>Column dictionary</caption>
+        <thead><tr><th scope="col">列</th><th scope="col">説明</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Agency</td><td>str、保険の販売店</td></tr>
+          <tr><td class="mono">Agency Type</td><td>str、販売店の形態</td></tr>
+          <tr><td class="mono">Distribution Channel</td><td>str、販売チャネル</td></tr>
+          <tr><td class="mono">Product Name</td><td>str、販売する商品の種類</td></tr>
+          <tr><td class="mono">Duration</td><td>str、保険期間</td></tr>
+          <tr><td class="mono">Destination</td><td>str、旅行先の国</td></tr>
+          <tr><td class="mono">Net Sales</td><td>int、純マージン</td></tr>
+          <tr><td class="mono">Commision (in value)</td><td>float、手数料</td></tr>
+          <tr><td class="mono">Gender</td><td>str、性別</td></tr>
+          <tr><td class="mono">Age</td><td>int、年齢</td></tr>
+          <tr><td class="mono">Claim</td><td>保険金請求 <strong>— 目的変数</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 01~05 문제 -->
+  <section id="tasks">
+    <div class="sec-head rv">
+      <span class="sec-no">01 — 05 · Requirements</span>
+      <h2>課題の問題(5問)</h2>
+      <p class="desc">各設問は<strong>コードの結果</strong>と<strong>記述の回答</strong>の両方を求めます。記述の回答は表と数値で根拠を示してください。</p>
+    </div>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">01</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>データ拡張なしで 5-Fold Validation による正解率を算出</h3>
+        <div class="chips">
+          <span class="chip ban">拡張禁止</span>
+          <span class="chip">StratifiedKFold = 5</span>
+          <span class="chip">モデル2つ以上</span>
+        </div>
+        <ul class="field">
+          <li>データ拡張(SMOTE、ADASYN、オーバーサンプリング、合成データの生成など)は<strong>一切使わず</strong>、元のデータだけを使います。</li>
+          <li>性能は<strong>5-Fold 交差検証</strong>で算出します。ホールドアウト1回の結果だけを提出すると減点です。</li>
+          <li>2つ以上の分類モデルについて、<strong>Foldごとのスコア5つ + 平均 ± 標準偏差</strong>を表にして提出します。</li>
+          <li>Accuracy <strong>に加えて</strong>、Precision、Recall、F1、ROC-AUC も算出します。</li>
+          <li>このデータで <strong>Accuracy だけを報告するとなぜ危険か</strong>を、数値の根拠とともに記述します。</li>
+          <li>不均衡を「拡張なしで」扱うためにどんな仕掛けを使ったかを明示し、その根拠を示します。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">02</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>実際に保険金を請求した人たちだけを対象に予測したときの正解率</h3>
+        <div class="chips">
+          <span class="chip">条件付き正解率</span>
+          <span class="chip">2群の比較</span>
+        </div>
+        <ul class="field">
+          <li>実際の <span class="mono">Claim = Yes</span> の顧客<strong>だけ</strong>を対象に、モデルの予測正解率を算出します。</li>
+          <li>同じ方法で <span class="mono">Claim = No</span> の顧客<strong>だけ</strong>を対象にした正解率も算出し、<strong>2つの値を並べて比較</strong>します。</li>
+          <li>2つの値がそれぞれ<strong>どんな条件付き確率か</strong>の定義を明確に書き、設問1の全体の正解率とどんな関係にあるかを記述します。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">03</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>設問2の問題点の記述と改善案の提示</h3>
+        <div class="chips">
+          <span class="chip">問題点3つ以上</span>
+          <span class="chip">1対1の対応</span>
+        </div>
+        <ul class="field">
+          <li>設問2の結果をそのまま「モデルの性能」として報告するときの<strong>問題点を最低3つ</strong>記述します。</li>
+          <li>各問題点に<strong>1対1で対応する改善案</strong>を示します。</li>
+          <li>各改善案は (a) 何を変えるか、(b) なぜそれが問題を解決するか、(c) 改善後に <strong>どの指標で確認するか</strong>を含めてください。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">04</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>独立した HTML として配布するとき、設問2のモデルをそのまま適用できるか</h3>
+        <div class="chips">
+          <span class="chip">結論を先に</span>
+          <span class="chip">代替案2つ以上</span>
+        </div>
+        <ul class="field">
+          <li>学習済みモデルを外部サーバーなしで<strong>単一の HTML ファイル</strong>の中で動かそうとするとき、設問2のモデルを<strong>そのまま</strong>配布環境に適用できるかを<strong>結論から</strong>示し、根拠を提示します。</li>
+          <li>学習時のデータ分布と配布時の入力分布がどう違うか、それが予測にどう影響するかを記述します。</li>
+          <li>ブラウザで推論を行うために、何を一緒に書き出す必要があるか(モデルの重み、前処理ルール、エンコーディングの辞書、閾値など)を整理します。</li>
+          <li>解決策を<strong>代替案2つ以上</strong>示し、各案の長所・短所と推奨案を明らかにします。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="clause rv">
+      <div class="spine"><span class="no">05</span><span class="lab">TASK</span></div>
+      <div>
+        <h3>類似の事例を探し、その理由と解決の戦略を記述</h3>
+        <div class="chips">
+          <span class="chip">事例2件以上</span>
+          <span class="chip">出典の明記が必須</span>
+        </div>
+        <ul class="field">
+          <li>実際の産業・学界で<strong>クラス不均衡 + まれなイベントの検出</strong>という構造を持つ事例を2件以上探します(不正検知、異常取引、医療診断、設備故障、離脱予測など)。</li>
+          <li>事例ごとに (a) 要約と<strong>出典</strong>、(b) この データと構造的に同じ点、(c) なぜそうした問題が生じるか、(d) 実務で使われる解決戦略を記述します。</li>
+          <li>最後に、本課題のデータに適用できる<strong>解決戦略の優先順位を3つ以内</strong>で整理します。</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 제공 코드 -->
+  <section id="skeleton">
+    <div class="sec-head rv">
+      <span class="sec-no">06 — Provided</span>
+      <h2>提供コード(前処理の直前まで)</h2>
+      <p class="desc">
+        正解のコードを取り除き、<strong>データの読み込みまで</strong>だけを提供します。
+        <span class="mono"># 2. データの前処理</span> のコメントの下は自分で書いてください。
+      </p>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">1. データの読み込み</span><button class="copy" type="button" data-copy="cb1">Copy</button></div>
+<pre id="cb1"><span class="c"># =========================================================</span>
+<span class="c"># 1. データの読み込み</span>
+<span class="c"># =========================================================</span>
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">import</span> warnings
+warnings.filterwarnings(<span class="s">'ignore'</span>)</pre>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">load · rename</span><button class="copy" type="button" data-copy="cb2">Copy</button></div>
+<pre id="cb2">travel_insurance = pd.read_csv(<span class="s">"https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv"</span>)
+
+travel_insurance.head()
+
+travel_insurance.rename(columns={
+    <span class="s">'Agency Type'</span>:<span class="s">'Agency_Type'</span>,
+    <span class="s">'Distribution Channel'</span>:<span class="s">'Distribution_Channel'</span>,
+    <span class="s">'Product Name'</span>:<span class="s">'Product_Name'</span>,
+    <span class="s">'Net Sales'</span>:<span class="s">'Net_Sales'</span>,
+    <span class="s">'Commision (in value)'</span>:<span class="s">'Commision_in_value'</span>
+}, inplace=<span class="k">True</span>)</pre>
+    </div>
+
+    <div class="code-block rv">
+      <div class="cb-head"><span class="cb-title">2. データの前処理 — ここから自分で書く</span><button class="copy" type="button" data-copy="cb3">Copy</button></div>
+<pre id="cb3"><span class="c"># =========================================================</span>
+<span class="c"># 2. データの前処理  ← ★ ここから自分で書く ★</span>
+<span class="c"># =========================================================</span>
+<span class="c"># (作成のガイド)</span>
+<span class="c">#  - データの大きさ / データ型 / 欠損の状況を最初に確認</span>
+<span class="c">#  - 欠損値の処理の「方法」と「根拠」を自分で決める(削除 / 置換 / 別カテゴリとして残す)</span>
+<span class="c">#  - 外れ値の検出基準(IQR など)と、実際の対処の基準を区別して判断</span>
+<span class="c">#  - すべての処理の前後を表と図で比較</span></pre>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">取り除いた正解の区間</span>
+      元のノートブックのうち次は正解に当たるため取り除きました — 前処理の判断と処置の値、EDA のコード、エンコーディング・スケーリング・クラス重みの算出、5種のモデルの学習コードと特徴量の可視化、性能比較表、最終モデルと閾値の探索、累積利得曲線、結論。すべて自分で書く必要があります。
+    </div>
+
+    <div class="tbl-scroll rv" style="margin-top:28px;">
+      <table>
+        <caption>Notebook outline — 完成させる目次</caption>
+        <thead><tr><th scope="col">セクション</th><th scope="col">内容</th><th scope="col">状態</th></tr></thead>
+        <tbody>
+          <tr><td>1. データの読み込み</td><td>読み込み · 列名の整理</td><td class="mono">提供</td></tr>
+          <tr><td>2. データの前処理</td><td>欠損値、外れ値の検出</td><td class="mono">自分で書く</td></tr>
+          <tr><td>3. 探索的データ分析(EDA)</td><td>カテゴリ変数の頻度、目的変数の分布、連続変数の分布、相関</td><td class="mono">自分で書く</td></tr>
+          <tr><td>4. 欠損値・外れ値の修正</td><td>処理方法の決定と実際の修正、前後の比較、結果の要約</td><td class="mono">自分で書く</td></tr>
+          <tr><td>5. モデリング用データの準備</td><td>カテゴリのエンコーディング、学習/テストの分割、スケーリング、不均衡への対応</td><td class="mono">自分で書く</td></tr>
+          <tr><td>6. モデルごとの学習と特徴量の可視化</td><td>モデルごとの決定境界 · 係数 · 重要度など特徴量の確認</td><td class="mono">自分で書く</td></tr>
+          <tr><td>7. モデル性能の比較</td><td>指標の表、混同行列、ROC / PR 曲線の比較</td><td class="mono">自分で書く</td></tr>
+          <tr><td>8. 最終モデルと配布の検討</td><td>最終モデルの選定、閾値の決定、HTML への移植の検討</td><td class="mono">自分で書く</td></tr>
+          <tr><td>結論</td><td>設問1〜5への回答をまとめる</td><td class="mono">自分で書く</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 프롬프트 -->
+  <section id="prompt">
+    <div class="sec-head rv">
+      <span class="sec-no">07 — Prompt</span>
+      <h2>コード完成用プロンプト</h2>
+      <p class="desc">
+        そのままコピーして AI に貼り付ければノートブックを完成させられます。<strong>括弧内の値はご自身の環境に合わせて修正</strong>して使ってください。
+      </p>
+    </div>
+
+    <div class="code-block prompt-block rv">
+      <div class="cb-head"><span class="cb-title">notebook completion prompt</span><button class="copy" type="button" data-copy="pr1">Copy</button></div>
+<pre id="pr1">あなたはPython機械学習の実習を手伝う講師です。以下の「提供コード」で途切れたノートブックを、`2. データ前処理` から `結論` まで続けて完成させてください。
+
+[役割と目標]
+- 私は「旅行者保険金請求（Claim）予測」の分類課題に取り組んでいます。
+- 最終成果物はJupyterノートブックのセル単位のコードで、各セルには韓国語の注釈（日本語での注釈）を付けてください。
+- 私は答えをそのまま受け取るのではなく、理解して再実行できるコードを求めています。そのため各段階で (1) なぜこの処理をするのか、(2) どの基準で値を決めたのか を注釈で説明してください。
+
+[実行環境]
+- Python 3、pandas、numpy、scikit-learn、matplotlib、seabornを使用
+- pandas 2.x基準で作成（文字列列があるDataFrameで .corr() を使う場合は numeric_only=True が必要）
+- matplotlib/seabornの日本語フォント化け防止の設定コードを冒頭に含める
+- 乱数固定：random_state=42 で統一
+
+[データ]
+- 読み込み：pd.read_csv("https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv")
+- 列名変換：'Agency Type'->Agency_Type、'Distribution Channel'->Distribution_Channel、
+  'Product Name'->Product_Name、'Net Sales'->Net_Sales、'Commision (in value)'->Commision_in_value
+- 目的変数：Claim（Yes/No）、説明変数：残りの10列
+- 特徴：請求（Yes）の割合が1〜2%程度の極端に不均衡なデータ、Genderの欠損が約70%程度
+- データの実際の数値（行数、請求割合、欠損割合、外れ値件数）は絶対に推測で書かず、
+  必ず実行コードの出力で確認してから、その値を使ってください。
+
+[必ず守る制約]
+1. データ拡張禁止：SMOTE、ADASYN、RandomOverSampler、人工的な合成データ生成、単純複製によるオーバーサンプリングはすべて使わないこと。
+   不均衡は「クラス重み（class_weight='balanced'）」と「閾値（threshold）調整」だけで扱うこと。
+2. 5-Fold交差検証：StratifiedKFold(n_splits=5, shuffle=True, random_state=42) を使い、Foldごとのスコア5個と平均±標準偏差を必ず出力すること。
+3. データリーク禁止：スケーラーやエンコーダーなどは学習データにのみ fit し、検証・テストには transform のみ適用すること。
+4. 閾値は学習データの交差検証確率のみで決定すること。テストデータを閾値選択に使ってはならない。
+5. 欠損値を理由なく削除しないこと。削除／補完／別カテゴリとして残す のどれを選んだかとその根拠を表で残すこと。
+6. 外れ値はIQRのような機械的基準で一括削除せず、「業務上ありえない値」と「実際にありうる極端値」を区別して処理し、その基準を明示すること。
+7. 正解率（Accuracy）だけで性能を報告しないこと。Recall、Precision、F1、ROC-AUCを併せて提示すること。
+
+[作成するノートブックの構成]
+2. データ前処理
+   - 2-1 欠損値の現状確認（件数・割合の表、可視化）
+   - 2-2 外れ値の検出（IQR基準の件数確認 + 業務基準ルールごとの件数確認）
+   - 処理方法を決める前に、欠損の有無そのものが目的変数と関係するかをクロス集計で確認
+3. 探索的データ分析（EDA）
+   - カテゴリ変数ごとの頻度分析、目的変数（Claim）の分布、連続変数の分布、数値変数の相関ヒートマップ
+4. 欠損値・外れ値の修正
+   - 4-1 欠損の現状再確認、4-2 処理方法の決定（根拠を含む）、4-3 検出基準の整理、
+   - 4-4 実際の修正コード（修正前データは別に保管）、4-5 前後の要約統計・箱ひげ図の比較、
+   - 最後に「何をどれだけ変えたか」を表で要約（削除した行が何件かを明記）
+5. モデリング用データ準備
+   - カテゴリ変数のエンコーディング（カーディナリティが大きい変数は上位N個＋その他（OTHER）にまとめる方式を検討）
+   - 学習／テストの分割（stratify=y）、学習データ基準のスケーリング
+   - クラス重みを直接計算し、値と意味（誤分類のペナルティ）を出力
+6. モデル別の学習と特性の可視化
+   - 異なる系統の分類モデルを最低5つ学習（距離ベース1つ以上、線形／確率1つ以上、木系統1つ以上を含む）
+   - モデルごとに「そのモデルならではの特性」を示す可視化を各2つ以上含める
+     （例：ハイパーパラメータによる決定境界の変化、係数／オッズ比、変数重要度、過学習曲線など）
+   - すべてのモデルの混同行列を出力
+7. モデル性能比較
+   - 5つ以上のモデルのAccuracy／Precision／Recall／F1／ROC-AUCの比較表と棒グラフ
+   - 混同行列の並列比較、ROC曲線とPrecision-Recall曲線の比較
+   - 「実際の請求顧客を何人当て、何人取りこぼしたか」をモデル別に集計
+8. 最終モデルと配備の検討
+   - 最終モデルを1つ選定し、選定理由を根拠（指標）とともに記述
+   - 学習データの5-Fold交差検証確率で、Recallの目標値を満たす閾値を選び、
+     デフォルト閾値0.5と調整後閾値の結果を混同行列で比較
+   - 累積利得（Cumulative Gains）曲線と「確率上位N人だけ審査すると請求者を何人捕まえられるか」の表を作成
+   - 以下の5つの問いへの答えをコード／表／記述で整理
+
+[5つの問い — ノートブックで必ず答えること]
+問1) データ拡張なしで5-Fold交差検証に基づく正解率を算出（モデル別のFoldスコア＋平均±標準偏差）し、
+      Accuracyだけを見ると何が危険かを数値根拠とともに示す
+問2) 実際の請求者（Claim=Yes）だけを対象にした場合の正解率と、非請求者（Claim=No）だけを対象にした場合の正解率をそれぞれ算出して比較し、
+      各値がどの条件付き確率かを定義する
+問3) 問2の結果を性能として報告する際の問題点を3つ以上挙げ、それぞれに対応する改善策を示す
+      （何を変えるか／なぜ解決するか／どの指標で確認するかを含む）
+問4) このモデルを外部サーバーなしの単一HTMLに移植する場合、問2で求めたモデルをそのまま適用できるか、
+      結論と根拠、学習時と配備時のデータ分布の違い、ブラウザ推論のために一緒に書き出すべき要素
+      （重み、前処理ルール、エンコーディング辞書、閾値など）、解決案を2つ以上と推奨案を示す
+問5) クラス不均衡＋希少イベント検出の構造を持つ類似事例を2件以上（不正検知、医療診断、設備故障予測など）探し、
+      事例の要約・出典・本データとの共通点・発生理由・解決戦略を整理し、
+      本課題に適用する解決戦略の優先順位を3つ以内にまとめる
+
+[出力形式]
+- セル単位でコードブロックを分けて提示し、各コードブロックの直下に「このセルがすること」を1〜2行で説明する
+- 表はpandas DataFrameとして出力し、私が値を直接確認できるようにする
+- 可視化はタイトル・軸ラベル・凡例を必ず含める
+- 最後に結論セクションを作り、問1〜5の答えをそれぞれ小見出しで整理する
+- 数値を例として埋め込まないこと。実行していない結果値を作り出してはならず、
+  私が実行して得た値を記入できるよう、空の表の形で提供すること。
+- 不確実な部分（例：どの閾値が最適か）はコードで探索するように書き、値を断定しないこと。</pre>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">活用のヒント</span>
+      <ul>
+        <li><strong>一度に全部受け取らないでください。</strong>「まずは2〜4番のセクションだけ書いて」→ 自分で実行 →「5〜6番を書いて」の順に分けて受け取ると、エラーを早めに見つけられます。</li>
+        <li><strong>実行結果を返してください。</strong>AIが作った数値が混ざるのを防ぐには、各段階の表の出力を貼り付け、「この結果を根拠に次の段階を書いて」と頼んでください。</li>
+        <li><strong>問4・5はコードではなく記述の答案です。</strong>下書きは必ず自分の言葉で書き直し、引用した事例には出典リンクを残してください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section id="check">
+    <div class="sec-head rv">
+      <span class="sec-no">08 — Self check</span>
+      <h2>提出前チェックリスト</h2>
+      <p class="desc">提出直前に項目を押して一つずつ確認してください。チェック状態は保存されません。</p>
+    </div>
+    <div class="check-grid rv" id="checklist">
+      <label class="check"><input type="checkbox"><span>データの事実（行数、請求割合、欠損割合）を<strong>自分のコードの出力</strong>で確認した</span></label>
+      <label class="check"><input type="checkbox"><span>5-Fold交差検証の<strong>Foldごとのスコア5個＋平均±標準偏差</strong>を提出した</span></label>
+      <label class="check"><input type="checkbox"><span>データ拡張を<strong>使っていない</strong>（SMOTE・オーバーサンプリング系のコードなし）</span></label>
+      <label class="check"><input type="checkbox"><span>請求者のみ／非請求者のみを対象とした正解率をそれぞれ算出し、定義を明記した</span></label>
+      <label class="check"><input type="checkbox"><span>問3で問題点と改善策が<strong>1対1で対応</strong>して整理されている</span></label>
+      <label class="check"><input type="checkbox"><span>問4で「そのまま適用できるか」に対する<strong>結論</strong>を先に示した</span></label>
+      <label class="check"><input type="checkbox"><span>問5の事例に<strong>出典</strong>を明記した</span></label>
+      <label class="check"><input type="checkbox"><span>閾値・前処理ルールは<strong>テストデータを見ずに</strong>決められている（リークなし）</span></label>
+      <label class="check"><input type="checkbox"><span>レポートのすべての数値がノートブックの実行結果と一致している</span></label>
+      <label class="check"><input type="checkbox"><span>ノートブックを最初から最後まで<strong>再実行</strong>し、エラーなく完了することを確認した</span></label>
+    </div>
+  </section>
+
+  <!-- 제출 안내 -->
+  <section id="submit">
+    <div class="sec-head rv">
+      <span class="sec-no">09 — Submission</span>
+      <h2>提出案内</h2>
+      <p class="desc">提出はサイバーキャンパスの課題提出バナーからのみ受け付けます。バナーは<strong>2026.10.18（日）</strong>に開設予定です。</p>
+    </div>
+
+    <div class="submit rv">
+      <div>
+        <span class="st-lab">バナー開設</span>
+        <span class="st-val">2026.10.18（日）</span>
+        <p class="st-sub">サイバーキャンパス → 課題提出バナー開設予定<br>開設前は提出できません。</p>
+      </div>
+      <div class="hot">
+        <span class="st-lab">提出締切</span>
+        <span class="st-val">2026.10.31（土）23:59</span>
+        <p class="st-sub">締切後の提出分は反映されません。<br>締切直前のアクセス集中に備えて、早めに提出してください。</p>
+      </div>
+      <div>
+        <span class="st-lab">提出先</span>
+        <span class="st-val">サイバーキャンパス</span>
+        <p class="st-sub">課題提出バナーからのオンライン提出のみ認めます。<br>メール・メッセンジャーでの提出は受け付けません。</p>
+      </div>
+    </div>
+
+    <div class="tbl-scroll rv" style="margin-top:28px;">
+      <table>
+        <caption>提出物・表記ルール</caption>
+        <thead><tr><th scope="col">項目</th><th scope="col">内容</th><th scope="col">確認</th></tr></thead>
+        <tbody>
+          <tr><td>提出ファイル</td><td><span class="ph">提出物リストの入力</span> — ノートブックファイル（.ipynb）を含むかどうか、レポートファイルを含むかどうか</td><td class="mono">要確認</td></tr>
+          <tr><td>ファイル名規則</td><td><span class="ph">ファイル名規則の入力</span></td><td class="mono">要確認</td></tr>
+          <tr><td>設問ごとの配点</td><td><span class="ph">配点表の入力</span></td><td class="mono">要確認</td></tr>
+          <tr><td>分量制限</td><td><span class="ph">分量・ページ制限の入力</span></td><td class="mono">要確認</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">表の<span class="ph">ピンク色の表示</span>は、教員が確定して記入すべき項目です。</p>
+    </div>
+
+    <div class="callout rv">
+      <span class="ct">注意事項</span>
+      <ul>
+        <li>バナー開設（10.18）から締切（10.31）までの2週間が提出可能期間です。開設初日に集中しないよう、早めに提出してください。</li>
+        <li>提出後は必ず<strong>提出完了の表示</strong>と添付ファイルが正しく登録されたかを確認してください。</li>
+        <li>ノートブックは提出前に<strong>全セルを最初から再実行</strong>し、エラーのない状態で保存してください。実行結果が残っていないノートブックは減点される場合があります。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w07_midterm_travel_insurance_claim", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "ja": "正解率"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:concept/threshold", "type": "Concept", "label": {"ko": "임계값", "en": "decision threshold"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#dots", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "확률이 이 값을 넘으면 양성으로 부르는 기준."}}, {"id": "lab:concept/data-augmentation", "type": "Concept", "label": {"ko": "데이터 증강", "en": "Data augmentation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다."}}, {"id": "lab:concept/deployment", "type": "Concept", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cross-validation", "type": "Method", "label": {"ko": "교차검증", "en": "Cross-validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다섯 조각으로 다섯 번 재기"}}, {"id": "lab:term/outlier", "type": "Term", "label": {"ko": "이상치", "en": "outlier"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다른 값들에서 멀리 떨어진 값. 오타일 수도, 실제 사건일 수도 있다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation", "ja": "標準偏差"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#tasks", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/confusion-matrix", "type": "Concept", "label": {"ko": "혼동 행렬", "en": "Confusion matrix"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#skeleton", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-augmentation", "type": "Topic", "label": {"ko": "데이터 증강", "en": "Data augmentation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deployment", "type": "Topic", "label": {"ko": "배포", "en": "Deployment"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/cross-validation", "type": "Topic", "label": {"ko": "교차검증", "en": "Cross-validation"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "ja": "spread"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/confusion-matrix", "type": "Topic", "label": {"ko": "혼동 행렬", "en": "Confusion matrix"}, "page": "materials__w07_midterm_travel_insurance_claim", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/data-augmentation", "p": "lab:broader", "o": "lab:topic/data-augmentation", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/deployment", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/cross-validation", "p": "lab:broader", "o": "lab:topic/cross-validation", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:term/outlier", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#tasks", "confidence": "medium"}, {"s": "lab:concept/confusion-matrix", "p": "lab:broader", "o": "lab:topic/confusion-matrix", "anchor": "#skeleton", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#tasks", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/threshold", "p": "lab:partOf", "o": "lab:concept/confusion-matrix", "anchor": "#dots", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"여행자 보험금 청구(Claim) 예측 · 과제 안내","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:concept/threshold"},{"@id":"lab:concept/data-augmentation"},{"@id":"lab:concept/deployment"},{"@id":"lab:concept/cross-validation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}],"lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:concept/threshold","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"임계값","@language":"ko"},{"@value":"decision threshold","@language":"en"}],"skos:definition":[{"@value":"확률이 이 값을 넘으면 양성으로 부르는 기준.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#dots","lab:partOf":[{"@id":"lab:concept/confusion-matrix"}]},{"@id":"lab:concept/data-augmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"skos:definition":[{"@value":"원본을 조금씩 바꿔 시료를 늘리는 것. 늘린 시료는 원본과 닮았다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/data-augmentation"}],"skos:broader":[{"@id":"lab:topic/data-augmentation"}]},{"@id":"lab:concept/deployment","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/deployment"}],"skos:broader":[{"@id":"lab:topic/deployment"}]},{"@id":"lab:concept/cross-validation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"skos:definition":[{"@value":"다섯 조각으로 다섯 번 재기","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/cross-validation"}],"skos:broader":[{"@id":"lab:topic/cross-validation"}]},{"@id":"lab:term/outlier","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"이상치","@language":"ko"},{"@value":"outlier","@language":"en"}],"skos:definition":[{"@value":"다른 값들에서 멀리 떨어진 값. 오타일 수도, 실제 사건일 수도 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#tasks","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/confusion-matrix","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"skos:definition":[{"@value":"정답 클래스와 모델이 고른 클래스를 표로 세어 어떤 실수를 했는지 보여 준다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#skeleton","lab:broader":[{"@id":"lab:topic/confusion-matrix"}],"skos:broader":[{"@id":"lab:topic/confusion-matrix"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/data-augmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 증강","@language":"ko"},{"@value":"Data augmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/deployment","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"배포","@language":"ko"},{"@value":"Deployment","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/cross-validation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"},{"@id":"lab:topic/confusion-matrix","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"혼동 행렬","@language":"ko"},{"@value":"Confusion matrix","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w07_midterm_travel_insurance_claim","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "旅行者保険の保険金請求(Claim)予測 · 課題のご案内", "number": "05", "series": "機械学習プロジェクト AI ソフトウェア研究所 — 15階建て講義の解説", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:concept/threshold", "lab:concept/data-augmentation", "lab:concept/deployment", "lab:concept/cross-validation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w07_midterm_travel_insurance_claim.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "여행자 보험금 청구(Claim) 예측 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 여행자 보험금 청구(Claim) 예측 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["ja"], "translationOf": "w07_midterm_travel_insurance_claim.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <span>旅行者保険金請求（Claim）予測・機械学習プロジェクト課題のご案内</span>
+    <span class="mono">提出締切 2026.10.31 23:59・サイバーキャンパス</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- imbalance grid: 67 non-claims + 1 claim ----
+  var grid = document.getElementById('dots');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (grid) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 68; i++) {
+      var d = document.createElement('span');
+      d.className = 'dot' + (i === 61 ? ' claim' : '');
+      frag.appendChild(d);
+    }
+    grid.appendChild(frag);
+    var dots = grid.querySelectorAll('.dot');
+    if (reduce) {
+      dots.forEach(function(el){ el.style.opacity = 1; el.style.transform = 'none'; });
+    } else {
+      dots.forEach(function(el){ el.style.opacity = '0'; el.style.transform = 'scale(.5)'; });
+      dots.forEach(function(el, idx){
+        setTimeout(function(){
+          el.style.transition = 'opacity .45s ease, transform .45s cubic-bezier(.2,.7,.3,1)';
+          el.style.opacity = 1;
+          el.style.transform = 'none';
+        }, 260 + idx * 16);
+      });
+    }
+  }
+
+  // ---- copy buttons ----
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = document.getElementById(btn.getAttribute('data-copy'));
+      if (!pre) return;
+      var text = pre.innerText;
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) { /* 클립보드 접근이 막힌 환경 */ }
+    document.body.removeChild(ta);
+  }
+
+  // ---- checklist ----
+  document.querySelectorAll('#checklist .check').forEach(function(lbl){
+    var box = lbl.querySelector('input');
+    box.addEventListener('change', function(){
+      lbl.style.opacity = box.checked ? '.62' : '1';
+    });
+  });
+})();
+</script>
+
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

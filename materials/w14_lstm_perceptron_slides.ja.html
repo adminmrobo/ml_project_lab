@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w14_lstm_perceptron_slides.html", "en": "w14_lstm_perceptron_slides.en.html", "zh": "w14_lstm_perceptron_slides.zh.html", "ja": "w14_lstm_perceptron_slides.ja.html", "uz": "w14_lstm_perceptron_slides.uz.html", "ru": "w14_lstm_perceptron_slides.ru.html", "vi": "w14_lstm_perceptron_slides.vi.html"}, "cur": "ja", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차</title>
+<meta name="description" content="機械学習プロジェクト 第14週 講義スライド47枚 — 航空旅客144か月で見る時系列のベースライン・窓回帰・RNN・LSTM・GRUと株価の移動平均線、マフィン vs プードルから始まるルールベースの限界・動物の記憶・特徴抽出・パーセプトロンとその利点。執筆 · 安尚善（(株)M-Robo 代表）">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16212b;--mut:#5b6874;--rule:#d5dbe2;--panel:#f6f8fa;
+--acc:#0b7a86;--acc-d:#075862;--acc-s:#e6f2f3;--acc-s2:#f3f9fa;
+--amb:#a35c00;--amb-b:#e0a24a;--amb-s:#fdf3e1;
+--red:#c93030;--red-s:#fcebea;--blue:#1e55c8;--blue-s:#e6eefb;--pur:#9b3fb5;--pur-s:#f6ecfa;--grn:#13733a;--grn-s:#e7f5ec;
+--serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font-family:var(--sans);overflow:hidden;word-break:keep-all}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:40px 64px 54px;background:#fff;display:none;flex-direction:column}
+.slide.on{display:flex}
+/* 머리 */
+.kick{font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.02em;margin:0 0 14px}
+.chip{position:absolute;top:34px;right:56px;font-size:13.5px;font-weight:700;color:var(--acc-d);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:5px 13px}
+.chip.p{color:var(--amb);border-color:var(--amb-b)}
+h1,h2,h3{margin:0;line-height:1.28}
+h1{font-family:var(--serif);font-weight:900;font-size:54px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:900;font-size:36px;letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--acc)}h1 em.a,h2 em.a{color:var(--amb)}
+.sub{font-style:italic;color:var(--mut);font-size:18px;margin:14px 0 0;line-height:1.5}
+h3{font-size:19px;color:var(--acc-d);margin-bottom:6px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;margin-top:18px;min-height:0}
+.body.top{justify-content:flex-start;margin-top:26px}
+/* 상자 */
+.grid{display:grid;gap:20px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g32{grid-template-columns:3fr 2fr}.g23{grid-template-columns:2fr 3fr}
+.box{background:var(--acc-s);border-radius:8px;padding:16px 20px;font-size:17px;line-height:1.55}
+.box p{margin:4px 0}.box b{color:var(--acc-d)}
+.box.out{background:var(--acc-s2);border:1.5px solid #d3e6e8}
+.box.amb{background:var(--amb-s);border:1.5px solid var(--amb-b)}.box.amb h3,.box.amb b{color:var(--amb)}
+.box.dark{background:var(--acc);color:#fff}.box.dark h3,.box.dark b{color:#fff}
+.box.red{background:var(--red-s);border:1.5px solid #ecb3b3}.box.red h3{color:var(--red)}
+.box.blue{background:var(--blue-s);border:1.5px solid #b8cbf3}.box.blue h3{color:var(--blue)}
+.lab{font-size:13.5px;font-weight:700;color:var(--acc-d);margin-bottom:4px;display:block}.box.amb .lab{color:var(--amb)}.box.dark .lab{color:#cfe9ec}
+.stat{font-family:var(--serif);font-weight:900;font-size:34px;color:var(--acc);line-height:1.1}.stat.a{color:var(--amb)}.stat small{font-size:18px}
+.warn{background:var(--amb-s);border-radius:8px;padding:13px 20px;font-size:16.5px;line-height:1.5}.warn::before{content:"⚠ ";color:var(--amb);font-weight:700}
+.warn b{color:var(--amb)}
+.term{border:1.5px solid var(--rule);border-radius:8px;padding:11px 18px;font-size:15.5px;line-height:1.55;background:#fff}.term .lab{color:var(--acc)}
+.hl{background:var(--acc);color:#fff;border-radius:8px;padding:14px 20px;font-size:17px;line-height:1.5}.hl b{color:#ffe2b0}
+.note{font-size:14.5px;color:var(--mut);line-height:1.5}
+.flow{display:flex;align-items:stretch;gap:0}.flow .box{flex:1}.arr{flex:0 0 64px;display:flex;align-items:center;justify-content:center;color:var(--amb);font-size:30px;font-weight:700}
+/* 표 */
+.tbl{border-collapse:collapse;width:100%;font-size:16.5px}
+.tbl th{background:var(--acc);color:#fff;text-align:left;padding:9px 12px;font-weight:700}
+.tbl td{border-bottom:1px solid var(--rule);padding:8px 12px}.tbl tr:nth-child(even) td{background:var(--acc-s2)}
+.tbl code,.mono{font-family:var(--mono);font-weight:600;font-size:.95em}
+.tbl td.win{color:var(--acc);font-weight:700}.tbl td.lose{color:var(--red);font-weight:700}
+/* 수식 · 코드 */
+.formula{font-family:"Cambria Math","STIX Two Math",serif;font-size:25px;background:var(--acc-s2);border-left:5px solid var(--acc);padding:12px 20px;border-radius:0 8px 8px 0}
+pre.code{margin:0;background:#12232a;color:#e3f1f2;border-radius:8px;padding:16px 20px;font-family:var(--mono);font-size:15.5px;line-height:1.6;white-space:pre-wrap}
+pre.code i{color:#8fb7bc;font-style:normal}
+/* 목록 */
+.steps{display:flex;flex-direction:column;gap:12px}.step{display:flex;align-items:center;gap:14px;background:var(--acc-s);border-radius:8px;padding:13px 18px;font-size:18px}
+.step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step.on{background:var(--acc);color:#fff}.step.on .n{background:var(--amb-b);color:#fff}
+.pts{margin:4px 0;padding-left:22px;font-size:17.5px;line-height:1.65}
+/* 퀴즈 */
+.qz{display:flex;flex-direction:column;gap:12px}.qz .opt{display:flex;gap:16px;align-items:center;border:1.5px solid var(--rule);border-radius:8px;padding:13px 18px;font-size:18.5px;background:#fff}
+.qz .opt .k{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--acc);width:30px}
+.qz .opt.ans{border-color:var(--acc);background:var(--acc-s)}.qz .opt.ans .k::after{content:" ✓";font-size:18px}
+.qz.hide .opt.ans{border-color:var(--rule);background:#fff}.qz.hide .opt.ans .k::after{content:""}
+.reveal{font:inherit;font-size:14px;border:1.5px solid var(--acc);color:var(--acc-d);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;align-self:flex-start}
+/* 표지 · 부 표지 */
+.cover{justify-content:center;padding:56px 72px}
+.cover .art{position:absolute;right:64px;top:70px;width:470px}
+.cover .stats{display:grid;grid-template-columns:repeat(3,190px);gap:16px;margin-top:34px}
+.cover .stats .box{padding:14px 18px}
+.part{justify-content:center}
+.part .blob{position:absolute;right:-60px;top:-80px;width:430px;height:430px;border-radius:50%;background:var(--acc-s)}
+.part .art{position:absolute;right:70px;top:150px;width:330px}
+.part .pno{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--acc);margin-bottom:16px}
+.part h1{font-size:50px;max-width:640px}
+.part .steps{width:600px;margin-top:40px}.part .tag{margin-top:20px;color:var(--amb);font-weight:700;font-size:16px}
+/* 대화 */
+.say{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.5}
+.say .who{flex:0 0 auto;font-size:13px;font-weight:700;color:#fff;border-radius:999px;padding:3px 11px;margin-top:2px}
+.w-doc{background:#7a3fd6}.w-robo{background:#0b7a86}.w-fly{background:#c93030}.w-haru{background:#c42a6e}
+.chart svg,.dia svg{display:block;width:100%;height:auto}
+.chart text,.dia text{font-family:var(--sans)}
+.golinks{position:absolute;right:64px;bottom:46px;display:flex;gap:8px;z-index:2}.golinks a{font-size:13px;font-weight:700;color:var(--acc-d);background:#fff;border:1.5px solid var(--acc);border-radius:999px;padding:4px 12px;text-decoration:none}.golinks a:hover{background:var(--acc);color:#fff}.golinks a::after{content:" ↗"}
+.part .golinks{left:64px;right:auto;bottom:70px}
+.slide:has(.golinks):not(.part) .body{margin-bottom:34px}
+.tbl.cmp td{padding:6px 12px}
+.sfoot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:12.5px;color:#93a0ab}
+/* 넘기기 장치 */
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--acc);z-index:9;transition:width .2s}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:9;display:flex;gap:6px;opacity:.35;transition:opacity .2s}#nav:hover,#nav:focus-within{opacity:1}
+#nav button{font:inherit;font-size:13px;border:1px solid #cbd5e1;background:rgba(255,255,255,.92);border-radius:8px;padding:5px 10px;cursor:pointer}
+.notes{display:none}
+#notes-panel{display:none;position:fixed;left:0;right:0;bottom:0;background:#0f2b30;color:#f3fafa;font-size:16px;line-height:1.55;padding:12px 20px 16px;z-index:8}.show-notes #notes-panel{display:block}#notes-panel b{color:#ffcf7a}
+#ov{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:20;overflow:auto;padding:24px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-content:start}.ov #ov{display:grid}
+#ov button{font:inherit;text-align:left;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px;cursor:pointer;font-size:14px}#ov b{display:block;color:var(--acc)}
+@media print{html,body{overflow:visible;height:auto}#deck{position:static;transform:none!important;width:auto;height:auto}.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}#bar,#nav,#notes-panel,#ov,.reveal{display:none!important}.qz.hide .opt.ans{border-color:var(--acc);background:var(--acc-s)}@page{size:1280px 720px;margin:0}}
+</style><!-- lab-kg:head -->
+<meta name="citation_title" content="지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차">
+<meta name="dc.title" content="지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="機械学習プロジェクト AI ソフトウェア研究所 — 15階建て講義の解説">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w14_lstm_perceptron_slides.html"><link rel="alternate" hreflang="en" href="w14_lstm_perceptron_slides.en.html"><link rel="alternate" hreflang="zh-CN" href="w14_lstm_perceptron_slides.zh.html"><link rel="alternate" hreflang="ja" href="w14_lstm_perceptron_slides.ja.html"><link rel="alternate" hreflang="uz" href="w14_lstm_perceptron_slides.uz.html"><link rel="alternate" hreflang="ru" href="w14_lstm_perceptron_slides.ru.html"><link rel="alternate" hreflang="vi" href="w14_lstm_perceptron_slides.vi.html"><link rel="alternate" hreflang="x-default" href="w14_lstm_perceptron_slides.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body><div id="bar"></div>
+<main id="deck" aria-live="polite">
+
+<!-- ===================== 1. 표지 ===================== -->
+<section class="slide cover" data-part="0" data-title="표지">
+  <div class="kick">機械学習プロジェクト · 第14週 · ディープラーニングモデル：LSTMと系列データ処理</div>
+  <h1>지난 열두 달이<br><em>다음 달</em>을 말해 줄까?</h1>
+  <p class="sub">順序のあるデータで次の値を当て、ニューラルネットワークの最小単位からもう一度出発する。</p>
+  <div class="stats">
+    <div class="box"><div class="stat">144<small>か月</small></div><p class="note">航空旅客数 1949〜1960 — 時系列の実習データ</p></div>
+    <div class="box"><div class="stat">18.5</div><p class="note">窓12か月の線形回帰のテストRMSE（千人）</p></div>
+    <div class="box amb"><div class="stat a">48.8</div><p class="note">同じ条件のLSTM — ディープラーニングがいつも勝つとは限らない</p></div>
+  </div>
+  <div class="term" style="width:620px;margin-top:22px"><span class="lab">用語</span><b>時系列</b> — 時間順に積み上がった値。順序そのものが情報なので、混ぜた瞬間に問題が変わります。</div>
+  <div class="art"><svg viewBox="0 0 470 330" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="40" width="380" height="250" rx="16" fill="#f3f9fa"/><path d="M40 86h380"/><path d="M110 24v34M350 24v34"/><g stroke-width="1.6" stroke="#9fc9ce"><path d="M103 86v204M166 86v204M229 86v204M292 86v204M355 86v204M40 140h380M40 194h380M40 248h380"/></g><path d="M58 262 C 80 250, 88 214, 110 236 S 140 230, 158 206 S 190 214, 206 186 S 238 196, 254 160 S 288 172, 304 132 S 338 146, 352 104" stroke-width="4"/></g><circle cx="384" cy="96" r="12" fill="#e0a24a" stroke="#a35c00" stroke-width="3"/><text x="372" y="138" font-size="22" font-weight="700" fill="#a35c00">?</text><text x="62" y="72" font-size="17" font-weight="700" fill="#0b7a86">1949 → 1960</text></svg></div>
+  <p class="note" style="margin-top:20px">国民大学校 ソフトウェア融合大学院 人工知能専攻「機械学習プロジェクト」 · 執筆 · 安尚善（(株)M-Robo 代表）</p>
+  <div class="notes">第14週は二つの塊です。前半は時系列（窓回帰・LSTM）、後半はニューラルネットワークの最小単位であるパーセプトロンとその利点です。数字はすべて14F・13Fページの実験ノートで実際に回した値です。</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-part="0" data-title="배경">
+  <div class="kick">背景</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>飛行機の座席は<em>事前に</em>用意しなければならない</h2>
+  <p class="sub">来月の旅客数を当てられてこそ、機材と乗務員、座席を割り当てられます。</p>
+  <div class="body">
+    <div class="box" style="padding:22px 24px">航空会社は来月の旅客数を見て<b>運航便数と座席</b>を決めます。少なく見積もれば客を逃し、多く見積もれば空席がコストになります。</div>
+    <div class="grid g3">
+      <div class="box out"><span class="lab">今の作業</span>担当者が去年の今頃と最近数か月を見て、勘で見当をつけます。</div>
+      <div class="box out"><span class="lab">問題の始まり</span>担当者ごとに見る期間が違い、どれだけ外れたかの記録もありません。</div>
+      <div class="box amb"><span class="lab">今日の目標</span>過去の値で来月を当て、どれだけ外れるかを数字で測ってみる。</div>
+    </div>
+    <div class="warn">実習データは Box &amp; Jenkins の古典的な航空旅客データ（1949〜1960、公開コピー）です。需要予測の原理を学ぶための教育用であり、実際の航空会社の運用基準ではありません。</div>
+  </div>
+  <div class="notes">「去年の今頃と最近数か月」という人の勘が、そのまま今日のモデルです。その勘を数字（窓・重み）に変えるのが目標です。</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-part="0" data-title="오늘의 흐름">
+  <div class="kick">今日の流れ</div><span class="chip">🤖 AI · 準備</span>
+  <h2>まず<em>時間</em>を扱い、それから<em>ニューロン一つ</em>に戻る</h2>
+  <p class="sub">時系列モデルは「いつ」の情報を使い、パーセプトロンはすべてのニューラルネットワークが何でできているかを示します。</p>
+  <div class="body">
+    <div class="flow">
+      <div class="box out" style="padding:20px 22px"><h3>① 時系列モデル</h3><p>ベースライン → 窓回帰 → RNN → LSTM · GRU</p><p class="note">過去の値で次の値を当てる · 1部と2部</p></div>
+      <div class="arr">→</div>
+      <div class="box dark" style="padding:20px 22px"><h3>② ニューラルネットワークモデル — パーセプトロン</h3><p>マフィン vs プードル → ルールの限界 → 動物の記憶 → 特徴抽出 → パーセプトロンと利点</p><p style="font-size:14.5px;color:#cfe9ec">ルールを書かず特徴を天秤にかける · 3部</p></div>
+    </div>
+    <div class="box amb"><b>今日のつながり</b> — 移動平均は重みを人が固定した<b>ルール</b>、窓回帰は重みをデータが決める<b>ニューロン一つ</b>です。3部では同じ問いを画像で投げます：ルールでは当てられないマフィン vs プードルを、人と動物はどう見分けるのか？</div>
+  </div>
+  <div class="notes">順序が大事です。時系列を先に見て、結果（単純なモデルの勝利）を持ってパーセプトロンへ進めば、「利点」が自然に出てきます。</div>
+</section>
+
+<!-- ===================== PART 1 ===================== -->
+<section class="slide part" data-part="1" data-title="1부 표지">
+  <div class="blob"></div>
+  <div class="art"><svg viewBox="0 0 330 300" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 260h290M20 260V30"/><path d="M30 230 l22 -18 l22 10 l22 -30 l22 8 l22 -34 l22 12 l22 -40 l22 14 l22 -46 l22 16" stroke-width="4"/><rect x="138" y="98" width="110" height="150" rx="10" stroke="#a35c00" stroke-dasharray="7 6" fill="rgba(253,243,225,.6)"/></g><text x="150" y="122" font-size="16" font-weight="700" fill="#a35c00">窓12か月</text><circle cx="274" cy="96" r="9" fill="#e0a24a"/></svg></div>
+  <div class="pno">PART 1</div>
+  <h1>順序が情報 —<br>ベースラインから測る</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>時系列の形（トレンド・季節性）と株価の移動平均線を見る</div>
+    <div class="step"><span class="n">2</span>混ぜずに分ける — テストは最後の区間</div>
+    <div class="step on"><span class="n">3</span>ナイーブ・季節ナイーブ・窓回帰を同じテストで測る</div>
+  </div>
+  <div class="tag">複雑なモデルは単純なベースラインを超えて初めて意味があります。</div>
+  <div class="notes">1部の結論を先に言わず、窓の大きさの実験で学生自身に12を見つけさせます。</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-part="1" data-title="시계열이란">
+  <div class="kick">時系列を見る</div><span class="chip">🤖 AI · 解説</span>
+  <h2>表の行の順序が<em>変わってはいけない</em>データ</h2>
+  <p class="sub">これまでのデータ（魚・保険・フィッシング）は行を混ぜても同じ問題でした。時系列は違います。</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box"><h3>需要 · 売上</h3><p>月別の旅客数、週別の販売量、日別の電力使用量。</p><p class="note">「来月どれくらい？」</p></div>
+      <div class="box"><h3>センサー · 設備</h3><p>振動・温度・電流を秒単位で記録した値。</p><p class="note">「まもなく故障するか？」</p></div>
+      <div class="box"><h3>文章 · 音声</h3><p>単語や音も順序のある列です。</p><p class="note">「次の単語は？」</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">これまで（表データ）</span>一行 = 一事例。行同士は互いに独立とみなし、ランダムに混ぜて学習・テストに分けました。</div>
+      <div class="box amb"><span class="lab">今回（時系列）</span>一行 = 一時点。前の行が後の行の手がかりです。混ぜると<b>未来で過去を当てる</b>ことになります。</div>
+    </div>
+    <div class="term"><span class="lab">用語</span><b>系列（sequence）</b> — 順序のある値の列。時系列はその中で時間間隔が一定の場合です。第14週の計画書のタイトルにある「系列データ処理」がこれです。</div>
+  </div>
+  <div class="notes">学生への問いかけ：前の学期に扱ったデータで、行を混ぜてはいけないものはあったか？（なかった → だから今日は新しい）</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-part="1" data-title="데이터 보기">
+  <div class="kick">データを見る</div><span class="chip">🤖 AI · 解説</span>
+  <h2>列二つ、行<em>144個</em> — でも形がある</h2>
+  <p class="sub">airline_passengers.csv · 1949年1月から1960年12月までの月別国際線旅客数（千人）。</p>
+  <div class="body top">
+    <div class="grid g23">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <table class="tbl"><tr><th>列</th><th>意味</th><th>例</th></tr>
+          <tr><td><code>Month</code></td><td>年-月</td><td>1949-01</td></tr>
+          <tr><td><code>Passengers</code></td><td>その月の旅客数（千人）</td><td>112</td></tr></table>
+        <div class="box"><span class="lab">まず目で</span>① 年々増える（<b>トレンド</b>）<br>② 毎年夏に膨らむ（<b>季節性</b>）<br>③ 旅客が増えるほど揺れも大きくなる</div>
+        <div class="box amb"><span class="lab">黄色の区間</span>最後の24か月（1959〜1960）はテスト用に切り離しておきます。</div>
+      </div>
+      <div class="chart" data-chart="series"></div>
+    </div>
+  </div>
+  <div class="notes">③（揺れが大きくなる）は後でLSTMが負けた理由、対数変換の話とつながります。今は目で確認するだけ。</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-part="1" data-title="계절성">
+  <div class="kick">グラフの読み方</div><span class="chip">🤖 AI · 解説</span>
+  <h2>12年を重ねると<em>12か月周期</em>が見える</h2>
+  <p class="sub">線一本 = 1年。濃いほど最近の年です。どの年も7〜8月に上がり、11月に下がります。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="season"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">トレンド</span>線全体が毎年上へ上がります。1949年の平均は約127、1960年の平均は約476（千人）。</div>
+        <div class="box"><span class="lab">季節性</span>同じ月同士が似ています。だから<b>去年の同じ月</b>は強力な手がかりです。</div>
+        <div class="box amb"><span class="lab">問い</span>来月を当てるには、過去何か月まで見れば「去年の同じ月」が入ってくるでしょうか？</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">答え（12）は言わず、14番スライドの実験で確かめます。</div>
+</section>
+
+<!-- 8a -->
+<section class="slide" data-part="1" data-title="주가 이동평균선">
+  <div class="kick">参考 · 株価の移動平均線</div><span class="chip">🤖 AI · 解説</span>
+  <h2>株価チャートの<em>20日線 · 60日線</em>も時系列モデルです</h2>
+  <p class="sub">アマゾン終値（2017-11〜2019-05）。移動平均線 = 直近 L 日の終値を同じ重みで平均した線です。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="amzn"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula" style="font-size:21px">MA<sub>20</sub>(t) = (y(t) + … + y(t−19)) / 20</div>
+        <div class="box"><span class="lab">何をするのか</span>毎日の揺れを消して<b>トレンド</b>だけを残します。窓が長いほど（60日）より滑らかで遅れます。</div>
+        <div class="box out"><span class="lab">ゴールデンクロス · デッドクロス</span>短い線が長い線を下から上へ抜けるとゴールデン、上から下へ抜けるとデッドと呼びます。2018年4月17日デッド → 5月3日ゴールデンのように<b>半月で反転する</b>こともあります。</div>
+        <div class="warn">移動平均は過去の要約なので、いつも遅れます。教育用の例であり、投資助言ではありません。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">データ：adminmrobo/fintech_data_analysis リポジトリ Revolution3/portfolio_data.csv（AMZN）。この区間の交差：2018-04-17 デッド、2018-05-03 ゴールデン、2018-10-16 デッド、2019-01-25 ゴールデン。移動平均線は「窓（lookback）」という言葉を、学生がすでに知っている言葉に置き換える橋渡しです。</div>
+</section>
+
+<!-- 8b -->
+<section class="slide" data-part="1" data-title="이동평균과 창">
+  <div class="kick">移動平均 → 窓回帰</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>12か月移動平均はトレンドを示すが、<em class="a">来月は当てられない</em></h2>
+  <p class="sub">航空旅客に12か月移動平均（中心合わせ）を描くと、季節が消えてトレンドだけが残ります。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="ma12"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">トレンドを見る道具</span>窓を周期（12）と同じにすると、夏のピークと冬の底が互いに打ち消し合います。</div>
+        <div class="box amb"><span class="lab">予測に使うと？</span>直近12か月の平均で来月を当てると、テストRMSEは<b>74.3</b>。ナイーブ（51.8）より悪い。12か月を<b>すべて 1/12 の同じ重み</b>で信じたからです。</div>
+        <div class="hl">では — 月ごとに<b>重みを変え</b>、その重みを<b>データに決めさせよう</b>。→ 窓回帰（第12〜15章）</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">74.3 はこのリポジトリのデータで再計算した値（最後の24か月、毎月直前12か月の平均で予測）。移動平均 = 重みがすべて 1/L に固定された窓回帰です。第3部で「固定された重み（ルール）対 学んだ重み（学習）」として再び出会います。</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-part="1" data-title="섞으면 안 된다">
+  <div class="kick">データ点検</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>モデルより先に、<em class="a">分け方</em>が間違えば終わり</h2>
+  <p class="sub">テストは「まだ来ていない未来」をまねしなければなりません。</p>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box red"><h3>✗ ランダムに混ぜて 80 : 20</h3><div class="dia"><svg viewBox="0 0 500 60"><g id="mix"></g></svg></div><p>1960年7月で学習して1958年7月を当てることが起きます。点数が膨らみます。</p></div>
+      <div class="box"><h3>✓ 最後の24か月をテストに</h3><div class="dia"><svg viewBox="0 0 500 60"><g id="cut"></g></svg></div><p>120か月で学び、その後の24か月を当てます。実際の運用と同じ条件です。</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">落とし穴② 正規化の漏れ</span>0〜1にそろえる基準（最小値・最大値）を全体で取ると、テスト区間の最大値をモデルが先に知ってしまいます。<b>基準は学習区間だけで。</b></div>
+      <div class="box out"><span class="lab">落とし穴③ テスト一回の運</span>テスト区間が一つだけだと運が混ざります。現場ではテスト区間を一か月ずつずらして何度も測ります（時間順の交差検証）。</div>
+    </div>
+  </div>
+  <div class="notes">混ぜることと正規化、二つの漏えいは第27章の「AI 判断コーナー」で、そのままもう一度出てきます。</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-part="1" data-title="기준선">
+  <div class="kick">ベースライン</div><span class="chip">🤖 AI · 予測</span>
+  <h2>いちばん怠けた予測から<em>点数をつける</em></h2>
+  <p class="sub">学習が要らない二つの方法。これを超えられないモデルは使う理由がありません。</p>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box out" style="padding:20px 24px"><h3>ナイーブ — 先月のまま</h3><div class="formula">ŷ(t) = y(t−1)</div><p style="margin-top:10px">トレンドには半拍遅れてついていき、季節は一か月ずつずれます。</p><div class="stat" style="margin-top:6px">51.8 <small>RMSE（千人）</small></div></div>
+      <div class="box out" style="padding:20px 24px"><h3>季節ナイーブ — 去年の同じ月のまま</h3><div class="formula">ŷ(t) = y(t−12)</div><p style="margin-top:10px">季節は合っているが、一年で増えた分だけ、いつも低めに当たります。</p><div class="stat" style="margin-top:6px">50.0 <small>RMSE（千人）</small></div></div>
+    </div>
+    <div class="term"><span class="lab">用語</span><b>RMSE</b> — 誤差を二乗して平均し、平方根をとった値。単位が元の値と同じなので「平均的に約5万人外れる」と読みます。</div>
+    <div class="warn">どちらも一つの側面しか見ていません。ナイーブは<b>トレンド</b>だけ、季節ナイーブは<b>季節</b>だけ。両方を一緒に見る方法が次の章の「窓」です。</div>
+  </div>
+  <div class="notes">数値の確認：このリポジトリのデータで再計算すると、ナイーブ 51.78、季節ナイーブ 49.99。</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-part="1" data-title="창(lookback)">
+  <div class="kick">窓を作る</div><span class="chip">🤖 AI · 準備</span>
+  <h2>過去<em>L か月</em>を一行にし、来月を答えにする</h2>
+  <p class="sub">時系列を「入力 L 個 → 答え 1 個」の表に変えれば、これまで学んだ回帰をそのまま使えます。</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 250" id="win"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">窓の大きさ L</span>次の値を当てるときに見る過去の値の個数です。</div>
+      <div class="box"><span class="lab">一か月ずつずらす</span>窓を一か月ずつずらすと行が一つずつできます。144か月、L = 12 なら 132 行。</div>
+      <div class="box amb"><span class="lab">あとはなじみの作業</span>入力の列 L 個、正解の列 1 個 — 線形回帰でもニューラルネットワークでも入れられます。</div>
+    </div>
+  </div>
+  <div class="notes">コード一行：X = np.array([s[i:i+L] for i in range(len(s)-L)]); y = s[L:]. 次のスライドで式として見ます。</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-part="1" data-title="창 회귀의 식">
+  <div class="kick">式を見る</div><span class="chip">🤖 AI · 解説</span>
+  <h2>高校の<em>漸化式</em>と同じ形</h2>
+  <p class="sub">過去の項から次の項を作ります。ただし係数は人ではなく、データが決めます。</p>
+  <div class="body">
+    <div class="formula" style="font-size:28px">ŷ(t) = b + w₁·y(t−1) + w₂·y(t−2) + … + w<sub>L</sub>·y(t−L)</div>
+    <div class="grid g2">
+      <table class="tbl"><tr><th>数式の断片</th><th>意味</th></tr>
+        <tr><td>y(t)</td><td>t番目の月の乗客数</td></tr><tr><td>L</td><td>窓の大きさ — 過去何か月を見るか</td></tr>
+        <tr><td>w₁ … w<sub>L</sub></td><td>重み — 各月をどれだけ信じるか</td></tr><tr><td>b</td><td>切片 — 基準値</td></tr></table>
+      <div class="box amb" style="padding:20px 24px"><span class="lab">数字で一度</span><p>窓 2、w₁ = 0.7、w₂ = 0.3、b = 0.<br>先月 400、その前の月 380 なら</p><p style="font-size:22px;font-weight:700;margin-top:10px">0.7×400 + 0.3×380 = 280 + 114 = <span style="color:var(--amb)">394</span></p><p class="note">来月の予測：394（千人）</p></div>
+    </div>
+    <div class="say"><span class="who w-haru">助手のハル</span><span>重みを掛けて足し合わせる…13層パーセプトロンの加重和 z = w·x + b とまったく同じ形ですね！</span></div>
+  </div>
+  <div class="notes">ハルのこの台詞が第3部への伏線です。窓線形回帰 = 閾値（活性化）のないニューロン一つ。</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-part="1" data-title="창 크기 실험">
+  <div class="kick">実験 · 窓の大きさ</div><span class="chip">🤖 AI · 予測</span>
+  <h2>窓が<em class="a">11から12に変わる瞬間</em>に誤差が折れる</h2>
+  <p class="sub">窓の大きさ 1〜24 で線形回帰を学習し、同じ最後の24か月で RMSE を測りました（このリポジトリのデータで再計算）。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="byL"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">L = 1</span><div class="stat">51.7</div><p>先月の一つだけ — ナイーブとほぼ同じ</p></div>
+        <div class="box"><span class="lab">L = 11 → 12</span><div class="stat">23.4 → 18.5</div><p>去年の同じ月が窓の中に入った瞬間</p></div>
+        <div class="box amb"><span class="lab">さらに増やすと？</span>24まで増やしても16.0。大きくは良くならず、行（学習事例）だけが減ります。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">数値：L=9 38.7、10 37.4、11 23.4、12 18.5、13 18.8、24 16.0。周期を知ることがモデルの大きさより大事だ、というメッセージ。</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-part="1" data-title="가중치 읽기">
+  <div class="kick">グラフの読み方</div><span class="chip">🤖 AI · 解説</span>
+  <h2>重みが<em>「何を信じたか」</em>を教えてくれる</h2>
+  <p class="sub">窓12か月の線形回帰が学んだ重み12個。棒一本 = 何か月前の値をどれだけ信じたか。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="coef"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">最も大きい二本</span><b>12か月前（0.534）</b>と<b>先月（0.510）</b>。人が勘で見ていた「去年のこの時期と最近」と同じです。</div>
+        <div class="box out"><span class="lab">間の月々</span>+と−が交互に出ます。互いに重なる情報を打ち消し合う形なので、一つずつ別々に解釈してはいけません。</div>
+        <div class="box amb"><span class="lab">覚えておく点</span>重み13個（12 + 切片）だけで、ルールが<b>目に見えます</b>。第3部「パーセプトロンの利点」で改めて使います。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">このデータで再計算した切片 b ≈ 13.8。重みを読めること自体が、単純なモデルの大きな利点です。</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-part="1" data-title="예측 비교">
+  <div class="kick">結果を見る</div><span class="chip">🤖 AI · 予測</span>
+  <h2>最後の24か月、<em>三つの方法</em>が描いた線</h2>
+  <p class="sub">黒い線が実際、黄色の区間がテスト。窓回帰だけがトレンドと季節の両方を一緒に追いかけます。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="test"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <table class="tbl"><tr><th>方法</th><th>テストRMSE</th></tr><tr><td>ナイーブ</td><td>51.8</td></tr><tr><td>季節ナイーブ</td><td>50.0</td></tr><tr><td>窓12か月の線形回帰</td><td class="win">18.5</td></tr></table>
+        <div class="box"><span class="lab">업무 언어로</span>"평균적으로 1만 8천 명 정도 빗나간다" — 좌석 계획의 여유분을 정하는 근거가 됩니다.</div>
+        <div class="warn">この点数はテスト区間一つで測った値です。別の年をテストに使えば変わることがあります。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">ベースラインの表が報告書の最初のページです。次の部でLSTMがこの表に入ります。</div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-part="1" data-title="확인 퀴즈 1">
+  <div class="kick">確認クイズ · 30秒</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>時系列を学習用とテスト用に<br><em>正しく</em>分ける方法は？</h2>
+  <div class="body">
+    <div class="qz hide">
+      <div class="opt"><span class="k">A</span>ランダムに混ぜて 80 : 20</div>
+      <div class="opt ans"><span class="k">B</span>最後の区間をテストとして残す</div>
+      <div class="opt"><span class="k">C</span>偶数月は学習、奇数月はテスト</div>
+      <div class="opt"><span class="k">D</span>値が最も大きい月をテストに</div>
+    </div>
+    <button class="reveal">正解を見る</button>
+    <div class="warn">C も混ぜることと同じです。7月と9月で学習すると、8月を「前後から」のぞき見できてしまいます。テストは必ず学習より後ろに来なければなりません。</div>
+  </div>
+  <div class="notes">正解 B。「正解を見る」ボタンで表示します。</div>
+</section>
+
+<!-- ===================== PART 2 ===================== -->
+<section class="slide part" data-part="2" data-title="2부 표지">
+  <div class="blob"></div>
+  <div class="art"><svg viewBox="0 0 330 300" aria-hidden="true"><g fill="none" stroke="#0b7a86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="50" width="180" height="210" rx="10" fill="#f3f9fa"/><path d="M40 90h180"/><path d="M62 70h0M84 70h0M106 70h0M128 70h0M150 70h0M172 70h0M194 70h0" stroke-width="8"/><g stroke="#9fc9ce" stroke-width="2"><path d="M64 128h132M64 158h132M64 188h96M64 218h120"/></g><g transform="rotate(-28 255 210)"><rect x="220" y="185" width="80" height="44" rx="8" fill="#fdf3e1" stroke="#a35c00"/><path d="M248 185v44" stroke="#a35c00"/></g></g></svg></div>
+  <div class="pno">PART 2</div>
+  <h1>記憶をつける —<br>RNN · LSTM · GRU</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>RNN — 前のステップの記憶を次のステップへ渡す</div>
+    <div class="step"><span class="n">2</span>LSTM — メモ帳（セル記憶）と消しゴム（忘却ゲート）</div>
+    <div class="step on"><span class="n">3</span>同じテストで測る — ディープラーニングは勝ったのか？</div>
+  </div>
+  <div class="tag">窓は「見る長さ」を人が決め、LSTMは「覚える長さ」を自分で学びます。</div>
+  <div class="notes">窓回帰の限界：窓の外（13か月より前）はまったく見えません。記憶装置が必要な理由です。</div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-part="2" data-title="RNN">
+  <div class="kick">再帰型ニューラルネットワーク</div><span class="chip">🤖 AI · 解説</span>
+  <h2>同じニューロンを<em>ステップごとに何度も使う</em></h2>
+  <p class="sub">RNN は一か月分の値を読むたびに「ここまでの要約（h）」を書き直し、それを次の月へ渡します。</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 240" id="rnn"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">入力 x(t)</span>今月の乗客数ひとつ。</div>
+      <div class="box"><span class="lab">記憶 h(t)</span>これまでのステップの要約。h(t) = tanh(W·x(t) + U·h(t−1) + b)</div>
+      <div class="box amb"><span class="lab">要点</span>どのステップも<b>同じ重み W, U</b>を使います。長さが違っても同じモデルで読みます。</div>
+    </div>
+  </div>
+  <div class="notes">tanh(W·x + U·h + b) — これも加重和に活性化関数をかけたニューロンです。第3部でまたつなげます。</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-part="2" data-title="기억이 사라진다">
+  <div class="kick">限界</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>毎ステップ上書きすると、数ステップで<em class="a">最初の情報が消えてしまう</em></h2>
+  <p class="sub">単純 RNN は記憶全体を毎回計算し直します。遠い過去の信号は掛け算を重ねるうちに小さくなります。</p>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box out" style="padding:20px 24px"><h3>伝言ゲーム</h3><p>十二人を経由すると、最初の人の言葉はほとんど残りません。単純 RNN では「去年の同じ月」の信号がこうしてかすれます。</p></div>
+      <div class="box out" style="padding:20px 24px"><h3>学習も詰まる</h3><p>誤差を後ろへ伝えるときも同じ掛け算を逆にたどります。遠いステップの重みはほとんど直りません。</p></div>
+    </div>
+    <div class="term"><span class="lab">用語</span><b>勾配消失（vanishing gradient）</b> — 誤差信号が何ステップも逆向きに進む間に1より小さい数が掛け続けられ、0に近づく現象（Bengio ほか, 1994）。</div>
+    <div class="hl">解決のアイデア — 上書きせず、<b>別に持ち歩くメモ帳</b>を置こう。消すときだけ消す。→ LSTM</div>
+  </div>
+  <div class="notes">数の感覚：0.5 を十回掛けると 0.001。第23章の忘却ゲートのグラフと同じ計算です。</div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-part="2" data-title="LSTM 구조">
+  <div class="kick">LSTM</div><span class="chip">🤖 AI · 解説</span>
+  <h2>メモ帳一つと<em>門番三人</em></h2>
+  <p class="sub">LSTM（長短期記憶）はセル記憶 c を別に持ち歩き、三つのゲートが何を消し、何を書き、何を取り出すかを 0〜1 で決めます。</p>
+  <div class="body">
+    <div class="grid g32">
+      <div class="dia"><svg viewBox="0 0 700 330" id="lstm"></svg></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">忘却ゲート f</span>過去のメモをどれだけ残すか — 消しゴム</div>
+        <div class="box"><span class="lab">入力ゲート i</span>新しい内容 g をどれだけ書き込むか — ペン</div>
+        <div class="box"><span class="lab">出力ゲート o</span>メモをどれだけ取り出して使うか — 窓</div>
+        <div class="box amb"><span class="lab">セル記憶 c</span>上を通る横線。掛け算と足し算だけを通るので、信号が長く生き残ります。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">Hochreiter &amp; Schmidhuber (1997)。上の横線（セル記憶）を「コンベアベルト」にたとえてもよいでしょう。</div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-part="2" data-title="게이트의 식">
+  <div class="kick">式を見る</div><span class="chip">🤖 AI · 解説</span>
+  <h2>式は二行 — <em>消して、足して、取り出す</em></h2>
+  <p class="sub">ゲートの値は毎ステップ、入力と過去の記憶から計算し直され、その計算方法（重み）を学習します。</p>
+  <div class="body">
+    <div class="formula" style="font-size:28px">c(t) = f·c(t−1) + i·g(t) &nbsp;&nbsp;·&nbsp;&nbsp; h(t) = o·tanh(c(t))</div>
+    <table class="tbl"><tr><th>数式の断片</th><th>読み方</th><th>意味</th><th>値の範囲</th></tr>
+      <tr><td>c(t)</td><td>セル記憶</td><td>t ステップのメモ帳の内容</td><td>制限なし</td></tr>
+      <tr><td>f</td><td>忘却ゲート</td><td>以前の記憶を残す割合</td><td>0 ~ 1</td></tr>
+      <tr><td>i · g(t)</td><td>入力ゲート × 新しい内容</td><td>今回新しく書き込む量</td><td>0 ~ 1 × −1 ~ 1</td></tr>
+      <tr><td>o</td><td>出力ゲート</td><td>メモをどれだけ取り出して使うか</td><td>0 ~ 1</td></tr>
+      <tr><td>h(t)</td><td>出力（隠れ状態）</td><td>次のステップと予測へ渡す値</td><td>−1 ~ 1</td></tr></table>
+    <div class="warn">h(t) は tanh を通るので <b>−1〜1</b> に閉じ込められます。この事実が第26章「LSTM が負けた理由」の鍵です。</div>
+  </div>
+  <div class="notes">f, i, o が 0〜1 になるのは、シグモイドをかけた加重和だから。第3部43章で「ゲート一つ = パーセプトロン一つ」とつなげます。</div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-part="2" data-title="잊음 게이트">
+  <div class="kick">実験 · 忘却ゲート</div><span class="chip">🤖 AI · 予測</span>
+  <h2>忘却ゲートは<em>公比 f の等比数列</em></h2>
+  <p class="sub">新しい入力なしで c = 1 から始め、毎ステップ f を掛けたときに残る記憶（14F 実験ノートの実行結果）。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="decay"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tbl"><tr><th>f</th><th>5ステップ</th><th>10ステップ</th><th>30ステップ</th></tr>
+          <tr><td>0.5</td><td>0.031</td><td>0.001</td><td>0.000</td></tr><tr><td>0.9</td><td>0.590</td><td>0.349</td><td>0.042</td></tr><tr><td>0.99</td><td>0.951</td><td>0.904</td><td class="win">0.740</td></tr></table>
+        <div class="box"><span class="lab">半減期</span>f = 0.9 なら約6.6ステップで半分。f が1に近いほど長く覚えます。</div>
+        <div class="box amb"><span class="lab">業務の言葉で言うと</span>「何か月前のことまでモデルが反映するか」は f が決め、LSTM は f をデータから学習します。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">実際の LSTM では f は固定値ではなく、毎ステップ入力に応じて計算し直されます。グラフは理解のための単純なモデルです。</div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-part="2" data-title="GRU와 코드">
+  <div class="kick">実習 · コード</div><span class="chip">🤖 AI · 準備</span>
+  <h2>PyTorch なら<em>一行</em>、兄弟の GRU も一行</h2>
+  <p class="sub">窓12か月、学習区間だけで正規化、隠れ層32、300エポック。コードは短く、大切なのは各行が問うていることです。</p>
+  <div class="body">
+    <pre class="code">lo, hi = s[:-24].min(), s[:-24].max()     <i># 正規化の基準は学習区間だけで</i>
+z = (s - lo) / (hi - lo)
+X = np.stack([z[i:i+12] for i in range(len(z)-12)])[..., None]; y = z[12:]
+rnn = nn.LSTM(1, 32, batch_first=True)    <i># 入力1個（旅客数）、記憶サイズ32  ← nn.GRU にすると GRU</i>
+out = nn.Linear(32, 1)                    <i># 最後のステップの記憶 → 来月の値 1 つ</i>
+h, _ = rnn(X);  pred = out(h[:, -1])       <i># 12ステップ読んだあとの h で予測</i></pre>
+    <div class="grid g2">
+      <div class="box"><span class="lab">GRU</span>ゲートを2つ（更新・リセット）に減らし、セル記憶と出力を一つにまとめた LSTM の兄弟（Cho ほか, 2014）。より軽量です。</div>
+      <div class="box amb"><span class="lab">人が確認する点</span>① データを混ぜていないか ② 正規化の基準が学習区間か ③ 同じテスト区間で基準モデルと比較したか</div>
+    </div>
+  </div>
+  <div class="notes">全コードは14Fページ「Python 実験ノート」の実験2。torch.manual_seed(42)、Adam lr=0.01。</div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-part="2" data-title="결과">
+  <div class="kick">結果の読み方</div><span class="chip">🤖 AI · 予測</span>
+  <h2>同じテストで、<em class="a">いちばん単純なモデル</em>が勝った</h2>
+  <p class="sub">航空旅客 144か月 · 最後の24か月をテスト · RMSE（千人、小さいほど良い）。14F 実験ノートで実際に回した値です。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div class="chart" data-chart="results"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="box"><span class="lab">窓12か月の線形回帰</span><div class="stat">18.5</div><p>重み13個</p></div>
+        <div class="box amb"><span class="lab">LSTM（隠れ層32）</span><div class="stat a">48.8</div><p>重み約4,500個 · ナイーブ（51.8）と同程度</p></div>
+        <div class="box out"><span class="lab">GRU（同じ設定）</span><div class="stat">25.2</div><p>LSTM より良いが線形回帰には及ばない</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">LSTM のパラメータ：4×32×(1+32) + 2×4×32 = 4,480、出力層 33 → 4,513 個。線形回帰は13個。</div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-part="2" data-title="LSTM이 진 이유">
+  <div class="kick">大事な区別</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>LSTM が悪いのではなく、<em>条件が合わなかった</em></h2>
+  <p class="sub">この結論はこのデータとこの設定に限られます。原因が分かれば直せます。</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box out"><h3>① 学習範囲を超えた未来</h3><p>テスト区間の最大値を学習基準で正規化すると <b>1.29</b>。学習時に一度も見たことのない大きさです。</p></div>
+      <div class="box out"><h3>② tanh の天井</h3><p>隠れ状態が −1〜1 に閉じ込められ、上がり続けるトレンドを最後まで追えず、押さえつけられます。</p></div>
+      <div class="box out"><h3>③ データは132行</h3><p>約4,500個の重みを132個の事例で合わせています。暗記はしやすいが、汎化は難しい。</p></div>
+    </div>
+    <div class="hl">修正の方向 — <b>差分</b>（前の値との変化を当てる）や<b>対数変換</b>で傾向を先に取り除くと、順位が変わるかもしれません。実際に動かして確かめるのが今週の実習です。</div>
+    <div class="say"><span class="who w-fly">ショウジョウバエ研究員</span><span>まずベースラインを測る習慣が、今日の収穫だよ。複雑なモデルはベースラインを超えたときにだけ意味があるんだ。</span></div>
+  </div>
+  <div class="notes">1.29 = (テストの最大値 − 学習の最小値)/(学習の最大値 − 学習の最小値)、このリポジトリのデータで再計算。</div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-part="2" data-title="AI 판단 코너">
+  <div class="kick">AIの判定コーナー</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>AIが書いたLSTMの報告書、<em class="a">どこがおかしいか？</em></h2>
+  <p class="sub">以下は生成AIが出した結果だとしましょう。まず探してみて、答えを確認します。</p>
+  <div class="body">
+    <div class="box out" style="font-family:var(--mono);font-size:17px;padding:20px 24px">MinMaxScaler().fit_transform(全乗客数) → train_test_split(shuffle=True) → LSTM学習 → テストRMSE <b style="color:var(--red)">9.8</b>、「非常に優秀」</div>
+    <div class="grid g3">
+      <div class="box red"><h3>リーク ① 正規化</h3><p>テスト区間を含む全体で基準を合わせました。モデルが未来の最大値を知っています。</p></div>
+      <div class="box red"><h3>リーク ② 混ぜ合わせ</h3><p>順序を混ぜて分割したため、未来の月が学習に入りました。</p></div>
+      <div class="box amb"><h3>比較なし</h3><p>ベースライン（ナイーブ51.8、線形18.5）なしに「優秀」と言える根拠がありません。</p></div>
+    </div>
+    <div class="say"><span class="who w-doc">博士</span><span>最後の24か月を除いて、学習区間だけで正規化すると48.8前後になります。数字が良いほど、まず疑ってください。</span></div>
+  </div>
+  <div class="notes">学生に1分与えて探させます。10章の落とし穴が2つそのまま入っています。</div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-part="2" data-title="팀 대항전">
+  <div class="kick">チーム対抗戦</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>来月の乗客予測：<em>窓の線形回帰</em> vs <em class="a">LSTM</em></h2>
+  <div class="body">
+    <div class="grid g2">
+      <div class="box red" style="padding:20px 24px"><h3>検証チーム · ショウジョウバエ研究員の班</h3><p>「144か月ではデータが少ない。単純な窓の線形回帰の方が安定しているはずだよ。」</p><div class="stat" style="color:var(--red)">18.5</div></div>
+      <div class="box blue" style="padding:20px 24px"><h3>開発チーム · アバボットの班</h3><p>「LSTMは長い記憶があるから、必ず勝ちます！ディープラーニングですから！」</p><div class="stat" style="color:var(--blue)">48.8 <small>(GRU 25.2)</small></div></div>
+    </div>
+    <div class="hl"><b>博士の判定 — 検証チームの勝ち。</b>同じテスト区間で窓の線形回帰18.5、LSTM 48.8。ただしこの結論は、このデータと設定（正規化・エポック）に限られます。</div>
+    <div class="say"><span class="who w-robo">アバボット</span><span>LSTMが負けるとは思いませんでした…。でもニューラルネットワークは、そもそも何を学んでいるんですか？</span></div>
+  </div>
+  <div class="notes">アバボットの最後の言葉で、第3部（パーセプトロン）へ進みます。</div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-part="2" data-title="확인 퀴즈 2">
+  <div class="kick">確認クイズ · 30秒</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>LSTMが単純なRNNより<br>遠い過去を<em>よく覚えられる理由</em>は？</h2>
+  <div class="body">
+    <div class="qz hide">
+      <div class="opt"><span class="k">A</span>層が多いから</div>
+      <div class="opt ans"><span class="k">B</span>セル記憶をゲートで調整し、毎回上書きしないから</div>
+      <div class="opt"><span class="k">C</span>学習率が大きいから</div>
+      <div class="opt"><span class="k">D</span>データを混ぜて学習したから</div>
+    </div>
+    <button class="reveal">正解を見る</button>
+    <div class="warn">セル記憶は忘却ゲートを<b>掛けて</b>つながるので、fが1に近いと信号は長く生き残ります。</div>
+  </div>
+  <div class="notes">正解はB。</div>
+</section>
+
+<!-- ===================== PART 3 ===================== -->
+<section class="slide part" data-part="3" data-title="3부 표지">
+  <div class="blob"></div>
+  <div class="art"><svg viewBox="0 0 330 300" id="p3art" aria-hidden="true"></svg></div>
+  <div class="pno">PART 3</div>
+  <h1>ルールでは当てられない —<br>特徴を学ぶニューロン</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>マフィン vs プードル — ルール（rule base）はどこで崩れるか</div>
+    <div class="step"><span class="n">2</span>人と動物はルールではなく特徴で覚える</div>
+    <div class="step on"><span class="n">3</span>特徴を秤にかけるニューロン — パーセプトロンとその利点</div>
+  </div>
+  <div class="tag">人は「なぜプードルなのか」を言葉で説明できなくても、1秒で見分けます。</div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" target="_blank" rel="noopener">ショウジョウバエ特別編ホーム</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html" target="_blank" rel="noopener">特別編1 · ショウジョウバエの脳探検</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html" target="_blank" rel="noopener">特別編4 · ニューラリンクと動物の脳</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html" target="_blank" rel="noopener">見ることを学ぶ機械</a></div>
+  <div class="notes">参考: ahnboat.xyz「ディープラーニング A to Z · ショウジョウバエ特別編」1編（ショウジョウバエの脳探検 — ルール vs 学習、キノコ体、視覚経路）、4編（ニューラリンクと動物の脳 — 近づくと跳ぶ）。</div>
+</section>
+
+<!-- P3-1 -->
+<section class="slide" data-part="3" data-title="머핀 vs 푸들">
+  <div class="kick">問題ひとつ</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>マフィンでしょうか、<em class="a">プードル</em>でしょうか？— 3秒以内に</h2>
+  <p class="sub">茶色、丸い形、黒い点が3つ。外から書ける性質はほぼ同じです。（説明用に描き下ろした絵）</p>
+  <div class="body top">
+    <div class="dia"><svg viewBox="0 0 1150 330" id="mp-grid"></svg></div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <button class="reveal" id="mp-btn">正解を見る</button>
+      <div class="warn" style="flex:1">みなさんはほぼ全員当てました。でも<b>「どうして分かったのですか？」</b>をルールで書いてみろと言われると行き詰まります。これが今日の第3部の出発点です。</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s1" target="_blank" rel="noopener">見ることを学ぶ機械 · 犬だけを選んでください</a></div>
+  <div class="notes">インターネットで有名な「犬 vs マフィン」の写真パズルと同じ発想です。写真は使わず新たに描きました。まず手を挙げて当ててもらい、「どうやって分かったか一行で書いてみて」と頼みます。</div>
+</section>
+
+<!-- P3-2 -->
+<section class="slide" data-part="3" data-title="규칙으로 써 보기">
+  <div class="kick">ルールベース（Rule base）</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>ルールを1つ書くと、<em class="a">反例がひとつ</em>生まれる</h2>
+  <p class="sub">「どうやって分かったか」をif文で書いてみます。ルールを直すたびに、別の写真が間違えます。</p>
+  <div class="body">
+    <table class="tbl"><tr><th style="width:44%">書いたルール</th><th>崩れる写真</th></tr>
+      <tr><td><code>茶色 and 丸い and 黒い点3つ → プードル</code></td><td>ブルーベリーが3つ入ったマフィン</td></tr>
+      <tr><td><code>点が3つ逆三角形 → プードル</code></td><td>ブルーベリーが偶然逆三角形に並んだマフィン · 振り向いたプードル</td></tr>
+      <tr><td><code>目を閉じている（点1つ） → マフィン</code></td><td>居眠りしているプードル</td></tr>
+      <tr><td><code>毛がくるくるしていたら → プードル</code></td><td>「くるくる」をピクセルの数字でどう書くか？ · 表面が粗いマフィン</td></tr>
+      <tr><td><code>色が濃い茶色なら → マフィン</code></td><td>チョコ色のプードル · 白いプードル · 日陰で撮った写真</td></tr></table>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">ルールベースの長所</span>ルールが目に見えるので理解しやすく、当たる場合は確実です。</div>
+      <div class="box amb"><span class="lab">ルールベースの限界</span>世界のすべての場合を事前に知っている必要があります。照明・角度・品種が変わるたびに、ルールを書いた人が手で直さなければならず、ルールは果てしなく増えていきます。</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#rule" target="_blank" rel="noopener">特別編1 · ルール vs 学習</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-1_rulebase.html#s8" target="_blank" rel="noopener">ゼンマイ機械 · ルールの3つの限界</a></div>
+  <div class="notes">ショウジョウバエ特別編1の「ルール基盤（Rule base）」の箱と同じ結論：「ルールにない状況では手も足も出ない」。学生が書いたルールをいくつか受け取り、反例をすぐ探すと効果が大きいです。</div>
+</section>
+
+<!-- P3-3 -->
+<section class="slide" data-part="3" data-title="사람은 규칙으로 기억하지 않는다">
+  <div class="kick">問いを変える</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>人は<em>ルール</em>で見たり、味わったり、聞いたりしない</h2>
+  <p class="sub">私たちが毎日している見分けの中で、ルールに書ける物はほとんどありません。</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box" style="padding:20px 22px"><h3>👁 画像</h3><p>母の顔を、人混みの中で0.5秒で見つけます。</p><p class="note">「目の間の距離が何cmなら母」というルールを知っている人はいません。</p></div>
+      <div class="box" style="padding:20px 22px"><h3>👅 味</h3><p>ひと口で「うちのキムチの味」が分かります。</p><p class="note">塩分何%、酸度何というルールで覚えてはいません。</p></div>
+      <div class="box" style="padding:20px 22px"><h3>👂 音</h3><p>電話の第一声「もしもし」で友達が分かります。</p><p class="note">声の周波数のルールを覚えている人はいません。</p></div>
+    </div>
+    <div class="hl">代わりに私たちは、たくさんの経験から<b>特徴の組み合わせ</b>を身につけます — 毛の質感、目と鼻の配置、塩味と酸味の釣り合い、声の高低と震え。そして、その組み合わせに<b>どれだけ重みを置くか</b>を経験が決めます。</div>
+    <div class="term"><span class="lab">ポランニーのパラドックス</span><b>「私たちは言えること以上に知っている。」</b>（Polanyi, 1966）— 何千人の中から友達の顔をすぐ見つけますが、その方法をルールとして書くことはできません。ルールベースAIが突き当たった壁がここです。だから問いを変えます：<b>動物の脳はどうやって覚えるのか？</b></div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#map" target="_blank" rel="noopener">特別編1 · 感覚 → 神経 → 脳</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s1" target="_blank" rel="noopener">見ることを学ぶ機械 · 言葉で説明できない特徴</a></div>
+  <div class="notes">学生に問いかけます：昨日食べた料理の味を「ルール」で説明してみよう。説明できないのに、次に同じ味が分かる — それが学習です。</div>
+</section>
+
+<!-- P3-4 -->
+<section class="slide" data-part="3" data-title="동물의 기억 ① 냄새">
+  <div class="kick">動物はどう覚えるか ① · ショウジョウバエの匂い</div><span class="chip">🤖 AI · 解説</span>
+  <h2>匂いは<em>組み合わせ</em>で分けられ、記憶は<em class="a">最後のつながり</em>に残る</h2>
+  <p class="sub">ショウジョウバエは匂いの名前を覚えません。受容ニューロンの反応を組み合わせ特徴に広げ、結果を経験するとつながりの強さを変えます。</p>
+  <div class="body">
+    <div class="flow">
+      <div class="box"><span class="lab">触角 · 約50種</span><b>嗅覚受容ニューロン</b><p class="note">匂い分子ごとに点灯する種類と強さが違う → 生の入力</p></div><div class="arr">→</div>
+      <div class="box"><span class="lab">触角葉</span><b>糸球体にまとめる</b><p class="note">同じ種類同士をまとめ、強さを揃える → 前処理</p></div><div class="arr">→</div>
+      <div class="box"><span class="lab">キノコ体 · 約2,000個</span><b>カニオン細胞</b><p class="note">細胞ごとに糸球体をいくつか選んで受け取り、<b>自分だけの匂いの組み合わせ</b>に反応 → 特徴</p></div><div class="arr">→</div>
+      <div class="box amb"><span class="lab">出力ニューロン</span><b>近づくか、避けるか</b><p class="note">特徴をまとめて判定 → 出力</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">記憶はどこに？</span>砂糖を味わったり電気ショックを受けたりすると<b>ドーパミン</b>信号が来て、「カニオン細胞 → 出力ニューロン」のつながりの強さを変えます。ルールの文はどこにもなく、<b>つながりの強さ（重み）</b>こそが記憶です。</div>
+      <div class="box"><span class="lab">ニューラルネットワークに移すと</span>入力 → 広い特徴層 → 出力。特徴を多く広げておけば、最後の重みだけ直してもかなり難しい区別ができます（ショウジョウバエ特別編1の実験）。</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv3" target="_blank" rel="noopener">特別編1 · ③ キノコ体の回路</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#brain" target="_blank" rel="noopener">特別編1 · 3D脳</a></div>
+  <div class="notes">ショウジョウバエ特別編1：カニオン細胞へのつながりはほぼランダムに決まったまま変わらず、ドーパミンが最後のつながりだけを直す。機械学習のランダム特徴・極端学習機械と同じ発想です。ドーパミンが「結果 − 予想」を計算しているかはまだ研究中です。</div>
+</section>
+
+<!-- P3-5 -->
+<section class="slide" data-part="3" data-title="동물의 기억 ② 보기">
+  <div class="kick">動物はどう覚えるか ② · ショウジョウバエの目</div><span class="chip">🤖 AI · 解説</span>
+  <h2>見る経路は<em>層を通るほど</em>特徴が複雑になる</h2>
+  <p class="sub">ハエ叩きが近づくと、ショウジョウバエは一瞬で飛び上がります。その間に信号は層を通るたびに、より役立つ特徴へと変わっていきます。</p>
+  <div class="body">
+    <div class="dia"><svg viewBox="0 0 1150 230" id="eye-path"></svg></div>
+    <div class="grid g3">
+      <div class="box"><span class="lab">下層の特徴</span>明るさ、明るくなる・暗くなる — マフィンやプードルなら<b>縁と明暗</b></div>
+      <div class="box"><span class="lab">中間層の特徴</span>動きの向き — マフィンやプードルなら<b>毛のくるくる、パンのきめ</b></div>
+      <div class="box amb"><span class="lab">上層の特徴</span>「四方に広がる = 近づいてくる」 — マフィンやプードルなら<b>目・鼻の配置、カップの形</b></div>
+    </div>
+    <div class="note">畳み込みニューラルネットワーク（CNN）がまさにこの構造です：ピクセル → 縁 → 模様 → 部分 → 判定。ニューラリンク編のカラスの実験でも、連合野の一部のニューロンが「見た／見なかった」という判断に沿って動きました。</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv4" target="_blank" rel="noopener">特別編1 · ④ 視覚経路</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html#lv2" target="_blank" rel="noopener">特別編4 · ② カラスとYOLO</a></div>
+  <div class="notes">ショウジョウバエ特別編1 ④ 複数の層：複眼 → ラミナ（明るくなる・暗くなる）→ メデュラ・ロブラ（T4・T5、動きの向き）→ ロブラ LPLC2（四方に広がる動き = 近づいてくる）→ 巨大線維 → 跳躍。個眼は片側約800個（= ピクセル）。</div>
+</section>
+
+<!-- P3-6 -->
+<section class="slide" data-part="3" data-title="특징 추출">
+  <div class="kick">特徴抽出（Feature extraction）</div><span class="chip">🤖 AI · 解説</span>
+  <h2>生データ → <em>特徴</em> → 判定</h2>
+  <p class="sub">機械学習の半分は「何を見るか」、つまり特徴を決めることです。誰が特徴を作るかによって、3つの方式に分かれます。</p>
+  <div class="body">
+    <table class="tbl cmp"><tr><th></th><th>① ルールベース</th><th>② 人が抽出した特徴 + 学習</th><th>③ 特徴まで学習（ニューラルネットワーク）</th></tr>
+      <tr><td><b>特徴は誰が</b></td><td>人</td><td>人</td><td class="win">データから自分で</td></tr>
+      <tr><td><b>判定ルールは誰が</b></td><td>人（if文）</td><td class="win">学習（重み）</td><td class="win">学習（重み）</td></tr>
+      <tr><td><b>入力の姿</b></td><td>人が選んだ数字</td><td>人が測った数字</td><td class="win">ピクセル・音そのまま</td></tr>
+      <tr><td><b>今日の例</b></td><td>マフィン vs プードルのif文、移動平均（重み1/12固定）</td><td>窓12か月の回帰（直近12か月 = 特徴）、魚の「高さ/長さ」</td><td>CNNのマフィン vs プードル、LSTMの記憶</td></tr>
+      <tr><td><b>得意なところ</b></td><td>場合の数が少なく明確なとき</td><td>データが少なく特徴が分かっているとき</td><td>画像・音・文章のようにルールを書けないとき</td></tr>
+      <tr><td><b>代償</b></td><td>例外ごとに人が直す</td><td>特徴が悪いと終わり</td><td>正解ラベル · 計算がたくさん必要、説明が難しい</td></tr></table>
+    <div class="term"><span class="lab">用語</span><b>特徴（feature）</b> — 判定に使うために生の値から取り出した、役立つ数字。魚の「ずんぐりさ（高さ/長さ）」、時系列の「去年の同じ月の値」、写真の「縁」がすべて特徴です。</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#arch" target="_blank" rel="noopener">特別編1 · 実習（ショウジョウバエ学習器）</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-2_machine_learning.html" target="_blank" rel="noopener">目盛りを自分で合わせる秤</a></div>
+  <div class="notes">第1部の窓の回帰も、実は特徴抽出でした：144個の値から「直近12か月」という特徴12個を取り出したのです。そしてその特徴を秤にかけるのが次の章のニューロンです。</div>
+</section>
+
+<!-- P3-7 -->
+<section class="slide" data-part="3" data-title="퍼셉트론">
+  <div class="kick">パーセプトロン</div><span class="chip">🤖 AI · 解説</span>
+  <h2>特徴を<em>秤にかける</em>ニューロンひとつ</h2>
+  <p class="sub">ショウジョウバエの跳躍回路：前の層が抽出した特徴（大きくなる速さ · 暗さ · 横の動き）に重みを掛けて足し、閾値を超えると跳ぶ。</p>
+  <div class="body">
+    <div class="grid g32">
+      <div class="dia"><svg viewBox="0 0 700 300" id="perc"></svg></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula">出力 = 閾値（w·x + b）</div>
+        <div class="box"><span class="lab">入力 x = 特徴</span>生のピクセルではなく、前の層が抽出してくれた役立つ数字</div>
+        <div class="box"><span class="lab">重み w = 記憶</span>シナプスの強さ — 各特徴をどれだけ信頼するか。ルールの代わりに、この数字が変わります。</div>
+        <div class="box amb"><span class="lab">移動平均と比べると</span>移動平均は重みを1/12に<b>固定</b>、パーセプトロンは重みを<b>学ぶ</b>。</div>
+      </div>
+    </div>
+    <div class="note">Rosenblatt（1958）のパーセプトロン。ニューラリンク編① 「近づくと跳ぶ」。実際のショウジョウバエの回路はこれより複雑で、図は説明用のモデルです。</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html#lv1" target="_blank" rel="noopener">特別編4 · ① 近づくと跳ぶ</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv1" target="_blank" rel="noopener">特別編1 · ① 超簡単</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s2" target="_blank" rel="noopener">見ることを学ぶ機械 · パーセプトロン</a></div>
+  <div class="notes">数字の例（説明用）：重み 大きくなる 1.0 · 暗さ 0.4 · 横の動き −0.8、b = −0.7。正面から近づくハエ叩き（0.9, 0.8, 0.1）→ z = 0.44 > 0 → 跳ぶ。横を通り過ぎる鳥（0.3, 0.9, 0.9）→ z = −0.76 → 動かない。横の動きの重みを +0.8に変えると、鳥にも z = 0.68 → 誤警報。</div>
+</section>
+
+<!-- P3-8 -->
+<section class="slide" data-part="3" data-title="학습 규칙">
+  <div class="kick">学習ルール</div><span class="chip">🤖 AI · 解説</span>
+  <h2>重みは人が決めるのではなく — <em>間違えたときだけ</em>直す</h2>
+  <p class="sub">一匹ずつ見て、判定が間違った方向へ直線を少しずつ動かすことを繰り返します。ショウジョウバエのドーパミンのように、結果を経験するとつながりが変わります。</p>
+  <div class="body">
+    <div class="formula" style="font-size:27px">間違えたら（y·z ≤ 0）：&nbsp; w ← w + η·y·x、&nbsp; b ← b + η·y</div>
+    <div class="grid g2">
+      <table class="tbl"><tr><th>数式の断片</th><th>意味</th></tr><tr><td>y</td><td>正解の符号 — タイ +1、ワカサギ −1</td></tr><tr><td>x</td><td>特徴（長さ、重さ）の標準化された値</td></tr><tr><td>η</td><td>学習率 — 一度に動かす大きさ（0.1）</td></tr><tr><td>y·z ≤ 0</td><td>判定が間違った時だけ直す</td></tr></table>
+      <div class="box amb" style="padding:18px 22px"><span class="lab">数字で一回（13F）</span><p>w = (0, 0), b = 0 でタイ x = (1.2, 0.8)<br>z = 0 → 間違い → w = (0.12, 0.08), b = 0.1</p><p style="font-size:20px;font-weight:700;margin-top:8px">もう一度見ると z = 0.144 + 0.064 + 0.1 = <span style="color:var(--amb)">0.308 &gt; 0</span> → 正解</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">ルールベースなら</span>間違えるたびに<b>人が</b>if文を直します。</div>
+      <div class="box"><span class="lab">パーセプトロンなら</span>間違えるたびに<b>自分で</b>重みを少し動かします。ルールは重みの中に自然に生まれます。</div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv2" target="_blank" rel="noopener">特別編1 · ② 簡単（誤差で直す）</a></div>
+  <div class="notes">このルールが、第15週の勾配降下法のもっとも単純な形です。</div>
+</section>
+
+<!-- P3-9 -->
+<section class="slide" data-part="3" data-title="특징이 답을 바꾼다">
+  <div class="kick">実験 · 同じニューロン、違う特徴</div><span class="chip">🤖 AI · 予測</span>
+  <h2>ニューロンが同じでも、<em>特徴</em>が答えを変える</h2>
+  <p class="sub">Fish Market、特徴は長さ · 重さの2つ。学習率0.1、20周。上のルールをそのまま実装して動かした結果です。</p>
+  <div class="body top">
+    <div class="grid g2">
+      <div><div class="chart" data-chart="easy"></div><p class="note" style="margin:6px 0 0"><b style="color:var(--acc)">タイ vs ワカサギ 49匹 — 100%</b> · 長さ · 重さだけで、きれいに分かれます。</p></div>
+      <div><div class="chart" data-chart="hard"></div><p class="note" style="margin:6px 0 0"><b style="color:var(--amb)">スズキ vs ローチ 76匹 — 73.7%</b> · 全部スズキと答えたのと同じです。エポックを増やしても変わりません。</p></div>
+    </div>
+    <div class="hl">解決策は練習ではなく<b>特徴</b>でした。「ずんぐりさ = 高さ/長さ」という特徴を1つ加えると、ニューラルネットワークは 0.737 → <b>0.842</b>（13F、初めて見る魚を基準にした5分割交差検証）。</div>
+  </div>
+  <div class="notes">マフィン vs プードルも同じです。「茶色・丸い・点3つ」という特徴では、どのニューロンも見分けられません。毛の質感や目・鼻の配置のような特徴が必要です。パーセプトロンが当てずっぽうの水準なら、「特徴が足りない」というサインです。</div>
+</section>
+
+<!-- P3-10 -->
+<section class="slide" data-part="3" data-title="층이 특징을 만든다">
+  <div class="kick">層を積むと</div><span class="chip">🤖 AI · 解説</span>
+  <h2>ニューロンを重ねると、特徴を<em>自分で作る</em></h2>
+  <p class="sub">直線ひとつでは分けられないXORも、ニューロン2つで解けます。層をさらに積むと、ショウジョウバエの目のように特徴が層ごとに生まれます。</p>
+  <div class="body top">
+    <div class="grid g2">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="dia"><svg viewBox="0 0 520 250" id="xor"></svg></div>
+        <table class="tbl"><tr><th>モデル</th><th>XOR 正解率</th></tr><tr><td>パーセプトロン（直線ひとつ）</td><td class="lose">0.5</td></tr><tr><td>隠れ層4つのニューラルネットワーク</td><td class="win">1.0</td></tr></table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="box"><span class="lab">もう一度マフィン vs プードル</span>畳み込みニューラルネットワークは、人がルールを書かなくても、写真数千枚から層ごとに特徴を学びます。</div>
+        <div class="flow" style="gap:0"><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>1層</b><br>縁 · 明暗</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>2層</b><br>くるくる毛 · パンのきめ</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box out" style="padding:10px 12px;font-size:14.5px"><b>3層</b><br>目 · 鼻 · カップ</div><div class="arr" style="flex-basis:30px;font-size:22px">→</div><div class="box amb" style="padding:10px 12px;font-size:14.5px"><b>出力</b><br>プードル / マフィン</div></div>
+        <div class="warn">人が迷う写真はモデルも迷います。だからルールを増やす代わりに、<b>迷う例をもっと集めます</b>。</div>
+      </div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html#lv4" target="_blank" rel="noopener">特別編1 · ④ 複数の層</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s3" target="_blank" rel="noopener">見ることを学ぶ機械 · XOR</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s4" target="_blank" rel="noopener">誤差逆伝播法</a></div>
+  <div class="notes">パーセプトロン → 多層パーセプトロン（MLP）→ 畳み込み（CNN）。そしてニューロンに「記憶」をつけると、第2部のRNN・LSTMです。層ごとの特徴の名前は理解を助けるための単純化です。</div>
+</section>
+
+<!-- P3-10b -->
+<section class="slide" data-part="3" data-title="기계가 만든 특징">
+  <div class="kick">見ることを学ぶ機械 · 機械が自分で作った特徴</div><span class="chip">🤖 AI · 予測</span>
+  <h2>誰も「横線を探せ」と<em>教えていない</em></h2>
+  <p class="sub">8×8の手書き数字1,797枚、ピクセル64個だけを与え、隠れニューロン16個のニューラルネットワークを学習させた後、最初の層のニューロン8個の重みを描きました（再実行した値）。</p>
+  <div class="body top">
+    <div class="grid g32">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="dia"><svg viewBox="0 0 740 330" id="dg"></svg></div>
+        <p class="note" style="margin:0">水色 = 「ここにインクがあると点灯」、オレンジ = 「ここにインクがあると消灯」。各ニューロンが特定の線の位置や空白を探す小さな検出器になりました。</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tbl"><tr><th>モデル（テスト正解率）</th><th></th></tr><tr><td>ロジスティック回帰（層なし）</td><td>96.9%</td></tr><tr><td>隠れ層16</td><td>96.7%</td></tr><tr><td>隠れ層64 → 32</td><td class="win">97.6%</td></tr></table>
+        <div class="box amb"><span class="lab">差がほとんどない理由</span>きれいな8×8の数字は、ピクセルがすでによい特徴です。第1部と同じ教訓 — <b>小さなモデルで十分なら小さなモデルで</b>。</div>
+        <div class="box"><span class="lab">差が開くところ · 2012年</span>背景・照明がばらばらの本物の写真。AlexNet（写真約120万枚 + GPU）の誤り率 <b>15.3%</b>、2位は26.2%。</div>
+      </div>
+    </div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s5" target="_blank" rel="noopener">見ることを学ぶ機械 · 機械が作った特徴</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html#s7" target="_blank" rel="noopener">2012年</a></div>
+  <div class="notes">出典：「見ることを学ぶ機械」例3（scikit-learn load_digits、test_size 0.25、random_state 0）をこのリポジトリの環境で再実行し、同じ値（96.9 · 96.7 · 97.6）を確認。大きな写真のニューラルネットワークでは、前の層が線・縁、中間層が模様・部分、後ろの層が物体の一部に反応することが可視化研究で確認されている（Zeiler &amp; Fergus, 2014）。AlexNet: Krizhevsky, Sutskever &amp; Hinton（2012）。</div>
+</section>
+
+<!-- P3-11 -->
+<section class="slide" data-part="3" data-title="퍼셉트론의 이점">
+  <div class="kick">要点まとめ · パーセプトロンから始めると</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>ニューロンひとつで得られる<em>6つの利点</em></h2>
+  <p class="sub">より柔軟なルールベースより、大きなニューラルネットワークより安く、透明です。限界（直線一本）を知って使うのが最良の出発点です。</p>
+  <div class="body">
+    <div class="grid g3">
+      <div class="box"><h3>① ルールを書かなくてもよい</h3><p>例と正解を与えるだけで重みが自動で合います。例外が出ても、人が if 文を直す必要はありません。</p></div>
+      <div class="box"><h3>② 軽い</h3><p>掛けて、足して、閾値。重み数＝特徴数＋1。窓12か月なら<b>13個</b>（LSTMは約4,500個）。</p></div>
+      <div class="box"><h3>③ 読める</h3><p>重みがそのまま学んだルールです。「12か月前 0.534、先月 0.510」——別途説明を作る必要がありません。</p></div>
+      <div class="box"><h3>④ 停止が保証される</h3><p>直線で分けられるデータなら、有限回の修正の後に必ず止まります（Novikoff, 1962）。</p></div>
+      <div class="box"><h3>⑤ 特徴を診断する</h3><p>パーセプトロンが当てずっぽうレベルなら「この特徴では無理だ」というサイン。エポックではなく<b>特徴や層</b>を変えるべきときです。</p></div>
+      <div class="box amb"><h3>⑥ すべてのニューラルネットの部品</h3><p>多層ニューラルネットやCNNはパーセプトロンを積んだもの、LSTMのゲートもパーセプトロンの束です。一つ分かれば全部読めます。</p></div>
+    </div>
+    <div class="warn">代償は一つ——<b>与えられた特徴の上で直線（平面）一本</b>で分かれる問題だけを解けることです。特徴を自分で作るには層が、順序を覚えるにはLSTMのような構造が必要です。</div>
+  </div>
+  <div class="notes">今日の授業の核心の問い（「パーセプトロンで行うと、どんな利点があるか？」）への答え。①は マフィン vs プードルのルール失敗で、②③は第1部の結果で、④⑤は金魚の実験で、⑥は次の章で裏付けます。</div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-part="3" data-title="LSTM 안의 퍼셉트론">
+  <div class="kick">利点⑥ 詳しく</div><span class="chip">🤖 AI · 解説</span>
+  <h2>LSTMを開くと<em>パーセプトロン4束</em>がある</h2>
+  <p class="sub">ゲート一つ＝過去の記憶と今の入力を受け取り、重み付き和にシグモイドをかけたニューロン。閾値の代わりに0〜1のなめらかな値を出します。</p>
+  <div class="body">
+    <div class="grid g2">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="formula" style="font-size:22px">f = σ(W<sub>f</sub>·[h(t−1), x(t)] + b<sub>f</sub>) &nbsp;忘却</div>
+        <div class="formula" style="font-size:22px">i = σ(W<sub>i</sub>·[h(t−1), x(t)] + b<sub>i</sub>) &nbsp;入力</div>
+        <div class="formula" style="font-size:22px">o = σ(W<sub>o</sub>·[h(t−1), x(t)] + b<sub>o</sub>) &nbsp;出力</div>
+        <div class="formula" style="font-size:22px">g = tanh(W<sub>g</sub>·[h(t−1), x(t)] + b<sub>g</sub>) &nbsp;新しい内容</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tbl"><tr><th>モデル</th><th>構成</th><th>重み数</th></tr>
+          <tr><td>パーセプトロン · 窓12</td><td>ニューロン1個</td><td class="win">13</td></tr>
+          <tr><td>窓12か月の線形回帰</td><td>閾値のないニューロン1個</td><td class="win">13</td></tr>
+          <tr><td>LSTM(1, 32) + 出力</td><td>ゲート4種 × ニューロン32個</td><td class="lose">4,513</td></tr></table>
+        <div class="box amb"><span class="lab">だから第1部の勝者は</span>窓12か月の線形回帰＝閾値を取った<b>ニューロン一つ</b>。このデータでは、ニューロン一つがニューロン128個の束に勝ちました。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">σ（シグモイド）は閾値関数のなめらかな版。4,513 = 4×32×33 + 2×4×32（PyTorchはバイアスを2組持つ）+ 出力層33。</div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-part="3" data-title="언제 무엇을">
+  <div class="kick">比較のまとめ</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>小さく始めて、<em>詰まったときだけ</em>大きくする</h2>
+  <p class="sub">四つの方式を同じ問いで比べます。正解はデータが決めます。</p>
+  <div class="body">
+    <table class="tbl"><tr><th>質問</th><th>ルールベース · 移動平均</th><th>パーセプトロン · 窓付き線形回帰</th><th>多層ニューラルネット · CNN</th><th>LSTM · GRU</th></tr>
+      <tr><td>何を描くか</td><td>人が決めた境界</td><td>直線（平面）一本</td><td>曲線の境界</td><td>曲線 + 順序に沿った記憶</td></tr>
+      <tr><td>重み数（今日の例）</td><td>0（固定 1/12）</td><td class="win">13</td><td>数百〜数千</td><td>約4,500</td></tr>
+      <tr><td>ルールを読めるか</td><td class="win">そのまま読める</td><td class="win">すぐ読める</td><td>難しい</td><td>難しい</td></tr>
+      <tr><td>必要なデータ</td><td>なし（代わりに人の知識）</td><td class="win">少なくてよい</td><td>多く</td><td>多く（長い順序）</td></tr>
+      <tr><td>得意な仕事</td><td>ケースが少なく明確な仕事</td><td>基準線、直線で分かれる問題</td><td>XOR、マフィン vs プードル</td><td>長い依存性、文・音声</td></tr>
+      <tr><td>今日の航空旅客</td><td>74.3</td><td class="win">18.5</td><td>—</td><td>48.8 · 25.2</td></tr></table>
+    <div class="hl">作業の順序 — <b>① 基準線</b>（ナイーブ）→ <b>② ニューロン一つ</b>（窓付き線形回帰・パーセプトロン）→ <b>③ 詰まったら</b>特徴を足すか層・記憶を足す。レポートの最初の一枚はいつもこの比較表です。</div>
+  </div>
+  <div class="notes">今どきの長い順序はトランスフォーマーが多く担いますが、この順序（基準線 → 小さなモデル → 大きなモデル）はそのままです。</div>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-part="4" data-title="실습">
+  <div class="kick">実習 · LAB</div><span class="chip">🧪 ノートブックを実行</span>
+  <h2>同じテスト区間で、<em>小さなモデルから</em>回してみる</h2>
+  <p class="sub">14F・13Fページのコードを Colab の新規ノートに貼れば、GitHub からデータをすぐ読みます。</p>
+  <div class="body">
+    <div class="grid g4">
+      <div class="box"><div class="stat">1</div><b>基準線</b><p class="note">ナイーブ · 季節ナイーブ RMSE</p></div>
+      <div class="box"><div class="stat">2</div><b>窓回帰</b><p class="note">窓 1 · 12 · 13 を変えてみる、重みの棒グラフを描く</p></div>
+      <div class="box"><div class="stat">3</div><b>LSTM · GRU</b><p class="note">対数変換や差分を入れて再計測</p></div>
+      <div class="box amb"><div class="stat a">4</div><b>パーセプトロン</b><p class="note">易しいペア · 難しいペア、エポック1〜20</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="box out"><span class="lab">生成AIにこう頼む</span><span style="font-size:15.5px">「airline_passengers.csv で来月の旅客数を予測する LSTM コードを PyTorch で書いて。最後の24か月をテストとして残し、正規化の基準は学習区間だけで決め、ナイーブ・季節ナイーブと RMSE で比較して。」</span></div>
+      <div class="box amb"><span class="lab">AIのコードで人が確認すること</span>① shuffle で混ぜていないか &nbsp;② テスト区間の値で正規化していないか &nbsp;③ 基準線より本当に良いか &nbsp;④ パーセプトロンの得点を「多い方を当てる」と比べたか</div>
+    </div>
+    <div class="note">データ: https://raw.githubusercontent.com/adminmrobo/ml_project_lab/main/data/airline_passengers.csv · fish_market_full.csv</div>
+  </div>
+  <div class="notes">📋 成果物: 方法別テストRMSEの表1枚 + パーセプトロンの易しいペア/難しいペアの正解率と当てずっぽうの比較1行。</div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-part="4" data-title="다음으로">
+  <div class="kick">次へ</div><span class="chip p">🙋 人 · 判断</span>
+  <h2>外れた分だけ直す — その「どれくらい」を<em>勾配降下法</em>が決める</h2>
+  <p class="sub">パーセプトロンは間違えたときに η だけ動かしました。第15週では、誤差の傾きに沿ってどれだけ動かすかを決めます。</p>
+  <div class="body">
+    <div class="flow">
+      <div class="box out" style="padding:20px 22px"><h3>今日（14F）</h3><p>移動平均 · 窓回帰 · LSTM<br>ルール vs 特徴 · パーセプトロンと利点</p></div>
+      <div class="arr">→</div>
+      <div class="box dark" style="padding:20px 22px"><h3>次（15F）期末課題</h3><p>勾配降下法で魚の重さを当てる<br>学習率 × バッチ × エポックを3次元座標で</p></div>
+    </div>
+    <div class="box amb"><span class="lab">つながり</span>パーセプトロンの w ← w + η·y·x は、損失を減らす方向へ一歩動く勾配降下の最も単純な姿です。学習率 η が大きければ揺れ、小さければ遅い——第15週に直接描いてみます。</div>
+  </div>
+  <div class="notes">期末課題の案内: materials/w15_final_gd_assignment.md、開始コード notebooks/w15_final_gd_starter.ipynb。</div>
+</section>
+
+<!-- 45 -->
+<section class="slide" data-part="4" data-title="마무리">
+  <div class="kick">第14週のまとめ</div>
+  <h2>順序を守るテスト、基準線を超えるモデル、<br><em>ルールの代わりに特徴</em>を学ぶニューロン</h2>
+  <div class="body">
+    <div class="box out" style="font-size:17px;text-align:center">移動平均 → 最後の区間でテスト → 基準線 → 窓回帰 → LSTM · GRU → マフィン vs プードル → ルールの限界 → 動物の記憶 → 特徴抽出 → パーセプトロンと利点</div>
+    <div class="grid g3">
+      <div class="box"><h3>第1部 · 順序</h3><p>混ぜないこと、正規化も学習区間だけで。窓は周期（12）を含むべき。</p></div>
+      <div class="box"><h3>第2部 · 記憶</h3><p>LSTMは細胞の記憶と3つのゲートで長く覚える。それでも基準線を超えてこそ意味がある。</p></div>
+      <div class="box amb"><h3>第3部 · 特徴とニューロン</h3><p>人も動物もルールではなく特徴で覚える。パーセプトロンはその特徴を量る最小の単位。</p></div>
+    </div>
+    <div class="hl" style="text-align:center;font-family:var(--serif);font-size:22px">「複雑なモデルは、基準線を超えたときにだけ意味がある。」</div>
+  </div>
+  <div class="golinks"><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/" target="_blank" rel="noopener">ショウジョウバエ特別編ホーム</a><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/1_fruitfly_brain_deep_learning.html" target="_blank" rel="noopener">特別編 1</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/" target="_blank" rel="noopener">ニューラルリンクと動物の脳</a><a href="https://adminmrobo.github.io/neuralink_animal_brain_ai/4_neuralink_animal_brain_ai.html" target="_blank" rel="noopener">特別編 4 本編</a><a href="https://adminmrobo.github.io/ml_project_lab/floors/f14_lstm_sequence.html" target="_blank" rel="noopener">14Fページ</a><a href="https://adminmrobo.github.io/rulebase_to_agent/1-3_deep_learning.html" target="_blank" rel="noopener">見る方法を学ぶ機械</a></div>
+  <div class="notes">参考文献: Hyndman &amp; Athanasopoulos(2021) FPP3; Box &amp; Jenkins(1976); Hochreiter &amp; Schmidhuber(1997); Bengio 他(1994); Cho 他(2014); Rosenblatt(1958); Novikoff(1962); Minsky &amp; Papert(1969); Polanyi(1966); Rumelhart 他(1986); Krizhevsky 他(2012); Zeiler &amp; Fergus(2014); Dorkenwald 他(2024). 安相善, 「フローチャートの rule base が LLM 推論モデルになるまで」 第1編 第1〜3章. 株価: adminmrobo/fintech_data_analysis (AMZN).</div>
+</section>
+
+</main>
+<div id="nav"><button id="prev" aria-label="前へ">◀</button><button id="obtn">一覧 (O)</button><button id="nbtn">ノート (N)</button><button id="next" aria-label="次へ">▶</button></div>
+<div id="notes-panel"><b>発表者ノート</b> <span id="notes-body"></span></div>
+<div id="ov"></div>
+<script>window.__D={"series":[112.0,118.0,132.0,129.0,121.0,135.0,148.0,148.0,136.0,119.0,104.0,118.0,115.0,126.0,141.0,135.0,125.0,149.0,170.0,170.0,158.0,133.0,114.0,140.0,145.0,150.0,178.0,163.0,172.0,178.0,199.0,199.0,184.0,162.0,146.0,166.0,171.0,180.0,193.0,181.0,183.0,218.0,230.0,242.0,209.0,191.0,172.0,194.0,196.0,196.0,236.0,235.0,229.0,243.0,264.0,272.0,237.0,211.0,180.0,201.0,204.0,188.0,235.0,227.0,234.0,264.0,302.0,293.0,259.0,229.0,203.0,229.0,242.0,233.0,267.0,269.0,270.0,315.0,364.0,347.0,312.0,274.0,237.0,278.0,284.0,277.0,317.0,313.0,318.0,374.0,413.0,405.0,355.0,306.0,271.0,306.0,315.0,301.0,356.0,348.0,355.0,422.0,465.0,467.0,404.0,347.0,305.0,336.0,340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0,432.0],"naive":[337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0,417.0,391.0,419.0,461.0,472.0,535.0,622.0,606.0,508.0,461.0,390.0],"snaive":[340.0,318.0,362.0,348.0,363.0,435.0,491.0,505.0,404.0,359.0,310.0,337.0,360.0,342.0,406.0,396.0,420.0,472.0,548.0,559.0,463.0,407.0,362.0,405.0],"lin12":[372.8,344.4,381.9,375.8,410.3,472.9,533.8,555.9,460.6,402.1,338.6,374.7,398.3,390.0,419.7,414.3,477.6,508.4,609.5,602.0,526.8,436.8,412.2,414.0],"byL":{"1":51.7,"2":48.6,"3":47.5,"4":46.8,"5":46.1,"6":46.1,"7":44.8,"8":44.5,"9":38.7,"10":37.4,"11":23.4,"12":18.5,"13":18.8,"14":17.6,"15":17.6,"16":18.0,"17":18.0,"18":17.9,"19":17.3,"20":17.5,"21":17.4,"22":16.3,"23":16.0,"24":16.0},"easy":{"X":[[-0.163,-0.624],[-0.074,-0.476],[-0.055,-0.322],[0.192,-0.251],[0.192,-0.045],[0.261,0.017],[0.261,0.171],[0.29,-0.168],[0.29,0.017],[0.36,0.171],[0.389,0.094],[0.389,0.171],[0.438,0.171],[0.488,-0.322],[0.488,0.479],[0.488,0.479],[0.586,0.787],[0.586,0.787],[0.636,0.51],[0.636,0.633],[0.685,0.402],[0.685,0.741],[0.734,0.54],[0.784,0.725],[0.784,0.787],[0.784,0.864],[0.784,0.848],[0.882,0.83],[0.882,1.249],[0.981,1.71],[1.129,1.464],[1.129,1.572],[1.228,1.479],[1.376,1.633],[1.376,1.556],[-1.702,-1.348],[-1.633,-1.346],[-1.623,-1.347],[-1.584,-1.339],[-1.564,-1.338],[-1.554,-1.342],[-1.505,-1.338],[-1.505,-1.338],[-1.485,-1.338],[-1.465,-1.331],[-1.446,-1.327],[-1.386,-1.331],[-1.258,-1.308],[-1.189,-1.307]],"y":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"w":[0.08177158485061693,0.10868977114642522],"b":0.2},"hard":{"X":[[-1.489,-0.892],[-0.994,-0.8],[-0.921,-0.772],[-0.8,-0.743],[-0.776,-0.639],[-0.715,-1.019],[-0.679,-0.67],[-0.655,-0.639],[-0.534,-0.544],[-0.534,-0.56],[-0.473,-0.512],[-0.473,-0.575],[-0.473,-0.512],[-0.292,-0.483],[-0.365,-0.509],[-0.353,-0.385],[-0.147,-0.449],[-0.05,-0.1],[0.071,-0.157],[0.639,0.216],[-2.179,-1.0],[-1.538,-0.917],[-1.381,-0.892],[-1.235,-0.856],[-1.09,-0.797],[-1.018,-0.702],[-0.933,-0.772],[-0.897,-0.765],[-0.824,-0.75],[-0.776,-0.75],[-0.655,-0.67],[-0.655,-0.655],[-0.655,-0.623],[-0.619,-0.607],[-0.534,-0.639],[-0.534,-0.639],[-0.534,-0.607],[-0.534,-0.591],[-0.534,-0.67],[-0.473,-0.607],[-0.473,-0.544],[-0.449,-0.56],[-0.413,-0.544],[-0.353,-0.48],[-0.292,-0.306],[-0.292,-0.56],[-0.219,-0.423],[-0.171,-0.449],[-0.099,-0.395],[0.01,-0.328],[0.107,-0.069],[0.131,-0.195],[0.131,-0.179],[0.131,-0.227],[0.192,-0.227],[0.276,-0.069],[0.434,-0.005],[0.772,0.609],[0.978,0.742],[1.038,1.642],[1.22,1.151],[1.159,1.198],[1.28,1.198],[1.28,1.167],[1.522,1.832],[1.522,1.04],[1.522,1.578],[1.643,1.673],[1.643,1.832],[1.643,2.196],[1.643,1.578],[1.885,2.465],[2.006,2.148],[2.006,2.465],[2.067,2.148],[2.127,2.148]],"y":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"w":[-0.41781155817058113,0.4160651432503289],"b":0.30000000000000004},"amzn":{"d":["2017-11-01","2017-11-02","2017-11-03","2017-11-06","2017-11-07","2017-11-08","2017-11-09","2017-11-10","2017-11-13","2017-11-14","2017-11-15","2017-11-16","2017-11-17","2017-11-20","2017-11-21","2017-11-22","2017-11-24","2017-11-27","2017-11-28","2017-11-29","2017-11-30","2017-12-01","2017-12-04","2017-12-05","2017-12-06","2017-12-07","2017-12-08","2017-12-11","2017-12-12","2017-12-13","2017-12-14","2017-12-15","2017-12-18","2017-12-19","2017-12-20","2017-12-21","2017-12-22","2017-12-26","2017-12-27","2017-12-28","2017-12-29","2018-01-02","2018-01-03","2018-01-04","2018-01-05","2018-01-08","2018-01-09","2018-01-10","2018-01-11","2018-01-12","2018-01-16","2018-01-17","2018-01-18","2018-01-19","2018-01-22","2018-01-23","2018-01-24","2018-01-25","2018-01-26","2018-01-29","2018-01-30","2018-01-31","2018-02-01","2018-02-02","2018-02-05","2018-02-06","2018-02-07","2018-02-08","2018-02-09","2018-02-12","2018-02-13","2018-02-14","2018-02-15","2018-02-16","2018-02-20","2018-02-21","2018-02-22","2018-02-23","2018-02-26","2018-02-27","2018-02-28","2018-03-01","2018-03-02","2018-03-05","2018-03-06","2018-03-07","2018-03-08","2018-03-09","2018-03-12","2018-03-13","2018-03-14","2018-03-15","2018-03-16","2018-03-19","2018-03-20","2018-03-21","2018-03-22","2018-03-23","2018-03-26","2018-03-27","2018-03-28","2018-03-29","2018-04-02","2018-04-03","2018-04-04","2018-04-05","2018-04-06","2018-04-09","2018-04-10","2018-04-11","2018-04-12","2018-04-13","2018-04-16","2018-04-17","2018-04-18","2018-04-19","2018-04-20","2018-04-23","2018-04-24","2018-04-25","2018-04-26","2018-04-27","2018-04-30","2018-05-01","2018-05-02","2018-05-03","2018-05-04","2018-05-07","2018-05-08","2018-05-09","2018-05-10","2018-05-11","2018-05-14","2018-05-15","2018-05-16","2018-05-17","2018-05-18","2018-05-21","2018-05-22","2018-05-23","2018-05-24","2018-05-25","2018-05-29","2018-05-30","2018-05-31","2018-06-01","2018-06-04","2018-06-05","2018-06-06","2018-06-07","2018-06-08","2018-06-11","2018-06-12","2018-06-13","2018-06-14","2018-06-15","2018-06-18","2018-06-19","2018-06-20","2018-06-21","2018-06-22","2018-06-25","2018-06-26","2018-06-27","2018-06-28","2018-06-29","2018-07-02","2018-07-03","2018-07-05","2018-07-06","2018-07-09","2018-07-10","2018-07-11","2018-07-12","2018-07-13","2018-07-16","2018-07-17","2018-07-18","2018-07-19","2018-07-20","2018-07-23","2018-07-24","2018-07-25","2018-07-26","2018-07-27","2018-07-30","2018-07-31","2018-08-01","2018-08-02","2018-08-03","2018-08-06","2018-08-07","2018-08-08","2018-08-09","2018-08-10","2018-08-13","2018-08-14","2018-08-15","2018-08-16","2018-08-17","2018-08-20","2018-08-21","2018-08-22","2018-08-23","2018-08-24","2018-08-27","2018-08-28","2018-08-29","2018-08-30","2018-08-31","2018-09-04","2018-09-05","2018-09-06","2018-09-07","2018-09-10","2018-09-11","2018-09-12","2018-09-13","2018-09-14","2018-09-17","2018-09-18","2018-09-19","2018-09-20","2018-09-21","2018-09-24","2018-09-25","2018-09-26","2018-09-27","2018-09-28","2018-10-01","2018-10-02","2018-10-03","2018-10-04","2018-10-05","2018-10-08","2018-10-09","2018-10-10","2018-10-11","2018-10-12","2018-10-15","2018-10-16","2018-10-17","2018-10-18","2018-10-19","2018-10-22","2018-10-23","2018-10-24","2018-10-25","2018-10-26","2018-10-29","2018-10-30","2018-10-31","2018-11-01","2018-11-02","2018-11-05","2018-11-06","2018-11-07","2018-11-08","2018-11-09","2018-11-12","2018-11-13","2018-11-14","2018-11-15","2018-11-16","2018-11-19","2018-11-20","2018-11-21","2018-11-23","2018-11-26","2018-11-27","2018-11-28","2018-11-29","2018-11-30","2018-12-03","2018-12-04","2018-12-06","2018-12-07","2018-12-10","2018-12-11","2018-12-12","2018-12-13","2018-12-14","2018-12-17","2018-12-18","2018-12-19","2018-12-20","2018-12-21","2018-12-24","2018-12-26","2018-12-27","2018-12-28","2018-12-31","2019-01-02","2019-01-03","2019-01-04","2019-01-07","2019-01-08","2019-01-09","2019-01-10","2019-01-11","2019-01-14","2019-01-15","2019-01-16","2019-01-17","2019-01-18","2019-01-22","2019-01-23","2019-01-24","2019-01-25","2019-01-28","2019-01-29","2019-01-30","2019-01-31","2019-02-01","2019-02-04","2019-02-05","2019-02-06","2019-02-07","2019-02-08","2019-02-11","2019-02-12","2019-02-13","2019-02-14","2019-02-15","2019-02-19","2019-02-20","2019-02-21","2019-02-22","2019-02-25","2019-02-26","2019-02-27","2019-02-28","2019-03-01","2019-03-04","2019-03-05","2019-03-06","2019-03-07","2019-03-08","2019-03-11","2019-03-12","2019-03-13","2019-03-14","2019-03-15","2019-03-18","2019-03-19","2019-03-20","2019-03-21","2019-03-22","2019-03-25","2019-03-26","2019-03-27","2019-03-28","2019-03-29","2019-04-01","2019-04-02","2019-04-03","2019-04-04","2019-04-05","2019-04-08","2019-04-09","2019-04-10","2019-04-11","2019-04-12","2019-04-15","2019-04-16","2019-04-17","2019-04-18","2019-04-22","2019-04-23","2019-04-24","2019-04-25","2019-04-26","2019-04-29","2019-04-30","2019-05-01","2019-05-02","2019-05-03","2019-05-06","2019-05-07","2019-05-08","2019-05-09","2019-05-10","2019-05-13","2019-05-14"],"p":[1103.7,1094.2,1111.6,1120.7,1123.2,1132.9,1129.1,1125.3,1129.2,1136.8,1126.7,1137.3,1129.9,1126.3,1139.5,1156.2,1186.0,1195.8,1193.6,1161.3,1176.8,1162.3,1133.9,1141.6,1152.3,1159.8,1162.0,1168.9,1165.1,1164.1,1174.3,1179.1,1190.6,1187.4,1177.6,1174.8,1168.4,1176.8,1182.3,1186.1,1169.5,1189.0,1204.2,1209.6,1229.1,1246.9,1252.7,1254.3,1276.7,1305.2,1304.9,1295.0,1293.3,1294.6,1327.3,1362.5,1357.5,1377.9,1402.1,1417.7,1437.8,1450.9,1390.0,1429.9,1390.0,1442.8,1416.8,1350.5,1339.6,1386.2,1414.5,1451.1,1461.8,1448.7,1468.3,1482.9,1485.3,1500.0,1521.9,1512.0,1512.4,1493.4,1500.2,1523.6,1537.6,1545.0,1551.9,1578.9,1598.4,1588.2,1591.0,1582.3,1571.7,1544.9,1586.5,1581.9,1544.9,1495.6,1555.9,1497.1,1431.4,1447.3,1372.0,1392.1,1410.6,1451.8,1405.2,1406.1,1436.2,1427.1,1448.5,1430.8,1441.5,1503.8,1527.8,1556.9,1527.5,1517.9,1460.1,1460.2,1518.0,1572.6,1566.1,1582.3,1569.7,1572.1,1580.9,1600.1,1592.4,1608.0,1609.1,1602.9,1601.5,1576.1,1587.3,1581.8,1574.4,1585.5,1581.4,1601.9,1603.1,1610.2,1612.9,1624.9,1629.6,1641.5,1665.3,1696.3,1695.8,1689.3,1684.0,1689.1,1698.8,1704.9,1723.9,1716.0,1723.8,1734.8,1750.1,1730.2,1715.7,1663.2,1691.1,1660.5,1701.4,1699.8,1713.8,1694.0,1699.7,1710.6,1739.0,1743.1,1755.0,1796.6,1813.0,1822.5,1843.9,1842.9,1813.0,1813.7,1802.0,1829.2,1863.6,1808.0,1817.3,1779.2,1777.4,1797.2,1834.3,1823.3,1847.8,1862.5,1886.5,1898.5,1886.3,1896.2,1919.7,1882.6,1886.5,1882.2,1876.7,1883.4,1904.9,1902.9,1905.4,1927.7,1932.8,1998.1,2002.4,2012.7,2039.5,1994.8,1958.3,1952.1,1939.0,1987.2,1990.0,1989.9,1970.2,1908.0,1941.1,1926.4,1944.3,1915.0,1934.4,1974.6,1974.8,2013.0,2003.0,2004.4,1971.3,1952.8,1909.4,1889.7,1864.4,1870.3,1755.2,1719.4,1788.6,1760.9,1820.0,1831.7,1770.7,1764.0,1789.3,1768.7,1664.2,1782.2,1642.8,1538.9,1530.4,1598.0,1665.5,1665.5,1627.8,1642.8,1755.5,1754.9,1712.4,1636.8,1631.2,1599.0,1619.4,1593.4,1512.3,1495.5,1516.7,1502.1,1581.3,1581.4,1677.8,1673.6,1690.2,1772.4,1668.4,1699.2,1629.1,1641.0,1643.2,1663.5,1658.4,1591.9,1520.9,1551.5,1495.1,1460.8,1377.4,1344.0,1470.9,1461.6,1478.0,1502.0,1539.1,1500.3,1575.4,1629.5,1656.6,1659.4,1656.2,1640.6,1617.2,1674.6,1683.8,1693.2,1696.2,1632.2,1640.0,1654.9,1670.6,1637.9,1593.9,1670.4,1718.7,1626.2,1633.3,1658.8,1640.3,1614.4,1588.2,1591.0,1638.0,1640.0,1622.7,1607.9,1627.6,1622.1,1619.4,1631.6,1633.0,1636.4,1641.1,1639.8,1671.7,1696.2,1692.4,1668.9,1625.9,1620.8,1670.6,1673.1,1690.8,1686.2,1712.4,1742.2,1761.8,1797.3,1819.3,1764.8,1774.3,1783.8,1765.7,1773.4,1780.8,1814.2,1814.0,1820.7,1818.9,1837.3,1849.9,1835.8,1847.3,1844.1,1843.1,1844.9,1863.0,1864.8,1861.7,1887.3,1923.8,1901.8,1902.2,1950.6,1938.4,1926.5,1911.5,1900.8,1962.5,1950.6,1921.0,1917.8,1899.9,1890.0,1822.7,1840.1],"m20":[1011.9,1017.6,1023.7,1030.1,1036.9,1043.8,1050.2,1056.4,1062.5,1068.9,1075.4,1082.9,1090.3,1098.3,1106.4,1115.6,1126.3,1131.0,1135.2,1138.0,1141.6,1145.0,1146.1,1147.2,1148.6,1150.0,1151.6,1153.8,1155.6,1157.0,1159.3,1161.4,1164.5,1167.5,1169.4,1170.4,1169.5,1168.5,1168.0,1169.2,1168.8,1170.2,1173.7,1177.1,1180.9,1185.3,1189.8,1194.1,1199.7,1206.7,1213.3,1219.0,1224.2,1229.5,1237.0,1246.4,1255.9,1265.9,1276.9,1288.5,1301.9,1315.0,1324.3,1335.3,1343.4,1353.2,1361.4,1366.2,1369.3,1373.4,1378.9,1386.7,1395.1,1402.8,1409.8,1415.9,1422.2,1428.3,1434.3,1439.1,1442.8,1444.9,1450.4,1455.1,1462.5,1467.6,1474.4,1485.8,1498.7,1508.8,1517.6,1524.2,1529.7,1534.5,1540.4,1545.4,1548.3,1548.1,1549.8,1549.1,1545.0,1542.7,1536.3,1529.7,1523.4,1518.7,1511.4,1502.7,1494.6,1486.6,1479.4,1471.9,1465.4,1463.3,1460.4,1459.1,1458.3,1459.4,1454.6,1452.7,1457.1,1463.3,1473.0,1482.5,1490.5,1496.5,1505.3,1515.0,1522.8,1531.9,1539.9,1548.5,1556.5,1560.1,1563.1,1564.3,1566.7,1570.0,1576.1,1583.2,1587.5,1589.3,1591.7,1593.8,1596.8,1600.3,1604.5,1609.3,1614.5,1618.5,1622.3,1626.6,1631.4,1637.9,1644.7,1651.4,1658.9,1666.4,1674.8,1681.2,1686.8,1689.5,1693.4,1695.2,1698.8,1701.7,1704.1,1704.0,1704.2,1705.3,1708.0,1710.7,1713.5,1718.1,1722.6,1727.9,1733.9,1739.3,1742.5,1746.6,1750.9,1759.2,1767.9,1775.2,1781.0,1785.0,1788.2,1793.4,1800.1,1805.7,1811.2,1817.1,1823.7,1828.8,1832.5,1836.1,1839.9,1841.9,1845.6,1849.0,1852.8,1855.5,1857.5,1862.3,1866.7,1874.1,1881.9,1891.9,1900.3,1909.8,1919.4,1926.0,1929.6,1932.3,1934.9,1939.4,1943.0,1948.3,1952.5,1953.8,1957.0,1959.2,1961.1,1961.7,1963.2,1965.5,1967.6,1968.4,1968.4,1968.0,1964.6,1962.5,1960.0,1956.9,1953.2,1947.3,1935.6,1922.1,1913.0,1905.6,1899.6,1894.9,1886.2,1878.6,1871.4,1861.1,1845.6,1834.0,1816.0,1792.7,1770.7,1752.9,1740.8,1729.5,1717.7,1706.3,1706.4,1708.1,1704.3,1698.1,1688.7,1677.0,1669.5,1660.9,1647.1,1633.4,1626.1,1612.1,1609.0,1611.1,1618.5,1622.2,1623.5,1628.8,1630.9,1633.7,1627.4,1621.7,1618.2,1619.5,1620.9,1620.5,1615.6,1613.5,1612.7,1610.9,1604.0,1596.1,1590.5,1584.5,1574.6,1566.0,1558.4,1544.8,1540.2,1536.7,1538.1,1539.0,1539.6,1538.5,1536.4,1540.6,1548.7,1555.8,1565.8,1574.4,1587.5,1603.1,1613.1,1621.9,1627.7,1636.1,1645.1,1651.4,1654.3,1655.7,1654.9,1652.7,1649.3,1646.8,1647.8,1646.1,1643.0,1638.8,1635.4,1634.8,1633.8,1632.6,1630.8,1630.7,1633.1,1631.5,1629.2,1632.7,1635.6,1636.1,1635.4,1635.7,1639.9,1644.0,1646.6,1648.9,1653.4,1660.1,1666.8,1675.6,1685.6,1692.2,1699.3,1706.7,1712.9,1719.6,1725.0,1730.9,1737.0,1744.6,1754.2,1765.1,1774.0,1782.2,1790.0,1797.9,1804.4,1809.6,1814.6,1818.0,1820.1,1826.2,1833.7,1839.6,1846.4,1855.3,1863.2,1868.8,1873.7,1877.7,1884.9,1890.5,1894.1,1898.2,1900.8,1903.1,1902.1,1901.8],"m60":[981.6,983.4,986.0,988.6,990.9,993.4,995.9,998.7,1001.5,1004.6,1007.2,1010.2,1013.2,1016.2,1019.4,1022.8,1026.4,1030.0,1033.6,1036.9,1040.3,1043.4,1046.2,1048.9,1051.7,1054.4,1057.2,1060.3,1063.5,1066.7,1070.0,1073.6,1077.5,1081.7,1085.7,1089.4,1092.9,1096.5,1100.2,1104.0,1107.4,1110.9,1114.5,1118.1,1122.2,1126.4,1130.6,1134.8,1139.3,1144.2,1149.3,1154.5,1159.6,1165.1,1171.0,1177.5,1183.9,1188.5,1193.3,1198.6,1204.1,1210.1,1214.7,1219.9,1224.3,1229.5,1234.3,1238.0,1241.5,1245.7,1250.5,1255.7,1261.2,1266.6,1272.1,1277.5,1282.5,1287.6,1293.1,1298.9,1304.5,1310.0,1316.1,1322.5,1328.9,1335.3,1341.8,1348.7,1355.9,1363.0,1369.9,1376.6,1383.0,1388.9,1395.8,1402.5,1408.8,1414.1,1420.4,1425.5,1429.9,1434.2,1437.0,1440.1,1443.1,1446.5,1449.0,1451.6,1454.2,1456.3,1458.6,1460.9,1463.4,1466.9,1470.2,1473.4,1476.3,1478.6,1479.6,1480.3,1481.6,1483.7,1486.6,1489.1,1492.1,1494.3,1497.0,1501.2,1505.4,1509.1,1512.3,1514.9,1517.2,1519.3,1521.3,1522.9,1524.4,1525.8,1526.8,1528.3,1529.8,1531.8,1533.7,1535.4,1536.9,1538.5,1540.4,1542.3,1544.0,1545.7,1547.2,1549.0,1551.1,1553.8,1556.1,1558.3,1561.3,1565.3,1568.5,1572.4,1577.1,1580.7,1586.0,1590.5,1595.4,1599.5,1604.6,1609.4,1613.8,1618.5,1623.4,1628.6,1633.8,1638.7,1643.5,1647.9,1653.2,1658.6,1664.5,1670.3,1675.1,1679.4,1684.3,1688.1,1692.2,1695.7,1698.9,1702.2,1706.2,1709.8,1713.8,1718.1,1722.9,1728.3,1733.2,1738.5,1744.2,1749.2,1754.3,1759.0,1763.5,1768.1,1772.9,1777.6,1782.2,1786.9,1791.4,1796.4,1801.5,1806.9,1812.8,1817.9,1822.3,1826.4,1830.0,1834.5,1838.9,1843.2,1846.9,1849.8,1853.6,1858.0,1862.2,1866.4,1870.3,1874.9,1879.2,1884.5,1889.6,1894.5,1898.4,1901.9,1904.4,1906.0,1906.8,1907.6,1906.2,1904.1,1903.7,1902.8,1903.1,1903.2,1901.6,1900.9,1900.4,1900.2,1898.4,1898.1,1894.9,1890.2,1884.9,1880.5,1876.8,1872.9,1868.6,1864.4,1861.6,1859.5,1856.6,1852.5,1848.4,1843.7,1838.9,1833.8,1827.2,1820.0,1813.1,1804.8,1797.8,1790.6,1784.6,1779.2,1774.8,1771.8,1767.3,1762.5,1756.4,1750.6,1745.2,1741.1,1736.4,1730.8,1723.8,1717.7,1710.4,1701.8,1691.9,1680.7,1671.8,1662.8,1654.6,1647.1,1640.9,1634.4,1629.6,1625.6,1623.9,1622.9,1620.7,1618.7,1615.3,1612.7,1611.3,1610.1,1608.5,1606.3,1605.9,1603.7,1604.2,1605.8,1606.9,1608.1,1609.0,1608.3,1608.4,1608.7,1606.8,1604.4,1602.4,1601.6,1601.7,1602.4,1602.5,1602.7,1604.6,1606.7,1608.4,1610.6,1611.5,1612.4,1611.8,1611.2,1610.9,1609.6,1610.0,1609.5,1609.5,1609.1,1609.6,1609.7,1610.3,1611.9,1615.0,1618.2,1622.7,1628.3,1635.6,1642.7,1647.7,1653.1,1657.9,1662.4,1666.4,1671.7,1675.6,1678.8,1681.5,1684.5,1687.7,1691.0,1694.8,1697.6,1700.3,1702.8,1705.6,1709.5,1713.2,1717.0,1721.3,1725.7,1730.8,1735.5,1739.1,1744.1,1748.8,1752.8,1758.2,1763.8,1769.3,1774.8,1779.1,1783.3,1786.6,1790.5]},"ma12":[null,null,null,null,null,null,126.7,126.9,127.6,128.3,128.8,129.2,130.3,132.2,134.0,135.8,137.0,137.8,139.7,142.2,144.2,147.2,149.6,153.5,155.9,158.3,160.8,162.9,165.3,168.0,170.2,172.3,174.8,176.1,177.6,178.5,181.8,184.4,188.0,190.1,192.5,194.7,197.0,199.1,200.4,204.0,208.5,212.3,214.4,217.2,219.8,222.1,223.8,224.4,225.0,225.7,225.0,224.9,224.2,224.7,226.4,229.6,231.3,233.2,234.7,236.6,238.9,242.1,245.8,248.5,252.0,255.0,259.2,264.4,268.9,273.3,277.1,279.9,284.0,287.5,291.2,295.3,299.0,303.0,307.9,312.0,316.8,320.4,323.1,325.9,328.2,330.8,332.8,336.1,339.0,342.1,346.1,350.4,355.6,359.7,363.1,365.9,368.4,370.5,371.9,372.4,372.4,373.1,374.2,376.3,379.5,379.5,380.5,380.9,381.0,382.7,384.7,388.3,392.3,397.1,400.2,404.9,409.4,414.3,418.3,422.7,428.3,433.1,437.2,438.2,443.7,448.0,453.2,459.4,463.3,467.1,471.6,473.9,476.2,null,null,null,null,null],"coef":[0.534,0.369,-0.279,0.299,-0.36,0.275,-0.279,0.323,-0.294,0.226,-0.297,0.51],"dg":{"filters":[[-0.0,0.63,0.31,0.46,0.88,0.55,0.9,0.08,-0.7,0.88,0.57,0.42,1.0,0.35,0.66,0.4,-0.5,-0.47,-0.92,-0.88,0.56,-0.35,-0.11,-0.18,-0.0,-0.62,-0.88,-0.45,0.84,-0.11,-0.89,-0.46,0.0,-0.5,-0.26,0.75,0.57,0.09,-0.15,-0.0,-0.04,-0.39,-0.38,0.1,-0.14,0.12,0.29,0.21,0.68,-0.27,0.14,0.29,0.36,0.43,0.66,-0.34,0.61,0.99,0.68,0.2,0.02,0.55,0.45,0.14],[-0.0,0.42,-0.04,-0.43,-0.45,-0.34,-0.94,-0.26,-0.16,0.13,-0.32,0.52,0.57,0.47,0.67,-0.57,0.01,0.49,0.02,-0.62,-0.85,-0.43,0.07,0.33,0.0,0.55,-1.0,0.13,0.47,-0.74,-0.28,-0.04,0.0,-0.25,-0.93,-0.77,0.44,-0.16,-0.36,-0.0,-0.0,-0.72,-0.74,-0.59,-0.86,0.53,-0.2,0.01,0.0,-0.67,0.05,-0.37,0.07,-0.15,0.52,-0.6,0.0,-0.79,-0.66,-0.53,-0.01,-0.61,-0.29,0.57],[0.0,-0.27,-0.1,-0.3,0.07,-0.57,-0.21,0.35,0.92,-0.38,0.49,0.33,0.24,0.68,-0.06,0.21,0.8,-0.18,0.37,-0.19,-0.51,0.59,0.4,0.35,-0.0,0.18,0.52,0.35,-0.83,0.22,0.55,-0.32,0.0,0.38,0.59,0.39,-0.06,0.25,0.21,0.0,0.5,0.54,1.0,0.94,0.34,0.26,-0.18,-0.4,-0.46,-0.15,0.56,-0.4,-0.48,-0.25,-0.59,-0.5,-0.58,0.08,-0.15,-0.07,-0.28,-0.59,-0.49,-0.63],[0.0,-0.08,-0.17,-0.04,0.01,0.01,-0.29,0.4,0.35,0.24,-0.07,-0.37,0.21,-0.1,-0.24,0.31,0.27,0.19,-0.14,0.23,0.73,0.61,0.71,0.45,0.0,-0.12,0.41,0.29,0.51,0.41,1.0,0.1,0.0,-0.42,0.37,0.2,0.6,0.44,0.35,-0.0,0.28,0.88,-0.15,0.45,0.35,-0.09,-0.03,-0.91,-0.35,0.72,-0.21,-0.06,-0.35,-0.53,-0.15,0.51,-0.37,-0.21,-0.37,-0.49,-0.18,-0.43,-0.71,-0.51],[-0.0,0.16,0.2,0.1,0.22,0.47,1.0,0.17,0.21,0.04,0.26,-0.07,-0.23,0.1,0.31,0.32,0.12,0.47,0.05,0.51,-0.12,0.5,-0.68,0.3,-0.0,0.65,0.71,0.6,0.29,0.27,0.39,0.04,0.0,-0.31,0.23,-0.02,-0.21,0.34,0.84,-0.0,0.12,-0.2,-0.28,-0.7,0.19,0.48,-0.21,-0.6,-0.67,0.2,-0.19,-0.47,0.09,-0.47,-0.07,0.48,-0.37,-0.25,0.07,0.11,-0.16,-0.07,-0.29,-0.42],[-0.0,0.23,0.05,-0.83,-0.81,-0.4,-0.0,-0.0,-0.1,0.89,0.54,0.13,-0.49,-0.36,0.06,0.0,-0.0,0.48,-0.67,-0.97,-0.05,-0.47,0.0,0.0,-0.0,-0.18,0.79,-0.46,-0.71,-0.48,-0.0,-0.0,0.0,-0.51,-0.41,0.67,0.19,-0.15,-0.72,-0.0,-0.0,0.53,-0.04,-0.28,0.54,0.58,0.76,-0.7,-0.0,-0.79,0.27,-1.0,-0.88,0.25,-0.12,-0.31,-0.0,-0.09,-0.86,0.46,-0.44,0.45,0.71,-0.07],[0.0,0.38,0.36,-0.46,0.08,0.83,0.29,0.09,0.09,-0.74,-0.32,0.12,-0.43,-0.04,-0.02,-0.21,-0.15,0.4,-0.06,0.26,-0.14,-0.88,-0.78,-0.02,0.0,0.45,0.26,0.59,0.78,-0.77,-1.0,0.39,0.0,0.16,0.69,0.5,0.36,0.23,-0.34,0.0,0.16,-0.45,-0.15,-0.03,0.38,0.79,0.32,-0.88,-0.35,-0.43,0.02,-0.45,0.01,0.66,0.14,-0.25,-0.62,0.33,0.02,0.22,0.31,0.36,-0.39,-0.04],[-0.0,-0.83,-0.06,0.05,-0.07,-0.26,-0.14,0.04,0.58,-0.21,0.1,-0.06,-0.45,0.25,0.02,-0.16,0.48,0.32,0.41,0.49,0.32,0.4,0.1,-0.17,-0.0,0.2,0.27,0.69,0.23,0.41,0.13,0.18,0.0,-0.85,0.01,0.6,-0.32,-0.13,-0.68,-0.0,0.0,-0.48,-0.29,-0.34,-0.08,-0.07,-0.38,-0.74,-0.23,0.38,-0.09,-0.52,-0.27,-0.01,-0.11,1.0,-0.19,-0.55,-0.11,0.31,0.23,0.17,0.07,-0.22]],"digits":[[[0.0,0.0,5.0,13.0,9.0,1.0,0.0,0.0],[0.0,0.0,13.0,15.0,10.0,15.0,5.0,0.0],[0.0,3.0,15.0,2.0,0.0,11.0,8.0,0.0],[0.0,4.0,12.0,0.0,0.0,8.0,8.0,0.0],[0.0,5.0,8.0,0.0,0.0,9.0,8.0,0.0],[0.0,4.0,11.0,0.0,1.0,12.0,7.0,0.0],[0.0,2.0,14.0,5.0,10.0,12.0,0.0,0.0],[0.0,0.0,6.0,13.0,10.0,0.0,0.0,0.0]],[[0.0,0.0,0.0,12.0,13.0,5.0,0.0,0.0],[0.0,0.0,0.0,11.0,16.0,9.0,0.0,0.0],[0.0,0.0,3.0,15.0,16.0,6.0,0.0,0.0],[0.0,7.0,15.0,16.0,16.0,2.0,0.0,0.0],[0.0,0.0,1.0,16.0,16.0,3.0,0.0,0.0],[0.0,0.0,1.0,16.0,16.0,6.0,0.0,0.0],[0.0,0.0,1.0,16.0,16.0,6.0,0.0,0.0],[0.0,0.0,0.0,11.0,16.0,10.0,0.0,0.0]],[[0.0,0.0,0.0,4.0,15.0,12.0,0.0,0.0],[0.0,0.0,3.0,16.0,15.0,14.0,0.0,0.0],[0.0,0.0,8.0,13.0,8.0,16.0,0.0,0.0],[0.0,0.0,1.0,6.0,15.0,11.0,0.0,0.0],[0.0,1.0,8.0,13.0,15.0,1.0,0.0,0.0],[0.0,9.0,16.0,16.0,5.0,0.0,0.0,0.0],[0.0,3.0,13.0,16.0,16.0,11.0,5.0,0.0],[0.0,0.0,0.0,3.0,11.0,16.0,9.0,0.0]],[[0.0,0.0,7.0,15.0,13.0,1.0,0.0,0.0],[0.0,8.0,13.0,6.0,15.0,4.0,0.0,0.0],[0.0,2.0,1.0,13.0,13.0,0.0,0.0,0.0],[0.0,0.0,2.0,15.0,11.0,1.0,0.0,0.0],[0.0,0.0,0.0,1.0,12.0,12.0,1.0,0.0],[0.0,0.0,0.0,0.0,1.0,10.0,8.0,0.0],[0.0,0.0,8.0,4.0,5.0,14.0,9.0,0.0],[0.0,0.0,7.0,13.0,13.0,9.0,0.0,0.0]],[[0.0,0.0,12.0,10.0,0.0,0.0,0.0,0.0],[0.0,0.0,14.0,16.0,16.0,14.0,0.0,0.0],[0.0,0.0,13.0,16.0,15.0,10.0,1.0,0.0],[0.0,0.0,11.0,16.0,16.0,7.0,0.0,0.0],[0.0,0.0,0.0,4.0,7.0,16.0,7.0,0.0],[0.0,0.0,0.0,0.0,4.0,16.0,9.0,0.0],[0.0,0.0,5.0,4.0,12.0,16.0,4.0,0.0],[0.0,0.0,9.0,16.0,16.0,10.0,0.0,0.0]],[[0.0,0.0,7.0,8.0,13.0,16.0,15.0,1.0],[0.0,0.0,7.0,7.0,4.0,11.0,12.0,0.0],[0.0,0.0,0.0,0.0,8.0,13.0,1.0,0.0],[0.0,4.0,8.0,8.0,15.0,15.0,6.0,0.0],[0.0,2.0,11.0,15.0,15.0,4.0,0.0,0.0],[0.0,0.0,0.0,16.0,5.0,0.0,0.0,0.0],[0.0,0.0,9.0,15.0,1.0,0.0,0.0,0.0],[0.0,0.0,13.0,5.0,0.0,0.0,0.0,0.0]]]}};</script>
+<script>
+(function(){
+var D=window.__D,$=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+var C={acc:'#0b7a86',accd:'#075862',accs:'#e6f2f3',amb:'#a35c00',ambb:'#e0a24a',ambs:'#fdf3e1',ink:'#16212b',mut:'#5b6874',rule:'#d5dbe2',red:'#c93030',blue:'#1e55c8',pur:'#9b3fb5'};
+function el(n,a,t){var s='<'+n;for(var k in a)s+=' '+k+'="'+a[k]+'"';return s+(t==null?'/>':'>'+t+'</'+n+'>')}
+function T(x,y,t,o){o=o||{};return el('text',{x:x,y:y,'font-size':o.fs||13,fill:o.c||C.mut,'text-anchor':o.a||'start','font-weight':o.w||400},t)}
+function frame(W,H,m,xr,yr){var X=function(v){return m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r)},Y=function(v){return H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b)};return{X:X,Y:Y}}
+function grid(f,W,H,m,yt,fmt){var s='';yt.forEach(function(v){var y=f.Y(v);s+=el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:'#e8edf1'})+T(m.l-8,y+4,fmt?fmt(v):v,{a:'end',fs:12})});s+=el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'});return s}
+function path(pts,f){return pts.map(function(p,i){return(i?'L':'M')+f.X(p[0]).toFixed(1)+' '+f.Y(p[1]).toFixed(1)}).join('')}
+function put(name,W,H,inner){var d=$('[data-chart="'+name+'"]');if(d)d.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img">'+inner+'</svg>'}
+function leg(x,y,items){var s='';items.forEach(function(it,i){var yy=y+i*20;s+=el('line',{x1:x,x2:x+22,y1:yy,y2:yy,stroke:it[1],'stroke-width':3,'stroke-dasharray':it[2]||''})+T(x+28,yy+4,it[0],{fs:12.5,c:C.ink})});return s}
+var S=D.series,N=S.length;
+/* 전체 시계열 */
+(function(){var W=760,H=420,m={l:50,r:16,t:16,b:40},f=frame(W,H,m,[0,N-1],[0,650]),s='';
+ s+=el('rect',{x:f.X(N-24),y:m.t,width:f.X(N-1)-f.X(N-24),height:H-m.t-m.b,fill:C.ambs});
+ s+=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ for(var yr=0;yr<12;yr++){var i=yr*12;s+=T(f.X(i),H-m.b+18,(1949+yr)+'',{fs:11.5,a:'start'})}
+ s+=el('path',{d:path(S.map(function(v,i){return[i,v]}),f),fill:'none',stroke:C.acc,'stroke-width':2.6});
+ s+=T(f.X(N-24)+6,m.t+18,'テスト24か月',{c:C.amb,w:700,fs:13});s+=T(m.l+6,m.t+14,'旅客数（千人）',{fs:12});
+ put('series',W,H,s)})();
+/* 계절성 */
+(function(){var W=720,H=420,m={l:50,r:70,t:16,b:36},f=frame(W,H,m,[0,11],[0,650]),s=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ ['1','2','3','4','5','6','7','8','9','10','11','12'].forEach(function(t,i){s+=T(f.X(i),H-m.b+18,t+'月',{a:'middle',fs:12})});
+ for(var y=0;y<12;y++){var pts=[];for(var k=0;k<12;k++)pts.push([k,S[y*12+k]]);var a=0.25+0.75*y/11;
+  s+=el('path',{d:path(pts,f),fill:'none',stroke:'rgba(11,122,134,'+a.toFixed(2)+')','stroke-width':y==11?3:2});
+  if(y%3==0||y==11)s+=T(f.X(11)+6,f.Y(pts[11][1])+4,(1949+y)+'',{fs:11.5,c:C.accd})}
+ s+=el('line',{x1:f.X(6.5),x2:f.X(6.5),y1:m.t,y2:H-m.b,stroke:C.ambb,'stroke-dasharray':'5 5'});s+=T(f.X(6.5)+6,m.t+14,'7〜8月にピーク',{c:C.amb,w:700});
+ put('season',W,H,s)})();
+/* 섞기 vs 자르기 */
+(function(){var a='',b='',r=[3,17,5,29,11,23,7,31,13,19,2,37,41,43],cols=48;for(var i=0;i<cols;i++){var x=4+i*10.2,t=(i*7+3)%5==0;a+=el('rect',{x:x,y:14,width:8.6,height:32,rx:2,fill:t?C.ambb:C.acc});b+=el('rect',{x:x,y:14,width:8.6,height:32,rx:2,fill:i>=40?C.ambb:C.acc})}
+ $('#mix').innerHTML=a;$('#cut').innerHTML=b})();
+/* 창 그림 */
+(function(){var s='',v=[112,118,132,129,121,135,148,148,136,119,104,118,115,126,141],x0=20,w=66,y=60;
+ v.forEach(function(n,i){var inW=i>=1&&i<13,isY=i==13;s+=el('rect',{x:x0+i*72,y:y,width:w,height:56,rx:6,fill:isY?C.ambs:(inW?C.accs:'#f6f8fa'),stroke:isY?C.ambb:(inW?C.acc:C.rule),'stroke-width':1.6})+T(x0+i*72+w/2,y+35,n,{a:'middle',fs:17,c:C.ink,w:700})});
+ s+=el('rect',{x:x0+72-6,y:y-12,width:12*72+0,height:80,rx:10,fill:'none',stroke:C.acc,'stroke-width':3,'stroke-dasharray':'8 6'});
+ s+=T(x0+72+12*36-6,y-20,'入力: 過去12か月 (窓 L = 12)',{a:'middle',fs:16,c:C.acc,w:700});
+ s+=T(x0+13*72+w/2,y-20,'正解',{a:'middle',fs:16,c:C.amb,w:700});
+ s+=el('path',{d:'M'+(x0+72)+' 160 h'+(12*72-10),stroke:C.acc,'stroke-width':2,fill:'none'})+T(x0+72,185,'→ 一か月ずらすと次の行: 入力 [118 … 115]、正解 126',{fs:15,c:C.mut});
+ s+=T(x0,220,'1949-01 〜 1950-03 の旅客数（千人）。先頭の112はこの行の窓の外です。',{fs:14,c:C.mut});
+ $('#win').innerHTML=s})();
+/* 창 크기별 RMSE */
+(function(){var W=740,H=420,m={l:50,r:20,t:20,b:44},f=frame(W,H,m,[1,24],[0,60]),s=grid(f,W,H,m,[0,10,20,30,40,50,60]),L=D.byL,pts=[];
+ for(var k=1;k<=24;k++){pts.push([k,L[k]]);s+=T(f.X(k),H-m.b+18,k,{a:'middle',fs:11.5})}
+ s+=el('line',{x1:m.l,x2:W-m.r,y1:f.Y(51.8),y2:f.Y(51.8),stroke:C.red,'stroke-dasharray':'6 5'})+T(W-m.r-4,f.Y(51.8)-6,'ナイーブ 51.8',{a:'end',c:C.red,fs:12.5});
+ s+=el('line',{x1:m.l,x2:W-m.r,y1:f.Y(50),y2:f.Y(50),stroke:C.pur,'stroke-dasharray':'2 4'})+T(W-m.r-4,f.Y(50)+16,'季節ナイーブ 50.0',{a:'end',c:C.pur,fs:12.5});
+ s+=el('rect',{x:f.X(11.5),y:m.t,width:f.X(12.5)-f.X(11.5),height:H-m.t-m.b,fill:C.ambs});
+ s+=el('path',{d:path(pts,f),fill:'none',stroke:C.acc,'stroke-width':3});
+ pts.forEach(function(p){s+=el('circle',{cx:f.X(p[0]),cy:f.Y(p[1]),r:p[0]==12?7:4,fill:p[0]==12?C.ambb:C.acc})});
+ s+=T(f.X(12)+10,f.Y(18.5)+24,'L = 12 → 18.5',{c:C.amb,w:700,fs:14});s+=T(W/2,H-6,'窓の大きさ L（何か月分を見るか）',{a:'middle',fs:12.5});s+=T(m.l+6,m.t+12,'テスト RMSE（千人）',{fs:12});
+ put('byL',W,H,s)})();
+/* 가중치 막대 */
+(function(){var W=740,H=420,m={l:50,r:16,t:20,b:50},cf=D.coef,f=frame(W,H,m,[-0.5,11.5],[-0.4,0.6]),s=grid(f,W,H,m,[-0.4,-0.2,0,0.2,0.4,0.6],function(v){return v.toFixed(1)});
+ s+=el('line',{x1:m.l,x2:W-m.r,y1:f.Y(0),y2:f.Y(0),stroke:'#9aa6b1'});
+ cf.forEach(function(v,i){var lag=12-i,x=f.X(i)-20,big=(lag==12||lag==1);s+=el('rect',{x:x,y:Math.min(f.Y(v),f.Y(0)),width:40,height:Math.abs(f.Y(v)-f.Y(0)),rx:3,fill:big?C.ambb:(v>0?C.acc:'#9fc9ce')});
+  s+=T(f.X(i),H-m.b+18,lag+'か月前',{a:'middle',fs:11});if(big)s+=T(f.X(i),f.Y(v)-8,v.toFixed(3),{a:'middle',fs:13,c:C.amb,w:700})});
+ s+=T(W/2,H-6,'← 遠い過去　　　　　　　　　　　近い過去 →',{a:'middle',fs:12.5});
+ put('coef',W,H,s)})();
+/* 시험 구간 */
+(function(){var W=740,H=440,m={l:50,r:16,t:48,b:40},a=N-36,f=frame(W,H,m,[a,N-1],[300,650]),s='';
+ s+=el('rect',{x:f.X(N-24),y:m.t,width:f.X(N-1)-f.X(N-24),height:H-m.t-m.b,fill:C.ambs});s+=grid(f,W,H,m,[300,400,500,600]);
+ var act=[];for(var i=a;i<N;i++)act.push([i,S[i]]);s+=el('path',{d:path(act,f),fill:'none',stroke:C.ink,'stroke-width':3});
+ function ln(arr,c,dash){var p=arr.map(function(v,k){return[N-24+k,v]});return el('path',{d:path(p,f),fill:'none',stroke:c,'stroke-width':2.4,'stroke-dasharray':dash||''})}
+ s+=ln(D.naive,C.red,'6 5')+ln(D.snaive,C.pur,'2 4')+ln(D.lin12,C.acc);
+ ['1958','1959','1960'].forEach(function(t,k){s+=T(f.X(a+k*12),H-m.b+18,t,{fs:12})});
+ [['実際',C.ink],['窓12か月の線形回帰',C.acc],['ナイーブ',C.red,'6 5'],['季節ナイーブ',C.pur,'2 4']].forEach(function(it,k){var x=m.l+[0,90,290,400][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3,'stroke-dasharray':it[2]||''})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ put('test',W,H,s)})();
+/* 결과 막대 */
+(function(){var W=740,H=400,m={l:190,r:60,t:16,b:30},rows=[['ナイーブ',51.8,C.red],['季節ナイーブ',50.0,C.pur],['LSTM',48.8,C.ambb],['GRU',25.2,'#9fc9ce'],['窓12か月の線形回帰',18.5,C.acc]],bh=46,s='';
+ var sc=function(v){return m.l+v/60*(W-m.l-m.r)};[0,20,40,60].forEach(function(v){s+=el('line',{x1:sc(v),x2:sc(v),y1:m.t,y2:H-m.b,stroke:'#e8edf1'})+T(sc(v),H-m.b+18,v,{a:'middle',fs:12})});
+ rows.forEach(function(r,i){var y=m.t+14+i*(bh+22);s+=T(m.l-12,y+bh/2+5,r[0],{a:'end',fs:15,c:C.ink,w:r[0].indexOf('선형')>=0?700:400});s+=el('rect',{x:m.l,y:y,width:sc(r[1])-m.l,height:bh,rx:4,fill:r[2]});s+=T(sc(r[1])+8,y+bh/2+5,r[1].toFixed(1),{fs:15,c:C.ink,w:700})});
+ put('results',W,H,s)})();
+/* 잊음 게이트 */
+(function(){var W=740,H=420,m={l:50,r:20,t:20,b:44},f=frame(W,H,m,[0,30],[0,1]),s=grid(f,W,H,m,[0,0.25,0.5,0.75,1],function(v){return v.toFixed(2)}),cs=[[0.5,C.red],[0.9,C.acc],[0.99,C.ambb]];
+ [0,5,10,15,20,25,30].forEach(function(t){s+=T(f.X(t),H-m.b+18,t,{a:'middle',fs:12})});
+ cs.forEach(function(c){var p=[];for(var t=0;t<=30;t++)p.push([t,Math.pow(c[0],t)]);s+=el('path',{d:path(p,f),fill:'none',stroke:c[1],'stroke-width':3})});
+ s+=leg(W-200,m.t+20,[['f = 0.99',C.ambb],['f = 0.9',C.acc],['f = 0.5',C.red]]);s+=T(W/2,H-6,'歩数',{a:'middle',fs:12.5});s+=T(m.l+6,m.t+12,'残った記憶 c',{fs:12});
+ put('decay',W,H,s)})();
+/* 뉴런 수 (로그) */
+(function(){var W=740,H=400,m={l:200,r:30,t:16,b:40},rows=[['ショウジョウバエ · 脳全体',139255,C.acc],['ブタ · 新皮質',4.3e8,'#9fc9ce'],['カラス · 外套',1.2e9,'#9fc9ce'],['ヒト · 脳全体',8.6e10,C.ambb]],bh=50,s='';
+ var lg=function(v){return m.l+(Math.log10(v)-4)/(11-4)*(W-m.l-m.r)};
+ [1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11].forEach(function(v,i){s+=el('line',{x1:lg(v),x2:lg(v),y1:m.t,y2:H-m.b,stroke:'#e8edf1'})+T(lg(v),H-m.b+18,'10^'+(4+i),{a:'middle',fs:11.5})});
+ var lab=['139,255','約4.3億','約12億','約860億'];
+ rows.forEach(function(r,i){var y=m.t+18+i*(bh+30);s+=T(m.l-12,y+bh/2+5,r[0],{a:'end',fs:15,c:C.ink});s+=el('rect',{x:lg(1e4),y:y,width:lg(r[1])-lg(1e4),height:bh,rx:4,fill:r[2]});s+=T(lg(r[1])-8,y+bh/2+5,lab[i],{a:'end',fs:14,c:i==0||i==3?'#fff':C.ink,w:700})});
+ s+=T(W/2+80,H-4,'対数目盛 · 棒ごとに数える範囲が違う',{a:'middle',fs:12});
+ put('neurons',W,H,s)})();
+/* 퍼셉트론 산점도 */
+function scat(name,P,A,B,LX,LY){var W=740,H=420,m={l:50,r:20,t:20,b:44},xs=P.X.map(function(p){return p[0]}),ys=P.X.map(function(p){return p[1]}),
+ x0=Math.min.apply(null,xs)-0.4,x1=Math.max.apply(null,xs)+0.4,y0=Math.min.apply(null,ys)-0.4,y1=Math.max.apply(null,ys)+0.4,f=frame(W,H,m,[x0,x1],[y0,y1]),s='';
+ s+=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'#fbfcfd',stroke:'#e8edf1'});
+ var w=P.w,b=P.b;if(Math.abs(w[1])>1e-9){var ya=-(w[0]*x0+b)/w[1],yb=-(w[0]*x1+b)/w[1];s+='<clipPath id="cp'+name+'"><rect x="'+m.l+'" y="'+m.t+'" width="'+(W-m.l-m.r)+'" height="'+(H-m.t-m.b)+'"/></clipPath>'+el('line',{x1:f.X(x0),y1:f.Y(ya),x2:f.X(x1),y2:f.Y(yb),stroke:C.ink,'stroke-width':3,'clip-path':'url(#cp'+name+')'})}
+ P.X.forEach(function(p,i){var pos=P.y[i]==1;s+=el('circle',{cx:f.X(p[0]),cy:f.Y(p[1]),r:6.5,fill:pos?C.acc:C.ambb,'fill-opacity':.85,stroke:'#fff','stroke-width':1.2})});
+ s+=T(W/2,H-10,'長さ（標準化）',{a:'middle',fs:12.5})+T(m.l+8,m.t+18,'重さ（標準化）',{fs:12.5});
+ s+=el('rect',{x:LX-16,y:LY-18,width:170,height:76,rx:6,fill:'#fff',stroke:'#e8edf1'})+el('circle',{cx:LX,cy:LY,r:6.5,fill:C.acc})+T(LX+12,LY+5,A,{fs:13,c:C.ink})+el('circle',{cx:LX,cy:LY+22,r:6.5,fill:C.ambb})+T(LX+12,LY+27,B,{fs:13,c:C.ink})+el('line',{x1:LX-8,x2:LX+8,y1:LY+44,y2:LY+44,stroke:C.ink,'stroke-width':3})+T(LX+12,LY+49,'パーセプトロンの境界',{fs:13,c:C.ink});
+ put(name,W,H,s)}
+scat('easy',D.easy,'マダイ (+1) 35匹','ワカサギ (−1) 14匹',540,300);scat('hard',D.hard,'スズキ (+1) 56匹','ロach (−1) 20匹',90,70);
+/* 은닉 뉴런 수 */
+(function(){var W=520,H=230,m={l:44,r:14,t:30,b:34},rows=[['1つ',65.6],['2個',83.8],['3つ',90.6],['5つ',96.3]],s='',bw=70;
+ var Y=function(v){return H-m.b-(v-50)/50*(H-m.t-m.b)};[50,75,100].forEach(function(v){s+=el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#e8edf1'})+T(m.l-6,Y(v)+4,v+'%',{a:'end',fs:11.5})});
+ rows.forEach(function(r,i){var x=m.l+30+i*112;s+=el('rect',{x:x,y:Y(r[1]),width:bw,height:Y(50)-Y(r[1]),rx:4,fill:i==3?C.ambb:C.acc});s+=T(x+bw/2,Y(r[1])-6,r[1]+'%',{a:'middle',fs:13,c:C.ink,w:700});s+=T(x+bw/2,H-m.b+18,'ニューロン '+r[0],{a:'middle',fs:12.5})});
+ s+=T(m.l,16,'二重の円 · 訓練正解率（13Fダッシュボード、1,500回）',{fs:12.5,c:C.accd,w:700});put('hidden',W,H,s)})();
+/* RNN 펼친 그림 */
+(function(){var s='',xs=[150,400,650,900];
+ s+='<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7a86"/></marker><marker id="ah2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a35c00"/></marker></defs>';
+ var lab=['1月','2月','3月','…  12月'];xs.forEach(function(x,i){s+=el('rect',{x:x-60,y:80,width:120,height:70,rx:12,fill:C.accs,stroke:C.acc,'stroke-width':2.5})+T(x,122,'RNN',{a:'middle',fs:20,c:C.accd,w:700});
+  s+=el('line',{x1:x,x2:x,y1:215,y2:156,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#ah)'})+T(x,234,'x: '+lab[i],{a:'middle',fs:15,c:C.ink});
+  if(i<3){s+=el('line',{x1:x+62,x2:xs[i+1]-66,y1:115,y2:115,stroke:C.amb,'stroke-width':3,'marker-end':'url(#ah2)'})+T((x+xs[i+1])/2,103,'h'+(i+1),{a:'middle',fs:15,c:C.amb,w:700})}});
+ s+=el('line',{x1:960,x2:1040,y1:115,y2:115,stroke:C.acc,'stroke-width':3,'marker-end':'url(#ah)'})+el('rect',{x:1044,y:90,width:96,height:50,rx:10,fill:C.ambs,stroke:C.ambb,'stroke-width':2})+T(1092,121,'来月',{a:'middle',fs:15,c:C.amb,w:700});
+ s+=T(150,46,'同じ箱（同じ重み）を一歩ごとに繰り返し使う',{fs:15,c:C.mut});
+ $('#rnn').innerHTML=s})();
+/* LSTM 셀 */
+(function(){var s='<defs><marker id="a3" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12z" fill="#075862"/></marker></defs>';
+ s+=el('rect',{x:60,y:40,width:580,height:250,rx:22,fill:'#f3f9fa',stroke:C.acc,'stroke-width':2.5});
+ s+=el('line',{x1:10,x2:690,y1:80,y2:80,stroke:C.ambb,'stroke-width':6,'marker-end':'url(#a3)'})+T(16,68,'c(t−1)',{fs:15,c:C.amb,w:700})+T(684,68,'c(t)',{fs:15,c:C.amb,w:700,a:'end'});
+ function op(x,y,t){return el('circle',{cx:x,cy:y,r:18,fill:'#fff',stroke:C.accd,'stroke-width':2.5})+T(x,y+7,t,{a:'middle',fs:22,c:C.accd,w:700})}
+ function gate(x,y,t,c){return el('rect',{x:x-34,y:y-22,width:68,height:44,rx:8,fill:c||C.acc})+T(x,y+6,t,{a:'middle',fs:17,c:'#fff',w:700})}
+ s+=op(180,80,'×')+op(330,80,'+')+op(520,190,'×');
+ s+=gate(180,200,'f σ')+gate(290,200,'i σ')+gate(380,200,'g tanh',C.accd)+gate(470,250,'o σ');
+ s+=el('line',{x1:180,x2:180,y1:178,y2:100,stroke:C.accd,'stroke-width':2,'marker-end':'url(#a3)'});
+ s+=op(330,140,'×');s+=el('line',{x1:290,x2:316,y1:178,y2:154,stroke:C.accd,'stroke-width':2})+el('line',{x1:380,x2:344,y1:178,y2:154,stroke:C.accd,'stroke-width':2})+el('line',{x1:330,x2:330,y1:122,y2:100,stroke:C.accd,'stroke-width':2,'marker-end':'url(#a3)'});
+ s+=el('path',{d:'M560 80 V130',stroke:C.accd,'stroke-width':2,fill:'none'})+el('rect',{x:528,y:130,width:64,height:30,rx:6,fill:'#fff',stroke:C.accd,'stroke-width':2})+T(560,151,'tanh',{a:'middle',fs:14,c:C.accd,w:700})+el('line',{x1:552,x2:530,y1:160,y2:174,stroke:C.accd,'stroke-width':2});
+ s+=el('line',{x1:504,x2:520,y1:250,y2:208,stroke:C.accd,'stroke-width':2});
+ s+=el('path',{d:'M538 190 H690',stroke:C.accd,'stroke-width':3,fill:'none','marker-end':'url(#a3)'})+T(684,180,'h(t)',{a:'end',fs:15,c:C.accd,w:700});
+ s+=el('path',{d:'M10 312 H560',stroke:C.mut,'stroke-width':2,fill:'none'})+T(16,304,'h(t−1), x(t) → 4つの箱すべてに入る',{fs:13.5,c:C.mut});
+ [180,290,380,470].forEach(function(x){s+=el('line',{x1:x,x2:x,y1:312,y2:x==470?272:222,stroke:C.mut,'stroke-width':1.6,'stroke-dasharray':'4 4'})});
+ s+=T(200,120,'消す',{fs:13,c:C.amb})+T(350,120,'書く',{fs:13,c:C.amb})+T(548,226,'取り出す',{fs:13,c:C.amb});
+ $('#lstm').innerHTML=s})();
+/* 퍼셉트론 그림 */
+(function(){var s='<defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7a86"/></marker></defs>',ins=[['大きくなる速さ',60,'w₁'],['暗さ',150,'w₂'],['横移動',240,'w₃']];
+ ins.forEach(function(r){s+=el('rect',{x:10,y:r[1]-24,width:150,height:48,rx:10,fill:C.accs,stroke:C.acc,'stroke-width':2})+T(85,r[1]+6,r[0],{a:'middle',fs:16,c:C.ink,w:700});
+  s+=el('line',{x1:162,x2:318,y1:r[1],y2:150,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#a4)'})+T(220,r[1]+(r[1]<150?2:r[1]>150?28:-8),r[2],{fs:16,c:C.amb,w:700})});
+ s+=el('circle',{cx:370,cy:150,r:52,fill:'#fff',stroke:C.acc,'stroke-width':3})+T(370,146,'Σ + b',{a:'middle',fs:20,c:C.accd,w:700})+T(370,170,'重み付き和',{a:'middle',fs:13,c:C.mut});
+ s+=el('line',{x1:424,x2:470,y1:150,y2:150,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#a4)'});
+ s+=el('rect',{x:474,y:116,width:84,height:68,rx:10,fill:'#fff',stroke:C.acc,'stroke-width':2.5})+el('path',{d:'M486 168 H514 V132 H546',stroke:C.amb,'stroke-width':3,fill:'none'})+T(516,200,'しきい値',{a:'middle',fs:13,c:C.mut});
+ s+=el('line',{x1:560,x2:596,y1:150,y2:150,stroke:C.acc,'stroke-width':2.5,'marker-end':'url(#a4)'})+el('rect',{x:600,y:118,width:92,height:64,rx:10,fill:C.ambs,stroke:C.ambb,'stroke-width':2})+T(646,146,'1 跳ぶ',{a:'middle',fs:15,c:C.amb,w:700})+T(646,168,'0 じっとする',{a:'middle',fs:13.5,c:C.mut});
+ s+=T(85,290,'複眼 → 近づき検出ニューロン',{a:'middle',fs:13,c:C.mut})+T(370,240,'巨大線維',{a:'middle',fs:13,c:C.mut})+T(646,215,'脚 → 跳躍',{a:'middle',fs:13,c:C.mut});
+ $('#perc').innerHTML=s})();
+/* XOR */
+(function(){var s='',pts=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],X=function(v){return 60+v*150},Y=function(v){return 200-v*150};
+ s+=el('rect',{x:30,y:20,width:210,height:210,rx:10,fill:'#fbfcfd',stroke:'#e8edf1'})+T(135,244,'直線一本: どこに引いても一つは間違う',{a:'middle',fs:12.5});
+ s+=el('line',{x1:30,y1:150,x2:240,y2:60,stroke:C.red,'stroke-width':2.5,'stroke-dasharray':'6 5'});
+ pts.forEach(function(p){s+=el('circle',{cx:X(p[0]),cy:Y(p[1]),r:13,fill:p[2]?C.acc:C.ambb})+T(X(p[0]),Y(p[1])+5,p[2],{a:'middle',fs:13,c:'#fff',w:700})});
+ var o=270,Xb=function(v){return o+60+v*150};s+=el('rect',{x:o+30,y:20,width:210,height:210,rx:10,fill:'#fbfcfd',stroke:'#e8edf1'})+T(o+135,244,'ニューロン二つ: 帯状の柵',{a:'middle',fs:12.5});
+ s+=el('path',{d:'M'+(o+30)+' 130 L'+(o+150)+' 20 L'+(o+240)+' 20 L'+(o+240)+' 50 L'+(o+90)+' 230 L'+(o+30)+' 230 Z',fill:'rgba(11,122,134,.12)'});
+ s+=el('line',{x1:o+30,y1:130,x2:o+150,y2:20,stroke:C.acc,'stroke-width':2.5})+el('line',{x1:o+90,y1:230,x2:o+240,y2:50,stroke:C.acc,'stroke-width':2.5});
+ pts.forEach(function(p){s+=el('circle',{cx:Xb(p[0]),cy:Y(p[1]),r:13,fill:p[2]?C.acc:C.ambb})+T(Xb(p[0]),Y(p[1])+5,p[2],{a:'middle',fs:13,c:'#fff',w:700})});
+ $('#xor').innerHTML=s})();
+/* 퀴즈 */
+/* 아마존 이동평균 */
+(function(){var A=D.amzn;if(!A)return;var W=760,H=440,m={l:56,r:16,t:44,b:40},n=A.p.length,f=frame(W,H,m,[0,n-1],[1000,2100]),s=grid(f,W,H,m,[1000,1200,1400,1600,1800,2000]);
+ function ln(arr,c,w,dash){var p=[];arr.forEach(function(v,i){if(v!=null)p.push([i,v])});return el('path',{d:path(p,f),fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash||''})}
+ A.d.forEach(function(d,i){if(d.slice(8)<='03'&&(i==0||A.d[i-1].slice(5,7)!=d.slice(5,7))&&['01','04','07','10'].indexOf(d.slice(5,7))>=0)s+=T(f.X(i),H-m.b+18,d.slice(0,7),{a:'middle',fs:11.5})});
+ s+=ln(A.p,'#b8c3cc',1.6)+ln(A.m20,C.acc,2.8)+ln(A.m60,C.ambb,2.8);
+ [['2018-04-17','デッド'],['2018-05-03','ゴールデン']].forEach(function(c,k){var i=A.d.indexOf(c[0]);if(i<0)return;s+=el('circle',{cx:f.X(i),cy:f.Y(A.m20[i]),r:7,fill:'none',stroke:k?C.grn:C.red,'stroke-width':2.5})+T(f.X(i)+(k?10:-10),f.Y(A.m20[i])+(k?28:-14),c[1],{a:k?'start':'end',fs:12.5,c:k?C.grn:C.red,w:700})});
+ [['終値','#b8c3cc'],['20日移動平均',C.acc],['60日移動平均',C.ambb]].forEach(function(it,k){var x=m.l+[0,80,230][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ s+=T(W-m.r,23,'ドル',{a:'end',fs:12});put('amzn',W,H,s)})();
+/* 항공 12개월 이동평균 */
+(function(){var W=760,H=440,m={l:50,r:16,t:44,b:40},f=frame(W,H,m,[0,N-1],[0,650]),s=grid(f,W,H,m,[0,100,200,300,400,500,600]);
+ for(var yr=0;yr<12;yr++)s+=T(f.X(yr*12),H-m.b+18,(1949+yr)+'',{fs:11.5});
+ s+=el('path',{d:path(S.map(function(v,i){return[i,v]}),f),fill:'none',stroke:'#9fc9ce','stroke-width':2});
+ var p=[];D.ma12.forEach(function(v,i){if(v!=null)p.push([i,v])});s+=el('path',{d:path(p,f),fill:'none',stroke:C.amb,'stroke-width':3.5});
+ [['月別旅客数','#9fc9ce'],['12か月移動平均（中央揃え）',C.amb]].forEach(function(it,k){var x=m.l+[0,140][k];s+=el('line',{x1:x,x2:x+24,y1:18,y2:18,stroke:it[1],'stroke-width':3})+T(x+30,23,it[0],{fs:13,c:C.ink})});
+ put('ma12',W,H,s)})();
+/* 머핀 · 푸들 그림 */
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+function muffin(cx,cy,R,seed,col){var r=rnd(seed),s='',c=col||'#b9844f';
+ s+=el('path',{d:'M'+(cx-R*0.78)+' '+(cy+R*0.35)+' L'+(cx-R*0.62)+' '+(cy+R*1.05)+' L'+(cx+R*0.62)+' '+(cy+R*1.05)+' L'+(cx+R*0.78)+' '+(cy+R*0.35)+' Z',fill:'#d9c3a3',stroke:'#a8916f','stroke-width':2});
+ for(var k=-3;k<=3;k++)s+=el('line',{x1:cx+k*R*0.2,y1:cy+R*0.4,x2:cx+k*R*0.17,y2:cy+R*1.02,stroke:'#b9a27f','stroke-width':1.6});
+ s+=el('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.78,fill:c});
+ for(var i=0;i<16;i++){var a=r()*6.28,d=r()*R*0.85;s+=el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d*0.75,r:R*(0.05+r()*0.06),fill:'#d7a873','fill-opacity':.8})}
+ var b=[[-0.32,-0.12],[0.3,-0.16],[0.02+r()*0.1-0.05,0.3]];b.forEach(function(q){s+=el('circle',{cx:cx+q[0]*R+(r()-0.5)*R*0.12,cy:cy+q[1]*R,r:R*0.13,fill:'#2b2440'})+el('circle',{cx:cx+q[0]*R-R*0.04,cy:cy+q[1]*R-R*0.05,r:R*0.035,fill:'#8a83a8'})});return s}
+function poodle(cx,cy,R,seed,col){var r=rnd(seed),s='',c=col||'#b07a48',dk='#94643a';
+ s+=el('ellipse',{cx:cx-R*0.85,cy:cy+R*0.45,rx:R*0.32,ry:R*0.62,fill:dk})+el('ellipse',{cx:cx+R*0.85,cy:cy+R*0.45,rx:R*0.32,ry:R*0.62,fill:dk});
+ s+=el('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.86,fill:c});
+ for(var i=0;i<22;i++){var a=r()*6.28,d=R*(0.35+r()*0.6);s+=el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d*0.82,r:R*(0.1+r()*0.06),fill:'none',stroke:'#c8955f','stroke-width':2})}
+ s+=el('ellipse',{cx:cx,cy:cy+R*0.38,rx:R*0.42,ry:R*0.3,fill:'#c99a68'});
+ s+=el('circle',{cx:cx-R*0.3,cy:cy-R*0.1,r:R*0.12,fill:'#1d1a22'})+el('circle',{cx:cx+R*0.3,cy:cy-R*0.1,r:R*0.12,fill:'#1d1a22'})+el('circle',{cx:cx-R*0.27,cy:cy-R*0.14,r:R*0.035,fill:'#fff'})+el('circle',{cx:cx+R*0.33,cy:cy-R*0.14,r:R*0.035,fill:'#fff'});
+ s+=el('ellipse',{cx:cx,cy:cy+R*0.3,rx:R*0.15,ry:R*0.12,fill:'#1d1a22'});return s}
+(function(){var g=$('#mp-grid');if(!g)return;var kinds=['p','m','m','p','m','p','p','m'],cols=['#b07a48','#b9844f','#a87545','#9c6c40','#c08b55','#b98552','#a9784a','#ae7a47'],s='',lab='';
+ kinds.forEach(function(k,i){var x=78+i*142,y=150;s+=el('rect',{x:x-66,y:40,width:132,height:220,rx:12,fill:'#f6f1ea',stroke:'#e5dccf'});
+  s+=(k=='p'?poodle(x,y,50,i*7+3,cols[i]):muffin(x,y-6,52,i*11+5,cols[i]));s+=T(x,285,(i+1)+'',{a:'middle',fs:18,c:C.ink,w:700});
+  lab+=T(x,316,k=='p'?'プードル':'マフィン',{a:'middle',fs:16,c:k=='p'?C.amb:C.acc,w:700})});
+ g.innerHTML=s+'<g id="mp-ans" style="display:none">'+lab+'</g>';
+ $('#mp-btn').addEventListener('click',function(){var a=$('#mp-ans'),on=a.style.display=='none';a.style.display=on?'':'none';this.textContent=on?'正解を隠す':'正解を見る'})})();
+(function(){var g=$('#p3art');if(!g)return;g.innerHTML=el('rect',{x:10,y:40,width:150,height:220,rx:14,fill:'#f6f1ea',stroke:'#e5dccf'})+muffin(85,140,55,5)+el('rect',{x:170,y:40,width:150,height:220,rx:14,fill:'#f6f1ea',stroke:'#e5dccf'})+poodle(245,140,52,3)+T(165,290,'?',{a:'middle',fs:34,c:C.amb,w:700})})();
+/* 초파리 시각 경로 */
+(function(){var g=$('#eye-path');if(!g)return;var st=[['複眼の個眼','約800個 = ピクセル','明るさ'],['ラミナ','明るくなる・暗くなる','明暗の変化'],['メドゥラ · ロブラ','T4 · T5 ニューロン','動きの向き'],['ロブラ LPLC2','四方へ広がる','近づいてくる!'],['巨大線維','→ 脚','跳躍']],s='<defs><marker id="a5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#a35c00"/></marker></defs>';
+ st.forEach(function(t,i){var x=20+i*228,h=96+i*18,y=214-h;var last=i==4;s+=el('rect',{x:x,y:y,width:180,height:h,rx:10,fill:last?C.ambs:(i==0?'#f6f8fa':C.accs),stroke:last?C.ambb:C.acc,'stroke-width':2});
+  s+=T(x+90,y+26,t[0],{a:'middle',fs:16,c:C.ink,w:700})+T(x+90,y+48,t[1],{a:'middle',fs:13.5,c:C.mut})+T(x+90,y+h-14,(last?'行動: ':'特徴: ')+t[2],{a:'middle',fs:14,c:last?C.amb:C.accd,w:700});
+  if(i<4)s+=el('line',{x1:x+184,x2:x+224,y1:186,y2:186,stroke:C.amb,'stroke-width':3,'marker-end':'url(#a5)'})});
+ s+=T(20,24,'層を通るほど、生の信号（明るさ）が意味のある情報（近づいてくる）に変わります',{fs:14,c:C.mut});g.innerHTML=s})();
+
+/* 손글씨 필터 */
+(function(){var g=$('#dg');if(!g||!D.dg)return;var s='',cs=7;
+ s+=T(0,14,'入力: 手書きの数字（ピクセルそのまま）',{fs:13,c:C.accd,w:700});
+ D.dg.digits.forEach(function(im,k){var x0=k*72,y0=24;im.forEach(function(row,r){row.forEach(function(v,c){s+=el('rect',{x:x0+c*cs,y:y0+r*cs,width:cs,height:cs,fill:'rgb('+Math.round(255-v*14)+','+Math.round(255-v*12)+','+Math.round(255-v*11)+')'})})})});
+ s+=T(0,118,'第1層のニューロン8個が自分で作ったフィルタ',{fs:13,c:C.accd,w:700});var fs=10.5;
+ D.dg.filters.forEach(function(fl,k){var x0=(k%4)*186,y0=128+Math.floor(k/4)*100;fl.forEach(function(v,i){var r=Math.floor(i/8),c=i%8,a=Math.min(1,Math.abs(v));s+=el('rect',{x:x0+c*fs,y:y0+r*fs,width:fs-0.6,height:fs-0.6,fill:v>=0?'rgba(11,122,134,'+a.toFixed(2)+')':'rgba(224,162,74,'+a.toFixed(2)+')'})});s+=T(x0+96,y0+48,'ニューロン '+(k+1),{fs:12.5,c:C.mut})});
+ g.innerHTML=s})();
+$$('.reveal').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode.querySelector('.qz');q.classList.toggle('hide');b.textContent=q.classList.contains('hide')?'正解を見る':'正解を隠す'})});
+/* ===== 넘기기 ===== */
+var slides=$$('.slide'),NS=slides.length,cur=0,deck=$('#deck'),PN=['','第1部 · ','第2部 · ','第3部 · ','まとめ · '];
+slides.forEach(function(s,i){var p=+s.getAttribute('data-part');var f=document.createElement('div');f.className='sfoot';f.innerHTML='<span>機械学習プロジェクト 第14週 · '+PN[p]+s.getAttribute('data-title')+'</span><span>'+(i+1)+' / '+NS+'</span>';s.appendChild(f)});
+function fit(){var sc=Math.min(window.innerWidth/1280,window.innerHeight/720);deck.style.transform='translate(-50%,-50%) scale('+sc+')'}
+function go(i,push){cur=Math.max(0,Math.min(NS-1,i));slides.forEach(function(s,k){s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',String(k!==cur))});
+ $('#bar').style.width=((cur+1)/NS*100)+'%';var nt=slides[cur].querySelector('.notes');$('#notes-body').textContent=nt?nt.textContent:'';
+ if(push!==false)history.replaceState(null,'','#'+(cur+1))}
+window.addEventListener('resize',fit);fit();
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(NS-1);else if(k==='n'||k==='N')document.body.classList.toggle('show-notes');else if(k==='o'||k==='O')toggleOv();else if(k==='Escape')document.body.classList.remove('ov')});
+$('#prev').addEventListener('click',function(){go(cur-1)});$('#next').addEventListener('click',function(){go(cur+1)});
+$('#nbtn').addEventListener('click',function(){document.body.classList.toggle('show-notes')});$('#obtn').addEventListener('click',toggleOv);
+var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null});
+function toggleOv(){var o=$('#ov');if(!o.children.length){slides.forEach(function(s,i){var a=document.createElement('button');a.innerHTML='<b>'+(i+1)+'</b>'+s.getAttribute('data-title');a.addEventListener('click',function(){go(i);document.body.classList.remove('ov')});o.appendChild(a)})}document.body.classList.toggle('ov')}
+window.addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(h)go(h-1,false)});
+var h0=parseInt(location.hash.slice(1),10);go(h0?h0-1:0,false);
+})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w14_lstm_perceptron_slides", "nodes": [{"id": "lab:method/lstm", "type": "Term", "label": {"ko": "LSTM", "en": "long short-term memory"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀 상태와 망각·입력·출력 게이트로 장기 기억을 지키는 RNN."}}, {"id": "lab:method/perceptron", "type": "Method", "label": {"ko": "퍼셉트론", "en": "Perceptron", "ja": "パーセプトロン"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "neuro", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "여러 입력에 가중치를 곱해 더하고 편향을 더한 뒤 시그모이드로 0~1 확률로 바꾸는 뉴런 하나."}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline", "ja": "ベースライン"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results", "ja": "判定"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/time-series", "type": "Concept", "label": {"ko": "시계열", "en": "time series"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "시간 순서대로 쌓인 측정값."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:method/rnn", "type": "Term", "label": {"ko": "RNN", "en": "recurrent neural network"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "순환 신경망. 이전 은닉 상태를 다음 시점에 넘기며 순서를 처리."}}, {"id": "lab:term/gate", "type": "Term", "label": {"ko": "게이트", "en": "gate"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정보를 얼마나 통과시킬지 0~1 사이로 정하는 문. LSTM·GRU가 기억을 고를 때 쓴다."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "neuro", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:method/seasonal-naive", "type": "Method", "label": {"ko": "계절 나이브(작년 같은 달)", "en": "seasonal naive"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작년 같은 달 값 + 최근 연간 증가분으로 예측하는 기준선."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:term/tanh", "type": "Term", "label": {"ko": "tanh", "en": "hyperbolic tangent"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값을 −1과 1 사이로 눌러 주는 함수. 후보 내용(g)과 은닉 상태에 쓴다."}}, {"id": "lab:method/lstm-gru", "type": "Method", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "neuro", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "게이트로 기억을 얼마나 지우고 쓰고 꺼낼지 정하는 순환 신경망. GRU는 게이트가 둘이라 LSTM보다 가볍다."}}, {"id": "lab:metric/rmse", "type": "Metric", "label": {"ko": "RMSE", "en": "Root mean squared error"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "평균 제곱근 오차. 목표와 같은 단위."}}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU (6-8)", "en": "GRU (6-8)"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#deck", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다."}}, {"id": "lab:topic/lstm-gru", "type": "Topic", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/perceptron", "type": "Topic", "label": {"ko": "퍼셉트론", "en": "Perceptron", "ja": "パーセプトロン"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/time-series", "type": "Topic", "label": {"ko": "시계열 예측", "en": "Time-series forecasting"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/trend-seasonality", "type": "Topic", "label": {"ko": "추세·계절", "en": "Trend and seasonality"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/llm-benchmarks", "type": "Topic", "label": {"ko": "벤치마크", "en": "Benchmarks"}, "page": "materials__w14_lstm_perceptron_slides", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}], "edges": [{"s": "lab:method/lstm", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/perceptron", "p": "lab:broader", "o": "lab:topic/perceptron", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/time-series", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/rnn", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/seasonal-naive", "p": "lab:broader", "o": "lab:topic/trend-seasonality", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:term/tanh", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/lstm-gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:metric/rmse", "p": "lab:broader", "o": "lab:topic/llm-benchmarks", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#deck", "confidence": "medium"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/lstm-gru", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/lstm", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/gru", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/lstm", "p": "lab:contrastsWith", "o": "lab:method/gru", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:term/gate", "p": "lab:partOf", "o": "lab:method/lstm", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#deck", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:method/lstm"},{"@id":"lab:method/perceptron"},{"@id":"lab:term/baseline"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/time-series"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/lstm","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"long short-term memory","@language":"en"}],"skos:definition":[{"@value":"셀 상태와 망각·입력·출력 게이트로 장기 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:contrastsWith":[{"@id":"lab:method/gru"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}]},{"@id":"lab:method/perceptron","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"퍼셉트론","@language":"ko"},{"@value":"Perceptron","@language":"en"}],"skos:definition":[{"@value":"여러 입력에 가중치를 곱해 더하고 편향을 더한 뒤 시그모이드로 0~1 확률로 바꾸는 뉴런 하나.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/perceptron"}],"skos:broader":[{"@id":"lab:topic/perceptron"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/time-series","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시계열","@language":"ko"},{"@value":"time series","@language":"en"}],"skos:definition":[{"@value":"시간 순서대로 쌓인 측정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:method/rnn","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"RNN","@language":"ko"},{"@value":"recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"순환 신경망. 이전 은닉 상태를 다음 시점에 넘기며 순서를 처리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}],"lab:prerequisiteOf":[{"@id":"lab:method/lstm-gru"},{"@id":"lab:method/lstm"},{"@id":"lab:method/gru"}]},{"@id":"lab:term/gate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"gate","@language":"en"}],"skos:definition":[{"@value":"정보를 얼마나 통과시킬지 0~1 사이로 정하는 문. LSTM·GRU가 기억을 고를 때 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:partOf":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:method/seasonal-naive","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"계절 나이브(작년 같은 달)","@language":"ko"},{"@value":"seasonal naive","@language":"en"}],"skos:definition":[{"@value":"작년 같은 달 값 + 최근 연간 증가분으로 예측하는 기준선.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/trend-seasonality"}],"skos:broader":[{"@id":"lab:topic/trend-seasonality"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:term/tanh","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"tanh","@language":"ko"},{"@value":"hyperbolic tangent","@language":"en"}],"skos:definition":[{"@value":"값을 −1과 1 사이로 눌러 주는 함수. 후보 내용(g)과 은닉 상태에 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:method/lstm-gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"skos:definition":[{"@value":"게이트로 기억을 얼마나 지우고 쓰고 꺼낼지 정하는 순환 신경망. GRU는 게이트가 둘이라 LSTM보다 가볍다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}]},{"@id":"lab:metric/rmse","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"RMSE","@language":"ko"},{"@value":"Root mean squared error","@language":"en"}],"skos:definition":[{"@value":"평균 제곱근 오차. 목표와 같은 단위.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/llm-benchmarks"}],"skos:broader":[{"@id":"lab:topic/llm-benchmarks"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU (6-8)","@language":"ko"},{"@value":"GRU (6-8)","@language":"en"}],"skos:definition":[{"@value":"LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#deck","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:topic/lstm-gru","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/perceptron","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼셉트론","@language":"ko"},{"@value":"Perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/time-series","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시계열 예측","@language":"ko"},{"@value":"Time-series forecasting","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/trend-seasonality","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"추세·계절","@language":"ko"},{"@value":"Trend and seasonality","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"},{"@id":"lab:topic/llm-benchmarks","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벤치마크","@language":"ko"},{"@value":"Benchmarks","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w14_lstm_perceptron_slides","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차", "number": "07", "series": "機械学習プロジェクト AI ソフトウェア研究所 — 15階建て講義の解説", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/lstm", "lab:method/perceptron", "lab:term/baseline", "lab:term/judgment", "lab:concept/time-series"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w14_lstm_perceptron_slides.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 지난 열두 달이 다음 달을 말해 줄까 — 시계열 모델과 퍼셉트론 · 기계학습 프로젝트 14주차. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["ja"], "translationOf": "w14_lstm_perceptron_slides.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+  <html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w15_final_gd_assignment.html", "en": "w15_final_gd_assignment.en.html", "zh": "w15_final_gd_assignment.zh.html", "ja": "w15_final_gd_assignment.ja.html", "uz": "w15_final_gd_assignment.uz.html", "ru": "w15_final_gd_assignment.ru.html", "vi": "w15_final_gd_assignment.vi.html"}, "cur": "uz", "auto": true, "key": "ml_project_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15-hafta yakuniy topshiriq — gradiyent tushish bilan baliq ogʻirligini bashorat qilish · topshiriq yoʻriqnomasi</title>
+  <meta name="description" content="Kukmin universiteti mashina oʻrganish loyihasi 15-hafta yakuniy topshiriq — 1-topshiriq gradiyent tushish amaliyoti (Colab) yoki 2-topshiriq patent taklifi, birini tanlang. Kengaytirilgan Fish Market maʼlumoti, Cost = MSE, random_state = 50.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+  body{margin:0;background:#fff;color:#16212b;font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;font-size:16px}
+  .top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e8ee;padding:10px 20px;font-size:14px;z-index:5}
+  .top a{color:#0b7a86;text-decoration:none;margin-right:16px;font-weight:600}
+  main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 6px}h2{font-size:23px;margin:46px 0 12px;padding-top:12px;border-top:2px solid #16212b}
+  h3{font-size:19px;margin:32px 0 10px;color:#0b5560}h4{font-size:16.5px;margin:22px 0 8px}
+  h1+p{color:#5b6874;font-size:14px}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px}th,td{border:1px solid #d5dbe2;padding:8px 10px;vertical-align:top;text-align:left}th{background:#f4f7f9}
+  code{background:#f1f4f7;padding:1px 5px;border-radius:4px;font-size:.92em}
+  .math{overflow-x:auto;margin:14px 0;padding:10px;background:#fafbfc;border:1px solid #eef2f6;border-radius:8px}
+  figure{margin:18px 0 6px}figure img{max-width:100%;border:1px solid #e3e8ee;border-radius:8px}
+  figure+p{font-size:14px;color:#41525c}
+  a{color:#0b7a86}li{margin:3px 0}
+  </style><!-- lab-kg:head -->
+<meta name="citation_title" content="15-hafta yakuniy topshiriq — gradiyent tushish bilan baliq ogʻirligini bashorat qilish · topshiriq yoʻriqnomasi">
+<meta name="dc.title" content="15-hafta yakuniy topshiriq — gradiyent tushish bilan baliq ogʻirligini bashorat qilish · topshiriq yoʻriqnomasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Mashinali oʻqitish loyihasi AI dasturiy taʼminot tadqiqot markazi — 15 qavatli dars sharhi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="w15_final_gd_assignment.html"><link rel="alternate" hreflang="en" href="w15_final_gd_assignment.en.html"><link rel="alternate" hreflang="zh-CN" href="w15_final_gd_assignment.zh.html"><link rel="alternate" hreflang="ja" href="w15_final_gd_assignment.ja.html"><link rel="alternate" hreflang="uz" href="w15_final_gd_assignment.uz.html"><link rel="alternate" hreflang="ru" href="w15_final_gd_assignment.ru.html"><link rel="alternate" hreflang="vi" href="w15_final_gd_assignment.vi.html"><link rel="alternate" hreflang="x-default" href="w15_final_gd_assignment.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+  <nav class="top"><a href="../index.html">← Mashina oʻrganish loyihasi tadqiqot markazi</a><a href="../floors/f15_final_gd_linear_regression.html">15-qavat izohi</a><a href="w15_final_gd_assignment.html">Topshiriq yoʻriqnomasi</a><a href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb" target="_blank" rel="noopener">Boshlangʻich kod (Colab)</a></nav>
+  <main><h1>15-hafta yakuniy vazifa — gradiyent tushish bilan baliq ogʻirligini bashorat qilish (birini tanlang)</h1>
+<p>2026-12-12 · Ahn Sangsun (M-Robo kompaniyasi rahbari)</p>
+<p><a target="_blank" rel="noopener" href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<h2>Topshiriq tavsifi va tanlov</h2>
+<p>Kengaytirilgan baliq maʼlumoti boʻyicha ogʻirlikni bashorat qiluvchi chiziqli regressiya modelini asos qilib, quyidagi ikki topshiriqdan <strong>birini tanlang</strong>. 1-topshiriqda gradiyent tushishni kod bilan amalda sinaysiz, 2-topshiriqda shu texnikaning haqiqiy patentlarda qanday qoʻllanganini tahlil qilib, taklif va patent hujjati qoralamasini yozasiz. Ikkala topshiriqda ham oʻrganish tezligi, paket, epoxa va xarajat yuzasining optimal nuqtasini tushuntira olishingiz kerak.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1-topshiriq. Algoritm</th>
+<th>2-topshiriq. Taklif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bunday talabalar uchun</td>
+<td>Python kodini ishga tushira va tahrirlay oladigan talabalar</td>
+<td>Kod yozish qiyin boʻlgan talabalar</td>
+</tr>
+<tr>
+<td>Nima qilinadi</td>
+<td>Berilgan Colab boshlangʻich kodidan davom etib, chiziqli regressiya va gradiyent tushish tajribalarini oʻtkazing va 3 oʻlchovli xarajat yuzasini chizing</td>
+<td>KIPRIS da tegishli patentlarni topib tahlil qilasiz, berilgan rasmlarni izohlaysiz va patent arizasi tavsifnomasi loyihasini yozasiz</td>
+</tr>
+<tr>
+<td>Topshiriladigan narsalar</td>
+<td>Colab umumiy havolasi + javoblar hujjati</td>
+<td>Taklif (3 sahifagacha) + tavsifnoma loyihasi</td>
+</tr>
+<tr>
+<td>Hujjat formati</td>
+<td>Markdown, HTML, HWPX, DOCX — ixtiyoriy</td>
+<td>Markdown, HTML, HWPX, DOCX — ixtiyoriy</td>
+</tr>
+<tr>
+<td>Fayl formati</td>
+<td>Ahamiyatsiz</td>
+<td>Ahamiyatsiz</td>
+</tr>
+</tbody>
+</table>
+<p>Ikkala topshiriqni birga topshirsangiz ham faqat bittasi baholanadi. Topshirish muddati va ballar kurs eʼlonlariga muvofiq.</p>
+<h2>Umumiy shartlar</h2>
+<p>Ikkala topshiriqda bir xil maʼlumot va bir xil taʼriflar ishlatiladi.</p>
+<table>
+<thead>
+<tr>
+<th>Koʻrsatkich</th>
+<th>Shart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maʼlumot</td>
+<td>Kurs omborida <code>data/fish_market_x10.csv</code> — Kaggle Fish Market 159 baliqni tur boʻyicha oʻrtacha va dispersiyani saqlab 10 marta kengaytirilgan 1 590 qator (tozalangandan keyin 1 554 baliq)</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Chiziqli regressiya (bashorat qilinadigan qiymat: ogʻirlik <code>weight_g</code>, belgilar: 3 ta uzunlik, balandlik va qalinlik)</td>
+</tr>
+<tr>
+<td>Xarajat funksiyasi (Cost)</td>
+<td>MSE (hisobotda talqin uchun RMSE ni g birligida ham yozish mumkin)</td>
+</tr>
+<tr>
+<td>random_state</td>
+<td>50 — maʼlumotni boʻlish, mini-paketlarni aralashtirish va vaznlarni boshlangʻich qiymatlash uchun</td>
+</tr>
+<tr>
+<td>Oʻquv:sinov boʻlinishi</td>
+<td>8:2, bir asl maʼlumotdan kengaytirilgan qatorlar (<code>seed_id</code>) faqat bir tomonda boʻladi</td>
+</tr>
+<tr>
+<td>Belgilarni oldindan ishlash</td>
+<td>Oʻquv maʼlumoti bilan sozlangan StandardScaler orqali standartlashtirish (1-topshiriqning 4-bandidagi taqqoslash tajribasi bundan mustasno)</td>
+</tr>
+</tbody>
+</table>
+<p>MSE taʼrifi quyidagicha. n — maʼlumot soni, ŷ — bashorat qiymati.</p>
+<div class="math">\[J(\mathbf{w}, b) = \frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat{y}_i\right)^2, \qquad \hat{y}_i = b + \mathbf{w}^{\top}\mathbf{x}_i\]</div>
+<h2>1-topshiriq. Algoritm — gradiyent tushish amaliyoti (Colab)</h2>
+<p>Berilgan boshlangʻich kodga davom etib chiziqli regressiya modelini yarating, gradiyent tushish bilan qayta oʻrgating, oʻrganish tezligi, paket va epoxaning rolini tekshiring va bu jarayonni 3 oʻlchovli xarajat yuzasida koʻrsating.</p>
+<h3>1. Maʼlumotni tayyorlash (boshlangʻich kod berilgan)</h3>
+<p>Maʼlumotni yuklashdan oʻquv/sinov boʻlinishigacha boʻlgan qism berilgan Colab boshlangʻich kodida bor. Talaba kodni oʻz Google Drive'iga nusxa qilib, tepadan ishga tushiradi va keyin 2-bandan (asosiy model) davom ettiradi.</p>
+<p>Boshlangʻich kodni ochish: <a target="_blank" rel="noopener" href="https://colab.research.google.com/github/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb">Colabda ochish</a> · <a target="_blank" rel="noopener" href="https://github.com/adminmrobo/ml_project_lab/blob/main/notebooks/w15_final_gd_starter.ipynb">GitHubda koʻrish</a>. Ochilgach "Fayl → Driveʻga nusxa saqlash" ni bosing va oʻz nusxangizda ishlang.</p>
+<table>
+<thead>
+<tr>
+<th>Bosqich</th>
+<th>Boshlangʻich kod nima qiladi</th>
+<th>Natija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yuklash</td>
+<td>ahnboat.xyz dagi <a target="_blank" rel="noopener" href="https://github.com/adminmrobo/Fish_Market_Data_Machine_Learning">Fish Market Data bilan oson mashina oʻrganish</a> tadqiqot markazining kengaytirilgan maʼlumoti. Kurs omboriga (ml_project_lab) commit qilingan <code>data/fish_market_x10.csv</code> raw manzil orqali oʻqiladi</td>
+<td>1 590 qator (Kaggle Fish Market 159 baliqni tur boʻyicha oʻrtacha va dispersiyani saqlab 10 marta kengaytirilgan)</td>
+</tr>
+<tr>
+<td>Tozalash</td>
+<td>Ogʻirligi 0 boʻlgan qatorlar va ularga toʻliq teng takroriy qatorlar olib tashlandi</td>
+<td>1 554 baliq</td>
+</tr>
+<tr>
+<td>Oʻzgaruvchilar taʼrifi</td>
+<td>Maqsad oʻzgaruvchi y = <code>weight_g</code> (g), belgilar X = <code>length1_cm</code>, <code>length2_cm</code>, <code>length3_cm</code>, <code>height_cm</code>, <code>width_cm</code> (<code>species</code> va <code>source</code> ishlatilmaydi)</td>
+<td>X 1,554×5</td>
+</tr>
+<tr>
+<td>Boʻlish</td>
+<td><code>seed_id</code> (bir asl maʼlumotdan kengaytirilgan guruh) boʻyicha GroupShuffleSplit, test_size=0.2, random_state=50</td>
+<td>Oʻquv 1 241 qator, sinov 313 qator, kesishgan guruh 0 ta</td>
+</tr>
+</tbody>
+</table>
+<p>Topshiriqda keyin ishlatiladigan oʻzgaruvchilar: <code>X_train</code>, <code>X_test</code>, <code>y_train</code>, <code>y_test</code>, <code>FEATURES</code>, <code>RANDOM_STATE</code>. Bir asl maʼlumotdan kelgan qatorlar oʻquv va sinovga boʻlinsa, sinov MSE haqiqatdan yaxshi chiqadi, shuning uchun boʻlish usulini oʻzgartirmang.</p>
+<h3>2. Asosiy model va vaznlar siljishi tajribasi</h3>
+<p>sklearn LinearRegression bilan topilgan koeffitsiyentlar tayanch nuqta (toʻgʻri javob) sifatida olinadi, keyin ularni ataylab oz-ozdan oʻzgartirib MSE qanday oshishini koʻrasiz.</p>
+<ol>
+<li>Standartlashtirilgan oʻquv maʼlumoti bilan LinearRegression oʻrgatiladi.</li>
+<li>Kesishma va besh koeffitsiyent bilan regressiya tenglamasi chiqariladi. Shakli <code>Weight = b + w1·Length1 + w2·Length2 + w3·Length3 + w4·Height + w5·Width</code>, har bir belgi standartlashtirilgan qiymat.</li>
+<li>Oʻquv MSE va sinov MSE birga yoziladi.</li>
+<li>Kesishma oʻzgarmaydi, besh koeffitsiyent birdaniga nisbat boʻyicha oʻzgartiriladi. Har biriga (1 + δ) koʻpaytiriladi, δ −0,10 dan +0,10 gacha 0,01 qadam bilan 21 ta qiymat.</li>
+<li>x oʻqi δ, y oʻqi MSE. Pastga (δ &lt; 0) va yuqoriga (δ &gt; 0) qarab bitta grafikda chiziladi. Oʻquv MSE va sinov MSE ikki chiziq boʻlib ustma-ust qoʻyiladi, δ = 0 belgilanadi.</li>
+</ol>
+<div class="math">\[w_j(\delta) = (1 + \delta)\, w_j, \qquad \delta = -0.10, -0.09, \ldots, +0.10\]</div>
+<p>Koeffitsiyentlarni nisbat boʻyicha oʻzgartirish sababi bor. Standartlashtirilgan belgilarning koeffitsiyentlari bir necha yuz g birligida, shuning uchun 0,01 ni qoʻshsak ham MSE deyarli oʻzgarmaydi. Shu sababli 0,01 ni koeffitsiyentning 1% deb oldik.</p>
+<p>Hisobotda javob berish kerak boʻlgan savollar</p>
+<ul>
+<li>Oʻquv MSE egri chizigʻining tubi nega δ = 0 da?</li>
+<li>Sinov MSE egri chizigʻining tubi δ = 0 dan chetga chiqishi mumkin. Bunga sabab nima?</li>
+<li>MSE formulasi orqali egri chiziq nega U shaklida (ikkinchi darajali egri) boʻlishini tushuntiring.</li>
+</ul>
+<h3>3. Gradiyent tushish: oʻrganish tezligi, paket, epoxa</h3>
+<p>Gradiyent tushish NumPy bilan qoʻlda yoziladi. Xarajat MSE, vazn va kesishma 0 dan boshlanadi. Har safar mini-paket B ta qator boʻyicha quyidagi gradiyent hisoblanadi va oʻrganish tezligi η qadar pastga tushiladi.</p>
+<div class="math">\[\frac{\partial J}{\partial \mathbf{w}} = -\frac{2}{B}\sum_{i \in \text{batch}} \left(y_i - \hat{y}_i\right)\mathbf{x}_i, \qquad \frac{\partial J}{\partial b} = -\frac{2}{B}\sum_{i \in \text{batch}} \left(y_i - \hat{y}_i\right)\]</div>
+<div class="math">\[\mathbf{w} \leftarrow \mathbf{w} - \eta \frac{\partial J}{\partial \mathbf{w}}, \qquad b \leftarrow b - \eta \frac{\partial J}{\partial b}\]</div>
+<h4>3-1. Oʻrganish tezligi</h4>
+<p>Paket butun oʻquv maʼlumoti boʻlsin, epoxa 200 ga qotirilsin, faqat oʻrganish tezligi oʻzgartiriladi. Besh qiymat kichikdan kattagacha: 0,001, 0,01, 0,05, 0,1, 0,5. Boshqa qiymatlar ham tanlash mumkin, lekin beshtadan biri uzoqlashuvchi (divergent) boʻlishi kerak.</p>
+<ul>
+<li>Besh oʻquv egri chizigʻi bitta grafikda chiziladi. y oʻqi oʻquv MSE, qiymat oralig'i katta boʻlsa log shkala ishlatiladi.</li>
+<li>LinearRegression ning oʻquv MSE si gorizontal punktir chiziq bilan belgilanadi.</li>
+</ul>
+<h4>3-2. Paket hajmi</h4>
+<p>Oʻrganish tezligi 0,01, epoxa 100 ga qotiriladi, paket hajmi 1 (stokastik gradiyent tushish), 32 (mini-paket) va butun (paketli gradiyent tushish) qilib oʻzgartiriladi. Har epoxada random_state=50 bilan tartib aralashtiriladi.</p>
+<ul>
+<li>Bir xil natija ikki x oʻqi bilan chiziladi. (a) x oʻqi = epoxa, (b) x oʻqi = takrorlash soni (vaznlar necha marta tuzatilgani).</li>
+</ul>
+<h4>3-3. Epoxa</h4>
+<p>3-1 va 3-2 egri chiziqlarida MSE endi kamaymaydigan epoxani toping va yozing. Oʻsha epoxada olingan koeffitsiyentlarni 2-bandagi LinearRegression koeffitsiyentlari bilan jadvalda yonma-yon solishtiring.</p>
+<p>Hisobotda javob berish kerak boʻlgan savollar</p>
+<ul>
+<li>Oʻquv egri chizigʻining x oʻqi nima? Epoxa va takrorlash soni orasidagi farqni tushuntiring va ular teng boʻladigan holatni yozing. Shuningdek, bir epoxadagi takrorlash sonini oʻquv maʼlumotlar soni va paket hajmi bilan ifodalang.</li>
+<li>Uzoqlashuvchi oʻrganish tezligi nega uzoqlashdi?</li>
+<li>Paket kichik boʻlganda egri chiziq nega notekis boʻladi? Kichik paketning qanday afzalligi bor?</li>
+<li>Gradiyent tushish bilan topilgan koeffitsiyentlar LinearRegression koeffitsiyentlari bilan nega teng yoki farq qiladi?</li>
+</ul>
+<h3>4. Belgilar muhandisligi va 3 oʻlchovli xarajat yuzasi</h3>
+<p>Xarajat yuzasini 3 oʻlchovda chizish uchun harakatlanadigan koeffitsiyent ikkita boʻlishi kerak (x oʻqi w1, y oʻqi w2, z oʻqi MSE). Shuning uchun model ikki belgiga qisqartiriladi va belgilar oʻlchovi oʻzgarganda yuza qanday oʻzgarishi kuzatiladi.</p>
+<ol>
+<li>Faqat ikki belgiga ega model <code>Weight = b + w1·x1 + w2·x2</code> tuziladi.</li>
+<li>Xususiyatlardan oʻrtacha qiymatni ayirib qoʻysak (markazlashtirish), optimal kesishish nuqtasi doim vazn oʻrtachasiga teng boʻladi. Shuning uchun b ni oʻquv maʼlumotlaridagi vazn oʻrtachasiga qotirib, faqat w1 va w2 ni oʻzgartiramiz.</li>
+<li>Quyidagi uch holatning har biri uchun (a) 3 oʻlchovli yuza, (b) kontur rasmi chiziladi. Ikkala rasmda ham (0, 0) dan boshlanib oʻtgan gradiyent tushish yoʻli nuqta va chiziq bilan ustma-ust qoʻyiladi, LinearRegression bilan topilgan optimal nuqta yulduzcha bilan belgilanadi.</li>
+<li>Har holatda uzoqlashmaydigan oʻrganish tezligini tanlang va yozing. Paket butun oʻquv maʼlumoti boʻlsin.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Holat</th>
+<th>Ikki belgi</th>
+<th>Belgi ishlovi</th>
+<th>Nima koʻrsatiladi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Length3, Height</td>
+<td>Faqat markazlashtirish (birlik cm qoladi)</td>
+<td>Oʻlchovlar turli boʻlganda yuza va yoʻl</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Length3, Height</td>
+<td>Standartlashtirish</td>
+<td>Standartlashtirish yuza va yoʻlni qanday oʻzgartiradi</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Length1, Length3</td>
+<td>Standartlashtirish</td>
+<td>Bir-biriga deyarli teng ikki belgi (multikollinearlik) yuzasi</td>
+</tr>
+</tbody>
+</table>
+<p>Hisobotda javob berish kerak boʻlgan savollar</p>
+<ul>
+<li>Optimal nuqta yuzada qayerda va u yerda gradiyent qancha? Gradiyent tushish yetib kelgan nuqta LinearRegression yechimi bilan tengmi?</li>
+<li>Chiziqli regressiyaning MSE yuzasida nechta minimum nuqta bor? Yuzaning shakli (pastga qarab qavariq idish) bilan tushuntiring.</li>
+<li>A va B da kontur shakli (cho'zilgan ellips yoki aylana) va yo'l (zigzag yoki to'g'ri chiziq) qanday farq qiladi? Yetib borish uchun kerak boʻlgan epoxalar sonini ham solishtiring.</li>
+<li>C ning tubi qanday shaklda? Ikki belgi oʻrtasidagi korrelyatsiya koeffitsiyentini hisoblang va tub uzun va tekis boʻlsa koeffitsiyentlar nega beqaror boʻlishini tushuntiring.</li>
+</ul>
+<h3>5. 1-topshiriq topshirig'i</h3>
+<p>Topshiriq ikki qismdan iborat: Colab daftar havolasi va javoblar hujjati.</p>
+<h4>1) Colab daftar ulashish havolasi</h4>
+<ul>
+<li>☐ Boshlangʻich koddan davom etib, 1-topshiriqning 2–4 bandlari yozilgan daftar.</li>
+<li>☐ "Runtime → Run all" bilan boshidan oxirigacha qayta ishga tushirilgan va chiqishlari saqlangan holda saqlangan. random_state=50 boʻlgani uchun qayta ishga tushirilganda ham bir xil natija chiqishi kerak.</li>
+<li>☐ Ulashish sozlamasi "Havolasi bor har kim — koʻruvchi" ga oʻzgartirilgan.</li>
+<li>☐ <strong>Ulashishni tekshirish (majburiy):</strong> Tizimga kirmagan brauzerda (incognito oynada) havolani ochib, daftar va chiqishlar koʻrinishini oʻzingiz tekshirgansiz. Ochilmaydigan havola baholanmaydi.</li>
+</ul>
+<h4>2) Javoblar hujjati</h4>
+<p>Format erkin. Markdown (.md), HTML, HWPX yoki DOCX dan birini topshiring. Fayl turi ahamiyatsiz. Hujjatning eng yuqorisiga 1) dagi Colab ulashish havolasini yozing.</p>
+<ul>
+<li>☐ Grafiklar (daftarda chizilgan rasmlar tasvir sifatida qoʻyiladi)<ul>
+<li>2-band: MSE va δ bogʻlanish grafigi 1 ta</li>
+<li>3-1 band: oʻrganish tezligi boʻyicha oʻquv egri chiziqlari 1 ta</li>
+<li>3-2 band: paket boʻyicha oʻquv egri chiziqlari 2 ta (epoxa oʻqi, takrorlash oʻqi)</li>
+<li>4-band: A, B, C holatlarining har biri uchun 3 oʻlchovli yuza va kontur rasmi 1 tadan</li>
+</ul>
+</li>
+<li>☐ 2-bandning regressiya tenglamasi, 3-3 bandning koeffitsiyentlarni solishtirish jadvali</li>
+<li>☐ Har bosqichdagi "hisobotda javob berish kerak" savollariga javob: har savolga 2–4 gap</li>
+</ul>
+<h2>2-topshiriq. Taklif — patentlar orqali gradiyent tushish</h2>
+<p>1-topshiriq bilan bir xil texnikalar (chiziqli regressiya, gradiyent tushish, oʻrganish tezligi-paket-epoxa) haqiqiy patentlarda qanday muammoni qanday hal qilgani tahlil qilinadi va shu asosida oʻz ixtironingiz uchun patent ariza hujjati qoralamasi yoziladi. Kod yozilmaydi.</p>
+<table>
+<thead>
+<tr>
+<th>Qism</th>
+<th>Mazmun</th>
+<th>Hajm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-qism</td>
+<td>2–3 ta tegishli patent tahlili</td>
+<td>2 sahifagacha</td>
+</tr>
+<tr>
+<td>2-qism</td>
+<td>Berilgan 1–3-rasmlarni izohlash</td>
+<td>1 sahifagacha</td>
+</tr>
+<tr>
+<td>3-qism</td>
+<td>Patent ariza hujjati qoralamasi + oldingi patent solishtirish jadvali</td>
+<td>Hajm cheklovi yoʻq (3 sahifa cheklovidan tashqari)</td>
+</tr>
+</tbody>
+</table>
+<h3>1. 1-qism — tegishli patentlar tahlili</h3>
+<p>KIPRIS(<a target="_blank" rel="noopener" href="https://www.kipris.or.kr">www.kipris.or.kr</a>) da tegishli patentlarni topib 2–3 tasini tahlil qiling. Ulardan kamida 1 tasi oʻrganish tezligi, paket, epoxa va xarajat funksiyasiga oid boʻlsin, kamida 1 tasi baliq ogʻirligi yoki oʻlchamini oʻlchangan qiymatdan bashorat qiluvchi boʻlsin.</p>
+<ul>
+<li>Qidiruv soʻzlari misol: baliq vazni bashorati, baliq morfologik oʻlchovi, oʻrganish tezligini moslash, adaptiv oʻrganish tezligi, paket hajmi, erta toʻxtatish, yoʻqotish funksiyasi</li>
+<li>Har bir patent uchun quyidagi jadvalni toʻldiring. Google Patents orqali topish mumkin, lekin ariza raqami albatta yozilsin. Ariza raqami yoʻq patent tahlil sifatida qabul qilinmaydi.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Koʻrsatkich</th>
+<th>Yoziladigan mazmun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asosiy maʼlumot</td>
+<td>Ariza raqami, arizachi, ixtiro nomi, ariza sanasi, roʻyxatdan oʻtganmi</td>
+</tr>
+<tr>
+<td>Hal qilinadigan muammo</td>
+<td>Bu ixtiro paydo boʻlishidan oldin nima muammo edi</td>
+</tr>
+<tr>
+<td>Hal qilish usuli</td>
+<td>1-talabni oʻz soʻzingiz bilan 2–3 gapda yozing</td>
+</tr>
+<tr>
+<td>Samara</td>
+<td>Natijada nima yaxshilandi</td>
+</tr>
+<tr>
+<td>1-topshiriq bilan bogʻlanish</td>
+<td>Xarajat funksiyasi, oʻrganish tezligi, paket, epoxa, belgilardan qaysi biriga toʻgʻri keladi va qanday ishlatilgan</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 2-qism — rasmlarni izohlash</h3>
+<p>Quyidagi 1–3-rasmlar 1-topshiriq bilan bir xil maʼlumot va bir xil boʻlinish (random_state=50) bilan hisoblangan haqiqiy natijalardir. Rasmlarga qarab, toʻrt savolning har biriga 3–5 gapda javob bering.</p>
+<figure><img src="w15_figures/fig1_cost_surface_3d.png" alt="1-rasm. Length3 va Height standartlashtirilgan modelning 3D xarajat yuzasi va gradiyent tushish yoʻli" loading="lazy"></figure>
+<figure><img src="w15_figures/fig2_contours_abc.png" alt="2-rasm. A, B, C holatlarining sath chiziqlari va gradiyent tushish yoʻllari" loading="lazy"></figure>
+<figure><img src="w15_figures/fig3_learning_curves.png" alt="3-rasm. Oʻrganish tezligining 5 qiymati uchun oʻrganish egri chiziqlari" loading="lazy"></figure>
+<ol>
+<li>1-rasmda minimal nuqta yuzaning qayerida joylashgan va bu nuqtada gradiyent qancha? Gradiyent tushish yetib kelgan nuqta bilan minimal nuqta bir xilmi?</li>
+<li>2-rasmdagi A va B bir xil ikki xususiyat (Length3, Height), ammo sakramaydigan oʻrganish tezligi standartlashtirishdan oldin 0.00354, keyin 0.264 — taxminan 75 marta farq qiladi. Sath chiziqlarining shakli bilan bogʻlab, bu sabablarni tushuntiring.</li>
+<li>2-rasmdagi C 100 epoxadan keyin ham minimal nuqtaga yetmadi. Ikki xususiyat (Length1, Length3) oʻrtasidagi 0.99 korrelyatsiya va tubining shaklini bogʻlab tushuntiring.</li>
+<li>3-rasmda oʻrganish tezligi 0.5 nima uchun sakradi va 0.001 nima uchun 200 epoxadan keyin ham hali pasayib bormoqda? Bu rasmning x oʻqi nimani bildiradi?</li>
+</ol>
+<h3>3. 3-qism — Patent arizasi tavsifi (qoralama)</h3>
+<p>1-qismda tahlil qilgan patentni oldingi texnika sifatida olib, undan yaxshilangan oʻz ixtironingiz tavsifining qoralamasini yozing. Quyidagi bandlarni shu tartibda keltiring.</p>
+<table>
+<thead>
+<tr>
+<th>Koʻrsatkich</th>
+<th>Yoziladigan mazmun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ixtiro nomi</td>
+<td>qurilma yoki usul nima qilishini aniq koʻrsating</td>
+</tr>
+<tr>
+<td>Texnika sohasi</td>
+<td>bir gap</td>
+</tr>
+<tr>
+<td>Oldingi texnika</td>
+<td>1-qismdagi oldingi patentni ariza raqami bilan keltiring va qolgan muammoni yozing</td>
+</tr>
+<tr>
+<td>Hal qilinadigan muammo</td>
+<td>Oldingi patent hal qila olmagan muammo</td>
+</tr>
+<tr>
+<td>Masalani hal qilish vositasi</td>
+<td>Tarkibiy qismlar va ishlov berish bosqichlari</td>
+</tr>
+<tr>
+<td>Ixtironing samarasi</td>
+<td>Nima va qancha yaxshilanadi</td>
+</tr>
+<tr>
+<td>Chizmalarning qisqacha tavsifi</td>
+<td>Kamida 1 ta chizma (qoʻl chizmasi yoki foto ham boʻladi)</td>
+</tr>
+<tr>
+<td>Da'vo doirasi</td>
+<td>1 ta mustaqil band, 2–3 ta bogʻliq band</td>
+</tr>
+<tr>
+<td>Oldingi patent bilan solishtirish jadvali</td>
+<td>Oldingi patent va oʻz ixtironingizni tarkibiy qismlar boʻyicha solishtirgan jadval</td>
+</tr>
+</tbody>
+</table>
+<p>Patent boʻladigan ixtiro shartlariga ham rioya qiling. Gradiyent tushish yoki oʻrganish tezligi kabi hisoblash usullarining oʻzi patent boʻlishi qiyin. Patent idorasi kompyuter bilan bogʻliq ixtirolarda dasturning axborot ishlovi apparat yordamida aniq amalga oshirilishini talab qiladi. Shuning uchun kamera, sensor, server kabi aniq qurilmalar bilan birga yozing. Da'vo usul (ishlov berish bosqichlari), qurilma (funksional elementlar) yoki dasturni saqlovchi muhit shaklidan birida yozilsin.</p>
+<h3>4. Rioya qilinishi kerak boʻlganlar</h3>
+<ul>
+<li>AI faqat maʼlumot qidirish va gʻoyalar tuzishgacha yordam bersin. Matn, jadval va chizmalarni oʻzingiz yozing va chizing.</li>
+<li>Patent matnini aynan koʻchirmang. Zarur boʻlsa iqtibos qoʻying va ariza raqamini yozing.</li>
+<li>Topshiriqlarni GitHub, blog kabi ochiq joylarga joylamang. Ochiq boʻlsa, gʻoyangizning yangiligi yoʻqolishi mumkin.</li>
+</ul>
+<h3>5. 2-topshiriq materiallari</h3>
+<ul>
+<li>☐ Taklif fayli bitta (Markdown, HTML, HWPX, DOCX — istalgan format): 1- va 2-qism birgalikda 3 sahifadan oshmasin, 3-qism undan keyin qoʻshiladi.</li>
+<li>☐ 1-qism: 2–3 ta patent, har biri uchun tahlil jadvali va ariza raqami</li>
+<li>☐ 2-qism: toʻrt savolga javoblar</li>
+<li>☐ 3-qism: tavsif qoralamasi 9 banddan iborat, da'vo (1 ta mustaqil + 2–3 ta bogʻliq band), kamida 1 ta chizma, oldingi patent bilan solishtirish jadvali</li>
+</ul></main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}]})"></script>
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "materials__w15_final_gd_assignment", "nodes": [{"id": "lab:concept/epoch", "type": "Concept", "label": {"ko": "에포크", "en": "epoch", "uz": "Davr"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "훈련 데이터 전체를 한 번 다 보기."}}, {"id": "lab:concept/learning-rate", "type": "Term", "label": {"ko": "학습률", "en": "Learning rate", "uz": "Oʻrganish tezligi"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 나무의 예측을 반영하는 배수."}}, {"id": "lab:metric/mse", "type": "Concept", "label": {"ko": "MSE", "en": "mean squared error"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "평균 제곱 오차. 큰 오차에 민감."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:method/standardization", "type": "Method", "label": {"ko": "표준화", "en": "standardization", "uz": "Standartlashtirish"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다."}}, {"id": "lab:concept/batch-size", "type": "Concept", "label": {"ko": "배치 크기", "en": "batch size", "uz": "Batch hajmi"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "기울기를 계산할 때 보는 데이터 수."}}, {"id": "lab:concept/random-state", "type": "Concept", "label": {"ko": "random_state (시작 번호)", "en": "random seed (random_state)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다."}}, {"id": "lab:concept/feature-engineering", "type": "Concept", "label": {"ko": "특성공학(PolynomialFeatures)", "en": "feature engineering"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원시 데이터에서 모델이 더 잘 배우도록 특성을 새로 만들거나 바꾸는 과정."}}, {"id": "lab:dataset/fish-market", "type": "Dataset", "label": {"ko": "Fish Market(도미 35·빙어 14)", "en": "Fish Market (bream 35, smelt 14)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "도미와 빙어의 길이(cm)·무게(g) 실측값. 교안 실습 데이터."}}, {"id": "lab:concept/weight", "type": "Concept", "label": {"ko": "가중치", "en": "Weight", "uz": "og‘irlik"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "dl", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "문항마다 다르게 주는 무게."}}, {"id": "lab:concept/baseline", "type": "Concept", "label": {"ko": "기준 모델", "en": "Baseline model"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "큰 모델과 비교할 단순한 출발 모델 (TF-IDF + 로지스틱 회귀)"}}, {"id": "lab:concept/contour-line", "type": "Concept", "label": {"ko": "등고선", "en": "Contour line"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "높이(목표 값)가 같은 점을 이은 선."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O‘rtacha"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/learning-curve", "type": "Concept", "label": {"ko": "학습 곡선", "en": "Learning curve"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습 장 수 2·4·8·16·600에서 정확도 0.695·0.820·0.850·1.000·1.000."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient", "type": "Topic", "label": {"ko": "그래디언트(∇)", "en": "Gradient (nabla)"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/generalization", "type": "Topic", "label": {"ko": "일반화·과적합", "en": "Generalization and overfitting"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "materials__w15_final_gd_assignment", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/epoch", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:metric/mse", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/standardization", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/batch-size", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/random-state", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/feature-engineering", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:dataset/fish-market", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/weight", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/contour-line", "p": "lab:broader", "o": "lab:topic/gradient", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-curve", "p": "lab:broader", "o": "lab:topic/generalization", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/learning-rate", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:hasPart", "o": "lab:concept/learning-rate", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:metric/mse", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/learning-rate", "p": "lab:prerequisiteOf", "o": "lab:concept/batch-size", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/batch-size", "p": "lab:prerequisiteOf", "o": "lab:concept/epoch", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설","schema:about":[{"@id":"lab:concept/epoch"},{"@id":"lab:concept/learning-rate"},{"@id":"lab:metric/mse"},{"@id":"lab:method/gradient-descent"},{"@id":"lab:term/google-colab"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/epoch","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에포크","@language":"ko"},{"@value":"epoch","@language":"en"}],"skos:definition":[{"@value":"훈련 데이터 전체를 한 번 다 보기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/learning-rate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"학습률","@language":"ko"},{"@value":"Learning rate","@language":"en"}],"skos:definition":[{"@value":"새 나무의 예측을 반영하는 배수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}],"lab:prerequisiteOf":[{"@id":"lab:concept/batch-size"}]},{"@id":"lab:metric/mse","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"MSE","@language":"ko"},{"@value":"mean squared error","@language":"en"}],"skos:definition":[{"@value":"평균 제곱 오차. 큰 오차에 민감.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:hasPart":[{"@id":"lab:concept/learning-rate"}],"lab:relatedTo":[{"@id":"lab:metric/mse"}],"skos:related":[{"@id":"lab:metric/mse"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:method/standardization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"표준화","@language":"ko"},{"@value":"standardization","@language":"en"}],"skos:definition":[{"@value":"길이와 무게처럼 크기가 다른 값을 같은 기준으로 맞춰 거리 기반 분류에 쓰는 처리이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:concept/batch-size","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배치 크기","@language":"ko"},{"@value":"batch size","@language":"en"}],"skos:definition":[{"@value":"기울기를 계산할 때 보는 데이터 수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}],"lab:prerequisiteOf":[{"@id":"lab:concept/epoch"}]},{"@id":"lab:concept/random-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"random_state (시작 번호)","@language":"ko"},{"@value":"random seed (random_state)","@language":"en"}],"skos:definition":[{"@value":"무작위 섞기의 시작 번호. 같은 번호면 같은 결과가 다시 나온다. 재현성 도구이지 튜닝 대상이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/feature-engineering","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특성공학(PolynomialFeatures)","@language":"ko"},{"@value":"feature engineering","@language":"en"}],"skos:definition":[{"@value":"원시 데이터에서 모델이 더 잘 배우도록 특성을 새로 만들거나 바꾸는 과정.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:dataset/fish-market","@type":["lab:Dataset","schema:Dataset"],"skos:prefLabel":[{"@value":"Fish Market(도미 35·빙어 14)","@language":"ko"},{"@value":"Fish Market (bream 35, smelt 14)","@language":"en"}],"skos:definition":[{"@value":"도미와 빙어의 길이(cm)·무게(g) 실측값. 교안 실습 데이터.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/weight","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치","@language":"ko"},{"@value":"Weight","@language":"en"}],"skos:definition":[{"@value":"문항마다 다르게 주는 무게.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:concept/baseline","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준 모델","@language":"ko"},{"@value":"Baseline model","@language":"en"}],"skos:definition":[{"@value":"큰 모델과 비교할 단순한 출발 모델 (TF-IDF + 로지스틱 회귀)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/contour-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"등고선","@language":"ko"},{"@value":"Contour line","@language":"en"}],"skos:definition":[{"@value":"높이(목표 값)가 같은 점을 이은 선.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gradient"}],"skos:broader":[{"@id":"lab:topic/gradient"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/learning-curve","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"학습 곡선","@language":"ko"},{"@value":"Learning curve","@language":"en"}],"skos:definition":[{"@value":"학습 장 수 2·4·8·16·600에서 정확도 0.695·0.820·0.850·1.000·1.000.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/generalization"}],"skos:broader":[{"@id":"lab:topic/generalization"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/gradient","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래디언트(∇)","@language":"ko"},{"@value":"Gradient (nabla)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/generalization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"일반화·과적합","@language":"ko"},{"@value":"Generalization and overfitting","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"materials__w15_final_gd_assignment","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "15-hafta yakuniy topshiriq — gradiyent tushish bilan baliq ogʻirligini bashorat qilish · topshiriq yoʻriqnomasi", "number": "08", "series": "Mashinali oʻqitish loyihasi AI dasturiy taʼminot tadqiqot markazi — 15 qavatli dars sharhi", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/epoch", "lab:concept/learning-rate", "lab:metric/mse", "lab:method/gradient-descent", "lab:term/google-colab"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ml_project_lab/materials/w15_final_gd_assignment.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "title_ko": "15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내", "series_ko": "기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설", "suggestedCitation_ko": "안상선 (2026). 15주차 기말 과제 — 경사하강법으로 물고기 무게 예측하기 · 과제 안내. 기계학습 프로젝트 AI 소프트웨어 연구소 — 15층 강의 해설, v1.1.", "language": ["uz"], "translationOf": "w15_final_gd_assignment.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
